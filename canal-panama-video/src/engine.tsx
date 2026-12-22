@@ -25,12 +25,12 @@ export const noise1 = (x: number, s = 0) => {const i = Math.floor(x), f = smooth
 export type Look = {
   exposure: number; ao: number; aoRadius: number; bloom: number; threshold: number;
   shadows: THREE.ColorRepresentation; highlights: THREE.ColorRepresentation; tint: number; // etalonaje por zonas (0..1)
-  sat: number; contrast: number; vignette: number; grain: number;
+  sat: number; oliva: number; contrast: number; vignette: number; grain: number;
   sun: THREE.Vector3 | null; shafts: number; shaftColor: THREE.ColorRepresentation; // rayos de luz desde esa posición del mundo
   focus: number; focusRange: number; dof: number; // metros; dof 0..1
   flash: number; fade: number; // blanco aditivo y fundido a negro
 };
-export const LOOK: Look = {exposure: 1, ao: 1, aoRadius: 0.7, bloom: 0.5, threshold: 1, shadows: '#1c3350', highlights: '#fff0dc', tint: 0.14, sat: 1.04, contrast: 1.07, vignette: 0.4, grain: 0.022, sun: null, shafts: 0, shaftColor: '#ffd9a8', focus: 6, focusRange: 6, dof: 0, flash: 0, fade: 0};
+export const LOOK: Look = {exposure: 1, ao: 1, aoRadius: 0.7, bloom: 0.5, threshold: 1, shadows: '#1c3350', highlights: '#fff0dc', tint: 0.14, sat: 1.04, oliva: 0, contrast: 1.07, vignette: 0.4, grain: 0.022, sun: null, shafts: 0, shaftColor: '#ffd9a8', focus: 6, focusRange: 6, dof: 0, flash: 0, fade: 0};
 export type Built = {scene: THREE.Scene; camera: THREE.PerspectiveCamera; look: Partial<Look>; /** t = segundos GLOBALES. Mueve todo; puede cambiar `look`. */ update: (t: number) => void; /** Pasada previa (reflejos). */ pre?: (r: THREE.WebGLRenderer) => void; /** Rótulos, anclados al mundo 3D. */ hud?: (h: Hud, t: number) => void};
 
 let R: THREE.WebGLRenderer | null = null;
@@ -70,7 +70,7 @@ const makePost = () => {
     BR: mk(`uniform sampler2D a; uniform float th; uniform vec2 px; void main(){vec3 c=vec3(0.); for(int x=0;x<2;x++)for(int y=0;y<2;y++)c+=min(texture2D(a,v+(vec2(x,y)-.5)*px*2.).rgb,vec3(12.)); c*=.25; float l=max(c.r,max(c.g,c.b)); gl_FragColor=vec4(c*smoothstep(th*.7,th*1.4,l),1.);}`, {a: main.texture, th: 1, px: new THREE.Vector2(1 / RW, 1 / RH)}),
     CP: mk(`uniform sampler2D a; uniform vec2 px; void main(){vec3 c=vec3(0.); for(int x=0;x<2;x++)for(int y=0;y<2;y++)c+=texture2D(a,v+(vec2(x,y)-.5)*px*2.).rgb; gl_FragColor=vec4(c*.25,1.);}`, {a: null, px: new THREE.Vector2()}),
     BL: mk(`uniform sampler2D a; uniform vec2 d; void main(){vec3 c=texture2D(a,v).rgb*.1964; c+=(texture2D(a,v+d*1.41).rgb+texture2D(a,v-d*1.41).rgb)*.2969; c+=(texture2D(a,v+d*3.29).rgb+texture2D(a,v-d*3.29).rgb)*.0945; c+=(texture2D(a,v+d*5.18).rgb+texture2D(a,v-d*5.18).rgb)*.0104; gl_FragColor=vec4(c,1.);}`, {a: null, d: new THREE.Vector2()}),
-    FX: mk(lin + `uniform sampler2D a,ao,b1,c1,dn; uniform float aoK,bloom,ex,sat,con,vig,gr,tint,sh,foc,fr2,dof,flash,fade,sd; uniform vec3 cs,ch,shc; uniform vec3 sun;
+    FX: mk(lin + `uniform sampler2D a,ao,b1,c1,dn; uniform float oliva,aoK,bloom,ex,sat,con,vig,gr,tint,sh,foc,fr2,dof,flash,fade,sd; uniform vec3 cs,ch,shc; uniform vec3 sun;
       vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
       float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
       void main(){ vec2 p=v-.5; float z=vz(v);
@@ -80,11 +80,11 @@ const makePost = () => {
         c+=(texture2D(b1,v).rgb*.6+texture2D(c1,v).rgb*.8)*bloom;
         if(sh>0.&&sun.z>0.){vec2 d=(sun.xy-v)/20.; vec2 q=v+d*h(gl_FragCoord.xy+sd); vec3 s=vec3(0.); float w=1.; for(int i=0;i<20;i++){s+=texture2D(c1,q).rgb*w; w*=.94; q+=d;} c+=s/20.*shc*sh*sun.z;}
         c*=ex; c+=flash; c=aces(c*.9);
-        c=pow(max(c,0.),vec3(1./2.2)); float l=dot(c,vec3(.299,.587,.114)); c=mix(vec3(l),c,sat);
+        c=pow(max(c,0.),vec3(1./2.2)); float l=dot(c,vec3(.299,.587,.114)); c=mix(vec3(l),c,sat); float gx=max(0.,c.g-max(c.r,c.b)); c.g-=gx*.55*oliva; c*=1.-gx*1.1*oliva; float cy=max(0.,min(c.g,c.b)-c.r); c*=1.-vec3(.35,.42,.12)*cy*oliva;
         vec3 g=mix(c*mix(vec3(1.),cs/max(dot(cs,vec3(.299,.587,.114)),.05),.75)+cs*.05*(1.-l),c*ch/max(dot(ch,vec3(.299,.587,.114)),.05),smoothstep(.15,.8,l)); c=mix(c,g,tint);
         c=mix(c,smoothstep(0.,1.,c),clamp((con-1.)*2.5,-.5,1.)); c*=1.-vig*.75*smoothstep(.3,1.05,length(p*vec2(.95,.85))*1.5);
         c+=(h(gl_FragCoord.xy+sd*17.)-.5)*gr*(1.2-l);
-        gl_FragColor=vec4(c*(1.-fade),1.);}`, {a: main.texture, ao: null, b1: null, c1: null, dn: null, dep: main.depthTexture, nr: 0, fr: 0, aoK: 1, bloom: 0, ex: 1, sat: 1, con: 1, vig: 0, gr: 0, tint: 0, sh: 0, foc: 0, fr2: 0, dof: 0, flash: 0, fade: 0, sd: 0, cs: new THREE.Color(), ch: new THREE.Color(), shc: new THREE.Color(), sun: new THREE.Vector3()}),
+        gl_FragColor=vec4(c*(1.-fade),1.);}`, {a: main.texture, ao: null, b1: null, c1: null, dn: null, dep: main.depthTexture, nr: 0, fr: 0, aoK: 1, bloom: 0, ex: 1, sat: 1, oliva: 0, con: 1, vig: 0, gr: 0, tint: 0, sh: 0, foc: 0, fr2: 0, dof: 0, flash: 0, fade: 0, sd: 0, cs: new THREE.Color(), ch: new THREE.Color(), shc: new THREE.Color(), sun: new THREE.Vector3()}),
   };
 };
 let post: P | null = null;
@@ -108,7 +108,7 @@ export const renderStage = (b: Built, out: HTMLCanvasElement, t: number) => {
   blur(p.b1, p.b2, 1); blur(p.c1, p.c2, 1.6, 2);
   if (L.dof > 0) {set(p.CP, {a: p.main.texture}); p.CP.uniforms.px.value.set(1 / RW, 1 / RH); pass(p.CP, p.dn); blur(p.dn, p.dn2, 1.1, 1);}
   let sun = 0; if (L.sun && L.shafts > 0) {V.copy(L.sun).project(cam); if (V.z < 1) sun = clamp(1.6 - Math.max(Math.abs(V.x), Math.abs(V.y)) * 0.6);}
-  const f = p.FX; set(f, {nr, fr, ao: p.aoB.texture, b1: p.b1.texture, c1: p.c1.texture, dn: p.dn.texture, aoK: L.ao, bloom: L.bloom, ex: L.exposure, sat: L.sat, con: L.contrast, vig: L.vignette, gr: L.grain, tint: L.tint, sh: L.shafts, foc: L.focus, fr2: L.focusRange, dof: L.dof, flash: L.flash, fade: L.fade, sd: (Math.round(t * 30) % 97) * 1.37});
+  const f = p.FX; set(f, {nr, fr, ao: p.aoB.texture, b1: p.b1.texture, c1: p.c1.texture, dn: p.dn.texture, aoK: L.ao, bloom: L.bloom, ex: L.exposure, sat: L.sat, oliva: L.oliva, con: L.contrast, vig: L.vignette, gr: L.grain, tint: L.tint, sh: L.shafts, foc: L.focus, fr2: L.focusRange, dof: L.dof, flash: L.flash, fade: L.fade, sd: (Math.round(t * 30) % 97) * 1.37});
   f.uniforms.cs.value.set(L.shadows).convertLinearToSRGB(); f.uniforms.ch.value.set(L.highlights).convertLinearToSRGB(); f.uniforms.shc.value.set(L.shaftColor); f.uniforms.sun.value.set(V.x * 0.5 + 0.5, V.y * 0.5 + 0.5, sun);
   pass(f, null);
   const x = out.getContext('2d')!; x.imageSmoothingQuality = 'high'; x.drawImage(r.domElement, 0, 0, RW, RH, 0, 0, out.width, out.height);

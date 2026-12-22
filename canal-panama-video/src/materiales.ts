@@ -45,6 +45,6 @@ export const CIELO = `uniform vec3 sol,cT,cM,cH; uniform float nubes;
   vec3 cielo(vec3 d,float cl){ float y=max(d.y,0.); vec3 c=mix(cH,cM,smoothstep(0.,.22,y)); c=mix(c,cT,smoothstep(.12,.85,y)); float s=max(dot(d,sol),0.); c+=vec3(1.,.82,.55)*(pow(s,900.)*14.+pow(s,60.)*.35+pow(s,8.)*.12);
     if(cl>0.&&d.y>.015){vec2 p=d.xz/(d.y+.12)*1.25+vec2(3.1,7.7); float n=fb(p),k=smoothstep(1.-nubes,1.-nubes+.24,n); vec2 q=normalize(sol.xz+1e-4)*.16; float o=smoothstep(1.-nubes,1.-nubes+.34,fb(p+q)); vec3 w=mix(vec3(1.18,1.14,1.08),cM*.62+vec3(.17),o*.75)*(.72+.28*length(cH)/1.4); c=mix(c,w,k*smoothstep(.015,.16,d.y)*.95);} return c; }`;
 export type Dia = {sol: V3; cT: string; cM: string; cH: string; nubes: number; luz: string; fuerza: number; niebla: number};
-export const DIA: Dia = {sol: [0.62, 0.66, 0.42], cT: '#1b4f9c', cM: '#5b98d6', cH: '#c4dcec', nubes: 0.5, luz: '#fff1d8', fuerza: 3.6, niebla: 0.00016};
+export const DIA: Dia = {sol: [0.62, 0.66, 0.42], cT: '#0a1f4a', cM: '#2c5a96', cH: '#8fb2d0', nubes: 0.5, luz: '#fff1d8', fuerza: 3.6, niebla: 0.00016};
 export const TARDE: Dia = {sol: [-0.72, 0.17, -0.55], cT: '#1d3a72', cM: '#7f86b4', cH: '#f7b27a', nubes: 0.52, luz: '#ffb673', fuerza: 3.4, niebla: 0.00022};
 export const cieloU = (d: Dia) => ({sol: {value: new THREE.Vector3(...d.sol).normalize()}, cT: {value: new THREE.Color(d.cT)}, cM: {value: new THREE.Color(d.cM)}, cH: {value: new THREE.Color(d.cH)}, nubes: {value: d.nubes}});
