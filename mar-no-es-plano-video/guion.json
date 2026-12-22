@@ -1,0 +1,15 @@
+{"escenas": [
+ {"id": "S01", "texto": "Imagínate que vas en *este barco.* Ahora mismo estás *bajando* más de *cien metros,* y no te das cuenta."},
+ {"id": "S02", "texto": "Tranquilo, no te estás *hundiendo.* Mira a tu alrededor: no hay ni *una ola.*"},
+ {"id": "S03", "texto": "Estás cruzando un *hueco gigante* en el mar, al sur de la *India.* Sí, un *hueco.* Porque el mar *no es plano.*"},
+ {"id": "S04", "texto": "A ti también te enseñaron que el *nivel del mar* es igual en todas partes, ¿verdad? *Pues no.*"},
+ {"id": "S05", "texto": "Vete a *Panamá:* si pudieras comparar los dos océanos, verías el Pacífico unos *veinte centímetros* más alto que el Caribe."},
+ {"id": "S06", "texto": "¿Sabes por qué? Porque su agua es *menos salada,* pesa menos y ocupa *más espacio.*"},
+ {"id": "S07", "texto": "Pero eso no te explica un hueco de *cien metros.* Eso lo hace la *gravedad.*"},
+ {"id": "S08", "texto": "Piénsalo así: donde la Tierra tiene *más masa,* atrae más agua, y el mar *se levanta.* Donde tiene menos, *se hunde.* Y debajo de tu barco, *falta masa.*"},
+ {"id": "S09", "texto": "¿La razón? Un estudio de *2023* apunta a un océano que nunca vas a conocer, porque *ya no existe:* el *Tetis.*"},
+ {"id": "S10", "texto": "Su fondo *se hundió* en la Tierra, y eso habría hecho subir *roca caliente* y más ligera."},
+ {"id": "S11", "texto": "Y ya sé lo que estás pensando: ¿por qué el agua *no rellena* el hueco?"},
+ {"id": "S12", "texto": "Porque para el agua no hay *ninguna bajada.* Ella sigue a la *gravedad,* igual que tú. Por eso *no sentiste nada.*"},
+ {"id": "S13", "texto": "Así que, la próxima vez que mires el mar y lo veas *plano…* acuérdate de *este barco.*"}
+]}
