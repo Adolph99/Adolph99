@@ -14,7 +14,7 @@ export const bandera = (r: 'indico') => pintura(r, 4096, (c, ruta, X, Y) => {
 export const ruta = (u: number): [number, number] => [lerp(-15.5, H0.lat, u) , lerp(66.5, H0.lon, u) + Math.sin(u * Math.PI) * 1.6];
 export const indico = ({pinta = false, nx = 620} = {}) => {
   const W0 = {centro: [H0.lon, H0.lat] as [number, number]}; const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(32, 0.5625, 0.01, 500); scene.background = new THREE.Color(FONDO);
-  const M = new Mapa(scene, 'indico', {det: 'hueco', nx, centro: [H0.lon, H0.lat], pinta: pinta ? bandera('indico') : undefined}), N = nave(scene), W = new Mapa(scene, 'mundo', {nx: 540, borde: 5, lift: -0.06, hoyo: 'indico', ...W0}); W.mesh.renderOrder = -1;
+  const M = new Mapa(scene, 'indico', {nx, centro: [H0.lon, H0.lat], pinta: pinta ? bandera('indico') : undefined}), N = nave(scene), W = new Mapa(scene, 'mundo', {nx: 540, borde: 5, lift: -0.06, hoyo: 'indico', ...W0}); W.mesh.renderOrder = -1;
   const s0 = M.set.bind(M); M.set = (o, c) => {s0(o, c); const {pk, cerca, ...r} = o; void pk; void cerca; W.set(r, c);}; const g0 = M.globo.bind(M); M.globo = (...a) => {g0(...a); W.globo(...a);}; const at = atmosfera(scene, M), tr = linea(scene, 160, 0.1, '#fff6e2', 1.15); tr.mesh.visible = N.g.visible = false; const c0 = M.corta.bind(M); M.corta = (...a) => {c0(...a); W.corta(...a);};
   const normal = (la: number, lo: number): Vec => {const e = 0.4, k = M.u.ex.value / 107; return [(-k * (geoide(la, lo + e) - geoide(la, lo - e))) / (2 * e), 1, (k * (geoide(la + e, lo) - geoide(la - e, lo))) / (2 * e)];};
   /** Barco diminuto en (la, lo); `L` = eslora en grados. */

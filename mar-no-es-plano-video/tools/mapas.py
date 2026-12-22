@@ -9,7 +9,7 @@ from scipy import ndimage as nd
 Image.MAX_IMAGE_PIXELS = None
 T, que = sys.argv[1], sys.argv[2]; OUT = "public/datos/"
 #         lon0  lon1  lat0  lat1  zoom  ancho  corrientes
-REG = {"indico": (44, 156, -36, 36, 6, 4096, 46000), "hueco": (64, 96, -10, 26, 7, 2816, 30000), "panama": (-84.5, -75.5, 4.5, 12.5, 9, 3072, 16000), "mundo": (-180, 180, -85, 85, 4, 4096, 40000), "placas": (-20, 156, -62, 62, 5, 3520, 0), "libre": (0, 40, 0, 40, 4, 2048, 22000)}
+REG = {"indico": (44, 156, -36, 36, 7, 8192, 46000), "hueco": (64, 96, -10, 26, 7, 2816, 30000), "panama": (-84.5, -75.5, 4.5, 12.5, 9, 3072, 16000), "mundo": (-180, 180, -85, 85, 5, 8192, 40000), "placas": (-20, 156, -62, 62, 5, 3520, 0), "libre": (0, 40, 0, 40, 4, 2048, 22000)}
 def tiles(r):
     lo0, lo1, la0, la1, z, *_ = REG[r]; n = 2 ** z; ty = lambda la: (1 - math.asinh(math.tan(math.radians(la))) / math.pi) / 2 * n
     return z, range(int((lo0 + 180) / 360 * n), min(n - 1, int((lo1 + 180) / 360 * n)) + 1), range(max(0, int(ty(la1))), min(n - 1, int(ty(la0))) + 1)
@@ -38,7 +38,7 @@ def gibs(capa, r, W, fecha=None, mx=1024):
 lineal = lambda i: (lambda a: np.where(a <= .04045, a / 12.92, ((a + .055) / 1.055) ** 2.4))(np.asarray(i).astype(np.float32) / 255)
 os.makedirs(T + "/nasa", exist_ok=True)
 if que == "bajar":
-    os.makedirs(T + "/t", exist_ok=True); L = [(z, x, y) for r in REG if r != "libre" for z, X, Y in [tiles(r)] for x in X for y in Y]
+    os.makedirs(T + "/t", exist_ok=True); L = [(z, x, y) for r in REG if r not in ("libre", "hueco") for z, X, Y in [tiles(r)] for x in X for y in Y]
     with ThreadPoolExecutor(24) as ex: print(len(L), "teselas,", sum(ex.map(baja, L)), "nuevas")
     if not os.path.exists(T + "/ne1.tif"):
         urlretrieve("https://naturalearth.s3.amazonaws.com/10m_raster/NE1_HR_LC.zip", T + "/ne1.zip"); import zipfile
@@ -63,17 +63,35 @@ if que != "libre":
                 d.polygon(f(p[0]), fill=255); [d.polygon(f(q), fill=0) for q in p[1:] if len(q) > 3]
         tierra = np.asarray(im.resize((W, H), Image.LANCZOS)).astype(np.float32) / 255
     h = np.where(tierra > .5, np.maximum(h, 2), np.minimum(h, -4))
-    # ---- luz: sombreado de relieve desde el noroeste a tres escalas
-    km = 111.2 * (la1 - la0) / H * 1000
-    def luz(a, ex, az=315, al=42):
-        gy, gx = np.gradient(a * ex / km); s = np.sqrt(1 + gx ** 2 + gy ** 2); A, L = math.radians(az), math.radians(al); return np.clip((-gx * math.sin(A) * math.cos(L) + gy * math.cos(A) * math.cos(L) + math.sin(L)) / s, 0, 1) / math.sin(L)
-    e = {"indico": 26, "hueco": 15, "panama": 5, "mundo": 60, "placas": 40}[que]; ht = np.maximum(h, 0); hs = np.minimum(h, 0)
-    if que == "mundo": h = np.where(tierra > .5, np.maximum(h, 2), np.minimum(nd.gaussian_filter(h, 2), -4)); hs = np.minimum(h, 0)
-    S = .55 * luz(ht, e) + .3 * luz(nd.gaussian_filter(ht, 3), e * 1.6) + .15 * luz(nd.gaussian_filter(ht, 9), e * 2.4, 350); hue = np.clip((nd.gaussian_filter(ht, 5) - ht) / 260, -.4, .4)
-    B = .6 * luz(nd.gaussian_filter(hs, 1), e * .9) + .4 * luz(nd.gaussian_filter(hs, 5), e * 1.4)
-    # ---- color: Blue Marble (NASA) tal cual; en tierra se refuerza la luz con el relieve medido
-    c = lineal(gibs("BlueMarble_ShadedRelief_Bathymetry", REG[que], W)); t = tierra[..., None]; o = c * (1.55 * t * np.clip(S, .25, 1.9)[..., None] ** 1.15 + 1.9 * (1 - t))
-    o = np.clip(o, 0, 1); s = np.where(o < .0031308, o * 12.92, 1.055 * o ** (1 / 2.4) - .055); Image.fromarray((s * 255 + .5).astype(np.uint8)).save(OUT + que + ".jpg", quality=92, subsampling=0)
+    # ---- aspecto de foto aérea (como mapa-realista/): la luz se calcula sobre el relieve medido, a varias escalas EN KILÓMETROS, para que todos los mapas casen entre sí
+    import cv2
+    if que == "mundo": h = np.where(tierra > .5, np.maximum(h, 2), np.minimum(cv2.GaussianBlur(h, (0, 0), 1.2), -4))
+    h = h.astype(np.float32); pk = 111.2 * (la1 - la0) / H; cosl = np.cos(np.radians(np.clip(lat, -80, 80)))[:, None].astype(np.float32)  # km por píxel
+    G = lambda a, km: a if km / pk < .35 else cv2.GaussianBlur(a, (0, 0), km / pk) if km / pk < 24 else cv2.resize(cv2.GaussianBlur(cv2.resize(a, (W // 8, H // 8), interpolation=cv2.INTER_AREA), (0, 0), km / pk / 8), (W, H), interpolation=cv2.INTER_CUBIC)
+    def luz(a, e):
+        gx, gy = cv2.Sobel(a, cv2.CV_32F, 1, 0, scale=e / 8000 / pk) / cosl, cv2.Sobel(a, cv2.CV_32F, 0, 1, scale=e / 8000 / pk); n = np.sqrt(gx * gx + gy * gy + 1); s = 0
+        for az, al, w in ((-45, 40, .62), (0, 45, .20), (-90, 45, .18)): A, L = math.radians(az), math.radians(al); lx, ly, lz = math.sin(A) * math.cos(L), -math.cos(A) * math.cos(L), math.sin(L); s = s + w * np.clip((-gx * lx - gy * ly + lz) / n / lz, 0, 1.9)
+        return s
+    def oclusion(a, e):
+        t = r = 0
+        for q, w in ((3, .20), (9, .26), (26, .30), (75, .34)): u = (G(a, q) - a) / (q * 1000) * e; t = t + w * np.clip(u, 0, 1.2); r = r + w * np.clip(-u, 0, .6)
+        return np.exp(-2.6 * t) * (1 + .38 * r)
+    def caida(a, e, n=14):  # sombra ancha que echan las cordilleras hacia el sureste
+        k = max(1, int(6 / pk)); b = cv2.resize(cv2.GaussianBlur(a, (0, 0), max(.6, k * .5)), (W // k, H // k), interpolation=cv2.INTER_AREA); o = np.zeros_like(b)
+        for i in range(1, n + 1): d = i * 11 / (pk * k); M_ = np.float32([[1, 0, d * .72], [0, 1, d * .69]]); q = cv2.warpAffine(b, M_, (b.shape[1], b.shape[0]), borderMode=cv2.BORDER_REPLICATE); o = np.maximum(o, np.clip((q - b) / 1000 * e - i * 11 * .62, 0, None) / (i * 5 + 8))
+        return cv2.resize(np.clip(cv2.GaussianBlur(o, (0, 0), 1.2), 0, 1), (W, H), interpolation=cv2.INTER_LINEAR)
+    ht, hs = np.maximum(h, 0), np.minimum(h, 0); E = {"panama": 4.5}.get(que, 11.) # exageración de la luz
+    st = .50 * luz(ht, E * .62) + .30 * luz(G(ht, 5), E) + .20 * luz(G(ht, 16), E * 1.5); st = np.clip((.16 + .84 * st) * oclusion(ht, E * 1.5) * (1 - .62 * caida(ht, {"panama": 14}.get(que, 34.))), .08, 1.85)
+    sm = np.clip(np.clip(.25 + .75 * luz(G(hs, 6), E * 1.35), .4, 1.55) * oclusion(hs, E), .42, 1.6)
+    # ---- color: Blue Marble (NASA). Tierra: su foto con más nitidez; mar: azul acero según la luz de su batimetría
+    f = np.asarray(gibs("BlueMarble_ShadedRelief_Bathymetry", REG[que], W)).astype(np.float32); l = f @ np.array([.3, .55, .15], np.float32)
+    d = .60 * (l - G(l, 26)) + .55 * (l - cv2.GaussianBlur(l, (0, 0), 1.6)); hielo = np.clip((l - 185) / 40, 0, 1); f *= (1 + np.clip(d / (l + 26), -.45, .55) * (1 - .6 * hielo))[..., None]
+    lago = np.clip((26 - np.abs(np.asarray(gibs("BlueMarble_ShadedRelief_Bathymetry", REG[que], W)).astype(np.float32) - np.array([3, 6, 22], np.float32)).sum(2)) / 12, 0, 1) * tierra
+    f = 255 * np.clip(f / 255, 0, 1.2) ** .84 * np.array([1., 1.02, .93], np.float32); f = f * (1 - .16 * hielo[..., None]); g = f @ np.array([.3, .55, .15], np.float32); f = g[..., None] + (f - g[..., None]) * 1.10
+    f = f * (np.where(st < 1, st ** 1.05, st))[..., None]; so = np.clip(1 - st, 0, 1)[..., None]; f *= 1 + so * (np.array([.86, .98, 1.22], np.float32) - 1); f = f * (1 - lago[..., None]) + np.array([12, 42, 62], np.float32) * lago[..., None]
+    MAR = np.array([[3, 15, 35], [5, 21, 46], [8, 30, 60], [13, 45, 80], [20, 62, 98], [28, 81, 117], [44, 108, 138]], np.float32); la = cv2.GaussianBlur(l, (0, 0), .8); LU = [2, 8, 18, 32, 50, 68, 110]
+    ma = np.dstack([np.interp(la, LU, MAR[:, i]) for i in range(3)]).astype(np.float32) * sm[..., None]; t = tierra[..., None]
+    o = f * t + ma * (1 - t); Image.fromarray(np.clip(o + .5, 0, 255).astype(np.uint8)).save(OUT + que + ".jpg", quality=91, subsampling=0)
     # ---- alturas reducidas
     q = (1000, round(1000 * H / W)); a = np.asarray(Image.fromarray(nd.gaussian_filter(h, W / 1440).astype(np.float32)).resize(q, Image.BILINEAR)); a.astype("<i2").tofile(OUT + que + "_h.bin")
     if que == "panama":  # R tierra, G 1 = Pacífico … 0 = Caribe (gradual sobre la tierra)

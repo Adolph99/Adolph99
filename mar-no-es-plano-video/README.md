@@ -39,3 +39,9 @@ En S04 el globo se deforma hasta el geoide EGM96 exagerado ×10.000 (`papa` en `
 
 **Una sola toma** (`src/scenes/toma.ts`): todo el vídeo es un único globo. No hay escenas: la cámara, la altura del mar, los cortes y los continentes son pistas continuas (`_pista.ts`) con puntos colocados por palabra. Los cortes (`corta` + `pared`) se abren en la propia esfera y las placas de hace 120 millones de años giran en el sombreador del globo (`placas` en `_piezas.ts`).
 
+
+## Aspecto del mapa
+Foto aérea, como la referencia de América del Sur que pasó Geomat (y como `mapa-realista/` de la rama de los desiertos). `tools/mapas.py` calcula en la propia textura la luz, la oclusión y la sombra de las cordilleras a varias escalas en kilómetros, y pasa el mar a azul acero; el shader del globo ya no añade sombras de relieve. Necesita `opencv-python-headless`.
+
+## Movimiento
+Las pistas de cámara se redondean con `suave()` y los viajes empiezan en la frase anterior. `engine.tsx` añade desenfoque de movimiento a partir de la cámara y del giro del globo (`OBTURADOR`).
