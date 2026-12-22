@@ -2,6 +2,8 @@
 import sys;sys.path.insert(0,'/tmp/claude-0/s/839712052441/scratchpad')
 from lib3d import *
 from scipy import ndimage as nd
+from detalle import terreno_fino,bosque
+FINO=float(os.environ.get('FINO','1'))
 rng=np.random.default_rng(7)
 def ruido(h,w,esc,sem=0,oct=4):
     r=np.random.default_rng(sem);o=np.zeros((h,w),np.float32);a=1
@@ -30,21 +32,24 @@ def mat_hielo(estria=(1,1,1),nb=True,esc=5,grieta='x'):
     cr=n.new("ShaderNodeValToRGB");e=cr.color_ramp.elements;e[0].position=.34;e[0].color=(.30,.55,.70,1);e[1].position=.55;e[1].color=(.80,.87,.92,1);l.new(ns.outputs[0],cr.inputs[0])
     ni=foto(n,l,S+"/tx/nieve.jpg",1.1,mp.outputs[0]);az=rgbmix(n,l,gr.outputs[0],(.055,.27,.44,1),rgbmix(n,l,.75,cr.outputs[0],ni.outputs[0],"OVERLAY"))
     sx=n.new("ShaderNodeSeparateXYZ");l.new(g.outputs["True Normal"],sx.inputs[0]);la=n.new("ShaderNodeMapRange");la.inputs["From Min"].default_value=.5;la.inputs["From Max"].default_value=.15;la.inputs["To Max"].default_value=.95;l.new(sx.outputs["Z"],la.inputs[0])
+    mxg=n.new("ShaderNodeMath");mxg.operation="MAXIMUM";l.new(gr.outputs[0],mxg.inputs[0]);l.new(la.outputs[0],mxg.inputs[1])
     pz=n.new("ShaderNodeMapping");pz.inputs["Scale"].default_value=(.35,.35,5);l.new(mp.outputs[0],pz.inputs[0]);ba=n.new("ShaderNodeTexNoise");ba.inputs["Scale"].default_value=1.7;ba.inputs["Detail"].default_value=6;l.new(pz.outputs[0],ba.inputs["Vector"])
     cb=n.new("ShaderNodeValToRGB");e=cb.color_ramp.elements;e[0].position=.35;e[0].color=(.06,.28,.44,1);e[1].position=.68;e[1].color=(.50,.76,.86,1);l.new(ba.outputs[0],cb.inputs[0])
     l.new(rgbmix(n,l,la.outputs[0],az,cb.outputs[0]),b.inputs["Base Color"])
-    ml=n.new("ShaderNodeMath");ml.operation='MULTIPLY_ADD';ml.inputs[1].default_value=.8;l.new(gr.outputs[0],ml.inputs[0]);l.new(ns.outputs[0],ml.inputs[2])
+    ml=n.new("ShaderNodeMath");ml.operation='MULTIPLY_ADD';ml.inputs[1].default_value=.8;l.new(mxg.outputs[0],ml.inputs[0]);l.new(ns.outputs[0],ml.inputs[2])
     bp=n.new("ShaderNodeBump");bp.inputs["Strength"].default_value=.75;bp.inputs["Distance"].default_value=.05;l.new(ml.outputs[0],bp.inputs["Height"]);l.new(bp.outputs[0],b.inputs["Normal"])
     if nb: niebla(m)
     return m
-def geiranger(z="z.npy",cerca=(1500,2900,600,2600),agua=True,cielo_kw={},paso=2):
-    Z=np.load(S+"/"+z);r0,r1,c0,c1=cerca;m=mat_terreno(S+"/tex_n.png",ao=S+"/ao.png");L=Z[::4,::4].copy();L-=12
-    malla("lejos",L,0,0,.04,m);malla("cerca",Z[r0:r1:paso,c0:c1:paso],c0*.01,-r0*.01,.01*paso,m)
+def geiranger(z="z.npy",cerca=(1500,2900,600,2600),agua=True,cielo_kw={},paso=2,arb=None,radio=1.6,k=2,maxn=600000):
+    """arb: puntos (x,y) km del recorrido junto a los que se plantan arboles"""
+    Z=np.load(S+"/"+z);M=np.load(S+"/mar.npy");r0,r1,c0,c1=cerca;m=mat_terreno(S+"/tex_h.png",ao=S+"/ao_h.png");L=Z[::4,::4].copy();L-=14
+    malla("lejos",L,0,0,.04,m);_,co,s_=terreno_fino("cerca",Z,M if agua else M&False,r0,r1,c0,c1,k,m)
+    if arb is not None: bosque(co,s_,r0,c0,k,arb,radio,maxn=maxn)
     w=mat_agua() if agua else None
     if agua: plano("mar",22,-18,900,900,0,w)
-    for mm in [m]+([w] if w else []):   # aire mas limpio en planos cercanos
+    for mm in [q for q in bpy.data.materials if q.use_nodes]:   # aire mas limpio en planos cercanos
         for q in mm.node_tree.nodes:
-            if q.type=='MAP_RANGE' and q.interpolation_type=='SMOOTHERSTEP': q.inputs["From Min"].default_value=2;q.inputs["From Max"].default_value=70
+            if q.type=='MAP_RANGE' and q.interpolation_type=='SMOOTHERSTEP': q.inputs["From Min"].default_value=1.2;q.inputs["From Max"].default_value=62
     cielo(**cielo_kw);return Z,w
 class Libre:
     """evita que la camara roce el terreno: sube z sobre el maximo local suavizado"""
@@ -89,7 +94,7 @@ def mat_bloque(pasto=True):
     mp=n.new("ShaderNodeMapping");mp.inputs["Scale"].default_value=(.10,.10,3.4);l.new(P,mp.inputs[0]);es=n.new("ShaderNodeTexNoise");es.inputs["Scale"].default_value=2.4;es.inputs["Detail"].default_value=6;l.new(mp.outputs[0],es.inputs["Vector"])
     ce=n.new("ShaderNodeValToRGB");e=ce.color_ramp.elements;e[0].position=.34;e[0].color=(.42,.36,.32,1);e[1].position=.60;e[1].color=(1.75,1.58,1.38,1);l.new(es.outputs[0],ce.inputs[0])
     roca=rgbmix(n,l,.8,roca,ce.outputs[0],'MULTIPLY')
-    cv=n.new("ShaderNodeValToRGB");e=cv.color_ramp.elements;e[0].position=.36;e[0].color=(.20,.36,.13,1);e[1].position=.66;e[1].color=(.62,.58,.32,1);l.new(ns.outputs[0],cv.inputs[0])
+    cv=n.new("ShaderNodeValToRGB");e=cv.color_ramp.elements;e[0].position=.36;e[0].color=(.17,.36,.12,1);e[1].position=.66;e[1].color=(.46,.50,.24,1);l.new(ns.outputs[0],cv.inputs[0])
     verde=rgbmix(n,l,.85,pa.outputs[0],cv.outputs[0],'MULTIPLY')
     su=n.new("ShaderNodeMath");su.operation='MULTIPLY_ADD';su.inputs[1].default_value=.35;l.new(ns.outputs[0],su.inputs[0]);l.new(sx.outputs["Z"],su.inputs[2])
     mr=n.new("ShaderNodeMapRange");mr.inputs["From Min"].default_value=.90;mr.inputs["From Max"].default_value=1.03;l.new(su.outputs[0],mr.inputs[0])
@@ -99,23 +104,48 @@ def mat_bloque(pasto=True):
     bw=n.new("ShaderNodeRGBToBW");l.new(ro.outputs[0],bw.inputs[0]);bp=n.new("ShaderNodeBump");bp.inputs["Strength"].default_value=.85;bp.inputs["Distance"].default_value=.045;l.new(bw.outputs[0],bp.inputs["Height"]);l.new(bp.outputs[0],b.inputs["Normal"]);return m
 class Bloque:
     """solido con tapa zt(y,x) y base zb: la cara frontal (y minima) es el corte"""
-    def __init__(s,nombre,xs,ys,m):
+    def __init__(s,nombre,xs,ys,m,relieve=0):
         s.h,s.w=len(ys),len(xs);h,w=s.h,s.w;X,Y=np.meshgrid(xs,ys);i=np.arange(h*w).reshape(h,w);k=h*w
         s.bord=[i[0,:],i[-1,::-1],i[::-1,0],i[:,-1]]
         F=[np.stack([i[:-1,:-1],i[:-1,1:],i[1:,1:],i[1:,:-1]],-1).reshape(-1,4)];V=[np.stack([X.ravel(),Y.ravel()],1)];s.par=[]
-        for b in s.bord:
-            n=len(b);xy=np.stack([X.ravel()[b],Y.ravel()[b]],1);V+=[xy,xy];a=np.arange(n)+k;c=a+n;F.append(np.stack([c[:-1],c[1:],a[1:],a[:-1]],-1));s.par.append((k,n,b));k+=2*n
+        s.K=K=46 if relieve else 2;s.rel=relieve;s.des=[]
+        for q,(b,nr) in enumerate(zip(s.bord,((0,-1),(0,1),(-1,0),(1,0)))):
+            n=len(b);xy=np.stack([X.ravel()[b],Y.ravel()[b]],1);V+=[xy]*K;i0=np.arange(n)+k
+            for j in range(K-1): a=i0+j*n;c=a+n;F.append(np.stack([c[:-1],c[1:],a[1:],a[:-1]],-1))
+            s.par.append((k,n,b,xy,nr));k+=K*n
+        if relieve:   # estratos: escalones horizontales + bloques + grano, fijos en el espacio
+            r=np.random.default_rng(12);H_=700;W_=900;est=np.repeat(r.uniform(0,1,60),12)[:H_];est=nd.gaussian_filter1d(est,1.3)[:,None];q1=ruido(H_,W_,60,21,5);q2=ruido(H_,W_,14,22,3);q3=np.abs(ruido(H_,W_,110,23,3))
+            s.tab=np.clip(.55*est+.16*q1+.07*q2-.20*np.exp(-(q3/.10)**2)+.12,0,1.2)*relieve
         s.xy=np.concatenate(V).astype(np.float32);f=np.concatenate(F);me=bpy.data.meshes.new(nombre);me.vertices.add(k);me.loops.add(f.size);me.loops.foreach_set("vertex_index",f.ravel().astype(np.int32));me.polygons.add(len(f));me.polygons.foreach_set("loop_start",np.arange(0,f.size,4,dtype=np.int32));me.update(calc_edges=True)
-        sm=np.zeros(len(f),bool);sm[:(h-1)*(w-1)]=True;me.polygons.foreach_set("use_smooth",sm)
+        sm=np.zeros(len(f),bool);sm[:(h-1)*(w-1)]=True;sm[(h-1)*(w-1):]=bool(relieve);me.polygons.foreach_set("use_smooth",sm)
         s.o=bpy.data.objects.new(nombre,me);bpy.context.collection.objects.link(s.o);me.materials.append(m);s.me=me
     def pon(s,zt,zb):
         zb=np.broadcast_to(np.asarray(zb,np.float32),zt.shape);z=[zt.ravel()];
-        for k,n,b in s.par: z+=[zt.ravel()[b],zb.ravel()[b]]
-        co=np.concatenate([s.xy,np.concatenate(z)[:,None]],1).astype(np.float32);s.me.vertices.foreach_set("co",co.ravel());s.me.update()
-def estudio(fondo=(.030,.052,.075),suelo=-3.4):
+        xy=s.xy
+        if s.rel: xy=s.xy.copy()
+        for k,n,b,p,nr in s.par:
+            t,q=zt.ravel()[b],zb.ravel()[b]
+            for j in range(s.K):
+                f=j/(s.K-1);zz=t+(q-t)*f;z.append(zz)
+                if s.rel:
+                    D=lambda q_,m_,z_,t_:nd.map_coordinates(s.tab,[np.clip((z_+4)*85,0,699),((q_[:,0]*abs(m_[1])+q_[:,1]*abs(m_[0]))*75+300)%899],order=1)*np.clip((t_-z_)/.10,0,1)
+                    r_=p+D(p,nr,zz,t)[:,None]*np.array(nr)
+                    for e in (0,-1):   # esquina comun a las dos paredes
+                        ot=(0,0)
+                        if nr[0]==0: ot=(1,0) if p[e,0]>s.xy[:,0].mean() else (-1,0)
+                        else: ot=(0,1) if p[e,1]>s.xy[:,1].mean() else (0,-1)
+                        ee=slice(e,None) if e else slice(0,1);r_[ee]+=D(p[ee],ot,zz[ee],t[ee])[:,None]*np.array(ot)
+                    xy[k+j*n:k+j*n+n]=r_
+        co=np.concatenate([xy,np.concatenate(z)[:,None]],1).astype(np.float32);s.me.vertices.foreach_set("co",co.ravel());s.me.update()
+def piso(z,fondo,cx=0,cy=2):
+    m=bpy.data.materials.new("piso");n,l=nodos(m);b=n["Principled BSDF"];b.inputs["Base Color"].default_value=(.045,.070,.095,1);b.inputs["Roughness"].default_value=.42;b.inputs["Specular IOR Level"].default_value=.35;o=n["Material Output"]
+    g=n.new("ShaderNodeNewGeometry");d=n.new("ShaderNodeVectorMath");d.operation='DISTANCE';d.inputs[1].default_value=(cx,cy,z);l.new(g.outputs["Position"],d.inputs[0]);mr=n.new("ShaderNodeMapRange");mr.interpolation_type='SMOOTHERSTEP';mr.inputs["From Min"].default_value=4;mr.inputs["From Max"].default_value=15;l.new(d.outputs["Value"],mr.inputs[0])
+    e=n.new("ShaderNodeEmission");e.inputs[0].default_value=(*fondo,1);mx=n.new("ShaderNodeMixShader");l.new(mr.outputs[0],mx.inputs[0]);l.new(b.outputs[0],mx.inputs[1]);l.new(e.outputs[0],mx.inputs[2]);l.new(mx.outputs[0],o.inputs[0]);plano("piso",cx,cy,400,400,z,m)
+def estudio(fondo=(.030,.052,.075),suelo=None,cx=0):
+    if suelo is not None: piso(suelo,fondo,cx)
     w=bpy.data.worlds.new("w");bpy.context.scene.world=w;n,l=nodos(w);bg=n.get("Background") or n.new("ShaderNodeBackground");ou=n.get("World Output") or n.new("ShaderNodeOutputWorld");l.new(bg.outputs[0],ou.inputs[0])
     lp=n.new("ShaderNodeLightPath");l.new(rgbmix(n,l,lp.outputs["Is Camera Ray"],(.36,.48,.62,1),(*fondo,1)),bg.inputs[0]);bg.inputs[1].default_value=.62
-    for d,e,c,an in (((-.62,-.55,.62),4.4,(1,.90,.76),1.2),((.9,.35,.35),1.5,(.55,.78,1),8)):
+    for d,e,c,an in (((-.62,-.55,.62),4.9,(1,.90,.76),2.6),((.9,.35,.35),2.0,(.55,.78,1),9)):
         s=bpy.data.lights.new("sol",'SUN');s.energy=e;s.angle=math.radians(an);s.color=c;o=bpy.data.objects.new("sol",s);bpy.context.collection.objects.link(o);o.rotation_euler=Vector(d).to_track_quat('Z','Y').to_euler()
 def mat_mar_corte(col=(.03,.22,.30),alfa=.80):
     m=mat("marcorte",col,.12,0,alfa);return m
@@ -142,7 +172,7 @@ def noruega():
     return f
 @esc(14)
 def vuelo():
-    Z,w=geiranger(cielo_kw=dict(elev=34,az=205));cam=camara(23);lb=Libre(Z);dd=nd.distance_transform_edt(np.load(S+'/mar.npy')[::2,::2])
+    Z,w=geiranger(cielo_kw=dict(elev=34,az=205),cerca=(1850,2650,560,2350),k=2,arb=[(6.6+i*.45,-20.3-2.2*math.sin(i*.12)) for i in range(34)],radio=2.0);cam=camara(23);lb=Libre(Z);dd=nd.distance_transform_edt(np.load(S+'/mar.npy')[::2,::2])
     E_=[(6.6,-20.3),(8.7,-21.4),(10.8,-23.0),(12.6,-23.9),(14.7,-23.2),(16.2,-22.0),(17.4,-21.0),(19.2,-21.1),(20.7,-22.6)]
     def centro(x,y):
         r,c=int(-y*50),int(x*50);v=dd[r-55:r+55,c-55:c+55];i,j=np.unravel_index(np.argmax(v-.10*np.hypot(*np.mgrid[-55:55,-55:55])),v.shape);return ((c-55+j)/50,-(r-55+i)/50)
@@ -152,7 +182,7 @@ def vuelo():
     return f
 @esc(26)
 def hielo():
-    Z,_=geiranger("z_seco.npy",agua=False,cielo_kw=dict(elev=30,az=215));h,wd=Z[::6,::6].shape;X,Y=np.meshgrid(np.arange(wd)*.06,np.arange(h)*.06)
+    Z,_=geiranger("z_seco.npy",agua=False,cerca=(1780,2830,820,2180),cielo_kw=dict(elev=30,az=215));h,wd=Z[::6,::6].shape;X,Y=np.meshgrid(np.arange(wd)*.06,np.arange(h)*.06)
     dom=ruido(h,wd,90,3,5);m=mat_hielo((1,1,.3),esc=3.2);I=malla("hielo",Z[::6,::6]*0,0,0,.06,m);wa=mat_agua((.02,.13,.15));mar=plano("mar",22,-18,900,900,-1,wa);cam=camara(24)
     def f(u,t):
         k=suave((u-.08)/.24);niv=2300-1640*k-150*min(1,max(0,(u-.30)/.2))-960*suave((u-.48)/.24);g=niv+dom*38+(X-20)*9*(1-k);setz(I,g);I.hide_render=u>.725
@@ -161,8 +191,8 @@ def hielo():
     return f
 @esc(16)
 def lija():
-    estudio();cam=camara(34);xs=np.linspace(-3,3,300);ys=np.linspace(0,7,330);X,Y=np.meshgrid(xs,ys);r1=crestas(330,300,95,1)*.10;r2=ruido(330,300,70,2,4)
-    val=mat_bloque();B=Bloque("roca",xs,ys,val);mi=mat_hielo((1,1,1),False,2.4);H=Bloque("hielo",xs,ys,mi);mr=mat("piedra",(.06,.05,.045),.9)
+    estudio(suelo=-1.26);cam=camara(34);xs=np.linspace(-3,3,640);ys=np.linspace(0,7,700);X,Y=np.meshgrid(xs,ys);r1=crestas(700,640,200,1)*.10+ruido(700,640,22,9,4)*.012;r2=ruido(700,640,150,2,4)
+    val=mat_bloque();B=Bloque("roca",xs,ys,val,.09);mi=mat_hielo((1,1,1),False,2.4);H=Bloque("hielo",xs,ys,mi);mr=mat("piedra",(.06,.05,.045),.9)
     P=[(rng.uniform(-1,1),rng.uniform(0,7),rng.uniform(.03,.085)) for _ in range(70)];R=[esfera("p",(0,0,0),r,mr,1) for _,_,r in P]
     for o in R: o.scale=(1,1.3,.8)
     def f(u,t):
@@ -176,24 +206,24 @@ def lija():
     return f
 @esc(13)
 def sogne_mapa():
-    z=np.load(S+"/sog_z.npy");m=mat_terreno(S+"/sog_tex_n.png",ext=(0,-98,184,98),bump=False,ao=S+"/sog_ao.png");malla("sog",z[::2,::2]*1.35,0,0,.08,m);w=mat_agua((.008,.05,.07),5,.05);plano("mar",92,-49,700,700,0,w);cielo(38,215,7.4,1.5);cam=camara(26)
+    z=np.load(S+"/sog_z.npy");m=mat_terreno(S+"/sog_tex_n.png",ext=(0,-98,184,98),bump=False,ao=S+"/sog_ao.png");zz=z[:2300:2,::2]*1.35;zz=zz+ruido(*zz.shape,7,33,3)*np.clip(np.hypot(*np.gradient(zz,80)),0,1)*22*(zz>12);malla("sog",zz,0,0,.08,m);ru=np.load(S+"/ruta_sogne.npy");lm=mat("ruta",(1,.40,.03),.5,1.5);RU=tubo("ruta",[Vector((x,y,.12)) for x,y in ru],.16,lm);RU.hide_render=True;w=mat_agua((.008,.05,.07),5,.05);plano("mar",92,-49,700,700,0,w);cielo(36,215,6.3,1.05);cam=camara(26)
     for mm in (m,w):
         for n in mm.node_tree.nodes:
             if n.type=='MAP_RANGE' and n.interpolation_type=='SMOOTHERSTEP': n.inputs["From Min"].default_value=20;n.inputs["From Max"].default_value=260
-    P=[(8,-86,30),(30,-84,24),(62,-82,20),(98,-80,18),(124,-78,18)];Q=[(26,-60,0),(48,-62,0),(82,-63,0),(112,-59,0),(138,-62,0)]
-    def f(u,t): k=lineal(u);mira(cam,tray(P,k),tray(Q,k));olas(w,t)
+    P=[(14,-98,34),(38,-98,36),(64,-100,44),(84,-108,60),(93,-121,84)];Q=[(30,-66,0),(52,-65,0),(78,-63,0),(90,-59,0),(92,-54,0)]
+    def f(u,t): k=lineal(u);mira(cam,tray(P,k),tray(Q,k));olas(w,t);
     return f
 def perfil_sogne(x):   # km desde la boca -> profundidad m (forma simplificada: umbral ~150, fondo 1300)
     return np.interp(x,[-25,-8,0,6,16,28,45,80,115,140,165,190,205],[-260,-210,-150,-170,-620,-1090,-1230,-1300,-1240,-1030,-820,-420,0])
 @esc(34)
 def sogne_corte():
     # x: 1 u = 20 km; z: 1 u = 0.55 km -> vertical exagerada ~36x
-    estudio();cam=camara(34);xs=np.linspace(-1.25,10.6,700);ys=np.linspace(0,3.2,190);X,Y=np.meshgrid(xs,ys);km=xs*20;esz=1/.55
-    fo=nd.gaussian_filter1d(perfil_sogne(km),10)/1000*esz;r=crestas(190,700,60,5)*1.25
+    estudio(suelo=-3.06,cx=4);cam=camara(34);xs=np.linspace(-1.25,10.6,1400);ys=np.linspace(0,3.2,380);X,Y=np.meshgrid(xs,ys);km=xs*20;esz=1/.55
+    fo=nd.gaussian_filter1d(perfil_sogne(km),20)/1000*esz;r=crestas(380,1400,120,5)*1.25+ruido(380,1400,16,8,3)*.10
     lad=np.interp(km,[-25,-6,10,60,120,212],[-.35,-.12,.55,1.0,1.45,1.75]);k=np.clip((ys-1.05)/1.15,0,1)[:,None];k=k*k*(3-2*k)
     z=fo[None]*(1-k)+(lad[None]*esz*.72)*k+r*(.02+.10*k);z0=np.maximum(z,-.10*(1-k)+z*k*1.0)   # antes: valle de rio
     z0=np.where(z<-.1,-.1*(1-k)+z*k,z);z0=np.maximum(z0,z)
-    B=Bloque("roca",xs,ys,mat_bloque());mi=mat_hielo((1,1,1),False,2.6,'y');H=Bloque("hielo",xs,ys,mi);wm=mat_mar_corte();ya=ys.copy();ya[0]=.012;W=Bloque('mar',xs,ya,wm)
+    B=Bloque("roca",xs,ys,mat_bloque(),.10);mi=mat_hielo((1,1,1),False,2.6,'y');H=Bloque("hielo",xs,ys,mi);wm=mat_mar_corte();ya=ys.copy();ya[0]=.012;W=Bloque('mar',xs,ya,wm)
     sup=np.interp(km,[-25,-14,-4,15,60,130,212],[-.5,.02,.20,.75,1.35,1.75,1.95])*esz*.72
     def f(u,t):
         # 0-.34 fiordo con agua, .34-.44 vuelve el hielo y rellena, .44-.80 excava, .80-1 se retira y entra el mar
@@ -222,34 +252,38 @@ def sogne_corte():
     return f
 @esc(20)
 def colgados():
-    estudio();cam=camara(32);n=360;xs=np.linspace(-3.4,3.4,n);ys=np.linspace(0,6.4,n);X,Y=np.meshgrid(xs,ys);r=crestas(n,n,100,11)*.085
+    estudio(suelo=-1.76);cam=camara(32);n=720;xs=np.linspace(-3.4,3.4,n);ys=np.linspace(0,6.4,n);X,Y=np.meshgrid(xs,ys);r=crestas(n,n,200,11)*.085+ruido(n,n,24,9,4)*.012
     tr=-1.15+2.95*np.clip(np.abs(X+.75)/1.45,0,1)**3.4;tr=np.minimum(tr,1.8+.16*np.abs(X))
     yc=2.7+.18*np.sin(X*1.6);tb=.55+.17*np.clip(X-.6,0,3)+1.9*np.clip(np.abs(Y-yc)/1.0,0,1)**3.0;z=np.where(X>-.2,np.minimum(tr,np.maximum(tb,np.minimum(tr,tb))),tr)+r*(1+.6*(tr>1))
-    z=nd.gaussian_filter(z,.8);B=Bloque("roca",xs,ys,mat_bloque());B.pon(z,-1.75);mi=mat_hielo((1,1,1),False,2.4);H=Bloque("hielo",xs,ys,mi);W=Bloque("mar",xs,ys,mat_mar_corte((.02,.24,.29),.85))
+    z=nd.gaussian_filter(z,1.2);B=Bloque("roca",xs,ys,mat_bloque(),.10);B.pon(z,-1.75);mi=mat_hielo((1,1,1),False,2.4);H=Bloque("hielo",xs,ys,mi);W=Bloque("mar",xs,ys,mat_mar_corte((.02,.24,.29),.85))
     # cascada: cinta que sale del valle colgado
     mc=mat("agua",(.85,.94,1),.4,.55);nn,ll=nodos(mc);ns=nn.new("ShaderNodeTexNoise");ns.inputs["Scale"].default_value=9;mp=nn.new("ShaderNodeMapping");mp.name="cae";mp.inputs["Scale"].default_value=(2.6,2.6,.5);g=nn.new("ShaderNodeNewGeometry");ll.new(g.outputs["Position"],mp.inputs[0]);ll.new(mp.outputs[0],ns.inputs["Vector"]);cr=nn.new("ShaderNodeValToRGB");cr.color_ramp.elements[0].position=.33;cr.color_ramp.elements[1].position=.52;ll.new(ns.outputs[0],cr.inputs[0]);ll.new(cr.outputs[0],nn["Principled BSDF"].inputs["Alpha"])
     j=int(np.argmin(np.abs(ys-2.72)));lab=[i for i in range(n) if xs[i]>-.2 and z[j,i]>.50];i0=lab[0];x0=xs[i0]
-    rio=[(xs[i],2.7+.18*math.sin(xs[i]*1.6),z[int(np.argmin(np.abs(ys-(2.7+.18*math.sin(xs[i]*1.6))))),i]+.035) for i in range(n-1,i0,-6)]
+    rio=[(xs[i],2.7+.18*math.sin(xs[i]*1.6),z[int(np.argmin(np.abs(ys-(2.7+.18*math.sin(xs[i]*1.6))))),i]+.035) for i in range(n-1,i0,-12)]
     def cinta(nombre,pts,an):
         v=[];
         for x,y,q in pts: v+=[(x,y-an,q),(x,y+an,q)]
         return objeto(nombre,v,[(2*i,2*i+1,2*i+3,2*i+2) for i in range(len(pts)-1)],mc)
-    R=cinta("rio",rio,.07);xi,yi,zi=rio[-1];jf=int(np.argmin(np.abs(ys-yi)));fi=[i for i in range(i0+1,0,-1) if xs[i]>-.75 and z[jf,i]>-.5];C=cinta("cascada",[(xs[i]-.06,yi,z[jf,i]+.05) for i in fi],.12);xi=xs[fi[-1]]+.15
-    esp=mat("espuma",(.9,.97,1),.8,0,.75);E=[esfera("e",(xi-.25+rng.normal(0,.07),yi+rng.normal(0,.11),-.45+rng.uniform(0,.05)),rng.uniform(.02,.05),esp,1) for _ in range(40)]
+    R=cinta("rio",rio,.075);R.data.materials.clear();R.data.materials.append(mat_mar_corte((.12,.44,.48),.92));xi,yi,zi=rio[-1];jf=int(np.argmin(np.abs(ys-yi)));fi=[i for i in range(i0+1,0,-1) if xs[i]>-.75 and z[jf,i]>-.5];Cs=[]
+    for q in range(22):
+        dy=rng.normal(0,.075);an=rng.uniform(.006,.020);fa_=rng.uniform(0,6);L_=len(fi);Cs.append(cinta("cascada",[(xs[i]-.05-.05*math.sin(3.1*a/L_)-rng.uniform(0,.012),yi+dy*(.45+1.1*a/L_)+.012*math.sin(fa_+a*.35),z[jf,i]+.045) for a,i in enumerate(fi)],an))
+    C=Cs[0];xi=xs[fi[-1]]+.15
+    esp=mat("espuma",(.9,.97,1),.8,0,.75);E=[esfera("e",(xi-.25+rng.normal(0,.08),yi+rng.normal(0,.15),-.45+rng.uniform(0,.05)),rng.uniform(.02,.05),esp,1) for _ in range(70)]
     def f(u,t):
         k=suave((u-.30)/.36);g1=1.45-2.7*k;g2=1.55-1.35*suave((u-.34)/.34);
-        niv=np.where(X>.35,g2+.10*(X-.35),g1+(g2-g1)*np.clip((X+.1)/.45,0,1)*(1-k))+r*.25;ok=niv>z
+        mY=np.clip((1.12-np.abs(Y-yc))/.22,0,1);mY=mY*mY*(3-2*mY);tp_=np.clip((X+.32)/.70,0,1);tp_=tp_*tp_*(3-2*tp_)
+        lat=np.minimum(g2+.10*np.maximum(X-.35,0),z+(g2-.50)*tp_);lat=np.where(X>-.45,lat,-9);niv=np.maximum(g1,lat*mY-9*(1-mY));niv=nd.gaussian_filter(niv,(3,5))+r*.25;ok=niv>z
         H.pon(np.maximum(niv,z-.03),z-.04);H.o.hide_render=k>.99;mi.node_tree.nodes["flujo"].inputs["Location"].default_value=(0,t*.12,0)
         a=suave((u-.66)/.12);W.pon(np.maximum(np.where(X<.95,-1.3+.85*a,-9),z-.03),z-.04);W.o.hide_render=a<.03
-        for o in [R,C]+E: o.hide_render=u<.72
+        for o in [R]+Cs+E: o.hide_render=u<.72
         mp.inputs["Location"].default_value=(0,0,t*.55)
         an=math.radians(-34+8*u);d=10.4-3.4*suave((u-.6)/.35);c=Vector((.1,2.2,.15)).lerp(Vector((.35,2.35,.35)),suave((u-.6)/.35));mira(cam,c+Vector((d*math.sin(an),-d*math.cos(an),4.3-.2*u)),c)
     return f
 @esc(15)
 def harina():
-    estudio((.004,.012,.018));cam=camara(36);m=mat("tq",(.03,.42,.43),.05,0,.42);cubo=Bloque("agua",np.linspace(-1.5,1.5,60),np.linspace(-1.5,1.5,60),m);X,Y=np.meshgrid(np.linspace(-1.5,1.5,60),np.linspace(-1.5,1.5,60))
+    estudio((.010,.022,.032),suelo=-1.77);cam=camara(36);m=mat("tq",(.03,.42,.43),.05,0,.42);cubo=Bloque("agua",np.linspace(-1.5,1.5,60),np.linspace(-1.5,1.5,60),m);X,Y=np.meshgrid(np.linspace(-1.5,1.5,60),np.linspace(-1.5,1.5,60))
     mp=mat("polvo",(.62,.86,.82),.6,.45);N=620;P=rng.uniform(-1.42,1.42,(N,3));P[:,2]=rng.uniform(-1.6,1.0,N);R=rng.uniform(.006,.017,N);O=[esfera("g",p,r,mp,1) for p,r in zip(P,R)];fa=rng.uniform(0,6.28,(N,3))
-    luz=[mat("l%d"%i,c,.5,(2.2,1.15,.85,.9)[i]) for i,c in enumerate([(1,.96,.88),(.0,.22,1),(.0,.85,.22),(1,.05,.01)])]
+    luz=[mat("l%d"%i,c,.5,(2.2,1.15,.85,2.4)[i]) for i,c in enumerate([(1,.96,.88),(.0,.22,1),(.0,.85,.22),(1,.05,.01)])]
     for q in luz: q.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(0,0,0,1)
     def rayo(a,b,m,r=.013): return tubo("rayo",[a,b],r,m)
     ent=[];sal=[]
@@ -270,12 +304,12 @@ def harina():
     return f
 @esc(10)
 def dalsnibba():
-    Z,w=geiranger(cerca=(2000,3150,1500,2700),cielo_kw=dict(elev=38,az=195));cam=camara(23);lb=Libre(Z)
+    Z,w=geiranger(cerca=(2100,3000,1650,2650),arb=[(22.6-.25*i,-27+.5*i) for i in range(9)],radio=1.7,cielo_kw=dict(elev=38,az=215));cam=camara(23);lb=Libre(Z)
     def f(u,t): k=lineal(u);mira(cam,lb(Vector((24.35,-28.95,1.62)).lerp(Vector((23.4,-27.4,1.5)),k),.08),Vector((21.0,-22.8,.35)).lerp(Vector((20.2,-21.6,.15)),k));olas(w,t)
     return f
 @esc(12)
 def skagefla():
-    Z,w=geiranger(cerca=(1950,2550,1200,2000),paso=1,cielo_kw=dict(elev=36,az=98,fuerza=7.6,ambiente=1.15));cam=camara(26);r,c=2267,1505
+    Z,w=geiranger(cerca=(2050,2520,1180,1880),k=3,arb=[(14.7,-22.6),(15.3,-22.9),(14.1,-22.8)],radio=1.5,cielo_kw=dict(elev=36,az=98,fuerza=7.6,ambiente=1.15));cam=camara(26);r,c=2267,1505
     for mm in bpy.data.materials:
         if mm.use_nodes:
             for q in mm.node_tree.nodes:
@@ -283,7 +317,7 @@ def skagefla():
     # repisa real a ~250 m: buscar la celda de menor pendiente entre 230 y 270 m cerca del punto
     g=np.hypot(*np.gradient(nd.gaussian_filter(Z,1.2),10));s=np.where((Z>225)&(Z<275),g,9);sub=s[r-25:r+45,c-45:c+45];i,j=np.unravel_index(np.argmin(sub),sub.shape);r,c=r-25+i,c-45+j;print("repisa",r,c,Z[r,c],flush=True)
     orilla=c;M=np.load(S+"/mar.npy");rr,cc=np.nonzero(M[r-120:r+120,c-120:c+120]);q=np.argmin((rr-120)**2+(cc-120)**2);ro,co=r-120+rr[q],c-120+cc[q];p=rc(r,c,Z[r,c]);o=rc(ro,co,2);n=(o-p);n.z=0;n.normalize()
-    am=mat("marca",(1,.62,.12),.5,5);base=o+n*.05;V=tubo("alto",[base,Vector((base.x,base.y,p.z))],.0035,am);Hh=tubo("lado",[Vector((base.x,base.y,p.z)),p],.0025,am);V.visible_shadow=Hh.visible_shadow=False
+    am=mat("marca",(1,.62,.12),.5,5);base=o+n*.05;V=tubo("alto",[base,Vector((base.x,base.y,p.z))],.0035,am);Hh=tubo("lado",[Vector((base.x,base.y,p.z)),p],.0025,am);V.hide_render=Hh.hide_render=True
     rojo=mat("casa",(.42,.07,.045),.7);tej=mat("tejado",(.10,.10,.10),.8)
     for k,(dx,dy,s) in enumerate([(0,0,1),(.035,.012,.8),(-.03,.022,.7)]):
         L,A,H_=.017*s,.011*s,.010*s;b=p+Vector((dx,dy,.0));b.z=Z[int(-b.y*100),int(b.x*100)]*.001-.002
@@ -291,42 +325,38 @@ def skagefla():
         objeto("techo",[tuple(b+Vector(v)) for v in [(-L*1.1,-A*1.2,H_),(L*1.1,-A*1.2,H_),(L*1.1,A*1.2,H_),(-L*1.1,A*1.2,H_),(-L*1.1,0,H_*1.9),(L*1.1,0,H_*1.9)]],[(0,1,5,4),(2,3,4,5),(0,4,3),(1,2,5)],tej)
     t_=Vector((-n.y,n.x,0))
     def f(u,t):
-        k=suave(u);mira(cam,(p+n*(1.55-.60*k)+t_*(.95-.65*k)+Vector((0,0,.52-.24*k))),p+Vector((0,0,.06-.10*(1-k))));olas(w,t);e=suave((u-.42)/.25);V.data.bevel_factor_end=max(e,1e-4);V.hide_render=e<=0;h=suave((u-.66)/.1);Hh.data.bevel_factor_end=max(h,1e-4);Hh.hide_render=h<=0
+        k=suave(u);mira(cam,(p+n*(1.55-.60*k)+t_*(.95-.65*k)+Vector((0,0,.52-.24*k))),p+Vector((0,0,.06-.10*(1-k))));olas(w,t);pass
     return f
 def ladera_aknes(Z):
     r,c=1415,1061;R,C=np.mgrid[0:Z.shape[0],0:Z.shape[1]];return R,C
 @esc(18)
 def aknes():
-    Z,w=geiranger(cerca=(1050,1850,800,1500),paso=1,cielo_kw=dict(elev=34,az=128));cam=camara(26)
+    Z,w=geiranger(cerca=(1130,1690,860,1470),k=3,arb=[(10.6,-14.1),(11.0,-13.2),(10.9,-15.0),(9.9,-14.1)],radio=1.25,cielo_kw=dict(elev=34,az=128));cam=camara(26)
     # zona inestable: franja de ladera de ~700 m entre 100 y 900 m, ladera que baja al oeste
     r0,r1=1375,1450;sub=Z;am=mat("grieta",(1,.30,.06),.5,6);pts=[]
     for r in range(r0,r1+1,2):
         fila=Z[r,930:1170];k=np.nonzero(fila>840)[0]
         if len(k): c=930+k[-1];pts.append(rc(r,c,Z[r,c]+14+6*math.sin(r*.9)))
     zp=np.array([p.x for p in pts]);zp=nd.gaussian_filter1d(zp,1.2)
-    for p,x in zip(pts,zp): p.x=x;p.z=Z[int(round(-p.y*100)),int(round(p.x*100))]*.001+.012
+    for p,x in zip(pts,zp): p.x=x;p.z=Z[int(round(-p.y*100)),int(round(p.x*100))]*.001+.022
     G=tubo("grieta",pts,.010,am);cen=sum(pts,Vector())/len(pts)
     rs=np.arange(r0,r1+1,1);cs=np.arange(930,1190);sup=Z[r0:r1+1,930:1190].copy()
     lim=np.interp(rs,[-p.y*100 for p in pts],[p.x*100 for p in pts]);CC,RR=np.meshgrid(cs,rs);den=np.clip((CC-lim[:,None])/6,0,1)*np.clip((sup-60)/60,0,1)*np.clip(np.minimum(RR-r0,r1-RR)/8,0,1)
-    ms=mat("zona",(1,.30,.05),.8,.12,.13);o=malla("zona",np.where(den>.05,sup+9*den,sup-30),9.30,-r0*.01,.01,ms)
-    pulso=[];o.visible_shadow=False
+    ms=mat("zona",(1,.30,.05),.8,.12,.13);o=malla("zona",np.where(den>.05,sup+24*den,sup-40),9.30,-r0*.01,.01,ms)
+    pulso=[];o.hide_render=G.hide_render=True
     for q in range(9):
         i=8+q*7;zz=[(j,sup[i,j]) for j in range(sup.shape[1]) if den[i,j]>.8]
-        if zz: j,h=zz[int(len(zz)*((q*5)%9+1)/11)];pulso.append(esfera("sensor",rc(r0+i,930+j,h+16),.020,mat("s%d"%q,(.25,.9,1),.4,6),2))
+        if zz: j,h=zz[int(len(zz)*((q*5)%9+1)/11)];pulso.append(esfera("sensor",rc(r0+i,930+j,h+26),.020,mat("s%d"%q,(.25,.9,1),.4,6),2));pulso[-1].hide_render=True
     c0=cen+Vector((.45,0,-.38));SENS=ESC["_sens"]
     def f(u,t):
         k=suave(u);a=math.radians(48+34*k) if not SENS else math.radians(104-22*k);d=3.7-1.0*k if not SENS else 2.7-.5*k;mira(cam,c0+Vector((d*math.sin(a),d*-math.cos(a)*1.0,.75-.15*k)),c0);olas(w,t)
-        e=suave((u-.25)/.25) if not SENS else 1;G.data.bevel_factor_end=max(e,1e-4);G.hide_render=e<=0;o.hide_render=(u<.52 or SENS)
-        pass
-        for i,s in enumerate(pulso):
-            s.hide_render=not SENS or u<.08+.05*i;v=1+.55*max(0,math.sin(t*3.2-i*.8))**4;s.scale=(v,v,v)
     return f
 ESC["_sens"]=False
 @esc(12)
 def sensores():
     ESC["_sens"]=True;return aknes()
 def _ola(nombre,cam_ini,cam_fin,mir_ini,mir_fin,vel,amp,t0=.14,cerca=(1200,2500,250,2300)):
-    Z=np.load(S+"/z.npy");m=mat_terreno(S+"/tex_n.png",ao=S+"/ao.png");L=Z[::4,::4].copy();malla("tierra",L,0,0,.04,m)
+    Z=np.load(S+"/z.npy");m=mat_terreno(S+"/tex_h.png",ao=S+"/ao_h.png");L=np.where(np.load(S+"/mar.npy"),-14,Z)[:2900:2,::2].copy();nr=ruido(*L.shape,9,31,3);gs=np.hypot(*np.gradient(nd.gaussian_filter(L,1),20));L=L+nr*np.clip(gs,0,1.4)*9*(L>4);malla("tierra",L,0,0,.02,m)
     D=np.load(S+f"/dist_{nombre}.npy");M=np.isfinite(D);idx=nd.distance_transform_edt(~M,return_distances=False,return_indices=True);D=D[tuple(idx)];D=nd.gaussian_filter(D,1.0)
     fuera=nd.distance_transform_edt(~M)*40;w=mat_agua((.010,.075,.085),18,.06);A=malla("agua",Z[::4,::4]*0,0,0,.04,w)
     # la cresta brilla: mezcla por altura
@@ -337,7 +367,7 @@ def _ola(nombre,cam_ini,cam_fin,mir_ini,mir_fin,vel,amp,t0=.14,cerca=(1200,2500,
             for q in mm.node_tree.nodes:
                 if q.type=='MAP_RANGE' and q.interpolation_type=='SMOOTHERSTEP': q.inputs["From Min"].default_value=9 if nombre=="aknes" else 5;q.inputs["From Max"].default_value=90 if nombre=="aknes" else 60
     def f(u,t):
-        fr=max(0,(u-t0)/(1-t0))*vel;s=dx-fr;am=amp*(1/(1+fr*.05));h=am*np.exp(-(np.where(s>0,s/.17,s/.42))**2)-am*.35*np.exp(-((s+.85)/.4)**2)+am*.38*np.exp(-((s+1.5)/.30)**2)+am*.20*np.exp(-((s+2.5)/.34)**2);h=h*(u>t0)*np.where(dx<fr+1.2,1,0);h[fuera>260]=-40;setz(A,h.astype(np.float32));olas(w,t)
+        fr=max(0,(u-t0)/(1-t0))*vel;s=dx-fr;am=amp*(1/(1+fr*.05));h=am*np.exp(-(np.where(s>0,s/.17,s/.42))**2)-am*.35*np.exp(-((s+.85)/.4)**2)+am*.38*np.exp(-((s+1.5)/.30)**2)+am*.20*np.exp(-((s+2.5)/.34)**2);h=h*(u>t0)*np.where(dx<fr+1.2,1,0);h=np.where(h<0,-9*np.tanh(-h/9),h);h[fuera>260]=-40;setz(A,h.astype(np.float32));olas(w,t)
         k=suave(u);mira(cam,Vector(cam_ini).lerp(Vector(cam_fin),k),Vector(mir_ini).lerp(Vector(mir_fin),k))
     return f
 @esc(14)
@@ -346,19 +376,33 @@ def ola(): return _ola("aknes",(4.5,-28.0,9.0),(17.5,-32.5,8.0),(9.6,-15.6,0),(1
 def tafjord(): return _ola("tafjord",(27.6,-11.6,7.0),(30.6,-13.0,6.2),(30.2,-5.9,0),(32.0,-8.0,0),6.2,120,.24)
 @esc(13)
 def cierre():
-    Z,w=geiranger(cielo_kw=dict(elev=21,az=238,fuerza=6.2,ambiente=1.35));cam=camara(23)
+    Z,w=geiranger(cerca=(1880,2680,1000,2450),arb=[(14+.55*i,-22.3+.03*i-(.12*max(0,i-9)**1.4)) for i in range(18)],radio=1.7,cielo_kw=dict(elev=21,az=238,fuerza=6.6,ambiente=1.35));cam=camara(23)
     for mm in bpy.data.materials:
         if mm.use_nodes:
             for q in mm.node_tree.nodes:
                 if q.type=='EMISSION': q.inputs[0].default_value=(.90,.89,.86,1);q.inputs[1].default_value=1.85
     def f(u,t): k=lineal(u);mira(cam,Vector((18.9,-21.0,1.05)).lerp(Vector((23.2,-25.4,4.6)),k),Vector((15.2,-22.4,.15)).lerp(Vector((13.5,-21.2,.2)),k));olas(w,t)
     return f
+def horizonte():
+    """el cielo se funde con la bruma cerca del horizonte (solo lo que ve la camara)"""
+    o=bpy.data.objects.get("lejos");w=bpy.context.scene.world
+    if not o or not w: return
+    em=[q for q in o.data.materials[0].node_tree.nodes if q.type=='EMISSION']
+    if not em: return
+    n,l=w.node_tree.nodes,w.node_tree.links;ou=[q for q in n if q.type=='OUTPUT_WORLD'][0];bg=ou.inputs[0].links[0].from_node
+    b=n.new("ShaderNodeBackground");b.inputs[0].default_value=em[0].inputs[0].default_value;b.inputs[1].default_value=em[0].inputs[1].default_value
+    tc=n.new("ShaderNodeTexCoord");sx=n.new("ShaderNodeSeparateXYZ");l.new(tc.outputs["Generated"],sx.inputs[0]);mr=n.new("ShaderNodeMapRange");mr.interpolation_type='SMOOTHERSTEP'
+    for k,v in(("From Min",-.004),("From Max",.17),("To Min",1),("To Max",0)): mr.inputs[k].default_value=v
+    l.new(sx.outputs["Z"],mr.inputs["Value"]);lp=n.new("ShaderNodeLightPath");mu=n.new("ShaderNodeMath");mu.operation='MULTIPLY';l.new(mr.outputs[0],mu.inputs[0]);l.new(lp.outputs["Is Camera Ray"],mu.inputs[1]);mx=n.new("ShaderNodeMixShader");l.new(mu.outputs[0],mx.inputs[0]);l.new(bg.outputs[0],mx.inputs[1]);l.new(b.outputs[0],mx.inputs[2]);l.new(mx.outputs[0],ou.inputs[0])
 if __name__=="__main__":
     import time
     nom,f0,f1,fps=sys.argv[1],float(sys.argv[2]),float(sys.argv[3]),float(sys.argv[4]);sc=limpia();fn,dur=ESC[nom]
-    if len(sys.argv)>5: sc.render.resolution_x=int(sys.argv[5]);sc.render.resolution_y=int(sys.argv[5])*16//9
-    cuadro=fn();N=int(dur*fps);os.makedirs(f"{S}/f/{nom}",exist_ok=True)
-    if fps<0:   # prueba: -k = k fotogramas repartidos
+    if len(sys.argv)>5: sc.render.resolution_x=int(sys.argv[5]);sc.render.resolution_y=int(sys.argv[5])*9//16
+    cuadro=fn();horizonte();N=int(dur*fps);os.makedirs(f"{S}/f/{nom}",exist_ok=True)
+    if len(sys.argv)>6:
+        import json as js;L_=js.load(open(sys.argv[6]));us=[x[0] for x in L_];sal=[x[1] for x in L_];fps=1
+        for q in sal: os.makedirs(os.path.dirname(q),exist_ok=True)
+    elif fps<0:   # prueba: -k = k fotogramas repartidos
         k=int(-fps);us=[(i+.5)/k for i in range(k)];sal=[f"{S}/p/{nom}_{i}.jpg" for i in range(k)]
     else: rg=range(int(f0*N),min(N,int(f1*N)));us=[i/(N-1) for i in rg];sal=[f"{S}/f/{nom}/{i:05d}.jpg" for i in rg]
     for u,p in zip(us,sal):

@@ -12,8 +12,8 @@ def limpia():
     sc.render.use_persistent_data=True
     if os.environ.get('RAPIDO'):
         sc.cycles.use_fast_gi=True;sc.cycles.fast_gi_method='REPLACE';sc.cycles.ao_bounces=1;sc.cycles.ao_bounces_render=1
-    sc.render.resolution_x,sc.render.resolution_y=540,960
-    sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Medium High Contrast'
+    sc.render.resolution_x,sc.render.resolution_y=960,540
+    sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Medium High Contrast';sc.view_settings.exposure=.28
     sc.render.image_settings.file_format='JPEG';sc.render.image_settings.quality=95
     return sc
 def malla(nombre,z,x0,y0,px,mat,tex=None):
@@ -85,7 +85,7 @@ def mat(nombre,col,rug=.7,em=0,alfa=1):
     m=bpy.data.materials.new(nombre);n,l=nodos(m);b=n["Principled BSDF"];b.inputs["Base Color"].default_value=(*col,1);b.inputs["Roughness"].default_value=rug;b.inputs["Alpha"].default_value=alfa
     if em: b.inputs["Emission Color"].default_value=(*col,1);b.inputs["Emission Strength"].default_value=em
     return m
-def cielo(elev=28,az=215,fuerza=5.2,ambiente=.95,aerosol=1.0,relleno=2.1,**_):
+def cielo(elev=28,az=215,fuerza=5.2,ambiente=.95,aerosol=1.0,relleno=2.9,**_):
     """cielo atmosferico fisico; el sol va aparte para tener sombra nitida"""
     w=bpy.data.worlds.new("w");bpy.context.scene.world=w
     n,l=nodos(w);bg=n.get("Background") or n.new("ShaderNodeBackground");ou=n.get("World Output") or n.new("ShaderNodeOutputWorld")
@@ -93,10 +93,10 @@ def cielo(elev=28,az=215,fuerza=5.2,ambiente=.95,aerosol=1.0,relleno=2.1,**_):
     l.new(sk.outputs[0],bg.inputs[0]);bg.inputs[1].default_value=.115*ambiente/.95;
     lp=n.new("ShaderNodeLightPath");rl=n.new("ShaderNodeMapRange");base=.115*ambiente/.95;rl.inputs["To Min"].default_value=base*relleno;rl.inputs["To Max"].default_value=base;l.new(lp.outputs["Is Camera Ray"],rl.inputs[0]);l.new(rl.outputs[0],bg.inputs[1])   # relleno: mas luz de cielo en sombras sin quemar el fondo
     l.new(bg.outputs[0],ou.inputs[0])
-    s=bpy.data.lights.new("sol",'SUN');s.energy=fuerza*.92;s.angle=math.radians(.55);s.color=(1,.90,.76) if elev>20 else (1,.72,.48);o=bpy.data.objects.new("sol",s);bpy.context.collection.objects.link(o)
+    s=bpy.data.lights.new("sol",'SUN');s.energy=fuerza*.92;s.angle=math.radians(.9);s.color=(1,.90,.76) if elev>20 else (1,.72,.48);o=bpy.data.objects.new("sol",s);bpy.context.collection.objects.link(o)
     a,e=math.radians(az),math.radians(elev);d=Vector((math.sin(a)*math.cos(e),math.cos(a)*math.cos(e),math.sin(e)));o.rotation_euler=d.to_track_quat('Z','Y').to_euler();return o
 def camara(lente=28):
-    c=bpy.data.cameras.new("cam");c.lens=lente;c.sensor_fit='VERTICAL';c.sensor_height=36;c.clip_start=.001;c.clip_end=500
+    c=bpy.data.cameras.new("cam");c.lens=lente;c.sensor_fit='HORIZONTAL';c.sensor_width=36;c.clip_start=.001;c.clip_end=500
     o=bpy.data.objects.new("cam",c);bpy.context.collection.objects.link(o);bpy.context.scene.camera=o;return o
 def mira(cam,pos,obj):
     cam.location=pos;cam.rotation_euler=(Vector(obj)-Vector(pos)).to_track_quat('-Z','Y').to_euler()

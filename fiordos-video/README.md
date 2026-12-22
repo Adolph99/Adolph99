@@ -1,9 +1,14 @@
-# Fiordos de Noruega (en curso)
+# Fiordos de Noruega
 
-Animaciones 3D verticales hechas con Blender (`pip install bpy`) sobre terreno real. Todavía no hay montaje, voz ni fotos.
+Vídeo horizontal 16:9 (3:48) con voz del usuario (TTS), animaciones 3D sobre terreno real, vídeos y fotos de Pixabay, subtítulos y música.
 
-- `tools/geo.py`, `g2.py`–`g5.py`, `prep.py`, `ao.py`: descargan y preparan relieve (AWS Terrain Tiles), satélite (Sentinel-2, NASA Blue Marble) y oclusión.
-- `tools/lib3d.py`, `tools/escenas.py`: materiales, luz y las 15 escenas. `todo.sh` renderiza el borrador.
-- `tools/wm.py`: busca fotos y vídeos en Wikimedia Commons con autor y licencia.
+- `guion_tts.txt`: guion limpio para la voz.
+- `tools/geo.py`, `g2.py`–`g5.py`, `prep.py`, `ao.py`, `prep2.py`: relieve (AWS Terrain Tiles), satélite (Sentinel-2, NASA Blue Marble), texturas, lagos, bosque y oclusión.
+- `tools/lib3d.py`, `detalle.py`, `escenas.py`: materiales, luz, terreno fino con árboles y las 15 escenas en Blender (`pip install bpy`).
+- `tools/dtw2.py`: sincroniza el guion con la voz palabra a palabra (usa `dtw.py`/espeak). La voz omite la frase del crucero.
+- `tools/m16.py`: lista de planos atada a palabras de la voz; `listas` genera los fotogramas que hay que renderizar y `segs` monta cada plano.
+- `tools/cola.sh`: renderiza planos por colas y se reanuda si se corta.
+- `tools/etiq16.py`, `final16.py`, `audio16.py`: etiquetas ancladas al 3D, subtítulos, mezcla y unión.
+- `montaje.py`, `final.py`, `etiquetas.py`, `audio.py`, `todo.sh`: versión vertical anterior.
 
-Orden: `g2`, `prep`, `g3`, `g4`, `g5`, `ao`, `escenas`. Antes hace falta `geir_dem.npy` (relieve de Geiranger con `geo.dem(12, (385000,6873000,430000,6910000), "EPSG:32632", 10)`) y las texturas `tx/`, sacadas de «Photorealistic Texture Pack 1» (CC0, opengameart.org). Las rutas apuntan a la carpeta temporal de la sesión.
+Orden: `m16.py listas` → `cola.sh` → `etiq16.py <escena>` → `audio16.py` → `final16.py salida.mp4`. Las rutas apuntan a la carpeta temporal de la sesión.
