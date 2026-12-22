@@ -1,0 +1,3 @@
+# Sonido descargado (todo CC0, de opengameart.org — página: https://opengameart.org/content/<nombre>)
+- Música: `fall-of-nightmares-epic-orchestral` (nene), `the-sad-battle` (Eldritch Grim), `chasing-memories` (vitalezzz), `emotional-piano-0` (Centurion_of_war).
+- Efectos: `gunshot-sounds`, `chunky-explosion`, `explosion-somewhere-far`, `explosion-8`, `low-rumbling`, `beach-ocean-waves`, `solo-seagull-sound-effects`, `park-ambiences`, `100-cc0-sfx`, `ticking-clock`, `heartbeat-sounds`, `75-cc0-breaking-falling-hit-sfx`, `muffled-distant-explosion`, `magic-words-healing-sound-effect`, `bell-dingschimes`, `camera`, `wind1`, `100-cc0-sfx-2`, `various-paper-sound-effects`, `crickets-ambient-noise-loopable`, `random-sfx`.
