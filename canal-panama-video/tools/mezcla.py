@@ -20,7 +20,7 @@ def fx(t, f, g, **o): E.append((t, f, g, o))
 a = lambda i: T[i]['a']; b = lambda i: T[i]['b']; s = lambda i: S[i]['from']; e = lambda i: S[i]['to']
 # Solo sonidos tonales (tools/efectos.py): sin viento, olas ni nada que sople
 def agua(t0, t1, g=-25): fx(t0, 'burbujas', g, dur=t1 - t0, ini=.3, fin=.7)
-fx(a('h2') - .02, 'grave', -12); [fx(a('h2') + .5 + q * .85, 'marimba', -20, v=1 + .122 * q) for q in range(3)]; fx(e('S01') - 1.1, 'bocina', -25, fin=.5)
+fx(a('h2') - .02, 'grave', -16); [fx(b('h2') + .1 + q * .75, 'marimba', -20, v=1 + .122 * q) for q in range(3)]; fx(e('S01') - 1.1, 'bocina', -25, fin=.5)
 agua(a('h3') + .2, b('h4') + .3); [fx(a('h3') + .55 + q * (b('h4') - a('h3') - .3) / 7.6, 'marimba', -25, v=.75 + q * .07) for q in range(8)]; fx(b('h4') + .15, 'grave', -20)
 fx(a('l2'), 'toque', -20)
 [fx(a('l3') + .1 + q * .2, 'marimba', -20, v=.8 + .12 * q) for q in range(3)]; fx(b('l4') - .55, 'no', -17)
