@@ -34,7 +34,7 @@ uniform sampler2D tc,th,tm,tx,tk,dc,dh; uniform vec4 drec; uniform float dn,dw,p
 uniform vec3 ac; uniform float A;                 // deformación: abre el globo para ver todo el anillo
 uniform float ex,seco; uniform vec4 lift; uniform float liftny; uniform int NM; uniform float hmax;
 uniform float sunI,amb,atm,bruma; uniform vec3 suncol,atmc;
-uniform float cult,seca,helada,nieve;
+uniform float cult,seca,helada,nieve,nieveO;
 uniform float frente,falla0,fallaW,temblor;
 uniform float brasa,brasaR,brasaF;
 uniform float noct,quedan;
@@ -117,7 +117,7 @@ void main(){
   // cultivos
   float cu_=clamp((X.b-.17)/.6,0.,1.)*(mar?0.:1.); if(cult>0.&&cu_>0.){float nn=N3(g*3.)*.6+N3(g*11.)*.4; float se=smoothstep(0.,.35,seca*1.35-nn); vec3 v=mix(vec3(.115,.158,.036),vec3(.115,.082,.052),se); c=mix(c,v*(.75+.5*X.b),cu_*cult*.80);}
   // hielo y nieve
-  float hn=0.; if(helada>0.&&!mar){float nn=N3(g*2.4)*.5+N3(g*8.)*.3+N3g(g*19.)*.2; hn=smoothstep(0.,.30,helada*1.12-(1.-smoothstep(.10,.92,abs(g.z)))*1.35-nn*.30)*.88;} if(nieve>0.&&!mar){float nn=N3(g*21.)*.55+N3g(g*63.)*.45; hn=max(hn,smoothstep(0.,.35,nieve*1.4-nn-1.6*smoothstep(.672,.638,g.z+.05*(N3(g*9.)-.5)))*.93);} c=mix(c,vec3(.47,.53,.61),hn*(.80+.2*min(1.,sh)));
+  float hn=0.; if(helada>0.&&!mar){float nn=N3(g*2.4)*.5+N3(g*8.)*.3+N3g(g*19.)*.2; hn=smoothstep(0.,.30,helada*1.12-(1.-smoothstep(.10,.92,abs(g.z)))*1.35-nn*.30)*.88;} if(nieve>0.&&!mar){float nn=N3(g*21.)*.55+N3g(g*63.)*.45; hn=max(hn,smoothstep(0.,.35,nieve*1.4-nn-1.6*smoothstep(.672,.638,g.z+.05*(N3(g*9.)-.5)))*.93*nieveO);} c=mix(c,vec3(.47,.53,.61),hn*(.80+.2*min(1.,sh)));
   // luz
   float so_=1.; if(NS>0&&ndl>.02){float dd=lch*.5,mn=1.; for(int i=0;i<NS;i++){vec3 q=p+s*lch*.10+sol*dd; float rq=length(q),rw; if(rq>1.+hmax) break; float hh=H(q/rq,max(0.,lod+1.),rw); mn=min(mn,(rq-1.-hh)/(dd*.10+1e-6)); dd*=1.5;} so_=smoothstep(-.35,.55,mn);} float hu=dia>.01?sombra(s,ndl):0.;
   vec3 calido=mix(vec3(1.,.50,.24),vec3(1.),smoothstep(.0,.42,ndl)); vec3 lu=vec3(.55,.72,1.)*amb*(1.-.35*hu)+suncol*calido*sunI*dia*so_*(1.-hu)*1.06; c*=mix(1.,sh,.92)*lu; c+=pow(t.rgb,vec3(2.2))*sh*vec3(1.,.34,.08)*brasaF*exp(-fg.b/(brasaR*3.+.05))*step(fg.g,brasa)*.8;
