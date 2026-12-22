@@ -8,3 +8,6 @@ def _pchip(x, y, t):
     i = np.clip(np.searchsorted(x, t, "right") - 1, 0, len(h) - 1); u = (t - x[i]) / h[i]; r = y[i] * (1 + 2 * u) * (1 - u) ** 2 + h[i] * m[i] * u * (1 - u) ** 2 + y[i + 1] * u * u * (3 - 2 * u) + h[i] * m[i + 1] * u * u * (u - 1); return np.where(t > x[-1], y[-1] + t - x[-1], r)
 def a_guion(t): return float(_pchip(VOZ, GUION, t))
 def a_voz(t): return float(_pchip(GUION, VOZ, t))
+def cam_guion(t):
+    """el mismo reloj, sin los cambios de ritmo de la voz: solo para la cámara"""
+    d = np.linspace(-.9, .9, 37); w = np.cos(d / .9 * np.pi / 2) ** 2; return float((_pchip(VOZ, GUION, np.maximum(t + d, 0)) * w).sum() / w.sum()) if t > .9 else a_guion(t) * (1 - t / .9) + (t / .9) * float((_pchip(VOZ, GUION, np.maximum(t + d, 0)) * w).sum() / w.sum())

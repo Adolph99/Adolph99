@@ -82,7 +82,20 @@ def grade_sea(rgb, sea):
     f = rgb.astype(np.float32); l = f @ np.array([.25, .45, .30], np.float32); t = np.clip(l / 90, 0, 1.3)[..., None]
     c = np.array([5, 17, 32], np.float32) * (1 - t) + np.array([26, 78, 104], np.float32) * t; return f * (1 - sea[..., None]) + c * sea[..., None]
 
-def level(z, x0, y0, x1, y1):
+def lagos(z, x0, y0, x1, y1, c, h):
+    """Blue Marble deja los lagos casi negros: se tiñen de azul solo donde hay lago y la imagen es oscura"""
+    import shapely; from shapely.geometry import shape; global _LAG
+    if _LAG is None: _LAG = [shapely.transform(shape(f["geometry"]), lambda a: np.c_[mx(a[:, 0]), my(np.clip(a[:, 1], -84, 84))]) for f in ne("ne_10m_lakes")]
+    N = 256 << z; m = np.zeros(c.shape[:2], np.uint8); b = shapely.box(x0 / N, y0 / N, x1 / N, y1 / N)
+    for g in _LAG:
+        if g.intersects(b):
+            for q in getattr(g, "geoms", [g]): cv2.fillPoly(m, [np.round((np.array(r.coords)[:, :2] * N - [x0, y0]) * 16).astype(np.int32) for r in (q.exterior, *q.interiors)], 255, cv2.LINE_AA, 4)
+    if not m.any(): return c, h
+    m = cv2.dilate(m, np.ones((5, 5), np.uint8)).astype(np.float32) / 255; f = c.astype(np.float32); l = cv2.GaussianBlur(f[..., :3] @ np.array([.3, .55, .15], np.float32), (0, 0), .8); a = np.clip(m * (52 - l) / 22, 0, 1)[..., None]
+    return np.concatenate([f[..., :3] * (1 - a) + np.array([15, 50, 74], np.float32) * a, f[..., 3:] * (1 - a) + 128 * a], 2).astype(np.uint8), h
+_LAG = None
+def level(z, x0, y0, x1, y1): c, h = _level(z, x0, y0, x1, y1); return lagos(z, x0, y0, x1, y1, c, h) if z <= 8 else (c, h)
+def _level(z, x0, y0, x1, y1):
     """textura RGBA (color + sombreado) y alturas a media resolución del nivel z"""
     key = hashlib.md5(f"v{8 if z > 8 else 7} {z} {x0} {y0} {x1} {y1}".encode()).hexdigest()[:16]; p = f"{CACHE}/lev/{key}.npz"
     if os.path.exists(p): d = np.load(p); return d["c"], d["h"]
@@ -111,13 +124,48 @@ def level(z, x0, y0, x1, y1):
 SINMAR = "AFG AND ARM AUT AZE BLR BTN BOL BWA BFA BDI CAF TCD CZE SWZ ETH HUN KAZ KGZ LAO LSO LIE LUX MWI MLI MDA MNG NPL NER MKD PRY RWA SMR SRB SVK SDS CHE TJK TKM UGA UZB VAT ZMB ZWE".split()
 def ne(name):
     return json.loads(get(NE.format(name), f"{CACHE}/ne/{name}"))["features"]
+OSM = "https://registry.npmjs.org/@geo-maps/countries-coastline-100m/-/countries-coastline-100m-0.6.0.tgz"
+NIVELES = (0, 250, 1200, 3500)            # tolerancia en m de cada versión de las fronteras
+OSM_AGUA = OSM.replace("coastline", "land")      # la misma fuente con el agua interior descontada
+def nivel(ancho): return 0 if ancho < 3 else 1 if ancho < 20 else 2 if ancho < 70 else 3   # siempre < 1 px en pantalla
+def _afina(p, tol):
+    """Douglas-Peucker de cada anillo con OpenCV"""
+    import shapely
+    def an(c):
+        a = np.asarray(c.coords)[:-1, :2]; o = a.mean(0); q = cv2.approxPolyDP(((a - o) * 1e6).astype(np.float32).reshape(-1, 1, 2), tol * 1e6, True)[:, 0]; return q / 1e6 + o if len(q) > 2 else None
+    e = an(p.exterior); return None if e is None else shapely.Polygon(e, [h for h in map(an, p.interiors) if h is not None])
+def niveles(g, lat, rellena=True):
+    """versiones simplificadas de una geometría mercator; las que se rellenan se dejan válidas"""
+    import shapely; P = np.array([q for q in getattr(g, "geoms", [g]) if q.geom_type == "Polygon"]); r = []; k = 40075016 * max(.2, math.cos(math.radians(lat)))
+    for m in NIVELES:
+        b = shapely.bounds(P); big = np.hypot(b[:, 2] - b[:, 0], b[:, 3] - b[:, 1]) * k > max(300, 2.5 * m); q = P[big] if big.any() else P[[int(np.argmax(shapely.area(P)))]]
+        if m: q = np.array([y for y in (_afina(x, m / k) for x in q) if y is not None])
+        if not len(q): r.append(r[-1]); continue
+        if rellena: q = np.array([x for y in shapely.make_valid(q) for x in getattr(y, "geoms", [y]) if x.geom_type in ("Polygon", "MultiPolygon")]); r.append(shapely.union_all(q))
+        else: r.append(shapely.MultiPolygon([x for y in q for x in getattr(y, "geoms", [y]) if x.geom_type == "Polygon"]))
+    return tuple(r)
+RELLENOS = {*SINMAR, *"CHL ARG ZAF DEU NLD ITA IND IRN".split()}
+def _pais(f):
+    import shapely; from shapely.geometry import shape
+    g = shapely.transform(shape(f["geometry"]), lambda a: np.c_[mx(a[:, 0]), my(np.clip(a[:, 1], -84, 84))]); c = f["properties"]["A3"]; c = {"SSD": "SDS", "XKX": "KOS"}.get(c, c); n = niveles(g, float(inv(0, (g.bounds[1] + g.bounds[3]) / 2)[1]), c in RELLENOS)
+    caja = float(mx(44)), float(my(49)), float(mx(57)), float(my(35)); caspio = [shapely.make_valid(shapely.clip_by_rect(q, caja[0], caja[1], caja[2], caja[3])) for q in getattr(n[1], "geoms", [n[1]]) if shapely.box(*caja).intersects(shapely.box(*q.bounds))] if c in ("KAZ", "RUS", "AZE", "IRN", "TKM") else []
+    return c, n, caspio
 def countries():
-    """{código: shapely en mercator (x, y norte = 0)} a escala 1:10M y versión simplificada"""
-    import shapely, pickle; p = f"{CACHE}/ne/paises.pkl"
+    """{código: fronteras de OpenStreetMap (±100 m) en mercator, con x hacia el este e y hacia el sur, en cuatro niveles de detalle}"""
+    import shapely, pickle, tarfile; p = f"{CACHE}/ne/osmc_paises.pkl"; j = f"{CACHE}/ne/osmc100.geojson"
     if os.path.exists(p): return pickle.load(open(p, "rb"))
-    from shapely.geometry import shape; out = {}
-    for f in ne("ne_10m_admin_0_countries_esp"):
-        g = shape(f["geometry"]); g = shapely.transform(g, lambda a: np.c_[mx(a[:, 0]), my(np.clip(a[:, 1], -84, 84))]); g = shapely.make_valid(g)
-        parts = [q for q in getattr(g, "geoms", [g]) if q.geom_type in ("Polygon", "MultiPolygon")]; g = shapely.union_all(parts); c = f["properties"]["ADM0_A3"]; out[c] = g if c not in out else out[c].union(g)
-    codes = list(out); simp = shapely.coverage_simplify([out[c] for c in codes], 1.6e-4); r = {c: (out[c], s if not s.is_empty else out[c]) for c, s in zip(codes, simp)}
-    pickle.dump(r, open(p, "wb")); return r
+    if not os.path.exists(j): b = get(OSM, f"{CACHE}/ne/osmc100.tgz"); open(j, "wb").write(tarfile.open(fileobj=io.BytesIO(b)).extractfile("package/map.geo.json").read())
+    from multiprocessing import get_context
+    with get_context("spawn").Pool(4) as ex: q = ex.map(_pais, sorted(json.load(open(j))["features"], key=lambda f: -len(str(f["geometry"]["coordinates"]))), chunksize=1)
+    r = {c: n for c, n, _ in q}; cr = shapely.box(float(mx(32.3)), float(my(46.3)), float(mx(36.75)), float(my(44.2)))      # Crimea figura en los dos países: queda en Ucrania
+    r["RUS"] = tuple(shapely.MultiPolygon([y for y in getattr(x, "geoms", [x]) if not cr.contains(shapely.box(*y.bounds))]) for x in r["RUS"]); u = shapely.union_all([x.buffer(4e-6) for *_, l in q for x in l]); h = [shapely.Polygon(i) for y in getattr(u, "geoms", [u]) if y.geom_type == "Polygon" for i in y.interiors]; r["_CAS"] = niveles(max(h, key=lambda y: y.area), 42)
+    # Río de la Plata: la línea de costa de OSM lo cierra por fuera; se abre hasta donde es agua de verdad
+    l = f"{CACHE}/ne/osm100.geojson"
+    if not os.path.exists(l): b = get(OSM_AGUA, f"{CACHE}/ne/osm100.tgz"); open(l, "wb").write(tarfile.open(fileobj=io.BytesIO(b)).extractfile("package/map.geo.json").read())
+    x = [float(v) for v in (mx(-58.75), my(-33.8), mx(-54.7), my(-36.6))]; tierra = []
+    for f in json.load(open(l))["features"]:
+        if f["properties"]["A3"] in ("ARG", "URY"):
+            for q in f["geometry"]["coordinates"]: a = np.array(q[0]); a = np.c_[mx(a[:, 0]), my(a[:, 1])]; q = shapely.make_valid(shapely.clip_by_rect(shapely.Polygon(a), *x)); tierra += [q] if not q.is_empty else []
+    k = 1.2e-5 * 2; agua = shapely.box(*x).difference(shapely.union_all(tierra)).buffer(-k).buffer(k); agua = max(getattr(agua, "geoms", [agua]), key=lambda y: y.area)
+    for c in ("ARG", "URY"): r[c] = tuple(shapely.make_valid(q).difference(agua) for q in r[c])
+    pickle.dump(r, open(p + str(os.getpid()), "wb")); os.replace(p + str(os.getpid()), p); return r

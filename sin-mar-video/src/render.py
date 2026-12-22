@@ -1,10 +1,13 @@
 """render.py preparar i … | foto salida.jpg t … | tramo salida.mp4 f0 f1 | (los tramos se unen con tools/montar.sh)"""
 import sys, os, subprocess, time; sys.path.insert(0, os.path.dirname(__file__))
 import numpy as np; from PIL import Image
-from scenes import *; from tiempos import a_guion, a_voz, DUR
+from scenes import *; from tiempos import a_guion, a_voz, DUR, cam_guion
 def toma(t): return next((i for i, q in enumerate(TOMAS) if q[0] <= t < q[1]), len(TOMAS) - 1)
 def pinta(E, i, t, vista=None):
-    v = TOMAS[i][2].at(t); f = Frame(E, v); TOMAS[i][3](f, t); return E.frame(v, f, t)
+    v = CAM.at(t if vista is None else vista); f = Frame(E, v); TOMAS[i][3](f, t); s = ss(t, TOMAS[i][0], TOMAS[i][0] + RELEVO)
+    if i and s < 1: g = Frame(E, v); TOMAS[i - 1][3](g, t); f = funde(g, f, s)
+    else: f = funde(f, f, 1.)
+    return E.frame(v, f, t)
 if __name__ == "__main__":
     m, a = sys.argv[1], sys.argv[2:]
     if m == "preparar":
@@ -28,5 +31,5 @@ if __name__ == "__main__":
         for n in range(f0, f1):
             t = a_guion(n / FPS); i = toma(t)
             if i != last: E.load(TOMAS[i][2], TOMAS[i][0], TOMAS[i][1]); last = i
-            ff.stdin.write(pinta(E, i, t).tobytes())
+            ff.stdin.write(pinta(E, i, t, cam_guion(n / FPS)).tobytes())
         ff.stdin.close(); ff.wait(); print(p, f1 - f0, f"{time.time() - t0:.0f}s", flush=True)
