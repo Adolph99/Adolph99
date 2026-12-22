@@ -122,7 +122,7 @@ def columnas(t, V, U):
     D, R = V["D"], []; sal = 0.
     if t < 10.6:
         ini = -1.25 + 2.9 * VU + AZ[:, 0] * .3 - .8 * (VU < .30); op = (1 - L(8.9, 10.4, t)); cr = np.clip((t - ini) / 1.7, 0, 1); esc = .55 + .45 * L(2.75, 3.6, t); sal = 1
-    elif 35.55 < t < 46.0: far = np.linalg.norm(VG - CV, axis=1); ini = 35.62 + np.minimum(far * 1.7, 1.5) + AZ[:, 0] * .35; cr = np.clip((t - ini) / 1.5, 0, 1); op = 1 - L(43.6, 45.8, t); esc = 1. - .38 * L(37.8, 39.6, t); sal = 1
+    elif 35.55 < t < 46.0: far = np.linalg.norm(VG - CV, axis=1); ini = 35.62 + np.minimum(far * 1.7, 1.5) + AZ[:, 0] * .35; cr = np.clip((t - ini) / 1.5, 0, 1); op = (1 - L(43.6, 45.8, t)) * (1 - .9 * L(37.7, 39.1, t)); esc = 1.; sal = 1
     elif 57.6 < t < 61.6: cr = np.ones(NV); op = v_(t, 57.7, 61.4, .6, 1.); esc = 1.; sal = 1
     elif t > 66.2: ini = 66.4 + VU * 1.3; fin = np.clip((1.25 - 2.9 * VU - AZ[:, 0] * .3 + .8 * (VU < .30)) / 1.7, 0, 1); cr = np.clip((t - ini) / 1.2, 0, 1); cr = cr + (fin - cr) * L(67.9, 68.95, t); op = 1.; esc = li(1, .55, L(67.8, 68.9, t)); sal = 1
     if sal:
@@ -139,7 +139,7 @@ def columnas(t, V, U):
     if X: R = np.r_[R, X] if len(R) else np.array(X)
     U.setdefault("NP", 12)
     if not len(R): return None
-    U["NP"], U["NL"] = (34, 4) if D < .7 else (18, 3); return R[np.argsort(-np.linalg.norm(R[:, :3] - V["ro"], axis=1))]
+    U["NP"], U["NL"] = (60 if 51 < t < 57 else 40, 4) if D < .7 else (18, 3); return R[np.argsort(-np.linalg.norm(R[:, :3] - V["ro"], axis=1))]
 def triangulos(t, V):
     a, b = W("hay") - .15, 31.0
     if not a < t < b: return None
