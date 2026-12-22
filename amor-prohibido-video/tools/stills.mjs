@@ -1,0 +1,23 @@
+// node tools/stills.mjs <salida.png> <seg> <seg> ...   → hoja de contactos (4 por fila) con fotogramas en esos segundos
+import {bundle} from '@remotion/bundler';
+import {openBrowser, renderStill, selectComposition} from '@remotion/renderer';
+import {execFileSync} from 'node:child_process';
+import {mkdtempSync, rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import path from 'node:path';
+const [outFile, ...times] = process.argv.slice(2);
+const dir = mkdtempSync(path.join(tmpdir(), 'stills-'));
+const browserExecutable = '/opt/pw-browsers/chromium_headless_shell';
+const serveUrl = await bundle({entryPoint: path.resolve('src/index.tsx'), outDir: path.join(dir, 'b')});
+const browser = await openBrowser('chrome', {browserExecutable});
+const composition = await selectComposition({serveUrl, id: 'AmorProhibido', puppeteerInstance: browser});
+const q = times.map((s, i) => [i, Number(s)]);
+await Promise.all([0, 1].map(async () => {
+  while (q.length) {
+    const [i, s] = q.shift();
+    await renderStill({serveUrl, composition, frame: Math.min(composition.durationInFrames - 1, Math.round(s * composition.fps)), output: path.join(dir, `${String(i).padStart(3, '0')}.png`), scale: 0.5, puppeteerInstance: browser});
+  }
+}));
+await browser.close({silent: true});
+execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', '1', '-i', path.join(dir, '%03d.png'), '-vf', `tile=${Math.min(4, times.length)}x${Math.ceil(times.length / 4)}:padding=8`, '-frames:v', '1', outFile]);
+rmSync(dir, {recursive: true});

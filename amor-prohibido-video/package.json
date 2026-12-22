@@ -1,0 +1,24 @@
+{
+  "name": "amor-prohibido-video",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "studio": "remotion studio src/index.tsx",
+    "build": "remotion render src/index.tsx AmorProhibido out/amor-prohibido.mp4 --crf=18 --concurrency=4"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource-variable/caveat": "^5.3.1",
+    "@fontsource-variable/fraunces": "^5.3.2",
+    "@remotion/cli": "^4.0.551",
+    "@remotion/google-fonts": "^4.0.551",
+    "@remotion/noise": "^4.0.551",
+    "@types/react": "^18.3.33",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.551",
+    "typescript": "^5.9.3"
+  }
+}
