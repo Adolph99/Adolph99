@@ -49,7 +49,12 @@ class Libre:
     def __call__(s,p,h=.14):
         z=nd.map_coordinates(s.M,[[-p[1]*25],[p[0]*25]],order=1,mode='nearest')[0];p=Vector(p);k=.05;d=(z+h)-p.z;p.z+=k*math.log1p(math.exp(min(d/k,60)));return p
 def olas(w,t):
-    if w: w.node_tree.nodes[w["ruido"]].inputs["W"].default_value=t*.25
+    """deriva del oleaje moviendo el plano (no el material: tocarlo obliga a recalcular toda la escena)"""
+    return   # a esta altura no se aprecia y multiplica por 5 el tiempo
+    for o in bpy.data.objects:
+        if o.type=='MESH' and len(o.data.vertices)==4 and o.data.materials[0]==w:
+            if "x0" not in o: o["x0"],o["y0"]=o.location.x,o.location.y
+            o.location.x=o["x0"]+t*.006;o.location.y=o["y0"]+t*.004
 def tray(P,u):
     """catmull-rom por puntos (x,y,z)"""
     P=[Vector(p) for p in P];P=[2*P[0]-P[1]]+P+[2*P[-1]-P[-2]];n=len(P)-3;s=min(max(u,0),.99999)*n;i=int(s);t=s-i;a,b,c,d=P[i:i+4]
@@ -139,7 +144,7 @@ def vuelo():
     def centro(x,y):
         r,c=int(-y*50),int(x*50);v=dd[r-55:r+55,c-55:c+55];i,j=np.unravel_index(np.argmax(v-.10*np.hypot(*np.mgrid[-55:55,-55:55])),v.shape);return ((c-55+j)/50,-(r-55+i)/50)
     E_=[centro(*e) for e in E_]
-    P=[(x,y,h) for (x,y),h in zip(E_[:7],(1.15,.85,.62,.52,.50,.55,.70))];Q=[(x,y,h) for (x,y),h in zip(E_[2:],(.05,.10,.16,.22,.25,.25,.20))]
+    P=[(x,y,h) for (x,y),h in zip(E_[:7],(1.5,1.25,1.05,.95,.92,.98,1.1))];Q=[(x,y,h) for (x,y),h in zip(E_[2:],(.05,.10,.16,.22,.25,.25,.20))]
     def f(u,t): k=lineal(u);mira(cam,lb(tray(P,k)),tray(Q,k));olas(w,t)
     return f
 @esc(26)
