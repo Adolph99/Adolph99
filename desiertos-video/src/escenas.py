@@ -160,7 +160,7 @@ def pinta(f, t):
     R = lambda n, lo, la, s, a, b, wref=None, lift=.0, **o: f.pais(n, lo, la, s, vis(t, a, b, .35), lift, wref, **o)
     B = "barlow-condensed-latin-700-normal"
     for n, lo, la, a in (("SÁHARA", 6, 42.5, 5.4), ("ARABIA", 62, 11.5, 6.45), ("SONORA", -98, 40.5, 7.4), ("KALAHARI", 21, -41, 10.15), ("ATACAMA", -79, -40, 10.85), ("AUSTRALIA", 129, -44, 11.8)): R(n, lo, la, .040, a, 16.6)
-    R("30° NORTE", -103, 41.5, .026, 19.2, 25); R("30° SUR", -105, -40.5, .026, 19.5, 25); R("ECUADOR", 14, 0, .060, 28.2, 31.8, 112)
+    R("30° NORTE", -62, 39.5, .036, 19.2, 25); R("30° SUR", -20, -40.5, .036, 19.5, 25); R("ECUADOR", 14, 0, .060, 28.2, 31.8, 112)
     R("AMAZONÍA", -60, 16, .034, 46.05, 49.2); R("CONGO", 22, 13, .034, 46.95, 49.2); R("INDONESIA", 124, 23, .034, 47.4, 49.2)
     f.spr(e.text("MÁS DE 10 KM DE ALTURA", px=130, track=.06), 6, 4, 58, vis(t, 52, 56.6), 1, lift=H * 1.42 / W_)
     R("SÁHARA", 12, 23.5, .090, 86.5, 89.4, 66, .034)
