@@ -55,7 +55,7 @@ for t0, f, g, o in F:
     x = x.copy(); k = min(len(x), int(o.get("fin", .05) * SR)); x[-k:] *= np.linspace(1, 0, k); k = min(len(x), int(o.get("ini", .004) * SR)); x[:k] *= np.linspace(0, 1, k)
     x *= db(g) / pico(x[:, None]); a = (o.get("pan", 0) + 1) * np.pi / 4; i = int(max(0, t0) * SR); x = x[:len(sfx) - i]; sfx[i:i + len(x)] += x[:, None] * np.array([np.cos(a), np.sin(a)]) * np.sqrt(2)
 sfx = sfx[:N]; sfx *= np.clip((DUR - t) / .25, 0, 1)[:, None]
-if HAY: env = smooth(np.abs(voz).max(1), 250); env = np.clip(env / db(-26), 0, 1); env = np.roll(smooth(env, 300), -int(.12 * SR))[:, None]; m *= db(-6) * (1 - .62 * env); sfx *= 1 - .45 * env
+if HAY: env = smooth(np.abs(voz).max(1), 250); env = np.clip(env / db(-26), 0, 1); env = np.roll(smooth(env, 300), -int(.12 * SR))[:, None]; m *= db(-9) * (1 - .62 * env); sfx *= 1 - .45 * env
 ff = lambda af, *o, inp: subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-af", af, *o], input=inp, capture_output=True, check=True).stderr.decode()
 raw = (voz + m + sfx).astype(np.float32).tobytes(); s = ff("loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-", inp=raw); j = json.loads(s[s.rindex("{"):s.rindex("}") + 1])
 obj = -14 if HAY else -20

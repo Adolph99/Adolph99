@@ -9,7 +9,7 @@ import {tmpdir} from 'node:os';
 import path from 'node:path';
 const [out, esc, ...arg] = process.argv.slice(2); const T = JSON.parse(readFileSync('src/tiempos.json')).escenas, N = Number(process.env.N ?? 5);
 const times = arg.flatMap((s) => {if (!/^S/.test(s)) return [Number(s)]; const w = T[s], a = w[0][1], b = w[w.length - 1][2]; return Array.from({length: N}, (_, i) => a + ((b - a) * (i + 0.35)) / N);});
-const dir = mkdtempSync(path.join(tmpdir(), 'hoja-')), gl = {chromiumOptions: {gl: 'swangle'}, timeoutInMilliseconds: 120000}, inputProps = {mudo: true};
+const dir = mkdtempSync(path.join(tmpdir(), 'hoja-')), gl = {chromiumOptions: {gl: 'swangle'}, timeoutInMilliseconds: 120000}, inputProps = {mudo: true, borrador: !!process.env.BOR}; // BOR=1 → 3D a menor resolución, más rápido
 const serveUrl = await bundle({entryPoint: path.resolve('src/index.tsx'), outDir: path.join(dir, 'b')});
 const bs = await Promise.all([0, 1, 2].map(() => openBrowser('chrome', {browserExecutable: '/opt/pw-browsers/chromium_headless_shell', chromiumOptions: gl.chromiumOptions})));
 const composition = await selectComposition({serveUrl, id: 'Mar', inputProps, puppeteerInstance: bs[0], ...gl}); const q = times.map((s, i) => [i, s]);
