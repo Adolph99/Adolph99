@@ -8,7 +8,7 @@ const C = new THREE.Vector3(0, -R, 0), N = 900;
 export const EJE = new THREE.CatmullRomCurve3(CANAL.map(([a, b]) => ll(a, b, 0)), false, 'centripetal'); EJE.arcLengthDivisions = 1200;
 const cerca = (la: number, lo: number) => {const p = ll(la, lo); let b = 0, d = 1e9; for (let i = 0; i <= N; i++) {const q = EJE.getPointAt(i / N).distanceTo(p); if (q < d) {d = q; b = i / N;}} return b;};
 /** Posición (0..1 a lo largo del canal) de cada juego de esclusas. */
-export const sG = cerca(9.2705, -79.924), sPM = cerca(9.018, -79.613), sM = cerca(8.997, -79.592);
+export const sG = cerca(9.2705, -79.924), sPM = cerca(9.0185, -79.6136), sM = cerca(8.9968, -79.5914);
 const DS = 0.02; // ancho ilustrativo de cada escalón
 export const ESCALONES = [sG - DS, sG, sG + DS, sPM - DS * 1.4, sM, sM + DS];
 /** Altura del agua (m) a lo largo del canal: tres escalones de subida y tres de bajada. */

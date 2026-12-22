@@ -64,7 +64,7 @@ const makePost = () => {
         vec3 n=normalize(cross(abs(r.z)<abs(l.z)?r:l,abs(u.z)<abs(d.z)?u:d));
         float rs=clamp(rad/(-c.z*pj.y*2.),.004,.12); float a=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))*6.2831; float o=0.;
         for(int i=0;i<12;i++){ float k=(float(i)+.5)/12.; float an=a+float(i)*2.3999; vec2 q=v+vec2(cos(an)*pj.y/pj.x,sin(an))*rs*sqrt(k);
-          vec3 w=P(q)-c; float L=length(w); o+=max(0.,dot(w/L,n)-.08)*smoothstep(rad*1.6,rad*.25,L); }
+          vec3 w=P(q)-c; float L=length(w); o+=max(0.,dot(w/L,n)-.12)*smoothstep(rad*1.6,rad*.25,L); }
         gl_FragColor=vec4(vec3(clamp(1.-o/12.*2.6,0.,1.)),1.);}`, {dep: main.depthTexture, nr: 0, fr: 0, pj: new THREE.Vector2(), rad: 0.7, px: new THREE.Vector2(1 / RW, 1 / RH)}),
     AOB: mk(lin + `uniform sampler2D a; uniform vec2 px; void main(){float z=vz(v),s=0.,w=0.; for(int x=-2;x<=2;x++)for(int y=-2;y<=2;y++){vec2 q=v+vec2(x,y)*px; float k=exp(-abs(vz(q)-z)/(z*.03+.02)); s+=texture2D(a,q).x*k; w+=k;} gl_FragColor=vec4(vec3(s/w),1.);}`, {dep: main.depthTexture, nr: 0, fr: 0, a: null, px: new THREE.Vector2(1 / h[0], 1 / h[1])}),
     BR: mk(`uniform sampler2D a; uniform float th; uniform vec2 px; void main(){vec3 c=vec3(0.); for(int x=0;x<2;x++)for(int y=0;y<2;y++)c+=min(texture2D(a,v+(vec2(x,y)-.5)*px*2.).rgb,vec3(12.)); c*=.25; float l=max(c.r,max(c.g,c.b)); gl_FragColor=vec4(c*smoothstep(th*.7,th*1.4,l),1.);}`, {a: main.texture, th: 1, px: new THREE.Vector2(1 / RW, 1 / RH)}),

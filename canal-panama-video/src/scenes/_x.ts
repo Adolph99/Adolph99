@@ -11,8 +11,6 @@ export const pista = (t: number, q: [number, number][], e?: (k: number) => numbe
 export const doble = (a: Built, b: Built, t0: number): Built => {const o: Built = {scene: a.scene, camera: a.camera, look: a.look, update: (t) => {const q = t < t0 ? a : b; q.update(t); o.scene = q.scene; o.camera = q.camera; o.look = q.look; o.pre = q.pre; o.hud = q.hud;}}; return o;};
 export const av = (id: string, t: number) => {const s = S(id); return clamp((t - s.from) / (s.to - s.from));};
 export const CIAN = '#7fe3ff';
-/** Chorros que entran por el fondo de la cámara k. */
-export const chorros = (k: number, n = 40) => cintas(Array.from({length: n}, (_, i) => {const z = lerp(zc(k) - 14, zc(k + 1) + 14, (i + 0.5) / n), x = W / 2 + 0.6, y = k * H - FONDO; return [0, 1, 2, 3, 4, 5].map((j) => new THREE.Vector3(x, y + (j / 5) * (FONDO + 1.5), z + Math.sin(j * 0.6 + i * 2.1) * 0.5 * (j / 5)));}), {w: 7, color: '#c9fbff', hdr: 1.3, flow: true, speed: 0.95, tail: 0.95, n: 24, depth: false});
 /** Galería enterrada: del lago a la cámara superior, y salidas hacia arriba. */
 export const galeria = () => {
   const g = new THREE.Group(), x = W / 2 + 1.2, yb = 2 * H - FONDO - 5, z3 = zc(3), z2 = zc(2); const eje = [[x, LAGO - 4, z3 - 74], [x, LAGO - 16, z3 - 50], [x, yb + 6, z3 - 30], [x, yb, z3 - 12], [x, yb, z3 + 20], [x, yb, (z3 + z2) / 2], [x, yb, z2 - 20]].map((p) => new THREE.Vector3(...(p as V3)));

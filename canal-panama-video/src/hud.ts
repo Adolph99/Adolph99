@@ -22,14 +22,14 @@ export class Hud {
   /** Etiqueta anclada a un punto 3D, con línea guía opcional. */
   tag(p: P3, s: string, o: O = {}) {
     const q = this.xy(p), {dx = 0, dy = 0, a = 1} = o; if (q.z > 1 || a <= 0.01) return; const c = this.c;
-    if (o.line) this.line([q, {x: q.x + dx * 0.86, y: q.y + dy * 0.78}], {a: a * 0.9, w: 3});
+    if (o.line) this.line([q, Math.abs(dx) > Math.abs(dy) ? {x: q.x + dx * 0.42, y: q.y + dy} : {x: q.x + dx * 0.86, y: q.y + dy * 0.72}], {a: a * 0.9, w: 3});
     if (o.dot || o.line) {c.save(); c.globalAlpha = a; c.fillStyle = '#fff'; c.shadowColor = 'rgba(0,8,20,.7)'; c.shadowBlur = 10; c.beginPath(); c.arc(q.x, q.y, 8, 0, 7); c.fill(); c.restore();}
-    this.text(q.x + dx, q.y + dy, s, o);
+    c.font = `${o.w ?? 800} ${o.size ?? 54}px ${FAM}`; const m = c.measureText(s).width / 2 + 40; this.text(Math.max(m, Math.min(1080 - m, q.x + dx)), q.y + dy, s, o); // nunca se sale del cuadro
   }
   /** Cota vertical u horizontal entre dos puntos 3D, con topes. */
   cota(p: P3, q: P3, o: {a?: number; k?: number; color?: string; w?: number} = {}) {
     const A = this.xy(p), B0 = this.xy(q), k = o.k ?? 1, B = {x: A.x + (B0.x - A.x) * k, y: A.y + (B0.y - A.y) * k}; const l = Math.hypot(B0.x - A.x, B0.y - A.y) || 1, nx = (-(B0.y - A.y) / l) * 20, ny = ((B0.x - A.x) / l) * 20;
     this.line([A, B], {w: 5, ...o, k: 1}); for (const e of [A, B]) this.line([{x: e.x - nx, y: e.y - ny}, {x: e.x + nx, y: e.y + ny}], {w: 5, ...o, k: 1}); return {A, B};
   }
-  nota(s: string, a = 1) {this.text(74, 176, s, {size: 27, w: 700, color: '#aab4bf', align: 'left', a: a * 0.85});}
+  nota(s: string, a = 1) {this.text(74, 176, s, {size: 27, w: 700, color: '#d3dbe3', align: 'left', a: a * 0.95});}
 }
