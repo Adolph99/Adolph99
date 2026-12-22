@@ -18,7 +18,7 @@ export const build = (): Built => {
   const {scene, camera, W, M} = panama(); const [ini, fin] = span('S06'), por = cue('S06', 'porque'), men = cue('S06', 'menos'), sal = cue('S06', 'salada', 0, true), pes = cue('S06', 'pesa'), ocu = cue('S06', 'ocupa'), esp = cue('S06', 'espacio', 0, true);
   const a = columna(scene, '#2f8dff', 26, 1), b = columna(scene, '#22d8c4', 90, 7), rp = tiza(scene, 'PACÍFICO', 0.165), rc = tiza(scene, 'CARIBE', 0.165), n0 = linea(scene, 2, 0.007, '#ffffff', 1.3), fl = linea(scene, 2, 0.014, '#ffd36b', 1.8);
   return {scene, camera, look: {...LOOK_MAPA, dof: 0.2}, update: (t) => {
-    const e = ramp(t, ini, por + 0.2, easeOut), s = ramp(t, men - 0.1, sal), q = ramp(t, pes - 0.05, esp - 0.1, smooth), k = ramp(t, ini, fin, smooth); W.mesh.visible = false; M.set({t, nf: 6, nub: 0.3, rel: 0.07, flu: 0.8, red: 0.2, luz: 0.6});
+    const e = ramp(t, ini, por + 0.2, easeOut), s = ramp(t, men - 0.1, sal), q = ramp(t, pes - 0.05, esp - 0.1, smooth), k = ramp(t, ini, fin, smooth); W.mesh.visible = false; M.set({t, nf: 6, nub: 0.14, rel: 0.07, flu: 0.8, red: 0.2, luz: 0.6});
     vista(camera, [0, 0.42, 0.0], lerp(7.0, 6.4, k), lerp(46, 54, k), lerp(74, 90, k), t, {sube: 0.06}); M.set({}, camera); W.set({}, camera); const h = 0.92 * e, ha = h + 0.24 * q; a.set(0.35, 0.5, ha, s, t); b.set(0.35, -0.5, h, s, t);
     rp.set([0.75, 0.02, 0.5], e, 1, {cam: camera}); rc.set([0.75, 0.02, -0.5], e, 1, {cam: camera});
     n0.set((x) => [0.6, h, lerp(-0.9, 0.9, x)], q, 0.9, {d: 22}); fl.set((x) => [0.62, lerp(h, ha, x), 0.83], q);

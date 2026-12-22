@@ -21,14 +21,15 @@ export class Mapa {
     const [a, b, c, d] = REG[reg], ny = Math.round((nx * (d - c)) / (b - a)); [this.lo, this.la] = centro ?? [(a + b) / 2, (c + d) / 2]; const g = new THREE.PlaneGeometry(b - a, d - c, nx, ny); g.rotateX(-Math.PI / 2); g.translate((a + b) / 2 - this.lo, lift, this.la - (c + d) / 2);
     const v = (x: unknown) => ({value: x}), dd = det ? REG[det] : [0, 1, 0, 1], hh = hoyo ? REG[hoyo] : [0, 0, 0, 0], vacio = new THREE.DataTexture(new Uint8Array([0, 0, 0, 0]), 1, 1); vacio.needsUpdate = true;
     this.u = {geo: v(D.geoTex), hT: v(D.hT[reg]), mk: v(D.map[reg + '_m'] ?? vacio), bb: v(new THREE.Vector4(a, b, c, d)), map: v(D.map[reg]), fl: v(D.map[reg + '_f']), mapD: v(det ? D.map[det] : vacio), flD: v(det ? D.map[det + '_f'] : vacio), db: v(new THREE.Vector4(...(dd as Vec), dd[3])), hy: v(new THREE.Vector4(...(hh as Vec), hh[3])), pin: v(pinta ?? vacio), dk: v(det ? 1 : 0), org: v(new THREE.Vector2(this.lo, this.la)), clip: v(new THREE.Vector4(0, 0, 0, 0)), foco: v(new THREE.Vector4(78.8, 4.8, 8, 0)), bd: v(borde),
-      ex: v(0), rel: v(0), salto: v(0), t: v(0), col: v(0), lin: v(0), flu: v(0), dark: v(1), pk: v(0), cerca: v(0), fk: v(0), luz: v(0.74), red: v(0.5), rell: v(0), nub: v(0.7), nf: v(1), sol: v(SOL), cd: v(50), cam: v(new THREE.Vector3()), fondo: v(new THREE.Color(FONDO))};
+      ex: v(0), rel: v(0), salto: v(0), t: v(0), col: v(0), lin: v(0), flu: v(0), dark: v(1), pk: v(0), cerca: v(0), fk: v(0), luz: v(0.74), red: v(0.5), rell: v(0), cl: v(D.map[reg + '_n'] ?? vacio), nub: v(0.55), nf: v(1), sol: v(SOL), cd: v(50), cam: v(new THREE.Vector3()), fondo: v(new THREE.Color(FONDO))};
     const m = new THREE.ShaderMaterial({uniforms: this.u, transparent: !!borde, side: THREE.DoubleSide, vertexShader: ALTO + 'uniform vec2 org; varying vec2 ll; varying vec3 w; void main(){ll=vec2(position.x+org.x,org.y-position.z); vec3 p=position; p.y+=alto(ll); w=p; gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}',
-      fragmentShader: ALTO + RAMPA + RUIDO + `uniform sampler2D map,fl,mapD,flD,pin; uniform vec4 db,hy,clip,foco; uniform float t,col,lin,flu,dark,pk,cerca,fk,luz,red,rell,dk,bd,nub,nf,cd; uniform vec3 cam,fondo,sol; varying vec2 ll; varying vec3 w;
+      fragmentShader: ALTO + RAMPA + RUIDO + `uniform sampler2D map,fl,mapD,flD,pin,cl; uniform vec4 db,hy,clip,foco; uniform float t,col,lin,flu,dark,pk,cerca,fk,luz,red,rell,dk,bd,nub,nf,cd; uniform vec3 cam,fondo,sol; varying vec2 ll; varying vec3 w;
       float caja(vec4 b,float f){vec2 a=min(ll-b.xz,b.yw-ll); return clamp(min(a.x,a.y)/f,0.,1.);}
       float bajo(vec2 p){vec2 u=vec2((p.x-bb.x)/(bb.y-bb.x),(bb.w-p.y)/(bb.w-bb.z)); vec2 bo=min(u,1.-u); return rel*max(texture2D(hT,u).r,0.)*smoothstep(0.,.035,min(bo.x,bo.y))+ex*texture2D(geo,vec2((p.x+180.)/360.,(90.-p.y)/180.)).r/107.;}
       // sombra del relieve: se camina hacia el sol y se mira si algo tapa
       float sombra(vec2 p,float h0){if(rel<.004||cerca>.98)return 1.; float r=1.,mx=rel*7.5/sol.y,j=hh(gl_FragCoord.xy); for(int i=0;i<14;i++){float q=(float(i)+.35+.65*j)/14.,d=.02*rel/.1+mx*q*q; float h=bajo(p+vec2(sol.x,-sol.z)*d); r=min(r,.5+.5*(h0+.012*rel/.1+sol.y*d-h)/(.10*d+.008)); if(r<0.)break;} r=clamp(r,0.,1.); return r*r*(3.-2.*r);}
-      float nubes(vec2 p){vec2 q=p*nf+vec2(t*.10,t*.03); float a=fb(q*.085+3.7),b=fb(q*.42+vec2(fb(q*.2)*1.6,0.)); return smoothstep(.60,.86,a*.72+b*.50);}
+      // nubes reales (VIIRS, 12-02-2023) que derivan despacio
+      float nubes(vec2 p){p.x-=t*.035/nf; return texture2D(cl,vec2((p.x-bb.x)/(bb.y-bb.x),(bb.w-p.y)/(bb.w-bb.z))).r;}
       float oh(vec2 q){float a=.55*sin(dot(q,vec2(.62,.95))+t*1.1+1.8*ns(q*.23)),b=.38*sin(dot(q,vec2(1.55,.70))-t*1.5+2.2*ns(q*.4+5.)); return (a+b)*.16+ns(mat2(.80,.60,-.60,.80)*q*1.7+vec2(t*.8,-t*.3))*.34+ns(mat2(.36,.93,-.93,.36)*q*3.9-vec2(t*.9,t*.5))*.19+ns(mat2(-.28,.96,-.96,-.28)*q*8.1+vec2(-t*1.1,t))*.08;}
       void main(){
         if(clip.w>.5){float q=clip.x<.5?ll.y:ll.x; if((q-clip.y)*clip.z<0.)discard;}
@@ -47,12 +48,12 @@ export class Mapa {
         o=mix(mix(o,o*.7+R*lm*1.3,col*.28),ag,mar)*mix(1.,s,mix(.75,1.,mar)); 
         // sol y sombra: luz cálida, sombra azulada
         o*=mix(mix(vec3(.17,.25,.38),vec3(.40,.52,.68),mar),vec3(1.30,1.14,.92),mix(sm,1.,.0)); { vec3 nb=normalize(n+vec3(ns(ll*7.+t*.3)-.5,0.,ns(ll*7.+9.-t*.2)-.5)*.16); float sp=max(0.,dot(reflect(-L,nb),V)); o+=mar*(1.-cerca)*sm*vec3(1.,.78,.52)*(pow(sp,10.)*.10+pow(sp,60.)*.22); }
-        float nk=nub*(1.-cerca)*(1.-.55*col); if(nk>.01){float hc=1.1/nf,hr=w.y-ex*N/107.; float so=nubes(ll+vec2(L.x,-L.z)/L.y*(hc-hr))*smoothstep(hc*.75,hc*.25,hr); o*=1.-.58*so*nk; }
+        float nk=nub*(1.-cerca)*(1.-.55*col)*(1.-.85*pk*P.a); if(nk>.01){float hc=1.1/nf,hr=w.y-ex*N/107.; float so=nubes(ll+vec2(L.x,-L.z)/L.y*(hc-hr))*smoothstep(hc*.75,hc*.25,hr); o*=1.-.58*so*nk; }
         // curvas de nivel del mar (cada 10 m) y retícula
         float f=N/10.,ln=1.-smoothstep(.2,1.5,abs(fract(f-.5)-.5)/max(fwidth(f),1e-5)); float gr=N/50.,l5=1.-smoothstep(.2,2.2,abs(fract(gr-.5)-.5)/max(fwidth(gr),1e-5)); o+=lin*(ln*.34+l5*.4)*mix(vec3(.25,.85,.95),vec3(.85,.97,1.),.35)*mix(.35,1.,mar);
         vec2 G=ll/10.,gg=abs(fract(G-.5)-.5)/max(fwidth(G),vec2(1e-5)); o+=red*mar*vec3(.12,.4,.46)*(1.-smoothstep(.2,1.1,min(gg.x,gg.y)))*.28;
         if(fk>0.){float q=length((ll-foco.xy)*vec2(1.,1.))/foco.z,c=fract(t*.42),an=(q-1.-c*.7)*foco.z/1.1; o+=fk*mar*vec3(.3,.95,1.)*exp(-an*an*2.2)*(1.-c)*.9;}
-        if(nk>.01){float hr=w.y-ex*N/107.,hc=1.1/nf; vec2 pc=ll+vec2(V.x,-V.z)/max(V.y,.25)*(hc-hr); float c0=nubes(pc)*smoothstep(hc*.75,hc*.25,hr),c1=nubes(pc+vec2(L.x,-L.z)*.55/nf); if(c0>.01){float lu=clamp(.62+1.1*(c0-c1),.22,1.25); o=mix(o,mix(vec3(.13,.19,.28),vec3(.95,.86,.74),lu)*.80,c0*nk*.88);}}
+        if(nk>.01){float hr=w.y-ex*N/107.,hc=1.1/nf; vec2 pc=ll+vec2(V.x,-V.z)/max(V.y,.25)*(hc-hr); float c0=nubes(pc)*smoothstep(hc*.75,hc*.25,hr),c1=nubes(pc+vec2(L.x,-L.z)*.22/nf); if(c0>.01){float lu=clamp(.74+.9*(c0-c1),.35,1.2); o=mix(o,mix(vec3(.13,.19,.28),vec3(.95,.86,.74),lu)*.80,c0*nk*.88);}}
         o*=.06+.94*smoothstep(-66.,-55.,ll.y);
         float lej=length(cam-w)/cd,bru=smoothstep(1.2,3.,lej); o=mix(o,vec3(.085,.135,.185)*(.55+.9*max(0.,dot(-V,vec3(L.x,0.,L.z)))),bru*.6);
         float k=bd>0.?caja(bb,bd):1.; k=k*k*(3.-2.*k); gl_FragColor=vec4(o*dark,k);}`}); this.mesh = new THREE.Mesh(g, m); this.mesh.frustumCulled = false; scene.add(this.mesh);

@@ -1,4 +1,5 @@
-"""Prepara los mapas: color de satélite (Natural Earth) + relieve y fondo marino reales (Terrain Tiles) + líneas de corriente.
+"""Prepara los mapas con imágenes REALES de la NASA (GIBS): color = Blue Marble con relieve y fondo marino; nubes = VIIRS/NOAA-20 del 12-02-2023;
+corrientes = OSCAR (velocidad medida, 12-02-2020). Alturas = Terrain Tiles.
 Uso: python3 tools/mapas.py CARPETA_TEMPORAL bajar | python3 tools/mapas.py CARPETA_TEMPORAL REGION
 Escribe public/datos/<region>.jpg (mapa), <region>_f.jpg (corrientes: R brillo, G y B fase) y <region>_h.bin (alturas)."""
 import sys, os, io, json, math, numpy as np
@@ -20,6 +21,41 @@ def baja(a):
         try: open(f, "wb").write(urlopen(f"https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png", timeout=30).read()); return 1
         except Exception as e: err = e
     raise err
+GIBS = "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&SRS=EPSG:4326&STYLES="
+def gibs(capa, r, W, fecha=None, mx=1024):
+    """Descarga una capa de la NASA para lon0, lon1, lat0, lat1 al ancho W (por trozos, con caché)."""
+    lo0, lo1, la0, la1 = r[:4]; H = round(W * (la1 - la0) / (lo1 - lo0)); f = f"{T}/nasa/{capa}_{lo0}_{lo1}_{la0}_{la1}_{W}_{fecha}.png"
+    if os.path.exists(f): return Image.open(f).convert("RGB")
+    o = Image.new("RGB", (W, H)); C = [(x, y, min(mx, W - x), min(mx, H - y)) for y in range(0, H, mx) for x in range(0, W, mx)]; X = lambda p: lo0 + (lo1 - lo0) * p / W; Y = lambda p: la1 - (la1 - la0) * p / H
+    def una(c):
+        x, y, w, h = c; u = f"{GIBS}&LAYERS={capa}&FORMAT=image/{'jpeg' if 'OSCAR' not in capa else 'png'}&WIDTH={w}&HEIGHT={h}&BBOX={X(x)},{Y(y + h)},{X(x + w)},{Y(y)}" + (f"&TIME={fecha}" if fecha else "")
+        for k in range(5):
+            try: return c, Image.open(io.BytesIO(urlopen(u, timeout=60).read())).convert("RGB")
+            except Exception as e: err = e
+        raise err
+    with ThreadPoolExecutor(6) as ex:
+        for (x, y, w, h), i in ex.map(una, C): o.paste(i, (x, y))
+    o.save(f); return o
+lineal = lambda i: (lambda a: np.where(a <= .04045, a / 12.92, ((a + .055) / 1.055) ** 2.4))(np.asarray(i).astype(np.float32) / 255)
+def oscar():
+    """Corriente medida (m/s) en rejilla mundial de 1/4°: se descodifica la paleta oficial."""
+    import re; out = []
+    for c in ("Zonal", "Meridional"):
+        capa = "OSCAR_Sea_Surface_Currents_" + c; a = np.asarray(gibs(capa, (-180, 180, -90, 90), 1440, "2020-02-12", 1440)).astype(int); x = urlopen(f"https://gibs.earthdata.nasa.gov/colormaps/v1.3/{capa}.xml", timeout=60).read().decode(); tab = {}
+        for rgb, v in re.findall(r'rgb="([\d,]+)" transparent="false"[^>]*? value="([^"]+)"', x):
+            n = [float(q) for q in re.findall(r"-?\d+\.?\d*", v.replace("INF", ""))]
+            if n: tab[tuple(map(int, rgb.split(",")))] = sum(n) / len(n)
+        K = np.array(list(tab)); V = np.array(list(tab.values())); cod = a[..., 0] * 65536 + a[..., 1] * 256 + a[..., 2]; u, inv = np.unique(cod, return_inverse=True); q = np.stack([u >> 16, u >> 8 & 255, u & 255], 1); d = np.abs(q[:, None] - K[None]).sum(2); val = np.where(d.min(1) < 9, V[d.argmin(1)], np.nan)[inv].reshape(cod.shape)
+        ix = nd.distance_transform_edt(np.isnan(val), return_distances=False, return_indices=True); out.append(nd.gaussian_filter(val[ix[0], ix[1]], 1.1, mode=("nearest", "wrap")))
+    return out
+os.makedirs(T + "/nasa", exist_ok=True)
+if que == "nubes":  # nubes reales: lo blanco de la foto, menos el reflejo del sol y la nieve
+    for n, R, W in (("mundo", (-180, 180, -85, 85), 4096), ("indico", (44, 156, -36, 36), 4096), ("panama", (-84.5, -75.5, 4.5, 12.5), 1536)):
+        a = np.asarray(gibs("VIIRS_NOAA20_CorrectedReflectance_TrueColor", R, W, "2023-02-12")).astype(np.float32).min(2) / 255; f = nd.gaussian_filter(a, W / 90); b = np.clip((a - np.maximum(.40, np.minimum(f, .5) * .9)) / .52, 0, 1); b = b * b * (3 - 2 * b)
+        if n != "panama":
+            q = np.fromfile(OUT + n + "_h.bin", "<i2").reshape(-1, 1000).astype(np.float32); q = np.asarray(Image.fromarray(q).resize((a.shape[1], a.shape[0]), Image.BILINEAR)); b *= 1 - np.clip((q - 1800) / 1200, 0, 1)
+        Image.fromarray((b * 255).astype(np.uint8)).save(OUT + n + "_n.jpg", quality=88); print(n, b.mean())
+    sys.exit()
 if que == "bajar":
     os.makedirs(T + "/t", exist_ok=True); L = [(z, x, y) for r in REG if r != "libre" for z, X, Y in [tiles(r)] for x in X for y in Y]
     with ThreadPoolExecutor(24) as ex: print(len(L), "teselas,", sum(ex.map(baja, L)), "nuevas")
@@ -56,16 +92,9 @@ if que != "libre":
     if que == "mundo": h = np.where(tierra > .5, np.maximum(h, 2), np.minimum(nd.gaussian_filter(h, 2), -4)); hs = np.minimum(h, 0)
     S = .55 * luz(ht, e) + .3 * luz(nd.gaussian_filter(ht, 3), e * 1.6) + .15 * luz(nd.gaussian_filter(ht, 9), e * 2.4, 350); hue = np.clip((nd.gaussian_filter(ht, 5) - ht) / 260, -.4, .4)
     B = .6 * luz(nd.gaussian_filter(hs, 1), e * .9) + .4 * luz(nd.gaussian_filter(hs, 5), e * 1.4)
-    # ---- color de tierra (satélite Blue Marble, oscurecido; la costa se rellena con el color de tierra más cercano) y de mar (según profundidad)
-    N = np.asarray(Image.open(T + "/../datos/blue.jpg").convert("RGB").resize((4096, 2048), Image.LANCZOS)).astype(np.float32) / 255; v = np.asarray(Image.open(T + "/../datos/bump.jpg").convert("L").resize((4096, 2048))); seco = (N[..., 2] < N[..., 0] * 1.25) | (N.mean(2) > .62)
-    seco = nd.binary_erosion(seco, iterations=1); idx = nd.distance_transform_edt(~seco, return_distances=False, return_indices=True); N = N[idx[0], idx[1]]; N = np.stack([nd.gaussian_filter(N[..., q], .7) for q in range(3)], 2)
-    yy = (90 - lat) / 180 * 2048 - .5; xx = (lon + 180) / 360 * 4096 - .5; G = np.meshgrid(yy, xx, indexing="ij"); c = np.stack([nd.map_coordinates(N[..., q], G, order=1, mode="nearest") for q in range(3)], 2).astype(np.float32); del N, G
-    g = c.mean(2, keepdims=True); c = np.clip(g + (c - g) * 1.12, 0, 1) ** 1.75 * np.array([.80, .84, .74]) * .62 + np.array([.012, .017, .012]); c = c * (S ** 1.7)[..., None] * (1 - .55 * hue)[..., None] + .012
-    c += np.clip((ht - 4200) / 2200, 0, 1)[..., None] * S[..., None] * np.array([.24, .27, .3])
-    p = np.clip(-hs / 6000, 0, 1)[..., None]; m = np.array([.030, .150, .185]) * (1 - p) ** 1.3 + np.array([.006, .030, .052]); m += np.exp(hs / 110)[..., None] * np.array([.012, .10, .11]); m = m * np.clip(B, .3, 1.9)[..., None] ** 1.2
-    t = tierra[..., None]; o = m * (1 - t) + c * t
-    dist = nd.distance_transform_edt(tierra < .5); o += (np.exp(-dist / 7) * .10 * (tierra < .5))[..., None] * np.array([.25, .9, 1.]); bor = np.clip(1 - np.abs(tierra - .5) * 2, 0, 1); o += bor[..., None] * np.array([.20, .42, .46]) * .8
-    o = np.clip(o, 0, 1); s = np.where(o < .0031308, o * 12.92, 1.055 * o ** (1 / 2.4) - .055); Image.fromarray((s * 255 + .5).astype(np.uint8)).save(OUT + que + ".jpg", quality=91, subsampling=0)
+    # ---- color: Blue Marble (NASA) tal cual; en tierra se refuerza la luz con el relieve medido
+    c = lineal(gibs("BlueMarble_ShadedRelief_Bathymetry", REG[que], W)); t = tierra[..., None]; o = c * (1.55 * t * np.clip(S, .25, 1.9)[..., None] ** 1.15 + 1.9 * (1 - t))
+    o = np.clip(o, 0, 1); s = np.where(o < .0031308, o * 12.92, 1.055 * o ** (1 / 2.4) - .055); Image.fromarray((s * 255 + .5).astype(np.uint8)).save(OUT + que + ".jpg", quality=92, subsampling=0)
     # ---- alturas reducidas
     q = (1000, round(1000 * H / W)); a = np.asarray(Image.fromarray(nd.gaussian_filter(h, W / 1440).astype(np.float32)).resize(q, Image.BILINEAR)); a.astype("<i2").tofile(OUT + que + "_h.bin")
     if que == "panama":  # R tierra, G 1 = Pacífico … 0 = Caribe (gradual sobre la tierra)
@@ -74,8 +103,12 @@ if que != "libre":
 # ---- corrientes: líneas de un campo rotacional suave que rodea la tierra
 if NL:
     r = np.random.default_rng(5); sm = 4; w2, h2 = W // sm, H // sm; tt = np.asarray(Image.fromarray(tierra).resize((w2, h2), Image.BILINEAR)); mar = nd.gaussian_filter(1 - tt, 5); psi = np.zeros((h2, w2)); u = w2 / (12 if que != "panama" else 5)
-    for es, am in ((1, 1), (.42, .42), (.17, .16)): x = nd.gaussian_filter(r.normal(size=(h2, w2)), u * es, mode="wrap" if que == "libre" else ("nearest", "wrap") if que == "mundo" else "nearest"); psi += am * x / x.std()
-    psi *= np.clip(mar * 1.6 - .5, 0, 1); vy, vx = np.gradient(psi); vx, vy = vy, -vx; v = np.hypot(vx, vy) + 1e-9; vx /= v; vy /= v; vv = np.clip(v / np.percentile(v, 85), 0, 1); im = Image.new("RGB", (W, H), (0, 128, 128)); d = ImageDraw.Draw(im)
+    if que == "libre":  # océano desaparecido: aquí no hay medidas posibles, es un dibujo
+        for es, am in ((1, 1), (.42, .42), (.17, .16)): x = nd.gaussian_filter(r.normal(size=(h2, w2)), u * es, mode="wrap"); psi += am * x / x.std()
+        psi *= np.clip(mar * 1.6 - .5, 0, 1); vy, vx = np.gradient(psi); vx, vy = vy, -vx
+    else:
+        U, V = oscar(); la = la1 - (np.arange(h2) + .5) / h2 * (la1 - la0); lo = lo0 + (np.arange(w2) + .5) / w2 * (lo1 - lo0); G = np.meshgrid((90 - la) * 4 - .5, (lo + 180) * 4 - .5, indexing="ij"); vx = nd.map_coordinates(U, G, order=1, mode="nearest") / np.cos(np.radians(np.clip(la, -80, 80)))[:, None]; vy = -nd.map_coordinates(V, G, order=1, mode="nearest")
+    v = np.hypot(vx, vy) + 1e-9; vx = vx / v; vy = vy / v; vv = np.clip(v / np.percentile(v, 85), 0, 1); im = Image.new("RGB", (W, H), (0, 128, 128)); d = ImageDraw.Draw(im)
     P = np.stack([r.random(NL) * w2, r.random(NL) * h2], 1); ok = tt[P[:, 1].astype(int), P[:, 0].astype(int)] < .3; P = P[ok]; K = 46; tr = [P]
     for _ in range(K): i = np.clip(P.round().astype(int), 0, [w2 - 1, h2 - 1]); P = P + np.stack([vx[i[:, 1], i[:, 0]], vy[i[:, 1], i[:, 0]]], 1) * 1.15; tr.append(P)
     tr = np.stack(tr, 1); f0 = r.random(len(tr)); br = .35 + .65 * r.random(len(tr)); i = np.clip(tr.round().astype(int), 0, [w2 - 1, h2 - 1]); L = vv[i[..., 1], i[..., 0]] * (tt[i[..., 1], i[..., 0]] < .4)
