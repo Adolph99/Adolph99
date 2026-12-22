@@ -23,8 +23,8 @@ def mar(a, b, g):
     t, i = a, 0
     while t < b - .5: fx(max(0, t), "ola1" if i % 2 else "ola2", g + (i % 3), v=.62 + .05 * (i % 4), pan=(-.4, .3, 0)[i % 3], ini=.7, fin=1.1, dur=min(4, b - t + .5)); t += 1.9; i += 1
 # S01–S02: el barco, y la bajada
-mar(0, ini("S03"), -25); fx(.5, "gaviota1", -31, pan=.5); a, b = cue("S01", "bajando"), cue("S01", "metros", f=True)
-fx(a - .3, "aire_largo", -25, v=.6, dur=b - a + .7, fin=.5, ini=.3); fx(b - .05, "golpe", -20, v=.55); fx(cue("S02", "mira"), "aire", -27, v=.7); fx(cue("S02", "ola"), "gaviota2", -31, pan=-.5)
+mar(0, ini("S03"), -25); a, b = cue("S01", "bajando"), cue("S01", "metros", f=True)
+fx(a - .3, "aire_largo", -25, v=.6, dur=b - a + .7, fin=.5, ini=.3); fx(b - .05, "golpe", -20, v=.55); fx(cue("S02", "mira"), "aire", -27, v=.7)
 # S03: el hueco sobre el mapa
 fx(ini("S03") - .1, "aire_largo", -23, v=.8, dur=1.6, fin=.6); fx(cue("S03", "gigante"), "explosion_lejos", -21, v=.6, dur=2.2, fin=1.2); fx(cue("S03", "india"), "campanita", -30); fx(cue("S03", "hueco", 1), "golpe", -20, v=.5); fx(cue("S03", "porque"), "aire_largo", -25, v=.6, dur=1.8, fin=.6)
 # S04: tiza
@@ -43,8 +43,8 @@ fx(ini("S10"), "rumor", -23, dur=ini("S11") - ini("S10"), ini=.5, fin=.6); fx(cu
 # S11–S13
 mar(ini("S11"), ini("S12"), -27); fx(cue("S11", "rellena") + .1, "campanita", -27, v=1.3)
 mar(ini("S12"), ini("S13") if "S13" in E else cue("S12", "eso"), -29); fx(cue("S12", "bajada"), "campanita", -29); fx(cue("S12", "gravedad"), "explosion_lejos", -23, v=.55, dur=2, fin=1.2)
-if "S13" in E: mar(ini("S13"), DUR, -23); fx(cue("S13", "mires"), "gaviota1", -31, pan=-.4); fx(cue("S13", "acuérdate") - .2, "aire", -26, v=.8)
-else: mar(cue("S12", "eso"), DUR, -23); fx(cue("S12", "eso") - .1, "aire_largo", -25, v=.7, dur=1.5, fin=.6); fx(cue("S12", "nada", f=True) + .1, "gaviota1", -32, pan=-.4)
+if "S13" in E: mar(ini("S13"), DUR, -23); fx(cue("S13", "acuérdate") - .2, "aire", -26, v=.8)
+else: mar(cue("S12", "eso"), DUR, -23); fx(cue("S12", "eso") - .1, "aire_largo", -25, v=.7, dur=1.5, fin=.6)
 sfx = np.zeros((N + SR * 6, 2)); cache = {}
 for t0, f, g, o in F:
     if f not in cache: cache[f] = load(f"sfx/{f}.ogg").mean(1)

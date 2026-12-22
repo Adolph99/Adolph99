@@ -19,7 +19,7 @@ Si en la grabación cambia alguna frase, hay que corregirla antes en `guion.json
 - `guion.json`: texto por escenas; `*así*` marca las palabras importantes.
 - `src/scenes/S01…S13.ts`: una escena por archivo. `_indico.ts` es el mapa del Índico que comparten varias; `S05.ts` exporta el de Panamá.
 - `src/mapa.ts`: motor de mapas (`Mapa`, `vista` = cámara, `tiza` = texto sobre el mapa, `linea`, `nivel`, `pared` = corte vertical). 1 unidad = 1 grado.
-- `src/nave.ts`: portacontenedores 3D con sombra y estela.
+- `src/nave.ts`: portacontenedores 3D (se ve diminuto, en la punta de la ruta).
 - `src/datos.ts`: carga mapas, alturas y geoide. `src/engine.tsx`, `kit.ts`: motor y utilidades.
 - `src/Overlay.tsx`: subtítulos y notas.
 - `tools/datos.py`: prepara el geoide y las costas. `tools/mapas.py`: hornea los mapas de satélite con relieve (`public/datos/`). Procedencia en `public/CREDITOS.md`.
