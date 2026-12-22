@@ -268,11 +268,19 @@ def _agrupa(d):
     r = {}
     for c, g in d.items(): r.setdefault(tuple(np.round([g["k"], g["lift"] * 20, g["edge"], g["wpx"] / 4, g["on"], *g["col"]], 2)), []).append(c)
     return [dict(d[c[0]], who=c) for c in r.values()]
+def _porpais(q):
+    """estado de cada país; si una toma lo nombra dos veces (p. ej. un latido del contorno) se suman"""
+    r = {}
+    for g in q.groups:
+        if g["k"] > .002 or g["lift"] > 1e-4 or g["edge"] > .01:
+            for c in g["who"]:
+                h = r.get(c); r[c] = g if h is None else dict(h, **{n: max(h[n], g[n]) for n in ("k", "lift", "edge", "on")}, wpx=h["wpx"] + (g["wpx"] - h["wpx"]) * min(1, g["edge"]))
+    return r
 def funde(a, b, s):
     """de la toma a a la toma b (s = 0…1): cada país pasa de un estado al otro y los rótulos se relevan"""
     f = Frame(b.e, b.v); nada = lambda g: dict(g, k=0., lift=0., edge=0., on=0.); L = lambda x, y: x + (y - x) * s
     for n in ("dim", "desat", "borders", "fade"): setattr(f, n, L(getattr(a, n), getattr(b, n)))
-    A, B = ({c: g for g in q.groups for c in g["who"] if g["k"] > .002 or g["lift"] > 1e-4 or g["edge"] > .01} for q in (a, b)); d = {}
+    A, B = (_porpais(q) for q in (a, b)); d = {}
     for c in [*A, *[c for c in B if c not in A]]: x = A.get(c) or nada(B[c]); y = B.get(c) or nada(x); d[c] = dict(k=L(x["k"], y["k"]), lift=L(x["lift"], y["lift"]), edge=L(x["edge"], y["edge"]), wpx=L(x["wpx"], y["wpx"]), on=L(x["on"], y["on"]), col=tuple(L(p, q) for p, q in zip(x["col"], y["col"])))
     f.groups = _agrupa(d); va, ve = max(0, 1 - s * 1.9), max(0, s * 1.9 - .9)
     for q, m in ((a, va), (b, ve)): f.lines += [dict(l, a=l["a"] * m) for l in q.lines if m > .01]; f.sprites += [dict(l, a=l["a"] * m) for l in q.sprites if m > .01]
