@@ -1,6 +1,6 @@
 # Los países sin mar (@ge0mad_)
 
-Vídeo vertical 1080×1920, 60 fps, 2:00. Todo son mapas vistos desde arriba, en 2D y 2.5D, con satélite y relieve reales.
+Vídeo vertical 1080×1920, 60 fps, 1:53. Todo son mapas vistos desde arriba, en 2D y 2.5D, con satélite y relieve reales.
 
 - `src/scenes.py`: las 20 tomas (cámara, países, rutas, rótulos), sincronizadas con `public/voz.wav`.
 - `src/engine.py`: motor OpenGL (relieve, países que se levantan, líneas, texto, color).

@@ -1,7 +1,7 @@
 """render.py preparar i … | foto salida.jpg t … | tramo salida.mp4 f0 f1 | (los tramos se unen con tools/montar.sh)"""
 import sys, os, subprocess, time; sys.path.insert(0, os.path.dirname(__file__))
 import numpy as np; from PIL import Image
-from scenes import *
+from scenes import *; from tiempos import a_guion, a_voz, DUR
 def toma(t): return next((i for i, q in enumerate(TOMAS) if q[0] <= t < q[1]), len(TOMAS) - 1)
 def pinta(E, i, t, vista=None):
     v = TOMAS[i][2].at(t); f = Frame(E, v); TOMAS[i][3](f, t); return E.frame(v, f, t)
@@ -14,7 +14,7 @@ if __name__ == "__main__":
             print(f"toma {i + 1}: " + " ".join(f"z{z}:{x1 - x0}x{y1 - y0}" for z, x0, y0, x1, y1 in pl), f"{time.time() - t:.0f}s", flush=True)
     elif m == "foto":
         E = Engine(); preparar(E); ims = []; last = -1
-        for t in sorted(map(float, a[1:])):
+        for t in sorted(a_guion(float(q)) for q in a[1:]):
             i = toma(t)
             if i != last: E.load(TOMAS[i][2], TOMAS[i][0], TOMAS[i][1]); last = i
             ims.append(Image.fromarray(pinta(E, i, t)))
@@ -26,7 +26,7 @@ if __name__ == "__main__":
         p, f0, f1 = a[0], int(a[1]), int(a[2]); E = Engine(); preparar(E); last = -1; ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "superfast", "-crf", "9", "-pix_fmt", "yuv420p", "-threads", "2", p], stdin=subprocess.PIPE)
         t0 = time.time()
         for n in range(f0, f1):
-            t = n / FPS; i = toma(t)
+            t = a_guion(n / FPS); i = toma(t)
             if i != last: E.load(TOMAS[i][2], TOMAS[i][0], TOMAS[i][1]); last = i
             ff.stdin.write(pinta(E, i, t).tobytes())
         ff.stdin.close(); ff.wait(); print(p, f1 - f0, f"{time.time() - t0:.0f}s", flush=True)

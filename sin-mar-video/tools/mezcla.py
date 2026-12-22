@@ -1,6 +1,6 @@
 """Voz + música + efectos → public/mezcla.wav (-14 LUFS). Uso: python3 tools/mezcla.py"""
-import subprocess, numpy as np
-SR, DUR = 48000, 120.4; N = int(SR * DUR); P = "public/"; db = lambda x: 10 ** (x / 20)
+import subprocess, sys, numpy as np; sys.path.insert(0, "src"); from tiempos import a_voz, DUR
+SR = 48000; N = int(SR * DUR); P = "public/"; db = lambda x: 10 ** (x / 20)
 def load(f, af=None):
     r = subprocess.run(["ffmpeg", "-v", "error", "-i", P + f] + (["-af", af] if af else []) + ["-ac", "2", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True); return np.frombuffer(r.stdout, np.float32).reshape(-1, 2).astype(np.float64)
 def smooth(x, ms): k = int(SR * ms / 1000); c = np.cumsum(np.concatenate([np.zeros(k), x])); return (c[k:] - c[:-k]) / k
@@ -27,9 +27,9 @@ sfx = np.zeros((N + SR * 6, 2)); cache = {}
 for q, f, g, o in E:
     if f not in cache: cache[f] = load(f"sfx/{f}.ogg").mean(1)
     x = cache[f]; v = o.get("v", 1); x = np.interp(np.arange(0, len(x) - 1, v), np.arange(len(x)), x); x = x[:int(o.get("dur", 99) * SR)].copy()
-    n = min(len(x), int(o.get("fin", .05) * SR)); x[-n:] *= np.linspace(1, 0, n); n = min(len(x), int(o.get("ini", .003) * SR)); x[:n] *= np.linspace(0, 1, n); x *= db(g) / loud(x[:, None]); a = (o.get("pan", 0) + 1) * np.pi / 4; i = int(q * SR); x = x[:len(sfx) - i]; sfx[i:i + len(x)] += x[:, None] * np.array([np.cos(a), np.sin(a)]) * np.sqrt(2)
-sfx = sfx[:N]; env = np.clip(smooth(np.abs(voz).max(1), 250) / db(-26), 0, 1); env = np.roll(smooth(env, 350), -int(.15 * SR))[:, None]; m *= db(-3) * (1 - .45 * env); sfx *= 1 - .25 * env
-v = env[:, 0] > .8; rms = lambda x: 20 * np.log10(np.sqrt((x[v] ** 2).mean()) + 1e-9); print("con voz: voz %.1f · música %.1f · efectos %.1f dB" % (rms(voz), rms(m), rms(sfx)))
+    n = min(len(x), int(o.get("fin", .05) * SR)); x[-n:] *= np.linspace(1, 0, n); n = min(len(x), int(o.get("ini", .003) * SR)); x[:n] *= np.linspace(0, 1, n); x *= db(g) / loud(x[:, None]); a = (o.get("pan", 0) + 1) * np.pi / 4; i = int(a_voz(q) * SR); x = x[:len(sfx) - i]; sfx[i:i + len(x)] += x[:, None] * np.array([np.cos(a), np.sin(a)]) * np.sqrt(2)
+sfx = sfx[:N]; env = np.clip(smooth(np.abs(voz).max(1), 250) / db(-26), 0, 1); env = np.roll(smooth(env, 350), -int(.15 * SR))[:, None]; m *= 1 - .45 * env; sfx *= 1 - .25 * env
+v = env[:, 0] > .8; rms = lambda x: 20 * np.log10(np.sqrt((x[v] ** 2).mean()) + 1e-9); m *= db(rms(voz) - 14 - rms(m)); print("con voz: voz %.1f · música %.1f · efectos %.1f dB" % (rms(voz), rms(m), rms(sfx)))
 ff = lambda af, *o, inp: subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-af", af, *o], input=inp, capture_output=True, check=True).stderr.decode()
 raw = (voz + m + sfx).astype(np.float32).tobytes(); g = 0.
 def lufs(b): q = ff("ebur128=peak=true", "-f", "null", "-", inp=b).splitlines()[-14:]; return [float(l.split()[1]) for l in q if "I:" in l][0], [l.strip() for l in q if "Peak:" in l][0]

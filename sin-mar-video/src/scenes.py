@@ -1,4 +1,4 @@
-"""20 tomas sincronizadas con public/voz.wav (tiempos en segundos absolutos)."""
+"""20 tomas en tiempo de guion; src/tiempos.py las ajusta a public/voz.wav."""
 import numpy as np, shapely
 from shapely.geometry import shape, Polygon
 import geo
@@ -174,4 +174,3 @@ TOMAS = [
  (112.10, 117.30, R((112.10, 64.0, 41.2, 22, 30, 0), (113.9, 64.2, 41.2, 21, 32, 0, "l"), (115.4, 66, 42.6, 45, 36, 0), (117.30, 66, 42.6, 42.5, 40, 5, "l")), t19),
  (117.30, 120.40, R((117.30, -72, 2, 78, 4, 0), (118.5, -70, 4, 86, 0, 0, "l"), (119.9, 18, 30, 152, 0, 0), (120.40, 19, 30, 150, 0, 0, "l")), t20),
 ]
-DUR = 120.40
