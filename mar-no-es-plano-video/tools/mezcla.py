@@ -20,33 +20,29 @@ if "--sin-musica" in sys.argv: m *= 0
 m *= (np.clip(t / .25, 0, 1) * np.clip((DUR - t) / .8, 0, 1))[:, None]
 F = []
 def fx(t, f, g, **o): F.append((t, f, g, o))
-def mar(a, b, g):
-    t, i = a, 0
-    while t < b - .5: fx(max(0, t), "ola1" if i % 2 else "ola2", g + (i % 3), v=.62 + .05 * (i % 4), pan=(-.4, .3, 0)[i % 3], ini=.7, fin=1.1, dur=min(4, b - t + .5)); t += 1.9; i += 1
+# Sin olas, chapoteos ni soplidos de aire (ralentizados suenan a ola): lo pidió Geomat.
 # S01–S02: el barco, y la bajada
-mar(0, ini("S03"), -25); a, b = cue("S01", "bajando"), tras("S01", "metros") - .25
-fx(a - .3, "aire_largo", -25, v=.6, dur=b - a + .7, fin=.5, ini=.3); fx(b - .05, "golpe", -20, v=.55); fx(cue("S02", "mira"), "aire", -27, v=.7)
+b = tras("S01", "metros") - .25
+fx(b - .05, "golpe", -20, v=.55)
 # S03: el hueco sobre el mapa
-fx(ini("S03") - .1, "aire_largo", -23, v=.8, dur=1.6, fin=.6); fx(cue("S03", "gigante"), "explosion_lejos", -21, v=.6, dur=2.2, fin=1.2); fx(cue("S03", "india"), "campanita", -30); fx(cue("S03", "hueco", 1), "golpe", -20, v=.5); fx(cue("S03", "porque"), "aire_largo", -25, v=.6, dur=1.8, fin=.6)
+fx(cue("S03", "gigante"), "explosion_lejos", -21, v=.6, dur=2.2, fin=1.2); fx(cue("S03", "india"), "campanita", -30); fx(cue("S03", "hueco", 1), "golpe", -20, v=.5)
 # S04: tiza
 for k, w in enumerate(("también", "enseñaron", "nivel", "mar", "igual", "todas")): fx(cue("S04", w), "paper_03" if k % 2 else "paper_01", -30, v=1.5 + .1 * k, dur=.4, fin=.15)
 fx(cue("S04", "no") - .08, "paper_01", -23, v=1.3, dur=.3, fin=.1); fx(cue("S04", "no") + .1, "paper_01", -22, v=1.1, dur=.3, fin=.1); fx(cue("S04", "no"), "golpe", -21, v=.8)
-fx(cue("S04", "no") + 2.5, "rumor", -22, dur=4.5, ini=.8, fin=1.6); fx(cue("S04", "no") + 2.6, "aire_largo", -23, v=.55, dur=2.4, fin=.9); fx(cue("S04", "no") + 4.1, "explosion_lejos", -20, v=.5, dur=2.4, fin=1.4)
+fx(cue("S04", "no") + 2.5, "rumor", -22, dur=4.5, ini=.8, fin=1.6); fx(cue("S04", "no") + 4.1, "explosion_lejos", -20, v=.5, dur=2.4, fin=1.4)
 # S05–S06: Panamá y las columnas de agua
-fx(ini("S05"), "aire", -26, v=.8); fx(cue("S05", "panamá"), "golpe", -25, v=.8); fx(cue("S05", "pacífico"), "aire_largo", -26, v=.7, dur=1.4, fin=.6); fx(cue("S05", "veinte"), "campanita", -26); fx(cue("S05", "veinte") - .1, "splash_01", -29, v=.7)
+fx(cue("S05", "panamá"), "golpe", -25, v=.8); fx(cue("S05", "veinte"), "campanita", -26)
 for i in range(9): fx(cue("S06", "menos") - .2 + i * .07, "campanita", -38, v=1.5 + (i * 37 % 7) * .12, dur=.3, fin=.2, pan=(i % 5 - 2) / 3)
-fx(cue("S06", "pesa"), "golpe", -23, v=.6); fx(cue("S06", "ocupa") + .1, "splash_01", -28, v=.6, fin=.6); fx(cue("S06", "espacio"), "magia", -30, dur=1.5, fin=.8)
+fx(cue("S06", "pesa"), "golpe", -23, v=.6); fx(cue("S06", "espacio"), "magia", -30, dur=1.5, fin=.8)
 # S07–S08: escala, gravedad y masa
-fx(cue("S07", "hueco") - .4, "aire_largo", -24, v=.55, dur=1.6, fin=.6); fx(cue("S07", "cien") + .2, "golpe", -17, v=.45); fx(cue("S07", "gravedad") - .1, "explosion_lejos", -18, v=.5, dur=2.4, fin=1.4)
-fx(cue("S08", "más") - .1, "rumor", -24, dur=2.6, ini=.3, fin=1); fx(cue("S08", "atrae"), "splash_01", -27, v=.55, fin=.6); fx(cue("S08", "donde", 1), "aire", -27, v=.7); fx(cue("S08", "hunde") - .2, "aire_largo", -25, v=.5, dur=1.4, fin=.6); fx(cue("S08", "falta"), "golpe", -18, v=.45)
+fx(cue("S07", "cien") + .2, "golpe", -17, v=.45); fx(cue("S07", "gravedad") - .1, "explosion_lejos", -18, v=.5, dur=2.4, fin=1.4)
+fx(cue("S08", "más") - .1, "rumor", -24, dur=2.6, ini=.3, fin=1); fx(cue("S08", "falta"), "golpe", -18, v=.45)
 # S09–S10: el Tetis
-fx(ini("S09"), "aire_largo", -25, v=.7, dur=1.4, fin=.6); fx(cue("S09", "2023"), "golpe", -24, v=.7); fx(cue("S09", "conocer"), "rumor", -29, dur=3.2, ini=.3, fin=.6); fx(cue("S09", "existe", f=True) + .95, "golpe", -20, v=.5); fx(cue("S09", "tetis") - .45, "aire", -23, v=.9, rev=1); fx(cue("S09", "tetis"), "magia", -27, dur=1.6, fin=.9)
-fx(ini("S10"), "rumor", -23, dur=ini("S11") - ini("S10"), ini=.5, fin=.6); fx(cue("S10", "hundió"), "explosion_lejos", -21, v=.5, dur=2, fin=1.2); fx(cue("S10", "subir"), "aire_largo", -23, v=.5, dur=2, fin=.6)
+fx(cue("S09", "2023"), "golpe", -24, v=.7); fx(cue("S09", "conocer"), "rumor", -29, dur=3.2, ini=.3, fin=.6); fx(cue("S09", "existe", f=True) + .95, "golpe", -20, v=.5); fx(cue("S09", "tetis"), "magia", -27, dur=1.6, fin=.9)
+fx(ini("S10"), "rumor", -23, dur=ini("S11") - ini("S10"), ini=.5, fin=.6); fx(cue("S10", "hundió"), "explosion_lejos", -21, v=.5, dur=2, fin=1.2)
 # S11–S13
-mar(ini("S11"), ini("S12"), -27); fx(cue("S11", "rellena") + .1, "campanita", -27, v=1.3)
-mar(ini("S12"), ini("S13") if "S13" in E else cue("S12", "eso"), -29); fx(cue("S12", "bajada"), "campanita", -29); fx(cue("S12", "gravedad"), "explosion_lejos", -23, v=.55, dur=2, fin=1.2)
-if "S13" in E: mar(ini("S13"), DUR, -23); fx(cue("S13", "acuérdate") - .2, "aire", -26, v=.8)
-else: mar(cue("S12", "eso"), DUR, -23); fx(cue("S12", "eso") - .1, "aire_largo", -25, v=.7, dur=1.5, fin=.6)
+fx(cue("S11", "rellena") + .1, "campanita", -27, v=1.3)
+fx(cue("S12", "bajada"), "campanita", -29); fx(cue("S12", "gravedad"), "explosion_lejos", -23, v=.55, dur=2, fin=1.2)
 sfx = np.zeros((N + SR * 6, 2)); cache = {}
 for t0, f, g, o in F:
     if f not in cache: cache[f] = load(f"sfx/{f}.ogg").mean(1)
