@@ -1,29 +1,29 @@
 // Guion y tiempos. Cada escena se engancha a FRASES y PALABRAS (T, word), nunca a segundos fijos:
 // Manda la explicación visual: la voz se corta por frases y cada frase se coloca donde la necesita la imagen.
 export const FPS = 30;
-export const FADE = 0.16;
+export const FADE = 0.45; // fundido entre escenas: ocurre en la pausa, con la acción anterior ya terminada
 /** [id, escena, texto (*resaltado*), pausa después]. La pausa es el aire que necesita la animación: súbela para explicar con más calma. */
 const GUION: [string, string, string, number][] = [
-  ['h1', 'S01', 'Un barco que cruza Panamá *no navega,*', 0.7], ['h2', 'S01', '*sube escaleras.*', 2.5],
-  ['h3', 'S02', 'Tiene que subir *26 metros,*', 0.6], ['h4', 'S02', 'como un edificio de *8 pisos,*', 0.7], ['h5', 'S02', 'pero *flotando.*', 1.3],
+  ['h1', 'S01', 'Un barco que cruza Panamá *no navega,*', 1.1], ['h2', 'S01', '*sube escaleras.*', 3.7],
+  ['h3', 'S02', 'Tiene que subir *26 metros,*', 0.6], ['h4', 'S02', 'como un edificio de *8 pisos,*', 0.7], ['h5', 'S02', 'pero *flotando.*', 1.7],
   ['h6', 'S03', 'Así es como lo *hacen.*', 1.2],
-  ['l1', 'S04', 'Resulta que en medio del canal hay un *lago artificial,*', 0.3], ['l2', 'S04', 'el *Gatún,*', 2.0],
-  ['l3', 'S05', 'y está *allá arriba,* a esos 26 metros.', 1.8], ['l4', 'S05', 'O subes, o *no pasas.*', 1.7],
-  ['e1', 'S06', 'Imagínate que *tú* vas en el barco.', 2.3],
-  ['e2', 'S07', 'Entras a una *caja gigante* de concreto,', 0.9], ['e3', 'S07', 'que se llama *esclusa.*', 1.7],
+  ['l1', 'S04', 'Resulta que en medio del canal hay un *lago artificial,*', 0.3], ['l2', 'S04', 'el *Gatún,*', 2.2],
+  ['l3', 'S05', 'y está *allá arriba,* a esos 26 metros.', 1.8], ['l4', 'S05', 'O subes, o *no pasas.*', 2.1],
+  ['e1', 'S06', 'Imagínate que *tú* vas en el barco.', 2.7],
+  ['e2', 'S07', 'Entras a una *caja gigante* de concreto,', 0.9], ['e3', 'S07', 'que se llama *esclusa.*', 2.2],
   ['e4', 'S08', 'Se cierra la *compuerta* detrás de ti,', 2.8],
-  ['e5', 'S09', 'empieza a *entrar agua*', 1.3], ['e6', 'S09', 'y tú vas *subiendo,*', 1.5], ['e7', 'S09', 'como *patito* en la bañera.', 1.7],
-  ['e8', 'S11', 'Se *abre* la de adelante,', 2.0], ['e9', 'S11', 'pasas a la siguiente, y *otra vez.*', 4.2],
-  ['e10', 'S12', '*Tres escalones* y ya estás arriba.', 2.6],
-  ['b1', 'S13', '¿Y sabes qué es lo más *loco?*', 1.2], ['b2', 'S13', 'Que *no usan bombas* para llenarlas.', 1.9],
-  ['b3', 'S14', 'El agua baja *sola* del lago,', 1.2], ['b4', 'S14', 'por pura *gravedad.*', 3.3],
-  ['n1', 'S15', 'Ahora sí, *navegas* por el lago,', 2.8],
-  ['n2', 'S16', 'y del otro lado te toca lo mismo, pero *al revés:*', 1.8], ['n3', 'S16', 'se *vacía* el agua y vas bajando hasta el mar.', 5.2],
-  ['o1', 'S17', 'Y ojo, que los dos *océanos* tampoco son iguales.', 1.5], ['o2', 'S17', 'El Pacífico está unos *20 centímetros* más alto,', 2.2],
-  ['o3', 'S18', 'pero fíjate en las *mareas:*', 1.0], ['o4', 'S18', 'en el Atlántico el agua se mueve *menos de medio metro.*', 2.2],
+  ['e5', 'S09', 'empieza a *entrar agua*', 1.3], ['e6', 'S09', 'y tú vas *subiendo,*', 1.5], ['e7', 'S09', 'como *patito* en la bañera.', 2.1],
+  ['e8', 'S11', 'Se *abre* la de adelante,', 2.0], ['e9', 'S11', 'pasas a la siguiente, y *otra vez.*', 5.2],
+  ['e10', 'S12', '*Tres escalones* y ya estás arriba.', 3.2],
+  ['b1', 'S13', '¿Y sabes qué es lo más *loco?*', 1.5], ['b2', 'S13', 'Que *no usan bombas* para llenarlas.', 2.4],
+  ['b3', 'S14', 'El agua baja *sola* del lago,', 1.2], ['b4', 'S14', 'por pura *gravedad.*', 3.6],
+  ['n1', 'S15', 'Ahora sí, *navegas* por el lago,', 4.2],
+  ['n2', 'S16', 'y del otro lado te toca lo mismo, pero *al revés:*', 2.2], ['n3', 'S16', 'se *vacía* el agua y vas bajando hasta el mar.', 6.8],
+  ['o1', 'S17', 'Y ojo, que los dos *océanos* tampoco son iguales.', 1.8], ['o2', 'S17', 'El Pacífico está unos *20 centímetros* más alto,', 2.5],
+  ['o3', 'S18', 'pero fíjate en las *mareas:*', 1.0], ['o4', 'S18', 'en el Atlántico el agua se mueve *menos de medio metro.*', 2.5],
   ['o5', 'S19', 'En el Pacífico, *¡hasta seis!*', 3.0],
-  ['c1', 'S20', 'Todo esto te toma entre *8 y 10 horas.*', 1.6], ['c2', 'S20', '¿Te parece *mucho?*', 1.2],
-  ['c3', 'S21', 'La otra opción es rodear *toda Sudamérica:*', 1.4], ['c4', 'S21', 'hasta *13 mil kilómetros* más.', 2.4],
+  ['c1', 'S20', 'Todo esto te toma entre *8 y 10 horas.*', 1.6], ['c2', 'S20', '¿Te parece *mucho?*', 1.7],
+  ['c3', 'S21', 'La otra opción es rodear *toda Sudamérica:*', 1.4], ['c4', 'S21', 'hasta *13 mil kilómetros* más.', 2.7],
   ['c5', 'S22', 'Así que dime,', 0.35], ['c6', 'S22', '¿tú creías que pasaban *directo?*', 3.0],
 ];
 /** Dónde está cada frase DENTRO del archivo de voz: id → [inicio, fin]. Solo cuenta su duración; su sitio en el vídeo lo decide el guion. Vacío = duración estimada. */
@@ -41,6 +41,6 @@ export const T = (id: string) => {const c = CAPTIONS.find((x) => x.id === id); i
 /** Instante en que empieza una palabra dentro de su frase. */
 export const word = (id: string, w: string) => {const c = T(id), ws = plain(c.text).split(' '), i = ws.findIndex((x) => x.replace(/[^\p{L}\d]/gu, '').startsWith(w)); if (i < 0) throw new Error(`«${w}» no está en ${id}`); const q = ws.map(peso), n = q.reduce((a, b) => a + b, 0); return c.a + ((c.b - c.a) * q.slice(0, i).reduce((a, b) => a + b, 0)) / n;};
 const ids = [...new Set(GUION.map((g) => g[1]))];
-const start = (s: string) => {const i = CAPTIONS.findIndex((c) => c.scene === s); return i === 0 ? 0 : Math.max(CAPTIONS[i - 1].b, CAPTIONS[i].a - 0.12);};
+const start = (s: string) => {const i = CAPTIONS.findIndex((c) => c.scene === s); return i === 0 ? 0 : Math.max(CAPTIONS[i - 1].b + 0.05, CAPTIONS[i].a - 0.5);};
 export const SCENES = ids.map((id, i) => ({id, from: start(id), to: i + 1 < ids.length ? start(ids[i + 1]) : DURATION}));
 export const S = (id: string) => SCENES.find((s) => s.id === id)!;

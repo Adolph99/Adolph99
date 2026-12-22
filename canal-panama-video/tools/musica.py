@@ -28,13 +28,12 @@ while t < DUR - .1:
         if pe:
             if e in (0, 5): n('perc', x, .1, 36, pe + 12)
             if e == 4: n('perc', x, .1, 37, pe - 8)
-            for q in (0, 1): n('perc', x + q * seg / 4, .05, 82, pe - 14 - 14 * q)
     t += B; k += 1
 def sube(p, q_, v=66):  # redoble de cuerdas hacia un corte
     for q in (50, 57, 62): n('tremolo', p, q_ - p, q, v)
 def hit(x, ch, v=88):
     for q in ch: n('trompa', x, 1.4, q, v * .62); n('cuerdas', x, 1.2, q + 12, v * .7)
-    n('perc', x, .5, 36, v); n('perc', x, 1, 49, v * .42); n('bajo', x, 1.2, ch[0], v)
+    n('perc', x, .5, 36, v); n('bajo', x, 1.2, ch[0], v)
 sube(a('h2') - 1.4, a('h2') - .03); hit(a('h2'), Dm, 100); sube(a('h5') - 1.3, a('h5'), 54); hit(S['S05'], F, 70); hit(a('e3'), C, 62); sube(S['S12'] - 1.4, S['S12'], 62); hit(S['S12'], F, 88); hit(a('b4'), Dm, 72); sube(S['S19'] - 1.6, S['S19'], 66); hit(a('o5') + 1, Bb, 96); sube(a('c4') - 1.5, a('c4'), 60); hit(a('c4') + .1, F, 96)
 for i, p in enumerate((77, 81, 84)): n('campanas', a('l2') + i * .12, 1.2, p, 62)
 for i, p in enumerate((65, 69, 72, 77, 81)): n('arpa', S['S15'] + i * .09, 1.5, p, 66)

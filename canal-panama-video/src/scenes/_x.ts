@@ -2,14 +2,14 @@ import * as THREE from 'three';
 import {Built, clamp, lerp, ramp} from '../engine';
 import {cintas} from '../cintas';
 import {FONDO, H, LAGO, W, zc} from '../esclusas';
-import {S, T} from '../timing';
+import {DURATION, FADE, S, T} from '../timing';
 export type V3 = [number, number, number];
 export const mix = (a: V3, b: V3, k: number): V3 => [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)];
 /** Interpola una magnitud por tramos: [[t,valor],…]. */
 export const pista = (t: number, q: [number, number][], e?: (k: number) => number) => {let v = q[0][1]; for (let i = 1; i < q.length; i++) v = lerp(v, q[i][1], ramp(t, q[i - 1][0], q[i][0], e)); return v;};
-/** Dos decorados en una escena: cambia de uno a otro en t0. */
-export const doble = (a: Built, b: Built, t0: number): Built => {const o: Built = {scene: a.scene, camera: a.camera, look: a.look, update: (t) => {const q = t < t0 ? a : b; q.update(t); o.scene = q.scene; o.camera = q.camera; o.look = q.look; o.pre = q.pre; o.hud = q.hud;}}; return o;};
-export const av = (id: string, t: number) => {const s = S(id); return clamp((t - s.from) / (s.to - s.from));};
+/** Dos decorados en una escena: funde de uno a otro desde t0. */
+export const doble = (a: Built, b: Built, t0: number): Built => {const o: Built = {scene: a.scene, camera: a.camera, look: a.look, update: (t) => {const q = t < t0 ? a : b; q.update(t); o.scene = q.scene; o.camera = q.camera; o.look = q.look; o.pre = q.pre; o.hud = q.hud; o.sale = t >= t0 && t < t0 + FADE ? {b: a, a: 1 - ramp(t, t0, t0 + FADE)} : undefined;}}; return o;};
+export const av = (id: string, t: number) => {const s = S(id); return clamp((t - s.from) / (Math.min(DURATION, s.to + FADE) - s.from)); /* la cámara no se para durante el fundido */};
 export const CIAN = '#7fe3ff';
 /** Galería enterrada: del lago a la cámara superior, y salidas hacia arriba. */
 export const galeria = () => {

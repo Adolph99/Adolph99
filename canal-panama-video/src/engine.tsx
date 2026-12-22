@@ -2,7 +2,7 @@
 import React, {useContext, useLayoutEffect, useRef} from 'react';
 import {useCurrentFrame} from 'remotion';
 import * as THREE from 'three';
-import {FPS} from './timing';
+import {FPS, FADE} from './timing';
 import {Hud} from './hud';
 
 export const RW = 810, RH = 1440; // resolución interna del 3D (se escala a 1080×1920)
@@ -31,7 +31,7 @@ export type Look = {
   flash: number; fade: number; // blanco aditivo y fundido a negro
 };
 export const LOOK: Look = {exposure: 1, ao: 1, aoRadius: 0.7, bloom: 0.5, threshold: 1, shadows: '#1c3350', highlights: '#fff0dc', tint: 0.14, sat: 1.04, oliva: 0, contrast: 1.07, vignette: 0.4, grain: 0.022, sun: null, shafts: 0, shaftColor: '#ffd9a8', focus: 6, focusRange: 6, dof: 0, flash: 0, fade: 0};
-export type Built = {scene: THREE.Scene; camera: THREE.PerspectiveCamera; look: Partial<Look>; /** t = segundos GLOBALES. Mueve todo; puede cambiar `look`. */ update: (t: number) => void; /** Pasada previa (reflejos). */ pre?: (r: THREE.WebGLRenderer) => void; /** Rótulos, anclados al mundo 3D. */ hud?: (h: Hud, t: number) => void};
+export type Built = {scene: THREE.Scene; camera: THREE.PerspectiveCamera; look: Partial<Look>; /** t = segundos GLOBALES. Mueve todo; puede cambiar `look`. */ update: (t: number) => void; /** Pasada previa (reflejos). */ pre?: (r: THREE.WebGLRenderer) => void; /** Rótulos, anclados al mundo 3D. */ sale?: {b: Built; a: number}; hud?: (h: Hud, t: number) => void};
 
 let R: THREE.WebGLRenderer | null = null;
 export const renderer = () => {
@@ -89,10 +89,14 @@ const makePost = () => {
 };
 let post: P | null = null;
 const V = new THREE.Vector3();
+/** Pinta la escena y, si está cambiando de decorado, funde encima el que se va. */
+let tmp: HTMLCanvasElement | null = null;
 export const renderStage = (b: Built, out: HTMLCanvasElement, t: number) => {
+  pinta(b, out, t); if (!b.sale) return; tmp ??= Object.assign(document.createElement('canvas'), {width: out.width, height: out.height}); pinta(b.sale.b, tmp, t); const x = out.getContext('2d')!; x.save(); x.globalAlpha = b.sale.a; x.drawImage(tmp, 0, 0); x.restore();
+};
+const pinta = (b: Built, out: HTMLCanvasElement, t: number) => {
   const r = renderer(); const p = (post ??= (() => {const x = makePost(); x.scene.add(x.quad); return x;})());
-  b.camera.aspect = RW / RH;
-  b.update(t); b.camera.updateProjectionMatrix();
+  b.update(t); b.camera.aspect = RW / RH; b.camera.updateProjectionMatrix();
   b.camera.updateMatrixWorld(); b.pre?.(r);
   const L = {...LOOK, ...b.look}, cam = b.camera;
   const pass = (m: THREE.ShaderMaterial, rt: THREE.WebGLRenderTarget | null) => {p.quad.material = m; r.setRenderTarget(rt); r.render(p.scene, p.cam);};
@@ -133,4 +137,4 @@ export const aim = (cam: THREE.PerspectiveCamera, pos: [number, number, number],
   cam.lookAt(look[0] + noise1(t * 1.2, 4) * amp, look[1] + noise1(t * 1.4, 5) * amp, look[2]); cam.rotateZ(roll + noise1(t * 0.8, 6) * amp * 0.25);
 };
 /** Fundido de entrada entre escenas (la primera entra a corte). */
-export const FadeWrap: React.FC<{from: number; children: React.ReactNode}> = ({from, children}) => {const t = useT(); return <div style={{position: 'absolute', inset: 0, opacity: from === 0 ? 1 : ramp(t, from, from + 0.2, (k) => k)}}>{children}</div>;};
+export const FadeWrap: React.FC<{from: number; children: React.ReactNode}> = ({from, children}) => {const t = useT(); return <div style={{position: 'absolute', inset: 0, opacity: from === 0 ? 1 : ramp(t, from, from + FADE)}}>{children}</div>;};
