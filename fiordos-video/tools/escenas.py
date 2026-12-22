@@ -206,12 +206,12 @@ def lija():
     return f
 @esc(13)
 def sogne_mapa():
-    z=np.load(S+"/sog_z.npy");m=mat_terreno(S+"/sog_tex_n.png",ext=(0,-98,184,98),bump=False,ao=S+"/sog_ao.png");zz=z[:2300:2,::2]*1.35;zz=zz+ruido(*zz.shape,7,33,3)*np.clip(np.hypot(*np.gradient(zz,80)),0,1)*22*(zz>12);malla("sog",zz,0,0,.08,m);ru=np.load(S+"/ruta_sogne.npy");lm=mat("ruta",(1,.40,.03),.5,1.5);RU=tubo("ruta",[Vector((x,y,.12)) for x,y in ru],.16,lm);RU.hide_render=True;w=mat_agua((.008,.05,.07),5,.05);plano("mar",92,-49,700,700,0,w);cielo(36,215,6.3,1.05);cam=camara(26)
-    for mm in (m,w):
-        for n in mm.node_tree.nodes:
-            if n.type=='MAP_RANGE' and n.interpolation_type=='SMOOTHERSTEP': n.inputs["From Min"].default_value=20;n.inputs["From Max"].default_value=260
+    z=np.load(S+"/sog_z.npy");m=mat_terreno(S+"/sog_tex_m.png",ext=(0,-98,184,98),bump=False,ao=S+"/sog_ao_m.png");mf=mat_terreno(S+"/sogx_tex.png",ext=(-90,-143,384,273),bump=False);malla("sogx",np.load(S+"/sogx_z.npy")[::2,::2]*1.35,-90,130,.2,mf);zz=z[:2300:2,::2]*1.35;zz=zz+ruido(*zz.shape,7,33,3)*np.clip(np.hypot(*np.gradient(zz,80)),0,1)*22*(zz>12);malla("sog",zz,0,0,.08,m);ru=np.load(S+"/ruta_sogne.npy");lm=mat("ruta",(1,.40,.03),.5,1.5);RU=tubo("ruta",[Vector((x,y,.12)) for x,y in ru],.16,lm);RU.hide_render=True;w=mat_agua((.008,.05,.07),5,.05);plano("mar",92,-49,700,700,0,w);cielo(36,215,6.3,1.05);cam=camara(26)
+    NB=[n for mm in (m,mf,w) for n in mm.node_tree.nodes if n.type=='MAP_RANGE' and n.interpolation_type=='SMOOTHERSTEP']
     P=[(14,-98,34),(38,-98,36),(64,-100,44),(84,-108,60),(93,-121,84)];Q=[(30,-66,0),(52,-65,0),(78,-63,0),(90,-59,0),(92,-54,0)]
-    def f(u,t): k=lineal(u);mira(cam,tray(P,k),tray(Q,k));olas(w,t);
+    def f(u,t):
+        k=lineal(u);mira(cam,tray(P,k),tray(Q,k));olas(w,t);d=(cam.location-tray(Q,k)).length
+        for n in NB: n.inputs["From Min"].default_value=d*1.0;n.inputs["From Max"].default_value=d*4.2+90
     return f
 def perfil_sogne(x):   # km desde la boca -> profundidad m (forma simplificada: umbral ~150, fondo 1300)
     return np.interp(x,[-25,-8,0,6,16,28,45,80,115,140,165,190,205],[-260,-210,-150,-170,-620,-1090,-1230,-1300,-1240,-1030,-820,-420,0])

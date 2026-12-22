@@ -17,9 +17,9 @@ def golpe(f,a,db):
 t=m16.tp
 lecho("memorias.ogg",0,I[4]+3,-3,.6);lecho("piano_cuerdas_cc0.ogg",I[4],I[12]+2,-5);lecho("memorias.ogg",I[12],I[24]+1,-5);lecho("lamento.ogg",I[24],I[29]+2,-4);lecho("memorias.ogg",I[29],FIN,-3,2.5,3)
 lecho("sfx/viento.ogg",0,I[8],-15);lecho("sfx/viento.ogg",I[8],FIN,-20);lecho("sfx/pajaros.ogg",I[17],I[24],-21)
-golpe("sfx/gaviota1.ogg",.6,-15);golpe("sfx/gaviota2.ogg",t(3,"Son"),-17);golpe("sfx/ola1.ogg",I[1],-12)
+golpe("sfx/gaviota1.ogg",.6,-15);golpe("sfx/gaviota2.ogg",t(3,"Son"),-17)
 lecho("sfx/rumor.ogg",I[4],I[8],-10);lecho("sfx/rumor.ogg",I[26],I[28],-7)
-golpe("sfx/trueno.ogg",t(26,"cae"),-6);golpe("sfx/ola1.ogg",t(26,"cae")+1.4,-6);golpe("sfx/trueno.ogg",t(27,"ladera"),-5);golpe("sfx/ola1.ogg",t(27,"ola"),-5);golpe("sfx/ola2.ogg",t(6,"entró"),-8)
+golpe("sfx/trueno.ogg",t(26,"cae"),-6);golpe("sfx/trueno.ogg",t(27,"ladera"),-5)
 v=lee("voz/voz_orig.wav","")[:N];v=np.pad(v,((0,N-len(v)),(0,0)));v*=10**((-16.5+19.9)/20)
 from scipy.ndimage import uniform_filter1d,maximum_filter1d
 e=np.sqrt(uniform_filter1d(v[:,0]**2,int(.05*SR)));act=uniform_filter1d((maximum_filter1d(e[::100],int(.5*SR/100))>.012).astype(np.float32),int(.45*SR/100));act=np.interp(np.arange(N),np.arange(len(act))*100,act)
