@@ -56,7 +56,7 @@ export const nave = (scene: THREE.Object3D) => {
   // proa: palo, molinetes y escotilla
   caja(0.0022, 0.034, 0.0022, bl, [0, 0.067, -0.432]); caja(0.024, 0.005, 0.008, acero, [0, 0.055, -0.415]); for (const s of [-1, 1]) pon(new THREE.CylinderGeometry(0.0042, 0.0042, 0.012, 12), acero, [s * 0.017, 0.055, -0.402]).rotation.z = Math.PI / 2; caja(0.05, 0.004, 0.012, acero, [0, 0.045, 0.437]);
   // luz, sombra en el agua y estela
-  const l = new THREE.DirectionalLight('#fff0dc', 4.7), tg = new THREE.Object3D(); l.castShadow = true; l.shadow.mapSize.set(2048, 2048); l.shadow.radius = 2.5; l.target = tg; scene.add(l, tg, new THREE.HemisphereLight('#9fc4e6', '#274a66', 2.4));
+  const l = new THREE.DirectionalLight('#fff4e4', 7.5), tg = new THREE.Object3D(); l.castShadow = true; l.shadow.mapSize.set(2048, 2048); l.shadow.radius = 2.5; l.target = tg; scene.add(l, tg, new THREE.HemisphereLight('#9fc4e6', '#4a6c88', 4));
   const som = new THREE.ShadowMaterial({color: '#00060c', opacity: 0.8, depthTest: false, depthWrite: false}), sp = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 1.8), som); sp.rotation.x = -Math.PI / 2; sp.receiveShadow = true; sp.renderOrder = 29; sp.frustumCulled = false; g.add(sp);
   const est = new THREE.ShaderMaterial({transparent: true, depthWrite: false, depthTest: false, uniforms: {t: {value: 0}, op: {value: 1}, lar: {value: 9}, sol: {value: SOL}}, vertexShader: 'varying vec2 u; void main(){u=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: ESTELA}); const e = new THREE.Mesh(new THREE.PlaneGeometry(7, 9), est); e.rotation.x = -Math.PI / 2; e.position.z = 4.5 - 0.5; e.renderOrder = 28; e.frustumCulled = false; q.add(e);
   const UP = new THREE.Vector3(0, 1, 0);

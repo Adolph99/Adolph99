@@ -29,4 +29,4 @@ Si en la grabación cambia alguna frase, hay que corregirla antes en `guion.json
 - La causa sigue en debate: por eso el guion dice «apunta a» y «habría hecho».
 - Los 20 cm entre el Pacífico y el Caribe son una media.
 
-**Globo**: `Mapa.globo(k, lat, lon)` curva el mapa plano en una esfera (con halo de atmósfera). El barco 3D (`nave.ts`) va siempre visto desde lejos, a tamaño constante en pantalla, sobre su ruta discontinua (`K.marca`); no hay primeros planos. Referencia de estilo: los reels del canal (globo Blue Marble, relieve contenido, sin desenfoque de maqueta).
+**Globo**: `Mapa.globo(k, lat, lon)` curva el mapa plano en una esfera (con halo de atmósfera). El viaje es una ruta discontinua con un barco 3D diminuto en la punta (`K.marca`, `ESLORA`), con el mundo visto desde arriba. Todo lo más a escala posible. Referencia de estilo: los reels del canal (globo Blue Marble, relieve contenido, sin desenfoque de maqueta).
