@@ -78,7 +78,7 @@ void main(){
  if(tn.r>tn.b) tk*=1.-.8*smoothstep(.05,.13,t.b-1.3*t.r); float l=dot(k,vec3(.3,.55,.15)); float off=1.-any; k=mix(k,vec3(l),desat*off); k*=mix(1.,dim,off); k=mix(k,k*(.60+tn*.40)*1.02,min(1.,tk*1.15)); k*=s*sh; 
  if(G>=0) k*=1.+.08*min(1.,lifts[G]*50.); k+=ad*(.55+.45*s)*.8; k*=1.-.93*bajo;
  float la=degrees(atan(sinh(3.14159265*(1.-2.*(gq.y-p.y*gq.z))))),lo=(gq.x+p.x*gq.z)*360.-180.; float agua=smoothstep(.0,.06,t.b-1.15*t.r);
- float bd=capa.x*banda(la,26.,8.5)+capa.y*banda(la,-26.,8.5),bo=capa.x*exp(-abs(abs(la-26.)-8.5)/.45)+capa.y*exp(-abs(abs(la+26.)-8.5)/.45); k=k*(1.+.30*bd)+vec3(.17,.085,.016)*bd+vec3(.34,.20,.06)*bo*.8;
+ float bd=capa.x*banda(la,26.,8.5)+capa.y*banda(la,-26.,8.5),bo=capa.x*exp(-abs(abs(la-26.)-8.5)/.45)+capa.y*exp(-abs(abs(la+26.)-8.5)/.45); float lb=1.-.80*smoothstep(.12,.50,dot(k,vec3(.3,.55,.15))); k=k*(1.+.30*bd*lb)+vec3(.17,.085,.016)*bd*lb+vec3(.34,.20,.06)*bo*.8;
  k=k*(1.+capa.z*exp(-la*la/70.)*.35)+vec3(.46,.15,.025)*capa.z*exp(-la*la/55.)*.62;
  float cst=mix(-71.3,-81.,smoothstep(-20.,-4.,la)); cst=mix(cst,-75.,smoothstep(-30.,-46.,la)); k+=vec3(.01,.10,.17)*capa.w*agua*smoothstep(8.,0.,abs(lo-cst+3.))*smoothstep(-52.,-38.,la)*smoothstep(-2.,-10.,la);
  k=mix(vec3(.022,.048,.082),k,smoothstep(84.,76.,la)*smoothstep(-83.,-72.,la)*mix(1.,.55,smoothstep(-58.,-66.,la)));
