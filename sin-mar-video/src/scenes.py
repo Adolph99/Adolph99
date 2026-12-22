@@ -74,20 +74,20 @@ def t02(f, t):
 def t03(f, t):
     f.dim, f.desat, f.borders = .74, .35, .22; k = out(t, 20.7, .9); b = 1 - ss(t, 19.6, 20.6); f.grupo("BOL", max(b, k), .02 * max(b, k), w=2.6); r = [c for c in geo.SINMAR if c != "BOL"]; o = sorted(r, key=lambda c: f.e.paises[c][0].centroid.x); n = 6
     for i in range(n): q = out(t, 20.75 + .16 * i, .6); f.grupo(o[i * len(o) // n:(i + 1) * len(o) // n], q, .012 * q, w=2.4)
-    f.cifra(str(int(round(44 * ss(t, 20.7, 22.0)))), 270, 1330, 400, vis(t, 20.75, 24.2, .4), AMBAR, "barlow-condensed-latin-700-normal"); f.cifra("PAÍSES SIN MAR", 270, 1530, 62, vis(t, 21.3, 24.2, .4), track=.06)
+    f.cifra(str(int(round(44 * ss(t, 20.7, 22.0)))), 270, 1160, 400, vis(t, 20.75, 24.2, .4), AMBAR, "barlow-condensed-latin-700-normal"); f.cifra("PAÍSES SIN MAR", 270, 1360, 62, vis(t, 21.3, 24.2, .4), track=.06)
 def t04(f, t):
     e, g = f.e, f.e.G; x = T(e); f.dim, f.desat, f.borders = .74, .22, .30; b = 1 - ss(t, 24.6, 25.4); f.grupo("BOL", .5 + .5 * b, .016 * b, w=3, on=b); k = out(t, 24.85, .7); z = ss(t, 28.2, 29.2)
     f.grupo("PRY", k * (1 - .35 * z), .036 * pop(t, 24.85, .8) * (1 - .55 * z), w=4.5); f.pais("PARAGUAY", -59.3, -22.6, .078, k * (1 - .4 * z), .04, wref=13)
-    ar = out(t, 30.7, .7); f.grupo("ARG", ar * .5, 0, col=FRIO, edge=ar * .7, w=3, on=ar * .75); f.pais("ARGENTINA", -62.7, -35.6, .062, ar, wref=13)
+    ar = out(t, 30.7, .7); f.grupo("ARG", ar * .5, 0, col=FRIO, edge=ar * .7, w=3, on=ar * .75); f.pais("ARGENTINA", -62.7, -34.1, .062, ar, wref=13)
     u = ss(t, 28.25, 31.7) * .985; f.linea("parana", g["parana"], CIAN, ss(t, 28.1, 28.4), 8, .030, fin=u + .004, lift=.0); lo, la, rt = en(g["parana"], u); a = pop(t, 27.0, .5)
-    f.spr(x["icono"], lo, la, 150 * max(a, 0), min(1, a), 1, rot=rt * ss(t, 28.2, 28.7) if t < 28.7 else rt, lift=.037 * (1 - z)); f.agua("Océano Atlántico", -55.0, -38.0, .050, ss(t, 30.0, 30.8), wref=13)
+    f.spr(x["icono"], lo, la, 150 * max(a, 0), min(1, a), 1, rot=rt * ss(t, 28.2, 28.7) if t < 28.7 else rt, lift=.037 * (1 - z)); f.agua("Océano Atlántico", -55.0, -39.6, .050, ss(t, 30.0, 30.8), wref=13)
 def t05(f, t):
     f.dim, f.desat, f.borders = .74, .35, .26; o = sorted(AF16, key=lambda c: -f.e.paises[c][0].centroid.y)
     for i in range(6): q = out(t, 32.75 + .13 * i, .55); f.grupo(o[i * 16 // 6:(i + 1) * 16 // 6], q, .022 * q, w=3)
     f.cifra(str(int(round(16 * ss(t, 32.8, 33.9)))), 250, 1290, 380, out(t, 32.8, .4), AMBAR, "barlow-condensed-latin-700-normal")
 def t06(f, t):
     f.dim, f.desat, f.borders = .74, .28, .30; k = out(t, 34.95, .7); f.grupo("ETH", k, .040 * pop(t, 34.95, .8), w=5); f.pais("ETIOPÍA", 39.3, 8.6, .100, k, .044, wref=18)
-    f.cifra(f"+{120 * ss(t, 35.9, 37.4):.0f} millones", 540, 420, 190, vis(t, 35.9, 40.6), BLANCO, "barlow-condensed-latin-700-normal"); f.agua("Mar Rojo", 40.6, 16.6, .046, .9, wref=18, rot=math.radians(-52)); f.agua("Océano Índico", 47.5, 2.0, .044, .9, wref=18, rot=math.radians(48))
+    f.cifra(f"+{120 * ss(t, 35.9, 37.4):.0f} millones", 540, 420, 190, vis(t, 35.9, 40.6), BLANCO, "barlow-condensed-latin-700-normal"); f.agua("Mar Rojo", 40.6, 16.6, .046, .9, wref=18, rot=math.radians(-52)); f.agua("Océano Índico", 45.3, -5.7, .046, .9, wref=18)
 def t07(f, t):
     e, g = f.e, f.e.G; x = T(e); f.dim, f.desat, f.borders = .74, .25, .30; k = out(t, 41.0, .7); f.grupo("LSO", k, .046 * pop(t, 41.0, .8), w=5); z = ss(t, 43.4, 44.6); f.pais("LESOTO", 28.25, -29.55, .080, k * (1 - .999 * ss(t, 44.0, 44.4)), .05, wref=5.2); f.pais("LESOTO", 26.3, -27.95, .050, ss(t, 44.0, 44.5), .02)
     s = out(t, 42.7, .8); f.grupo("ZAF", s * .7, 0, col=FRIO, edge=s * .8, w=4, on=s * .8); f.pais("SUDÁFRICA", 23.2, -32.35, .072, ss(t, 43.4, 44.2), wref=22)
@@ -137,7 +137,7 @@ def t17(f, t):
     for c, n, lo, la, a, num, s in (("TKM", "TURKMENISTÁN", 58.2, 39.6, 105.75, "1", .046), ("IRN", "IRÁN", 54.4, 33.2, 106.5, "2", .070)):
         k = out(t, a, .5); f.grupo(c, k * .6 * (1 - z), 0, col=FRIO, edge=k * .9 * (1 - z), w=4, on=k * .85 * (1 - z)); f.pais(n, lo, la, s, k * (1 - z), wref=32)
         q = pop(t, a, .5); f.spr(e.text(num, "barlow-condensed-latin-700-normal", 220), lo + (-1.2 if num == "1" else .6), la - (2.5 if num == "1" else 3.6), 165 * max(q, 0), min(1, max(q, 0)) * (1 - z), 1, col=AMBAR)
-    u = ss(t, 105.1, 107.2); f.linea("persico", g["persico"], CIAN, ss(t, 105.1, 105.4) * (1 - z), 8, .028, fin=u); f.agua("Océano Índico", 65.0, 20.4, .048, ss(t, 104.6, 105.4) * (1 - z), wref=32)
+    u = ss(t, 105.1, 107.2); f.linea("persico", g["persico"], CIAN, ss(t, 105.1, 105.4) * (1 - z), 8, .028, fin=u); f.agua("Océano Índico", 65.0, 15.0, .048, ss(t, 104.6, 105.4) * (1 - z), wref=32)
     f.grupo("LIE", z, .02 * z, w=5); f.spr(x["anillo"], 9.55, 47.15, 130 * z, z, 1, col=AMBAR); f.spr(e.text("LIECHTENSTEIN", px=130, track=.08), 9.55, 49.9, 60, ss(t, 108.45, 108.95), 1, pivot=(.30, .5)); f.spr(e.text("UZBEKISTÁN", px=130, track=.08), 64.0, 46.4, 60, ss(t, 108.45, 108.95), 1, pivot=(.5, .5))
 def t18(f, t):
     f.dim, f.desat, f.borders = .58, .40, .28; f.grupo("BOL", 1, .038, w=5); f.pais("BOLIVIA", -64.6, -16.9, .085, 1, .042, wref=24); f.spr(T(f.e)["icono"], -69.2, -15.9, 104, 1, 1, lift=.04)

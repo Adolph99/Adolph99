@@ -247,6 +247,7 @@ class Engine:
             e = ctypes.CDLL("libEGL.so.1"); e.eglGetProcAddress.restype = ctypes.c_void_p; f = lambda n, *a: ctypes.CFUNCTYPE(None, *a)(e.eglGetProcAddress(n)); I = ctypes.c_uint; s._gl = (f(b"glBindFramebuffer", I, I), f(b"glReadBuffer", I), f(b"glBlitFramebuffer", *[ctypes.c_int] * 8, I, I))
         b, r, bl = s._gl; b(0x8CA8, src); r(0x8CE0 + i); b(0x8CA9, dst); bl(0, 0, *s.ms, 0, 0, *s.ms, 0x4000, 0x2600); r(0x8CE0)
 
+SUB = 1500      # altura fija de los subtítulos (la misma en tools/subtitulos.py)
 class Frame:
     """lo que una escena pide dibujar en un instante"""
     def __init__(s, e, v): s.e, s.v, s.groups, s.lines, s.sprites = e, v, [], [], []; s.dim, s.desat, s.borders, s.fade = .72, .25, .30, 1.
@@ -258,10 +259,13 @@ class Frame:
     def spr(s, tex, lon, lat, size, a=1., mode=0, col=BLANCO, pivot=(.5, .5), lift=0., rot=0., wipe=2., px=None):
         if a <= .003: return
         x, y = (float(geo.mx(lon)), float(geo.my(lat))) if px is None else px; s.sprites.append(dict(tex=tex, x=x, y=y, size=size, a=a, mode=mode, col=col, pivot=pivot, lift=lift, rot=rot, wipe=wipe))
+    def libre(s, lon, lat, lift=0.):
+        """1 si el rótulo no pisa la franja fija de los subtítulos (altura SUB en pantalla); se apaga al cruzarla"""
+        p = s.v.vp @ np.array([(float(geo.mx(lon)) - s.v.x) / s.v.w, -(float(geo.my(lat)) - s.v.y) / s.v.w, lift, 1.]); return ss(abs((1 - p[1] / p[3]) / 2 * H - SUB), 88, 135)
     def pais(s, st, lon, lat, size=.075, a=1., lift=0., wref=None, col=BLANCO, track=.10, rot=0.):
         """rótulo apoyado sobre el mapa; con wref (°) escala en parte con el zoom"""
-        k = 1 if not wref else (wref / (s.v.w * 360)) ** .6; s.spr(s.e.text(st, track=track), lon, lat, size * k, a, 0, col, lift=lift + .004, rot=rot)
-    def agua(s, st, lon, lat, size=.05, a=1., rot=0., wref=None): k = 1 if not wref else (wref / (s.v.w * 360)) ** .6; s.spr(s.e.text(st, "source-serif-4-latin-500-italic", track=.06, shadow=.3), lon, lat, size * k, a * .92, 0, (.72, .90, 1.), rot=rot)
+        k = 1 if not wref else (wref / (s.v.w * 360)) ** .6; s.spr(s.e.text(st, track=track), lon, lat, size * k, a * s.libre(lon, lat, lift), 0, col, lift=lift + .004, rot=rot)
+    def agua(s, st, lon, lat, size=.05, a=1., rot=0., wref=None): k = 1 if not wref else (wref / (s.v.w * 360)) ** .6; s.spr(s.e.text(st, "source-serif-4-latin-500-italic", track=.06, shadow=.3), lon, lat, size * k, a * .92 * s.libre(lon, lat), 0, (.72, .90, 1.), rot=rot)
     def cifra(s, st, x, y, size=150, a=1., col=BLANCO, font="barlow-condensed-latin-600-normal", track=0., pivot=(.5, .5)): s.spr(s.e.text(st, font, px=220 if size > 100 else 130, track=track, shadow=.5), 0, 0, size, a, 2, col, pivot, px=(x, y))
 
 def _agrupa(d):
