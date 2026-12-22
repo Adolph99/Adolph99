@@ -42,6 +42,9 @@ def geiranger(z="z.npy",cerca=(1500,2900,600,2600),agua=True,cielo_kw={},paso=2)
     malla("lejos",L,0,0,.04,m);malla("cerca",Z[r0:r1:paso,c0:c1:paso],c0*.01,-r0*.01,.01*paso,m)
     w=mat_agua() if agua else None
     if agua: plano("mar",22,-18,900,900,0,w)
+    for mm in [m]+([w] if w else []):   # aire mas limpio en planos cercanos
+        for q in mm.node_tree.nodes:
+            if q.type=='MAP_RANGE' and q.interpolation_type=='SMOOTHERSTEP': q.inputs["From Min"].default_value=2;q.inputs["From Max"].default_value=70
     cielo(**cielo_kw);return Z,w
 class Libre:
     """evita que la camara roce el terreno: sube z sobre el maximo local suavizado"""
@@ -246,7 +249,7 @@ def colgados():
 def harina():
     estudio((.004,.012,.018));cam=camara(36);m=mat("tq",(.03,.42,.43),.05,0,.42);cubo=Bloque("agua",np.linspace(-1.5,1.5,60),np.linspace(-1.5,1.5,60),m);X,Y=np.meshgrid(np.linspace(-1.5,1.5,60),np.linspace(-1.5,1.5,60))
     mp=mat("polvo",(.62,.86,.82),.6,.45);N=620;P=rng.uniform(-1.42,1.42,(N,3));P[:,2]=rng.uniform(-1.6,1.0,N);R=rng.uniform(.006,.017,N);O=[esfera("g",p,r,mp,1) for p,r in zip(P,R)];fa=rng.uniform(0,6.28,(N,3))
-    luz=[mat("l%d"%i,c,.5,2.2) for i,c in enumerate([(1,.96,.88),(.05,.55,1),(.05,1,.62),(1,.12,.03)])]
+    luz=[mat("l%d"%i,c,.5,(2.2,1.15,.85,.9)[i]) for i,c in enumerate([(1,.96,.88),(.0,.22,1),(.0,.85,.22),(1,.05,.01)])]
     for q in luz: q.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(0,0,0,1)
     def rayo(a,b,m,r=.013): return tubo("rayo",[a,b],r,m)
     ent=[];sal=[]
@@ -272,7 +275,11 @@ def dalsnibba():
     return f
 @esc(12)
 def skagefla():
-    Z,w=geiranger(cerca=(1950,2550,1200,2000),paso=1,cielo_kw=dict(elev=36,az=300));cam=camara(26);r,c=2267,1505
+    Z,w=geiranger(cerca=(1950,2550,1200,2000),paso=1,cielo_kw=dict(elev=36,az=98,fuerza=7.6,ambiente=1.15));cam=camara(26);r,c=2267,1505
+    for mm in bpy.data.materials:
+        if mm.use_nodes:
+            for q in mm.node_tree.nodes:
+                if q.type=='MAP_RANGE' and q.interpolation_type=='SMOOTHERSTEP': q.inputs["From Min"].default_value=1.5;q.inputs["From Max"].default_value=60
     # repisa real a ~250 m: buscar la celda de menor pendiente entre 230 y 270 m cerca del punto
     g=np.hypot(*np.gradient(nd.gaussian_filter(Z,1.2),10));s=np.where((Z>225)&(Z<275),g,9);sub=s[r-25:r+45,c-45:c+45];i,j=np.unravel_index(np.argmin(sub),sub.shape);r,c=r-25+i,c-45+j;print("repisa",r,c,Z[r,c],flush=True)
     orilla=c;M=np.load(S+"/mar.npy");rr,cc=np.nonzero(M[r-120:r+120,c-120:c+120]);q=np.argmin((rr-120)**2+(cc-120)**2);ro,co=r-120+rr[q],c-120+cc[q];p=rc(r,c,Z[r,c]);o=rc(ro,co,2);n=(o-p);n.z=0;n.normalize()
@@ -323,19 +330,27 @@ def _ola(nombre,cam_ini,cam_fin,mir_ini,mir_fin,vel,amp,t0=.14,cerca=(1200,2500,
     D=np.load(S+f"/dist_{nombre}.npy");M=np.isfinite(D);idx=nd.distance_transform_edt(~M,return_distances=False,return_indices=True);D=D[tuple(idx)];D=nd.gaussian_filter(D,1.0)
     fuera=nd.distance_transform_edt(~M)*40;w=mat_agua((.010,.075,.085),18,.06);A=malla("agua",Z[::4,::4]*0,0,0,.04,w)
     # la cresta brilla: mezcla por altura
-    n,l=nodos(w);g=n.new("ShaderNodeNewGeometry");sx=n.new("ShaderNodeSeparateXYZ");l.new(g.outputs["Position"],sx.inputs[0]);mr=n.new("ShaderNodeMapRange");mr.inputs["From Min"].default_value=.03;mr.inputs["From Max"].default_value=amp*.0008;l.new(sx.outputs["Z"],mr.inputs[0]);cr=n.new("ShaderNodeValToRGB");cr.color_ramp.elements[0].color=(.010,.075,.085,1);cr.color_ramp.elements[1].color=(.80,.95,1,1);l.new(mr.outputs[0],cr.inputs[0]);l.new(cr.outputs[0],n["Principled BSDF"].inputs["Base Color"])
+    n,l=nodos(w);g=n.new("ShaderNodeNewGeometry");sx=n.new("ShaderNodeSeparateXYZ");l.new(g.outputs["Position"],sx.inputs[0]);mr=n.new("ShaderNodeMapRange");mr.inputs["From Min"].default_value=.03;mr.inputs["From Max"].default_value=amp*.00085;l.new(sx.outputs["Z"],mr.inputs[0]);cr=n.new("ShaderNodeValToRGB");cr.color_ramp.elements[0].color=(.010,.075,.085,1);cr.color_ramp.elements[1].color=(.86,.96,1,1);qe=cr.color_ramp.elements.new(.45);qe.color=(.03,.24,.27,1);qe=cr.color_ramp.elements.new(.80);qe.color=(.16,.52,.56,1);l.new(mr.outputs[0],cr.inputs[0]);l.new(cr.outputs[0],n["Principled BSDF"].inputs["Base Color"])
     fw=mat_agua();plano('lejos',22,-18,900,900,-.045,fw);cielo(32,215,5.2,.95);cam=camara(26);dx=D/1000
+    if 1:   # vista muy alta: menos bruma
+        for mm in (m,w,fw):
+            for q in mm.node_tree.nodes:
+                if q.type=='MAP_RANGE' and q.interpolation_type=='SMOOTHERSTEP': q.inputs["From Min"].default_value=9 if nombre=="aknes" else 5;q.inputs["From Max"].default_value=90 if nombre=="aknes" else 60
     def f(u,t):
-        fr=max(0,(u-t0)/(1-t0))*vel;s=dx-fr;am=amp*(1/(1+fr*.05));h=am*np.exp(-(s/.34)**2)-am*.35*np.exp(-((s+.75)/.4)**2)+am*.45*np.exp(-((s+1.5)/.36)**2)+am*.25*np.exp(-((s+2.7)/.4)**2);h=h*(u>t0)*np.where(dx<fr+1.2,1,0);h[fuera>260]=-40;setz(A,h.astype(np.float32));olas(w,t)
+        fr=max(0,(u-t0)/(1-t0))*vel;s=dx-fr;am=amp*(1/(1+fr*.05));h=am*np.exp(-(np.where(s>0,s/.17,s/.42))**2)-am*.35*np.exp(-((s+.85)/.4)**2)+am*.38*np.exp(-((s+1.5)/.30)**2)+am*.20*np.exp(-((s+2.5)/.34)**2);h=h*(u>t0)*np.where(dx<fr+1.2,1,0);h[fuera>260]=-40;setz(A,h.astype(np.float32));olas(w,t)
         k=suave(u);mira(cam,Vector(cam_ini).lerp(Vector(cam_fin),k),Vector(mir_ini).lerp(Vector(mir_fin),k))
     return f
 @esc(14)
-def ola(): return _ola("aknes",(4.5,-28.0,9.0),(17.5,-32.5,8.0),(9.6,-15.6,0),(18.2,-22.6,0),21.5,520)
+def ola(): return _ola("aknes",(4.5,-28.0,9.0),(17.5,-32.5,8.0),(9.6,-15.6,0),(18.2,-22.6,0),21.5,250)
 @esc(13)
-def tafjord(): return _ola("tafjord",(27.2,-12.2,4.6),(30.3,-12.0,3.5),(29.6,-6.2,0),(31.9,-8.0,0),6.2,170,.24)
+def tafjord(): return _ola("tafjord",(27.6,-11.6,7.0),(30.6,-13.0,6.2),(30.2,-5.9,0),(32.0,-8.0,0),6.2,120,.24)
 @esc(13)
 def cierre():
     Z,w=geiranger(cielo_kw=dict(elev=21,az=238,fuerza=6.2,ambiente=1.35));cam=camara(23)
+    for mm in bpy.data.materials:
+        if mm.use_nodes:
+            for q in mm.node_tree.nodes:
+                if q.type=='EMISSION': q.inputs[0].default_value=(.90,.89,.86,1);q.inputs[1].default_value=1.85
     def f(u,t): k=lineal(u);mira(cam,Vector((18.9,-21.0,1.05)).lerp(Vector((23.2,-25.4,4.6)),k),Vector((15.2,-22.4,.15)).lerp(Vector((13.5,-21.2,.2)),k));olas(w,t)
     return f
 if __name__=="__main__":

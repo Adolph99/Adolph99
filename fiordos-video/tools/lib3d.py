@@ -85,12 +85,14 @@ def mat(nombre,col,rug=.7,em=0,alfa=1):
     m=bpy.data.materials.new(nombre);n,l=nodos(m);b=n["Principled BSDF"];b.inputs["Base Color"].default_value=(*col,1);b.inputs["Roughness"].default_value=rug;b.inputs["Alpha"].default_value=alfa
     if em: b.inputs["Emission Color"].default_value=(*col,1);b.inputs["Emission Strength"].default_value=em
     return m
-def cielo(elev=28,az=215,fuerza=5.2,ambiente=.95,aerosol=1.0,**_):
+def cielo(elev=28,az=215,fuerza=5.2,ambiente=.95,aerosol=1.0,relleno=2.1,**_):
     """cielo atmosferico fisico; el sol va aparte para tener sombra nitida"""
     w=bpy.data.worlds.new("w");bpy.context.scene.world=w
     n,l=nodos(w);bg=n.get("Background") or n.new("ShaderNodeBackground");ou=n.get("World Output") or n.new("ShaderNodeOutputWorld")
     sk=n.new("ShaderNodeTexSky");sk.sky_type='MULTIPLE_SCATTERING';sk.sun_disc=False;sk.sun_elevation=math.radians(elev);sk.sun_rotation=math.radians(az);sk.altitude=600;sk.aerosol_density=aerosol
-    l.new(sk.outputs[0],bg.inputs[0]);bg.inputs[1].default_value=.115*ambiente/.95;l.new(bg.outputs[0],ou.inputs[0])
+    l.new(sk.outputs[0],bg.inputs[0]);bg.inputs[1].default_value=.115*ambiente/.95;
+    lp=n.new("ShaderNodeLightPath");rl=n.new("ShaderNodeMapRange");base=.115*ambiente/.95;rl.inputs["To Min"].default_value=base*relleno;rl.inputs["To Max"].default_value=base;l.new(lp.outputs["Is Camera Ray"],rl.inputs[0]);l.new(rl.outputs[0],bg.inputs[1])   # relleno: mas luz de cielo en sombras sin quemar el fondo
+    l.new(bg.outputs[0],ou.inputs[0])
     s=bpy.data.lights.new("sol",'SUN');s.energy=fuerza*.92;s.angle=math.radians(.55);s.color=(1,.90,.76) if elev>20 else (1,.72,.48);o=bpy.data.objects.new("sol",s);bpy.context.collection.objects.link(o)
     a,e=math.radians(az),math.radians(elev);d=Vector((math.sin(a)*math.cos(e),math.cos(a)*math.cos(e),math.sin(e)));o.rotation_euler=d.to_track_quat('Z','Y').to_euler();return o
 def camara(lente=28):
