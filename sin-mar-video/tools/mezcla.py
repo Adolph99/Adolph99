@@ -1,4 +1,4 @@
-"""Voz + música + efectos → public/mezcla.wav (-14 LUFS). Uso: python3 tools/mezcla.py"""
+"""Voz + música + efectos → public/mezcla.wav (-14 LUFS). Uso: python3 tools/mezcla.py [sin_efectos]"""
 import subprocess, sys, numpy as np; sys.path.insert(0, "src"); from tiempos import a_voz, DUR
 SR = 48000; N = int(SR * DUR); P = "public/"; db = lambda x: 10 ** (x / 20)
 def load(f, af=None):
@@ -11,8 +11,7 @@ E = []
 def fx(t, f, g, **o): E.append((t, f, g, o))
 # mar del gancho: se corta al alejarse
 fx(0, "ola1", -27, dur=2.6, fin=1.0); fx(.9, "ola2", -28, fin=.8, pan=.3); fx(.35, "gaviota1", -31, dur=1.7, fin=.6, pan=-.4)
-# vuelos de cámara
-for q, g in ((1.5, -25), (5.4, -28), (9.6, -30), (14.4, -27), (19.2, -25), (23.8, -26), (28.4, -31), (32.05, -27), (34.55, -28), (40.3, -27), (43.4, -30), (48.75, -30), (51.0, -30), (52.7, -31), (54.6, -29), (56.9, -28), (61.4, -31), (67.3, -28), (73.1, -30), (74.75, -26), (78.95, -29), (82.35, -29), (85.6, -28), (89.5, -29), (91.65, -30), (93.65, -29), (98.7, -28), (100.2, -28), (101.6, -25), (103.55, -26), (107.4, -28), (109.95, -26), (112.15, -26), (114.05, -29), (117.35, -26)): fx(q, "aire_largo", g, v=.62 + (q * 7 % 5) * .03, pan=((q * 3) % 5 - 2) / 5, ini=.18, fin=.8)
+# los vuelos de cámara van sin sonido: el soplido molestaba
 # países que se levantan
 for q, g in ((2.95, -21), (4.25, -24), (6.0, -23), (24.85, -22), (34.95, -21), (41.0, -22), (49.15, -24), (49.95, -24), (50.7, -24), (51.64, -25), (52.47, -24), (53.2, -24), (53.93, -24), (57.3, -26), (58.5, -26), (59.3, -26), (60.0, -26), (61.15, -26), (62.0, -26), (75.55, -21), (79.1, -25), (79.75, -25), (80.4, -24), (81.45, -25), (82.45, -21), (100.95, -21), (102.05, -21), (114.3, -23), (114.64, -24), (114.98, -24)): fx(q, "golpe", g, v=.95 + (q * 11 % 7) * .04, dur=1.1, fin=.7); fx(q, "madera", g - 11, v=.7 + (q * 5 % 4) * .06)
 for q in (71.1, 72.1): fx(q, "campanita", -30, v=1.0 if q < 72 else 1.12)
@@ -22,7 +21,8 @@ for q in (20.75, 32.8):
 fx(22.0, "golpe", -21, dur=1.6, fin=1); fx(33.95, "golpe", -23, dur=1.4, fin=1)
 for i in range(4): fx(47.55 + .07 * i, "metal_01", -31, v=.8 + .06 * i)
 for q in (95.6, 96.85, 97.7): fx(q, "metal_01", -26, v=.72); fx(q, "golpe", -22, dur=1.0, fin=.6)
-fx(15.0, "ola2", -31, fin=.8); fx(14.8, "viento", -33, dur=4.4, ini=.8, fin=1.2); fx(27.0, "splash_02", -30); fx(30.6, "ola1", -32, fin=1); fx(63.7, "ola2", -31, fin=.8); fx(86.2, "ola1", -30, fin=1); fx(110.0, "viento", -32, dur=2.4, ini=.5, fin=.8); fx(94.5, "rumor", -28, dur=4.2, ini=.6, fin=.8); fx(10.9, "rumor", -29, dur=2.6, ini=.4, fin=.8)
+fx(15.0, "ola2", -31, fin=.8); fx(27.0, "splash_02", -30); fx(30.6, "ola1", -32, fin=1); fx(63.7, "ola2", -31, fin=.8); fx(86.2, "ola1", -30, fin=1); fx(94.5, "rumor", -28, dur=4.2, ini=.6, fin=.8); fx(10.9, "rumor", -29, dur=2.6, ini=.4, fin=.8)
+if "sin_efectos" in sys.argv: E = []
 sfx = np.zeros((N + SR * 6, 2)); cache = {}
 for q, f, g, o in E:
     if f not in cache: cache[f] = load(f"sfx/{f}.ogg").mean(1)
