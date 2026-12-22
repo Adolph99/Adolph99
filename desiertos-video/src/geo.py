@@ -6,6 +6,7 @@ if os.path.exists("/root/.ccr/ca-bundle.crt"): os.environ.setdefault("CURL_CA_BU
 import numpy as np, cv2, urllib.request, urllib.error
 CACHE = os.environ.get("CACHE", os.path.join(os.path.dirname(__file__), "..", "cache")); os.makedirs(CACHE, exist_ok=True)
 GIBS = "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/{z}/{y}/{x}.jpeg"
+NG = "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_NextGeneration/default/GoogleMapsCompatible_Level8/{z}/{y}/{x}.jpeg"
 TERR = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"
 S2 = "/vsicurl/https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2021/{b}/ESA_WorldCover_10m_2021_v200_{t}_S2RGBNIR.tif"
 NE = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/{}.geojson"
@@ -27,14 +28,14 @@ def get(url, path):
 
 def mosaic(kind, z, x0, y0, x1, y1):
     """recorte [x0,x1)×[y0,y1) en píxeles globales del nivel z (256·2^z de lado)"""
-    H, W = y1 - y0, x1 - x0; out = np.zeros((H, W, 3), np.uint8) if kind == "bm" else np.zeros((H, W), np.float32); n = 1 << z
+    H, W = y1 - y0, x1 - x0; out = np.zeros((H, W, 3), np.uint8) if kind in ("bm", "ng") else np.zeros((H, W), np.float32); n = 1 << z
     def one(a):
         tx, ty = a
         if not 0 <= ty < n: return
-        X = tx % n; b = get((GIBS if kind == "bm" else TERR).format(z=z, x=X, y=ty), f"{CACHE}/{kind}/{z}/{X}_{ty}")
+        X = tx % n; b = get({"bm": GIBS, "ng": NG, "te": TERR}[kind].format(z=z, x=X, y=ty), f"{CACHE}/{kind}/{z}/{X}_{ty}")
         if not b: return
         im = cv2.imdecode(np.frombuffer(b, np.uint8), 1)
-        if kind == "bm": im = im[..., ::-1]
+        if kind in ("bm", "ng"): im = im[..., ::-1]
         else: f = im.astype(np.float32); im = f[..., 2] * 256 + f[..., 1] + f[..., 0] / 256 - 32768
         a0, b0 = tx * 256 - x0, ty * 256 - y0; u0, v0, u1, v1 = max(a0, 0), max(b0, 0), min(a0 + 256, W), min(b0 + 256, H); out[v0:v1, u0:u1] = im[v0 - b0:v1 - b0, u0 - a0:u1 - a0]
     with ThreadPoolExecutor(24) as ex: list(ex.map(one, [(i, j) for j in range(y0 // 256, (y1 - 1) // 256 + 1) for i in range(x0 // 256, (x1 - 1) // 256 + 1)]))
@@ -67,7 +68,7 @@ def s2(z, x0, y0, x1, y1):
 
 def exag(wm):
     """exageración vertical según el ancho del encuadre (en unidades mercator)"""
-    km = wm * 40075; return 2.1 * (max(km, 20) / 60) ** .70
+    km = wm * 40075; return .95 * (max(km, 20) / 60) ** .70
 
 def shade(h, z, lat, wm):
     px = 40075016 * math.cos(math.radians(lat)) / (256 << z); hh = np.maximum(h, 0) * exag(wm) * .62
@@ -94,7 +95,37 @@ def lagos(z, x0, y0, x1, y1, c, h):
     m = cv2.dilate(m, np.ones((5, 5), np.uint8)).astype(np.float32) / 255; f = c.astype(np.float32); l = cv2.GaussianBlur(f[..., :3] @ np.array([.3, .55, .15], np.float32), (0, 0), .8); a = np.clip(m * (52 - l) / 22, 0, 1)[..., None]
     return np.concatenate([f[..., :3] * (1 - a) + np.array([15, 50, 74], np.float32) * a, f[..., 3:] * (1 - a) + 128 * a], 2).astype(np.uint8), h
 _LAG = None
-def level(z, x0, y0, x1, y1): c, h = _level(z, x0, y0, x1, y1); return lagos(z, x0, y0, x1, y1, c, h) if z <= 8 else (c, h)
+PROF = np.array([-9000, -6200, -4600, -3200, -1800, -700, -160, -30, 0], np.float32); MAR = np.array([[2, 7, 16], [4, 14, 28], [6, 22, 40], [8, 30, 51], [11, 39, 62], [16, 50, 74], [22, 61, 84], [28, 71, 92], [32, 77, 97]], np.float32)
+def _bloque(z, k, x0, y0, x1, y1):
+    """un trozo de textura calculado a k veces más detalle y reducido: sombreado fino, color real y fondo marino"""
+    zs = z + int(math.log2(k)); m = 32; X0, Y0, X1, Y1 = x0 * k - m, y0 * k - m, x1 * k + m, y1 * k + m; N = 256 << zs
+    f = mosaic("ng", zs, X0, Y0, X1, Y1).astype(np.float32); h = mosaic("te", zs, X0, Y0, X1, Y1); G = lambda a, r: cv2.GaussianBlur(a, (0, 0), r)
+    mar = G(cv2.dilate(np.clip((30 - np.abs(f - np.array([2, 5, 20], np.float32)).sum(2)) / 12, 0, 1), np.ones((3, 3))), .6)
+    la_ = np.degrees(np.arctan(np.sinh(np.pi * (1 - 2 * (np.arange(Y0, Y1) + .5) / N))))[:, None]; mar = np.maximum(mar, G(((la_ > 62) & (h < -12) & (f.max(2) - f.min(2) < 60) & (cv2.erode((f.min(2) > 150).astype(np.uint8), np.ones((41, 41))) == 0)).astype(np.float32), .8))
+    lat = np.degrees(np.arctan(np.sinh(np.pi * (1 - 2 * (np.arange(Y0, Y1) + .5) / N))))[:, None]; px = (40075016 / N * np.cos(np.radians(np.clip(lat, -82, 82)))).astype(np.float32); E = 1.75 * (40075016 / N / 300) ** .60
+    def luz(a, e):
+        gx, gy = cv2.Sobel(a, cv2.CV_32F, 1, 0, scale=e / 8) / px, cv2.Sobel(a, cv2.CV_32F, 0, 1, scale=e / 8) / px; n = np.sqrt(gx * gx + gy * gy + 1); s = 0
+        for az, al, w in ((-45, 40, .62), (0, 45, .20), (-90, 45, .18)): a_, b_ = math.radians(az), math.radians(al); lx, ly, lz = math.sin(a_) * math.cos(b_), -math.cos(a_) * math.cos(b_), math.sin(b_); s = s + w * np.clip((-gx * lx - gy * ly + lz) / n / lz, 0, 1.9)
+        return s
+    polo = G(((np.abs(la_) > 60) & (f.min(2) > 190) & (h < 1200)).astype(np.float32), 9) * (1 - mar); H = np.maximum(np.maximum(h, 0), 1200 * polo); st = .74 * luz(H, E) + .26 * luz(G(H, 5), E * 1.7); st = np.clip(.16 + .84 * st, .10, 1.75); sm = np.clip(.30 + .70 * luz(G(np.minimum(h, 0), 1.1), E * 1.5), .45, 1.5)
+    l = f @ np.array([.3, .55, .15], np.float32); d = .60 * (l - G(l, 14)) + .55 * (l - G(l, 1.6)); hielo = np.clip((l - 185) / 40, 0, 1) * np.clip(1 - (f[..., 0] - f[..., 2] - 14) / 20, 0, 1); arena = np.clip((l - 105) / 45, 0, 1) * (1 - hielo); f = f * (1 + np.clip(d * (1 + .35 * arena) / (l + 26), -.5, .6) * (1 - .6 * hielo))[..., None]; f = 255 * np.clip(f / 255, 0, 1.2) ** (.86 + .22 * arena)[..., None]; f = f * (1 - .16 * hielo[..., None])
+    c = np.dstack([np.interp(np.minimum(h, 0), PROF, MAR[:, i]) for i in range(3)]).astype(np.float32); lago = (h > 60) & (lat > -58); c[lago] = (15, 47, 67); a = mar[..., None]; o = np.dstack([f * (1 - a) + c * a, 128 * (st * (1 - mar) + sm * mar), H * (1 - (mar > .5))]).astype(np.float32)[m:-m, m:-m]
+    return cv2.resize(o, (x1 - x0, y1 - y0), interpolation=cv2.INTER_AREA) if k > 1 else o
+def loseta(z, i, j):
+    """loseta de 512 px del nivel z, guardada en cache/fino: (color + sombreado, altura)"""
+    n = (256 << z) // 512; i %= n; p = f"{CACHE}/fino7/{z}_{i}_{j}.npz"
+    if os.path.exists(p): d = np.load(p); return d["c"], d["h"]
+    o = _bloque(z, 1 << min(2, 8 - z), i * 512, j * 512, i * 512 + 512, j * 512 + 512); c, h = np.clip(o[..., :4], 0, 255).astype(np.uint8), o[..., 4].astype(np.float16)
+    os.makedirs(f"{CACHE}/fino7", exist_ok=True); q = p[:-4] + f".{os.getpid()}.npz"; np.savez(q, c=c, h=h); os.replace(q, p); return c, h
+def losetas(z, x0, y0, x1, y1): return [(z, i, j) for j in range(y0 // 512, (y1 - 1) // 512 + 1) for i in range(x0 // 512, (x1 - 1) // 512 + 1)]
+def _fino(z, x0, y0, x1, y1):
+    W, H = x1 - x0, y1 - y0; c, h = np.zeros((H, W, 4), np.uint8), np.zeros((H, W), np.float32)
+    for _, i, j in losetas(z, x0, y0, x1, y1):
+        a, b = loseta(z, i, j); u, v = i * 512 - x0, j * 512 - y0; u0, v0, u1, v1 = max(u, 0), max(v, 0), min(u + 512, W), min(v + 512, H); c[v0:v1, u0:u1] = a[v0 - v:v1 - v, u0 - u:u1 - u]; h[v0:v1, u0:u1] = b[v0 - v:v1 - v, u0 - u:u1 - u]
+    return c, cv2.resize(cv2.GaussianBlur(h, (0, 0), 1.), (W // 2, H // 2), interpolation=cv2.INTER_AREA).astype(np.float16)
+def level(z, x0, y0, x1, y1):
+    if z <= 8: return _fino(z, x0, y0, x1, y1)
+    return _level(z, x0, y0, x1, y1)
 def _level(z, x0, y0, x1, y1):
     """textura RGBA (color + sombreado) y alturas a media resolución del nivel z"""
     key = hashlib.md5(f"v{8 if z > 8 else 7} {z} {x0} {y0} {x1} {y1}".encode()).hexdigest()[:16]; p = f"{CACHE}/lev/{key}.npz"

@@ -134,7 +134,7 @@ def aire(f, t):
 # ---------- territorios y rótulos ----------
 OTROS = "HOR IRA TUR TAK PCO GRA PAT MON".split(); TODOS = "SAH ARA GOB SON ATA KAL AUS".split() + OTROS
 def pinta(f, t):
-    e = f.e; W_ = f.v.w * 360; mundo = float(np.clip((W_ - 90) / 120, 0, 1)); f.borders = float(np.interp(W_, [30, 100, 250], [.28, .15, .09])); f.dim, f.desat = .80 - .10 * mundo, .16 + .14 * mundo; f.fade = L(-.25, .3, t) * (1 - L(168.1, 168.95, t)); Z = {}
+    e = f.e; W_ = f.v.w * 360; mundo = float(np.clip((W_ - 90) / 120, 0, 1)); f.borders = float(np.interp(W_, [30, 100, 250], [.09, .05, .03])); f.dim, f.desat = .98 - .10 * mundo, .04 + .08 * mundo; f.fade = L(-.25, .3, t) * (1 - L(168.1, 168.95, t)); Z = {}
     def pon(q, k, lift=0., col=ARENA, edge=None, w=3.):
         """varias capas pueden pedir la misma zona: manda la más alta"""
         for c in q.split() if isinstance(q, str) else q:
@@ -143,14 +143,14 @@ def pinta(f, t):
     ini = 1 - L(26.3, 28.6, t); ate = v_(t, 5.1, 12.9, .4, .8)
     if ini > 0:
         for i, c in enumerate(["SON", "GRA", "ATA", "PCO", "PAT", "MON", "SAH", "KAL", "HOR", "ARA", "IRA", "TUR", "TAK", "GOB", "AUS"]):
-            a = .05 + .075 * i; pon(c, out(t, a - .25, .5) * ini * (1 - .55 * ate) * .9, .007 * pop(t, a - .25, .6) * ini * (1 - .7 * ate), w=2.2)
-        for c, a in (("SAH", 5.38), ("ARA", 6.43), ("SON", 7.4), ("KAL", 10.15), ("ATA", 10.85), ("AUS", 11.79)): q = 1 - L(12.6, 13.6, t); pon(c, out(t, a - .08, .4) * q, .017 * pop(t, a - .08, .55) * q, AMBAR, w=3.4)
-    k = v_(t, 86.1, 94.4, .9, 1.4); pon("SAH", k, .030 * pop(t, 86.1, .8) * (1 - L(88.6, 90.2, t) * .75) * (1 - L(93, 94.4, t)), AMBAR, w=4.4)
-    k = v_(t, 88.6, 94.4, 1, 1.4); pon([c for c in TODOS if c != "SAH"], k * .9, .007 * k, w=2.2)
-    k = v_(t, 94.4, 135.2, .8, .8); pon("ATA", k, .030 * pop(t, 95.2, .8) * (1 - .55 * L(112.4, 114, t)) * k, AMBAR, w=4.4); pon("PCO PAT MON", k * .28, 0, w=2, edge=k * .3)
-    k = v_(t, 134.7, 145, .7, .8); pon("GOB", k, .030 * pop(t, 134.9, .8) * k, AMBAR, w=4.4); pon("TAK TUR IRA ARA AUS SAH HOR", k * .40, 0, w=2, edge=k * .35)
-    k = v_(t, 144.6, 163, .8, 1.2); pon("SAH", k, .018 * k, AMBAR, w=4); pon("ARA HOR KAL ATA", k * .40, 0, w=2, edge=k * .35)
-    k = L(161.4, 163, t); pon(TODOS, k * .95, .009 * k, w=2.4)
+            a = .05 + .075 * i; pon(c, out(t, a - .25, .5) * ini * (1 - .55 * ate) * .9, .006 * pop(t, a - .25, .6) * ini * (1 - .7 * ate), w=1.7)
+        for c, a in (("SAH", 5.38), ("ARA", 6.43), ("SON", 7.4), ("KAL", 10.15), ("ATA", 10.85), ("AUS", 11.79)): q = 1 - L(12.6, 13.6, t); pon(c, out(t, a - .08, .4) * q, .013 * pop(t, a - .08, .55) * q, AMBAR, w=2.4)
+    k = v_(t, 86.1, 94.4, .9, 1.4); pon("SAH", k, .022 * pop(t, 86.1, .8) * (1 - L(88.6, 90.2, t) * .75) * (1 - L(93, 94.4, t)), AMBAR, w=2.8)
+    k = v_(t, 88.6, 94.4, 1, 1.4); pon([c for c in TODOS if c != "SAH"], k * .9, .007 * k, w=1.7)
+    k = v_(t, 94.4, 135.2, .8, .8); pon("ATA", k, .022 * pop(t, 95.2, .8) * (1 - .55 * L(112.4, 114, t)) * k, AMBAR, w=2.8); pon("PCO PAT MON", k * .28, 0, w=2, edge=k * .3)
+    k = v_(t, 134.7, 145, .7, .8); pon("GOB", k, .022 * pop(t, 134.9, .8) * k, AMBAR, w=2.8); pon("TAK TUR IRA ARA AUS SAH HOR", k * .40, 0, w=2, edge=k * .35)
+    k = v_(t, 144.6, 163, .8, 1.2); pon("SAH", k, .014 * k, AMBAR, w=2.6); pon("ARA HOR KAL ATA", k * .40, 0, w=2, edge=k * .35)
+    k = L(161.4, 163, t); pon(TODOS, k * .95, .007 * k, w=1.8)
     # selvas
     for c, a in (("AMA", 43.3), ("CON", 43.6), ("IDN", 43.9)): k = v_(t, a, 51.4, .8, 1.6); pon(c, k * .9, .008 * k, VERDE, w=2.4)
     k = v_(t, 104.8, 112.6, .9, .8); pon("AMA", k * .55, 0, VERDE, edge=k * .35, w=2.4); k = L(154, 156.4, t) * (1 - L(162.6, 164.2, t)); pon("AMA", k, .014 * k, VERDE, w=3.6)
@@ -163,7 +163,7 @@ def pinta(f, t):
     R("30° NORTE", -62, 39.5, .036, 19.2, 25); R("30° SUR", -20, -40.5, .036, 19.5, 25); R("ECUADOR", 14, 0, .060, 28.2, 31.8, 112)
     R("AMAZONÍA", -60, 16, .034, 46.05, 49.2); R("CONGO", 22, 13, .034, 46.95, 49.2); R("INDONESIA", 124, 23, .034, 47.4, 49.2)
     f.spr(e.text("MÁS DE 10 KM DE ALTURA", px=130, track=.06), 6, 4, 58, vis(t, 52, 56.6), 1, lift=H * 1.42 / W_)
-    R("SÁHARA", 12, 23.5, .090, 86.5, 89.4, 66, .034)
+    R("SÁHARA", 12, 23.5, .090, 86.5, 89.4, 66, .026)
     f.spr(e.text("ATACAMA", px=150, track=.08), -71.6, -23.3, 92, vis(t, 95.5, 99.9), 1, pivot=(1, .5))
     for n, a, b in (("1. EL AIRE QUE BAJA", 100.3, 103.9), ("2. LOS ANDES", 104.05, 111.9), ("3. EL MAR FRÍO", 112.2, 121.6)): f.cifra(n, 90, 330, 104, vis(t, a, b, .4), BLANCO, B, track=.02, pivot=(0, .5))
     f.spr(e.text("AMAZONÍA", px=130, track=.08), -57, 3.5, 60, vis(t, 105.2, 111.9), 1); f.spr(e.text("ATACAMA", px=130, track=.08), -71.8, -22.5, 58, vis(t, 107.4, 111.9), 1, pivot=(1, .5))
@@ -171,5 +171,5 @@ def pinta(f, t):
     a = vis(t, 126.6, 134.0); q = pop(t, 126.6, .5); f.spr(e.img("punto", punto), -70.31, -18.48, 46 * max(q, 0), a, 1); f.spr(e.text("ARICA", px=150, track=.08), -70.75, -18.48, 88, a, 1, pivot=(1, .5))
     f.cifra("+14 AÑOS SIN LLUVIA", 540, 330, 128, vis(t, 127.6, 133.8, .4), BLANCO, B); f.cifra("Octubre de 1903 a enero de 1918", 540, 432, 56, vis(t, 128.0, 133.8, .4), (.86, .90, .94), "barlow-condensed-latin-500-normal")
     R("GOBI", 104, 50.5, .085, 135, 144.0, 98); R("HIMALAYA", 87, 33, .046, 141.5, 144.0, 88)
-    R("SÁHARA", 10, 23.5, .080, 145, 149.6, 86, .021); R("AMAZONÍA", -62, -4.2, .044, 154.6, 160.9, 100); R("SÁHARA", 8, 39, .056, 157.2, 160.9, 126)
+    R("SÁHARA", 10, 23.5, .080, 145, 149.6, 86, .017); R("AMAZONÍA", -62, -4.2, .044, 154.6, 160.9, 100); R("SÁHARA", 8, 39, .056, 157.2, 160.9, 126)
 from engine import _agrupa as f_agrupa
