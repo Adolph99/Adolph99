@@ -2,7 +2,7 @@
 import React, {useContext, useLayoutEffect, useRef} from 'react';
 import {useCurrentFrame} from 'remotion';
 import * as THREE from 'three';
-import {FPS, FADE} from './timing';
+import {FPS, FADE, guion} from './timing';
 import {Hud} from './hud';
 
 export const RW = 810, RH = 1440; // resolución interna del 3D (se escala a 1080×1920)
@@ -91,8 +91,8 @@ let post: P | null = null;
 const V = new THREE.Vector3();
 /** Pinta la escena y, si está cambiando de decorado, funde encima el que se va. */
 let tmp: HTMLCanvasElement | null = null;
-export const renderStage = (b: Built, out: HTMLCanvasElement, t: number) => {
-  pinta(b, out, t); if (!b.sale) return; tmp ??= Object.assign(document.createElement('canvas'), {width: out.width, height: out.height}); pinta(b.sale.b, tmp, t); const x = out.getContext('2d')!; x.save(); x.globalAlpha = b.sale.a; x.drawImage(tmp, 0, 0); x.restore();
+export const renderStage = (b: Built, out: HTMLCanvasElement, tv: number) => {
+  const t = guion(tv); /* las escenas viven en tiempo de guion */ pinta(b, out, t); if (!b.sale) return; tmp ??= Object.assign(document.createElement('canvas'), {width: out.width, height: out.height}); pinta(b.sale.b, tmp, t); const x = out.getContext('2d')!; x.save(); x.globalAlpha = b.sale.a; x.drawImage(tmp, 0, 0); x.restore();
 };
 const pinta = (b: Built, out: HTMLCanvasElement, t: number) => {
   const r = renderer(); const p = (post ??= (() => {const x = makePost(); x.scene.add(x.quad); return x;})());

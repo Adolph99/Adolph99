@@ -5,22 +5,25 @@ def load(f, af=None): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'erro
 def smooth(x, ms): k = int(SR * ms / 1000); c = np.cumsum(np.concatenate([np.zeros(k), x])); return (c[k:] - c[:-k]) / k
 T = {c['id']: c for c in J['CAPTIONS']}; S = {s['id']: s for s in J['SCENES']}; V = J['VOZ']
 src = load('voz.wav', 'highpass=f=70,acompressor=threshold=-22dB:ratio=2.2:attack=10:release=160:makeup=2'); voz = np.zeros((N, 2)); C = J['CAPTIONS']
-for i, c in enumerate(C):  # frases seguidas en la voz y en el guion se unen sin costura
-    a, b = V[c['id']]; pre = 0 if i and abs(V[C[i - 1]['id']][1] - a) < .002 and abs(C[i - 1]['b'] - c['a']) < .002 else .05; sig = C[i + 1] if i + 1 < len(C) else None; post = 0 if sig and abs(V[sig['id']][0] - b) < .002 and abs(sig['a'] - c['b']) < .002 else .09
-    if i and pre and abs(V[C[i - 1]['id']][1] - a) < .002: pre = .012  # frase partida con una pausa nueva: corte justo en el silencio
-    if sig and post and abs(V[sig['id']][0] - b) < .002: post = .012
-    x = src[int(max(0, a - pre) * SR):int((b + post) * SR)].copy(); pre = min(pre, a, c['a'])
-    if pre: k = int(pre * SR); x[:k] *= np.linspace(0, 1, k)[:, None]
-    if post: k = int(post * SR); x[-k:] *= np.linspace(1, 0, k)[:, None]
-    j = int((c['a'] - pre) * SR); x = x[:N - j]; voz[j:j + len(x)] += x
+amp = np.abs(src).max(1); W10 = SR // 100; niv = np.convolve(amp, np.ones(W10) / W10, 'same')
+def calla(t0, t1): p, q = int(t0 * SR), int(t1 * SR); return (p + int(np.argmin(niv[p:q]))) / SR if q > p + W10 else t0  # punto más callado entre dos frases
+grupos = []  # frases pegadas en la grabación van en un solo trozo: nunca se corta entre palabras
+for i, c in enumerate(C):
+    if i and abs(V[C[i - 1]['id']][1] - V[c['id']][0]) < .002 and abs(C[i - 1]['b'] - c['a']) < .002: grupos[-1].append(c)
+    else: grupos.append([c])
+for i, g in enumerate(grupos):  # cada trozo va de silencio a silencio: conserva ataque y cola de cada palabra
+    a, b = V[g[0]['id']][0], V[g[-1]['id']][1]; p = calla(max(V[grupos[i - 1][-1]['id']][1], a - .25), a) if i else 0; q = calla(b, min(V[grupos[i + 1][0]['id']][0], b + .35)) if i + 1 < len(grupos) else len(src) / SR
+    x = src[int(p * SR):int(q * SR)].copy(); k = int(.004 * SR); x[:k] *= np.linspace(0, 1, k)[:, None]; k = int(.02 * SR); x[-k:] *= np.linspace(1, 0, k)[:, None]
+    j = int((g[0]['a'] - (a - p)) * SR); x = x[:N - j]; voz[j:j + len(x)] += x
 mus = load('musica.ogg'); mus = np.vstack([mus, np.zeros((N, 2))])[:N]; mus *= db(-26.5) / np.sqrt((mus ** 2).mean())
 # ---------- efectos: (segundo, sonido, dB, opciones) ----------
 E = []
-def fx(t, f, g, **o): E.append((t, f, g, o))
-a = lambda i: T[i]['a']; b = lambda i: T[i]['b']; s = lambda i: S[i]['from']; e = lambda i: S[i]['to']
+def fx(t, f, g, **o): E.append((R(t), f, g, o))
+G = J['EN_GUION']; TG = {c['id']: c for c in G['CAPTIONS']}; SG = {x['id']: x for x in G['SCENES']}; R = lambda t: float(np.interp(t, G['TRAMOS'], np.arange(len(G['TRAMOS'])) / 50))  # efectos: se piensan en tiempo de guion, R los pasa a segundos de vídeo
+a = lambda i: TG[i]['a']; b = lambda i: TG[i]['b']; s = lambda i: SG[i]['from']; e = lambda i: SG[i]['to']
 # Solo sonidos tonales (tools/efectos.py): sin viento, olas ni nada que sople
-def agua(t0, t1, g=-25): fx(t0, 'burbujas', g, dur=t1 - t0, ini=.3, fin=.7)
-fx(a('h2') - .02, 'grave', -16); [fx(b('h2') + .1 + q * .75, 'marimba', -20, v=1 + .122 * q) for q in range(3)]; fx(e('S01') - 1.1, 'bocina', -25, fin=.5)
+def agua(t0, t1, g=-25): fx(t0, 'burbujas', g, dur=R(t1) - R(t0), ini=.3, fin=.7)
+fx(b('h2') + .02, 'grave', -16); [fx(b('h2') + .25 + q * .75, 'marimba', -20, v=1 + .122 * q) for q in range(3)]; fx(e('S01') - 1.1, 'bocina', -25, fin=.5)
 agua(a('h3') + .2, b('h4') + .3); [fx(a('h3') + .55 + q * (b('h4') - a('h3') - .3) / 7.6, 'marimba', -25, v=.75 + q * .07) for q in range(8)]; fx(b('h4') + .15, 'grave', -20)
 fx(a('l2'), 'toque', -20)
 [fx(a('l3') + .1 + q * .2, 'marimba', -20, v=.8 + .12 * q) for q in range(3)]; fx(b('l4') - .55, 'no', -17)

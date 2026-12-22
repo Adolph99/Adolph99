@@ -34,7 +34,7 @@ def sube(p, q_, v=66):  # redoble de cuerdas hacia un corte
 def hit(x, ch, v=88):
     for q in ch: n('trompa', x, 1.4, q, v * .62); n('cuerdas', x, 1.2, q + 12, v * .7)
     n('perc', x, .5, 36, v); n('bajo', x, 1.2, ch[0], v)
-sube(a('h2') - 1.4, a('h2') - .03); hit(a('h2'), Dm, 100); sube(a('h5') - 1.3, a('h5'), 54); hit(S['S05'], F, 70); hit(a('e3'), C, 62); sube(S['S12'] - 1.4, S['S12'], 62); hit(S['S12'], F, 88); hit(a('b4'), Dm, 72); sube(S['S19'] - 1.6, S['S19'], 66); hit(a('o5') + 1, Bb, 96); sube(a('c4') - 1.5, a('c4'), 60); hit(a('c4') + .1, F, 96)
+sube(b('h2') - 1.4, b('h2')); hit(b('h2') + .03, Dm, 100); sube(a('h5') - 1.3, a('h5'), 54); hit(S['S05'], F, 70); hit(a('e3'), C, 62); sube(S['S12'] - 1.4, S['S12'], 62); hit(S['S12'], F, 88); hit(a('b4'), Dm, 72); sube(S['S19'] - 1.6, S['S19'], 66); hit(a('o5') + 1, Bb, 96); sube(a('c4') - 1.5, a('c4'), 60); hit(a('c4') + .1, F, 96)
 for i, p in enumerate((77, 81, 84)): n('campanas', a('l2') + i * .12, 1.2, p, 62)
 for i, p in enumerate((65, 69, 72, 77, 81)): n('arpa', S['S15'] + i * .09, 1.5, p, 66)
 for i, p in enumerate((62, 65, 69, 74)): n('piano', DUR - 2.4 + i * .02, 2, p, 62)
