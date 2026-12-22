@@ -105,7 +105,7 @@ export class Esclusas {
   }
   private haceCorte() {
     const m = mats(), s = this.scene, x = W / 2; // perfil: hormigón de los umbrales y tierra debajo
-    const sh = new THREE.Shape(); sh.moveTo(700, -FONDO - 6); sh.lineTo(zc(0) + G / 2, -FONDO - 6); for (let k = 1; k < 3; k++) {sh.lineTo(zc(k) + G / 2, (k - 1) * H - FONDO - 6); sh.lineTo(zc(k) + G / 2, k * H - FONDO - 6);} sh.lineTo(zc(3) - G / 2, 2 * H - FONDO - 6); sh.lineTo(-1400, 2 * H - FONDO - 6); sh.lineTo(-1400, -260); sh.lineTo(700, -260);
+    const sh = new THREE.Shape(); sh.moveTo(700, -FONDO - 6); sh.lineTo(zc(0) + G / 2, -FONDO - 6); for (let k = 1; k < 3; k++) {sh.lineTo(zc(k) + G / 2, (k - 1) * H - FONDO - 6); sh.lineTo(zc(k) + G / 2, k * H - FONDO - 6);} sh.lineTo(zc(3) - G / 2, 2 * H - FONDO - 6); sh.lineTo(-1400, 2 * H - FONDO - 6); sh.lineTo(-1400, -1100); sh.lineTo(700, -1100);
     const tg = new THREE.ShapeGeometry(sh), u = tg.attributes.uv, p = tg.attributes.position; for (let i = 0; i < u.count; i++) u.setXY(i, p.getX(i) / 130, p.getY(i) / 130); const t = new THREE.Mesh(tg, new THREE.MeshStandardMaterial({map: m.tex.tierra, roughness: 1, side: THREE.DoubleSide, color: '#d8c6b0'})); t.rotation.y = -Math.PI / 2; t.position.x = x - 0.02; t.receiveShadow = true; s.add(t);
     s.add(caja(W, 6, 700, m.hormigonOsc, [0, -FONDO - 3, 5 + 350], 22)); s.add(caja(W, 6, 1000, m.hormigonOsc, [0, 2 * H - FONDO - 3, zc(3) - G / 2 - 500], 22));
     this.caraM = caraAgua(this.agua.u) as never; this.caraL = caraAgua(this.agua.u) as never; for (const c of [this.caraM, this.caraL]) {c.rotation.y = Math.PI / 2; s.add(c);} this.cara(this.caraM, 700, 0, -FONDO, 0); this.cara(this.caraL, zc(3), -1400, 2 * H - FONDO, LAGO);
