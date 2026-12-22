@@ -24,14 +24,10 @@ F = []
 def fx(t, f, g, **o): F.append((t, f, g, o))
 # Sin olas, chapoteos ni soplidos de aire (ralentizados suenan a ola): lo pidió Geomat.
 if "S00" in E: fx(cue("S00", "metros"), "golpe", -21, v=.5)
-# S01–S02: el barco, y la bajada
-b = tras("S01", "metros") - .25
-fx(b - .05, "golpe", -20, v=.55)
-# S03: el hueco sobre el mapa
-fx(cue("S03", "gigante"), "explosion_lejos", -21, v=.6, dur=2.2, fin=1.2); fx(cue("S03", "india"), "campanita", -30); fx(cue("S03", "hueco", 1), "golpe", -20, v=.5)
-# S04: tiza
-for k, w in enumerate(("también", "enseñaron", "nivel", "mar", "igual", "todas")): fx(cue("S04", w), "paper_03" if k % 2 else "paper_01", -30, v=1.5 + .1 * k, dur=.4, fin=.15)
-fx(cue("S04", "no") - .08, "paper_01", -23, v=1.3, dur=.3, fin=.1); fx(cue("S04", "no") + .1, "paper_01", -22, v=1.1, dur=.3, fin=.1); fx(cue("S04", "no"), "golpe", -21, v=.8)
+# S03: la depresión sobre el mapa
+fx(cue("S03", "gigante"), "explosion_lejos", -21, v=.6, dur=2.2, fin=1.2); fx(cue("S03", "india"), "campanita", -30); fx(cue("S03", "hundida"), "golpe", -20, v=.5)
+# S04: el Himalaya y las alturas de verdad
+fx(cue("S04", "nivel"), "paper_01", -28, v=1.4, dur=.4, fin=.15); fx(cue("S04", "no"), "golpe", -21, v=.8)
 fx(cue("S04", "no") + 1.6, "rumor", -22, dur=3.4, ini=.6, fin=1.6); fx(cue("S04", "no") + 2.9, "explosion_lejos", -20, v=.5, dur=2.4, fin=1.4)
 # S05–S06: Panamá y las columnas de agua
 fx(cue("S05", "panamá"), "golpe", -25, v=.8); fx(cue("S05", "veinte"), "campanita", -26)
@@ -41,7 +37,7 @@ fx(cue("S06", "pesa"), "golpe", -23, v=.6); fx(cue("S06", "espacio"), "magia", -
 fx(cue("S07", "cien") + .2, "golpe", -17, v=.45); fx(cue("S07", "gravedad") - .1, "explosion_lejos", -18, v=.5, dur=2.4, fin=1.4)
 fx(cue("S08", "más") - .1, "rumor", -24, dur=2.6, ini=.3, fin=1); fx(cue("S08", "falta"), "golpe", -18, v=.45)
 # S09–S10: el Tetis
-fx(cue("S09", "2023"), "golpe", -24, v=.7); fx(cue("S09", "conocer"), "rumor", -29, dur=3.2, ini=.3, fin=.6); fx(cue("S09", "existe", f=True) + .95, "golpe", -20, v=.5); fx(cue("S09", "tetis"), "magia", -27, dur=1.6, fin=.9)
+fx(cue("S09", "2023"), "golpe", -24, v=.7); fx(cue("S09", "océano"), "rumor", -29, dur=3.2, ini=.3, fin=.6); fx(cue("S09", "existe", f=True) + .95, "golpe", -20, v=.5); fx(cue("S09", "tetis"), "magia", -27, dur=1.6, fin=.9)
 fx(ini("S10"), "rumor", -23, dur=ini("S11") - ini("S10"), ini=.5, fin=.6); fx(cue("S10", "hundió"), "explosion_lejos", -21, v=.5, dur=2, fin=1.2)
 # S11–S13
 fx(cue("S11", "rellena") + .1, "campanita", -27, v=1.3)

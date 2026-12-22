@@ -17,7 +17,7 @@ Si en la grabación cambia alguna frase, hay que corregirla antes en `guion.json
 
 ## Qué hay en cada sitio
 - `guion.json`: texto por escenas; `*así*` marca las palabras importantes.
-- `src/scenes/S01…S13.ts`: una escena por archivo. `_indico.ts` es el mapa del Índico que comparten varias; `S05.ts` exporta el de Panamá.
+- `src/scenes/toma.ts`: todo el vídeo. `_indico.ts` es el mapa del Índico con la ruta del barco; `_piezas.ts`, la bandera de Panamá, las columnas y las placas.
 - `src/mapa.ts`: motor de mapas (`Mapa`, `vista` = cámara, `tiza` = texto sobre el mapa, `linea`, `nivel`, `pared` = corte vertical). 1 unidad = 1 grado.
 - `src/nave.ts`: portacontenedores 3D (se ve diminuto, en la punta de la ruta).
 - `src/datos.ts`: carga mapas, alturas y geoide. `src/engine.tsx`, `kit.ts`: motor y utilidades.
@@ -39,4 +39,3 @@ En S04 el globo se deforma hasta el geoide EGM96 exagerado ×10.000 (`papa` en `
 
 **Una sola toma** (`src/scenes/toma.ts`): todo el vídeo es un único globo. No hay escenas: la cámara, la altura del mar, los cortes y los continentes son pistas continuas (`_pista.ts`) con puntos colocados por palabra. Los cortes (`corta` + `pared`) se abren en la propia esfera y las placas de hace 120 millones de años giran en el sombreador del globo (`placas` en `_piezas.ts`).
 
-**Gancho (S00).** Se graba aparte: `audio/gancho.wav` y `audio/gancho.json` (sus palabras con segundos, y `dur` = lo que ocupa con la pausa final). Mientras no exista el `.wav`, los tiempos son estimados y va en silencio. Después: `python3 tools/pausar.py && python3 tools/mezcla.py`.
