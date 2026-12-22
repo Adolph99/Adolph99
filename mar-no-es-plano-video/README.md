@@ -1,5 +1,5 @@
 # El mar no es plano
-Reel vertical (1080×1920, 30 fps, ~77 s) sobre por qué el mar está más alto en unos sitios que en otros. Mezcla 3D (barco, globo con datos reales, Panamá, Tierra abierta), 2,5D (cortes del mar, mapa de papel) y 2D (personaje, pizarra, bocadillo).
+Reel vertical (1080×1920, 30 fps, ~77 s) sobre por qué el mar está más alto en unos sitios que en otros. Estilo del canal ge0map: **siempre mapas vistos desde arriba**, con acercamientos, relieve real y corrientes animadas; el 3D (cortes, columnas de agua) sale del propio mapa y solo para explicar. Sin personajes ni modelos.
 
 ## Cuando llegue la voz
 ```bash
@@ -15,10 +15,11 @@ Si en la grabación cambia alguna frase, hay que corregirla antes en `guion.json
 
 ## Qué hay en cada sitio
 - `guion.json`: texto por escenas; `*así*` marca las palabras importantes.
-- `src/scenes/S01…S13.ts`: una escena por archivo. `_abordo.ts` y `_corte.ts` son decorados compartidos.
-- `src/engine.tsx`, `kit.ts`, `mar.ts`, `stick.ts`: motor, materiales, piezas del mar y personaje.
+- `src/scenes/S01…S13.ts`: una escena por archivo. `_indico.ts` es el mapa del Índico que comparten varias; `S05.ts` exporta el de Panamá.
+- `src/mapa.ts`: motor de mapas (`Mapa`, `vista` = cámara, `tiza` = texto sobre el mapa, `linea`, `nivel`, `pared` = corte vertical, `nave` = barco visto desde arriba). 1 unidad = 1 grado.
+- `src/datos.ts`: carga mapas, alturas y geoide. `src/engine.tsx`, `kit.ts`: motor y utilidades.
 - `src/Overlay.tsx`: subtítulos y notas.
-- `tools/datos.py`: prepara el geoide y las costas. Procedencia en `public/CREDITOS.md`.
+- `tools/datos.py`: prepara el geoide y las costas. `tools/mapas.py`: hornea los mapas de satélite con relieve y las corrientes (`public/datos/`). Procedencia en `public/CREDITOS.md`.
 
 ## Cuidado con los datos
 - El hueco del Índico: −106 m respecto al nivel de referencia (elipsoide). El relieve está muy exagerado, y se avisa en pantalla.

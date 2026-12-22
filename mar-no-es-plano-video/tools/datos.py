@@ -27,7 +27,6 @@ edge = np.abs(np.asarray(land, float) / 255 - .5); a = np.asarray(land, float) /
 line = 4 * a * (1 - a); glow = np.asarray(Image.fromarray((line * 255).astype("u1")).filter(ImageFilter.GaussianBlur(7)), float) / 255
 rel = np.asarray(Image.open(D + "bump.jpg").convert("L").resize((W, H)), float)
 rgb = np.stack([a * 255, np.clip(line * .75 + glow * 1.6, 0, 1) * 255, rel], -1).astype("u1")
-Image.fromarray(rgb).save(O + "mapa.jpg", quality=90, subsampling=0)
 # ---------- contornos para los dioramas ----------
 from math import hypot
 def simp(q, tol):
