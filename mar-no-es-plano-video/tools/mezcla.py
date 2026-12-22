@@ -1,5 +1,5 @@
 """Voz (si existe) + música + efectos → public/mezcla.wav (−14 LUFS). Los efectos se colocan por PALABRA, igual que las imágenes.
-Uso: python3 tools/mezcla.py [--sin-musica]"""
+Uso: python3 tools/mezcla.py [--sin-musica|--musica-b]"""
 import subprocess, json, os, re, sys, unicodedata, numpy as np
 SR, P = 48000, "public/"
 T = json.load(open("src/tiempos.json")); E = T["escenas"]; ids = list(E); fin = E[ids[-1]][-1][2]
@@ -15,7 +15,9 @@ def smooth(x, ms): k = int(SR * ms / 1000); c = np.cumsum(np.concatenate([np.zer
 def pico(x): w = SR // 10; e = np.convolve((x ** 2).mean(1), np.ones(w) / w, "same" if len(x) > w else "full"); return np.sqrt(e.max()) + 1e-9
 fit = lambda x: np.vstack([x, np.zeros((max(0, N - len(x)), 2))])[:N]
 voz = fit(load("voz.wav", "highpass=f=70,acompressor=threshold=-24dB:ratio=2.4:attack=10:release=160:makeup=2.5")) if HAY else np.zeros((N, 2))
-m = load("musica.ogg"); m = fit(m / np.sqrt((m ** 2).mean()) * db(-20)); t = np.arange(N) / SR
+# Música: el momento en que entra el bajo (GOLPE, segundos dentro del tema) cae justo en «Pues NO», cuando aparece la forma real de la Tierra.
+MUS, GOLPE = ("musica_b.ogg", 27.47) if "--musica-b" in sys.argv else ("musica.ogg", 27.42)
+m = load(MUS, "equalizer=f=2200:t=q:w=0.9:g=-3.5"); m = fit(m[int((GOLPE - cue("S04", "no")) * SR):]); m = m / np.sqrt((m ** 2).mean()) * db(-20); t = np.arange(N) / SR
 if "--sin-musica" in sys.argv: m *= 0
 m *= (np.clip(t / .25, 0, 1) * np.clip((DUR - t) / .8, 0, 1))[:, None]
 F = []
@@ -53,9 +55,10 @@ for t0, f, g, o in F:
     x = x.copy(); k = min(len(x), int(o.get("fin", .05) * SR)); x[-k:] *= np.linspace(1, 0, k); k = min(len(x), int(o.get("ini", .004) * SR)); x[:k] *= np.linspace(0, 1, k)
     x *= db(g) / pico(x[:, None]); a = (o.get("pan", 0) + 1) * np.pi / 4; i = int(max(0, t0) * SR); x = x[:len(sfx) - i]; sfx[i:i + len(x)] += x[:, None] * np.array([np.cos(a), np.sin(a)]) * np.sqrt(2)
 sfx = sfx[:N]; sfx *= np.clip((DUR - t) / .25, 0, 1)[:, None]
-if HAY: env = smooth(np.abs(voz).max(1), 250); env = np.clip(env / db(-26), 0, 1); env = np.roll(smooth(env, 300), -int(.12 * SR))[:, None]; m *= db(-5) * (1 - .5 * env); sfx *= 1 - .45 * env
+if HAY: env = smooth(np.abs(voz).max(1), 250); env = np.clip(env / db(-26), 0, 1); env = np.roll(smooth(env, 300), -int(.12 * SR))[:, None]; m *= db(-6) * (1 - .62 * env); sfx *= 1 - .45 * env
 ff = lambda af, *o, inp: subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-af", af, *o], input=inp, capture_output=True, check=True).stderr.decode()
 raw = (voz + m + sfx).astype(np.float32).tobytes(); s = ff("loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-", inp=raw); j = json.loads(s[s.rindex("{"):s.rindex("}") + 1])
 obj = -14 if HAY else -20
 ff(f"volume={obj - float(j['input_i']):.2f}dB,alimiter=limit=0.82:attack=4:release=80:level=false", "-c:a", "pcm_s16le", P + "mezcla.wav", inp=raw)
 print(f"{'con voz' if HAY else 'SIN voz (borrador)'} · {DUR:.2f} s · {len(F)} efectos")
+if HAY: q = env[:, 0] > .9; r = lambda x, k: 10 * np.log10((x[k] ** 2).mean() + 1e-12); print(f"voz sobre música: {r(voz, q) - r(m, q):.1f} dB · música en pausas frente a la voz: {r(m, env[:, 0] < .3) - r(voz, q):.1f} dB")
