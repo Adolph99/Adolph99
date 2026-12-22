@@ -1,127 +1,411 @@
 1
-00:00:00,000 --> 00:00:02,723
-¿Para qué un país sin mar querría marina de guerra?
+-1:59:59,980 --> 00:00:00,740
+¿Para qué un país
 
 2
-00:00:02,831 --> 00:00:05,417
-Pues Bolivia la tiene, y no es la única.
+00:00:00,740 --> 00:00:01,780
+sin mar querría
 
 3
-00:00:05,540 --> 00:00:09,159
-Bolivia sí tenía mar. Tenía 400 kilómetros de costa.
+00:00:01,780 --> 00:00:02,900
+marina de guerra?
 
 4
-00:00:09,408 --> 00:00:12,137
-Pero en 1879 perdió la guerra del Pacífico
+00:00:02,900 --> 00:00:04,450
+Pues Bolivia la tiene,
 
 5
-00:00:12,137 --> 00:00:14,363
-contra Chile y se quedó encerrada.
+00:00:04,450 --> 00:00:05,580
+y no es la única.
 
 6
-00:00:14,628 --> 00:00:19,065
-Y su marina ahora navega en el lago Titicaca, a 3.800 metros de altura.
+00:00:05,580 --> 00:00:07,210
+Bolivia sí tenía mar.
 
 7
-00:00:19,388 --> 00:00:23,375
-Pero Bolivia no está sola. Hay 44 países en el mundo sin playa.
+00:00:07,210 --> 00:00:08,670
+Tenía 400 kilómetros
 
 8
-00:00:23,726 --> 00:00:27,755
-En Sudamérica hay otro, Paraguay. Tampoco tiene mar y también tiene marina.
+00:00:08,670 --> 00:00:09,190
+de costa.
 
 9
-00:00:28,047 --> 00:00:31,744
-Navega por el río Paraguay para llegar al Atlántico, cruzando por Argentina.
+00:00:09,190 --> 00:00:11,390
+Pero en 1879 perdió
 
 10
-00:00:31,934 --> 00:00:33,839
-En África hay 16.
+00:00:11,390 --> 00:00:12,550
+la guerra del Pacífico
 
 11
-00:00:34,091 --> 00:00:39,132
-Etiopía, que tiene más de 120 millones de personas, es el país sin mar con más gente en el mundo.
+00:00:12,550 --> 00:00:13,430
+contra Chile y se
 
 12
-00:00:39,459 --> 00:00:42,853
-Y también está Lesoto, que está metido por completo dentro de Sudáfrica.
+00:00:13,430 --> 00:00:14,380
+quedó encerrada.
 
 13
-00:00:43,140 --> 00:00:46,609
-O sea, un país dentro de otro país, sin salida a ningún lado.
+00:00:14,380 --> 00:00:15,120
+Y su marina
 
 14
-00:00:47,057 --> 00:00:51,443
-Y Zambia, Botsuana, Zimbabue, Uganda, Chad, Níger, Malí.
+00:00:15,120 --> 00:00:16,000
+ahora navega en el
 
 15
-00:00:51,576 --> 00:00:53,200
-Todo el centro de África es así.
+00:00:16,000 --> 00:00:16,990
+lago Titicaca,
 
 16
-00:00:53,928 --> 00:00:58,473
-En Europa está Suiza, Austria, Hungría, República Checa, Eslovaquia, Luxemburgo.
+00:00:16,990 --> 00:00:18,670
+a 3.800 metros
 
 17
-00:00:59,702 --> 00:01:03,533
-Países ricos, pero para traer un barco tienen que pedirle permiso a otro país.
+00:00:18,670 --> 00:00:19,470
+de altura.
 
 18
-00:01:03,824 --> 00:01:06,539
-Y hay dos tan pequeños que casi ni se ven en el mapa:
+00:00:19,470 --> 00:00:20,240
+Pero Bolivia
 
 19
-00:01:06,844 --> 00:01:09,566
-el Vaticano y San Marino, metidos dentro de Italia.
+00:00:20,240 --> 00:00:20,990
+no está sola.
 
 20
-00:01:10,110 --> 00:01:14,134
-En Asia está Mongolia, que es uno de los países sin mar más grandes del mundo.
+00:00:20,990 --> 00:00:22,300
+Hay 44 países
 
 21
-00:01:14,456 --> 00:01:17,414
-Y Nepal, Laos, Afganistán, Bután.
+00:00:22,300 --> 00:00:23,720
+en el mundo sin playa.
 
 22
-00:01:17,702 --> 00:01:20,596
-Y Kazajistán, que es tan grande que parece que sí tiene mar.
+00:00:23,720 --> 00:00:24,920
+En Sudamérica hay otro,
 
 23
-00:01:20,870 --> 00:01:25,429
-Pero lo que tiene es el mar Caspio, que en realidad es un lago gigante. Así que tampoco cuenta.
+00:00:24,920 --> 00:00:25,640
+Paraguay.
 
 24
-00:01:26,111 --> 00:01:27,000
-Todos dependen de un vecino para llegar al mar.
+00:00:25,640 --> 00:00:26,660
+Tampoco tiene mar
 
 25
-00:01:28,385 --> 00:01:32,184
-Si tu vecino se enoja contigo, te quedas sin comer, sin barcos, sin nada.
+00:00:26,660 --> 00:00:28,080
+y también tiene marina.
 
 26
-00:01:32,600 --> 00:01:34,437
-Y hay dos que son peores que todos:
+00:00:28,080 --> 00:00:28,870
+Navega por el río
 
 27
-00:01:34,607 --> 00:01:36,264
-Uzbekistán y Liechtenstein.
+00:00:28,870 --> 00:00:29,870
+Paraguay para llegar
 
 28
-00:01:36,538 --> 00:01:40,584
-Son doblemente sin mar. Para llegar al mar tienen que cruzar dos países.
+00:00:29,870 --> 00:00:30,710
+al Atlántico,
 
 29
-00:01:40,754 --> 00:01:42,027
-No hay otro lugar en el mundo así.
+00:00:30,710 --> 00:00:32,190
+cruzando por Argentina.
 
 30
-00:01:42,662 --> 00:01:44,562
-Así que sí, pobre Bolivia.
+00:00:32,190 --> 00:00:33,705
+En África hay 16.
 
 31
-00:01:44,761 --> 00:01:49,470
-Pero imagínate ser de Uzbekistán: estás encerrado dentro de un encerrado.
+00:00:34,100 --> 00:00:35,000
+Etiopía, que tiene
 
 32
-00:01:49,864 --> 00:01:52,590
-¿De qué país eres tú? ¿Tu país tiene mar o no?
+00:00:35,000 --> 00:00:36,400
+más de 120 millones
+
+33
+00:00:36,400 --> 00:00:37,640
+de personas, es el país
+
+34
+00:00:37,640 --> 00:00:38,520
+sin mar con más
+
+35
+00:00:38,520 --> 00:00:39,330
+gente en el mundo.
+
+36
+00:00:39,330 --> 00:00:40,640
+Y también está Lesoto,
+
+37
+00:00:40,640 --> 00:00:41,320
+que está metido
+
+38
+00:00:41,320 --> 00:00:41,960
+por completo
+
+39
+00:00:41,960 --> 00:00:42,970
+dentro de Sudáfrica.
+
+40
+00:00:42,970 --> 00:00:44,050
+O sea, un país
+
+41
+00:00:44,050 --> 00:00:45,170
+dentro de otro país,
+
+42
+00:00:45,170 --> 00:00:45,890
+sin salida
+
+43
+00:00:45,890 --> 00:00:46,970
+a ningún lado.
+
+44
+00:00:46,970 --> 00:00:48,530
+Y Zambia, Botsuana,
+
+45
+00:00:48,530 --> 00:00:49,970
+Zimbabue, Uganda,
+
+46
+00:00:49,970 --> 00:00:51,670
+Chad, Níger, Malí.
+
+47
+00:00:51,670 --> 00:00:52,350
+Todo el centro
+
+48
+00:00:52,350 --> 00:00:53,960
+de África es así.
+
+49
+00:00:53,960 --> 00:00:55,510
+En Europa está Suiza,
+
+50
+00:00:55,510 --> 00:00:56,930
+Austria, Hungría,
+
+51
+00:00:56,930 --> 00:00:57,870
+República Checa,
+
+52
+00:00:57,870 --> 00:00:59,530
+Eslovaquia, Luxemburgo.
+
+53
+00:00:59,530 --> 00:01:00,330
+Países ricos,
+
+54
+00:01:00,330 --> 00:01:01,050
+pero para traer
+
+55
+00:01:01,050 --> 00:01:01,930
+un barco tienen que
+
+56
+00:01:01,930 --> 00:01:02,810
+pedirle permiso
+
+57
+00:01:02,810 --> 00:01:03,780
+a otro país.
+
+58
+00:01:03,780 --> 00:01:05,290
+Y hay dos tan pequeños
+
+59
+00:01:05,290 --> 00:01:06,190
+que casi ni se ven
+
+60
+00:01:06,190 --> 00:01:06,550
+en el mapa:
+
+61
+00:01:06,550 --> 00:01:07,480
+el Vaticano
+
+62
+00:01:07,480 --> 00:01:08,960
+y San Marino, metidos
+
+63
+00:01:08,960 --> 00:01:10,330
+dentro de Italia.
+
+64
+00:01:10,330 --> 00:01:11,640
+En Asia está Mongolia,
+
+65
+00:01:11,640 --> 00:01:12,320
+que es uno de los
+
+66
+00:01:12,320 --> 00:01:13,280
+países sin mar
+
+67
+00:01:13,280 --> 00:01:14,410
+más grandes del mundo.
+
+68
+00:01:14,410 --> 00:01:15,860
+Y Nepal, Laos,
+
+69
+00:01:15,860 --> 00:01:17,580
+Afganistán, Bután.
+
+70
+00:01:17,580 --> 00:01:19,060
+Y Kazajistán, que es
+
+71
+00:01:19,060 --> 00:01:20,020
+tan grande que parece
+
+72
+00:01:20,020 --> 00:01:20,560
+que sí tiene mar.
+
+73
+00:01:20,560 --> 00:01:21,280
+Pero lo que tiene
+
+74
+00:01:21,280 --> 00:01:22,360
+es el mar Caspio,
+
+75
+00:01:22,360 --> 00:01:23,040
+que en realidad
+
+76
+00:01:23,040 --> 00:01:24,240
+es un lago gigante.
+
+77
+00:01:24,240 --> 00:01:25,645
+Así que tampoco cuenta.
+
+78
+00:01:26,120 --> 00:01:26,720
+Todos dependen
+
+79
+00:01:26,720 --> 00:01:27,440
+de un vecino
+
+80
+00:01:27,440 --> 00:01:28,060
+para llegar al mar.
+
+81
+00:01:28,060 --> 00:01:28,810
+Si tu vecino
+
+82
+00:01:28,810 --> 00:01:29,730
+se enoja contigo,
+
+83
+00:01:29,730 --> 00:01:30,850
+te quedas sin comer,
+
+84
+00:01:30,850 --> 00:01:32,450
+sin barcos, sin nada.
+
+85
+00:01:32,450 --> 00:01:33,570
+Y hay dos que son
+
+86
+00:01:33,570 --> 00:01:34,680
+peores que todos:
+
+87
+00:01:34,680 --> 00:01:35,320
+Uzbekistán
+
+88
+00:01:35,320 --> 00:01:36,600
+y Liechtenstein.
+
+89
+00:01:36,600 --> 00:01:38,220
+Son doblemente sin mar.
+
+90
+00:01:38,220 --> 00:01:39,010
+Para llegar al mar
+
+91
+00:01:39,010 --> 00:01:39,880
+tienen que cruzar
+
+92
+00:01:39,880 --> 00:01:40,670
+dos países.
+
+93
+00:01:40,670 --> 00:01:41,590
+No hay otro lugar
+
+94
+00:01:41,590 --> 00:01:42,600
+en el mundo así.
+
+95
+00:01:43,000 --> 00:01:43,780
+Así que sí,
+
+96
+00:01:43,780 --> 00:01:44,710
+pobre Bolivia.
+
+97
+00:01:44,710 --> 00:01:45,590
+Pero imagínate ser
+
+98
+00:01:45,590 --> 00:01:46,670
+de Uzbekistán:
+
+99
+00:01:46,670 --> 00:01:47,870
+estás encerrado
+
+100
+00:01:47,870 --> 00:01:49,350
+dentro de un encerrado.
+
+101
+00:01:49,350 --> 00:01:51,070
+¿De qué país eres tú?
+
+102
+00:01:51,070 --> 00:01:52,080
+¿Tu país tiene mar
+
+103
+00:01:52,080 --> 00:01:52,950
+o no?
