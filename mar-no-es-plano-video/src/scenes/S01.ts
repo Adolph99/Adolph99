@@ -10,7 +10,7 @@ export const build = (): Built & {K: ReturnType<typeof indico>} => {
   const K = indico(), {scene, camera, M} = K; const [, fin] = span('S01'), aho = cue('S01', 'ahora'), baj = cue('S01', 'bajando'), met = cue('S01', 'metros', 0, true);
   return {K, scene, camera, look: {...LOOK_MAPA}, update: (t) => {
     const z = ramp(t, aho - 0.35, met + 0.35, smooth), u = U0(t), e = ramp(t, baj, met, smooth), d = zoom(D0(t), 205, z) * (1 + 0.05 * ramp(t, met, fin)), r = real(d), s = ramp(z, 0.45, 1, smooth);
-    M.set({t, ex: 7 * e, rel: 0.09, cerca: 1 - ramp(z, 0.17, 0.37), col: e, red: 0.5 * z}); const [la, lo] = ruta(u);
+    M.set({t, ex: 7 * e, rel: 0.09, cerca: 1 - ramp(z, 0.17, 0.37), col: e}); const [la, lo] = ruta(u);
     K.mira(lerp(la, 11, s), lerp(lo, 80, s), d, lerp(50, 14, ramp(z, 0, 0.45, smooth)) + 22 * ramp(z, 0.6, 1, smooth), lerp(26, -12, z), t, {sube: lerp(0.02, 0.05, z)}); K.barco(u, t, r); K.marca(u, dibujo(d));
   }};
 };

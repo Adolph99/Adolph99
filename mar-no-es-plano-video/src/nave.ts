@@ -32,7 +32,7 @@ const ESTELA = RUIDO + `varying vec2 u; uniform float t,op; uniform vec3 sol;
     float teal=ch*exp(-ys*.26)*.55+cr*.22+den*.25;
     // ondas de Kelvin entre los brazos
     float ond=sin(yb*38.-ax*ax*30.+g*1.5)*smoothstep(arm,arm*.55,ax)*step(.95,y)*exp(-ys*.6)+sin((yb*.8-ax*2.1)*52.)*exp(-c*c*.25)*exp(-yb*.5)*.8;
-    float luzE=.80+.45*(f-.4); vec3 esp=vec3(1.02,.98,.90)*luzE*(.55+.45*smoothstep(.2,.7,g)); vec3 tq=vec3(.045,.25,.27); float ao=clamp(abs(ond)*.20,0.,.3); vec3 oc=ond>0.?vec3(.30,.42,.44):vec3(.0,.012,.02);
+    float luzE=.80+.45*(f-.4); vec3 esp=vec3(1.02,.98,.90)*luzE*(.55+.45*smoothstep(.2,.7,g)); vec3 tq=vec3(.035,.11,.22); float ao=clamp(abs(ond)*.20,0.,.3); vec3 oc=ond>0.?vec3(.30,.42,.44):vec3(.0,.012,.02);
     float A=clamp(teal,0.,.75); vec3 col=tq; col=mix(col,oc,ao/(ao+A+.001)); A=max(A,ao); col=mix(col,esp,e); A=max(A,e*.95); A*=smoothstep(9.,5.,y)*smoothstep(3.5,2.6,ax)*op; gl_FragColor=vec4(col,A);}`;
 export const nave = (scene: THREE.Object3D) => {
   const g = new THREE.Group(), q = new THREE.Group(); scene.add(g); g.add(q); const mats: THREE.Material[] = []; const M = (color: string, r = 0.7, o: THREE.MeshStandardMaterialParameters = {}) => {const m = new THREE.MeshStandardMaterial({color, roughness: r, metalness: 0.05, transparent: true, ...o}); mats.push(m); return m;};
@@ -56,7 +56,7 @@ export const nave = (scene: THREE.Object3D) => {
   // proa: palo, molinetes y escotilla
   caja(0.0022, 0.034, 0.0022, bl, [0, 0.067, -0.432]); caja(0.024, 0.005, 0.008, acero, [0, 0.055, -0.415]); for (const s of [-1, 1]) pon(new THREE.CylinderGeometry(0.0042, 0.0042, 0.012, 12), acero, [s * 0.017, 0.055, -0.402]).rotation.z = Math.PI / 2; caja(0.05, 0.004, 0.012, acero, [0, 0.045, 0.437]);
   // luz, sombra en el agua y estela
-  const l = new THREE.DirectionalLight('#ffe0b4', 5.2), tg = new THREE.Object3D(); l.castShadow = true; l.shadow.mapSize.set(2048, 2048); l.shadow.radius = 2.5; l.target = tg; scene.add(l, tg, new THREE.HemisphereLight('#9fc4e6', '#0b2c3a', 1.7));
+  const l = new THREE.DirectionalLight('#fff0dc', 4.2), tg = new THREE.Object3D(); l.castShadow = true; l.shadow.mapSize.set(2048, 2048); l.shadow.radius = 2.5; l.target = tg; scene.add(l, tg, new THREE.HemisphereLight('#9fc4e6', '#0b2c3a', 1.7));
   const som = new THREE.ShadowMaterial({color: '#00060c', opacity: 0.8, depthTest: false, depthWrite: false}), sp = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 1.8), som); sp.rotation.x = -Math.PI / 2; sp.receiveShadow = true; sp.renderOrder = 29; sp.frustumCulled = false; g.add(sp);
   const est = new THREE.ShaderMaterial({transparent: true, depthWrite: false, depthTest: false, uniforms: {t: {value: 0}, op: {value: 1}, sol: {value: SOL}}, vertexShader: 'varying vec2 u; void main(){u=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: ESTELA}); const e = new THREE.Mesh(new THREE.PlaneGeometry(7, 9), est); e.rotation.x = -Math.PI / 2; e.position.z = 4.5 - 0.5; e.renderOrder = 28; e.frustumCulled = false; q.add(e);
   const UP = new THREE.Vector3(0, 1, 0);
