@@ -3,10 +3,11 @@ Uso: python3 tools/mezcla.py [--sin-musica]"""
 import subprocess, json, os, re, sys, unicodedata, numpy as np
 SR, P = 48000, "public/"
 T = json.load(open("src/tiempos.json")); E = T["escenas"]; ids = list(E); fin = E[ids[-1]][-1][2]
-DUR = np.ceil((fin + (.45 if "S13" in E else 1.0)) * 30) / 30; N = int(SR * DUR); HAY = T["voz"] and os.path.exists(P + "voz.wav")
+DUR = np.ceil((fin + (.45 if "S13" in E else 2.2)) * 30) / 30; N = int(SR * DUR); HAY = T["voz"] and os.path.exists(P + "voz.wav")
 norm = lambda w: re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFD", w.lower()))
 def cue(s, w, n=0, f=False): m = [x for x in E[s] if norm(x[0]) == norm(w)][n]; return m[2 if f else 1]
 ini = lambda s: 0 if s == ids[0] else max(E[ids[ids.index(s) - 1]][-1][2] + .04, E[s][0][1] - .16)
+def tras(s, w, n=0): f = cue(s, w, n, True); return next((x[1] for i in ids for x in E[i] if x[1] >= f - .03), DUR)  # fin de la pausa
 def load(f, af=None):
     r = subprocess.run(["ffmpeg", "-v", "error", "-i", P + f] + (["-af", af] if af else []) + ["-ac", "2", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True); return np.frombuffer(r.stdout, np.float32).reshape(-1, 2).astype(float)
 db = lambda x: 10 ** (x / 20)
@@ -23,7 +24,7 @@ def mar(a, b, g):
     t, i = a, 0
     while t < b - .5: fx(max(0, t), "ola1" if i % 2 else "ola2", g + (i % 3), v=.62 + .05 * (i % 4), pan=(-.4, .3, 0)[i % 3], ini=.7, fin=1.1, dur=min(4, b - t + .5)); t += 1.9; i += 1
 # S01–S02: el barco, y la bajada
-mar(0, ini("S03"), -25); a, b = cue("S01", "bajando"), cue("S01", "metros", f=True)
+mar(0, ini("S03"), -25); a, b = cue("S01", "bajando"), tras("S01", "metros") - .25
 fx(a - .3, "aire_largo", -25, v=.6, dur=b - a + .7, fin=.5, ini=.3); fx(b - .05, "golpe", -20, v=.55); fx(cue("S02", "mira"), "aire", -27, v=.7)
 # S03: el hueco sobre el mapa
 fx(ini("S03") - .1, "aire_largo", -23, v=.8, dur=1.6, fin=.6); fx(cue("S03", "gigante"), "explosion_lejos", -21, v=.6, dur=2.2, fin=1.2); fx(cue("S03", "india"), "campanita", -30); fx(cue("S03", "hueco", 1), "golpe", -20, v=.5); fx(cue("S03", "porque"), "aire_largo", -25, v=.6, dur=1.8, fin=.6)
@@ -38,7 +39,7 @@ fx(cue("S06", "pesa"), "golpe", -23, v=.6); fx(cue("S06", "ocupa") + .1, "splash
 fx(cue("S07", "hueco") - .4, "aire_largo", -24, v=.55, dur=1.6, fin=.6); fx(cue("S07", "cien") + .2, "golpe", -17, v=.45); fx(cue("S07", "gravedad") - .1, "explosion_lejos", -18, v=.5, dur=2.4, fin=1.4)
 fx(cue("S08", "más") - .1, "rumor", -24, dur=2.6, ini=.3, fin=1); fx(cue("S08", "atrae"), "splash_01", -27, v=.55, fin=.6); fx(cue("S08", "donde", 1), "aire", -27, v=.7); fx(cue("S08", "hunde") - .2, "aire_largo", -25, v=.5, dur=1.4, fin=.6); fx(cue("S08", "falta"), "golpe", -18, v=.45)
 # S09–S10: el Tetis
-fx(ini("S09"), "aire_largo", -25, v=.7, dur=1.4, fin=.6); fx(cue("S09", "2023"), "golpe", -24, v=.7); fx(cue("S09", "conocer"), "rumor", -29, dur=1.6, ini=.3, fin=.6); fx(cue("S09", "existe", f=True) - .1, "golpe", -20, v=.5); fx(cue("S09", "tetis") - .45, "aire", -23, v=.9, rev=1); fx(cue("S09", "tetis"), "magia", -27, dur=1.6, fin=.9)
+fx(ini("S09"), "aire_largo", -25, v=.7, dur=1.4, fin=.6); fx(cue("S09", "2023"), "golpe", -24, v=.7); fx(cue("S09", "conocer"), "rumor", -29, dur=3.2, ini=.3, fin=.6); fx(cue("S09", "existe", f=True) + .95, "golpe", -20, v=.5); fx(cue("S09", "tetis") - .45, "aire", -23, v=.9, rev=1); fx(cue("S09", "tetis"), "magia", -27, dur=1.6, fin=.9)
 fx(ini("S10"), "rumor", -23, dur=ini("S11") - ini("S10"), ini=.5, fin=.6); fx(cue("S10", "hundió"), "explosion_lejos", -21, v=.5, dur=2, fin=1.2); fx(cue("S10", "subir"), "aire_largo", -23, v=.5, dur=2, fin=.6)
 # S11–S13
 mar(ini("S11"), ini("S12"), -27); fx(cue("S11", "rellena") + .1, "campanita", -27, v=1.3)

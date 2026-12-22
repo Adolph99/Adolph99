@@ -30,3 +30,5 @@ Si en la grabación cambia alguna frase, hay que corregirla antes en `guion.json
 - Los 20 cm entre el Pacífico y el Caribe son una media.
 
 **Globo**: `Mapa.globo(k, lat, lon)` curva el mapa plano en una esfera (con halo de atmósfera). El viaje es una ruta discontinua con un barco 3D diminuto en la punta (`K.marca`, `ESLORA`), con el mundo visto desde arriba. Todo lo más a escala posible. Referencia de estilo: los reels del canal (globo Blue Marble, relieve contenido, sin desenfoque de maqueta).
+
+**Ritmo**: las escenas mandan. `audio/pausas.json` dice cuánto aire necesita cada escena tras cada frase; `python3 tools/pausar.py` abre la voz original en sus silencios y reescribe `public/voz.wav` y `src/tiempos.json`; después `python3 tools/mezcla.py`.

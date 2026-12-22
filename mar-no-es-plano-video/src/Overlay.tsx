@@ -1,5 +1,5 @@
 import React from 'react';
-import {CAPTIONS, cue, span} from './timing';
+import {CAPTIONS, cue, span, tras} from './timing';
 import {clamp, easeOut, ramp, useT} from './engine';
 const sombra = '0 3px 8px rgba(0,8,18,.75), 0 0 34px rgba(0,8,18,.6)';
 /** Subtítulos normales: blanco limpio, trozos cortos. Capa aparte: cambiar tamaño o posición no toca la animación. */
@@ -10,7 +10,7 @@ const Subs: React.FC = () => {
 };
 /** Profundímetro del gancho: de 0 a −106 m. */
 const Medidor: React.FC = () => {
-  const t = useT(), a = cue('S01', 'bajando') - 0.15, b = cue('S01', 'metros', 0, true); const fin = span('S01')[1]; if (t < a - 0.3 || t > fin) return null;
+  const t = useT(), a = cue('S01', 'bajando') - 0.15, b = tras('S01', 'metros') - 0.25; const fin = span('S01')[1]; if (t < a - 0.3 || t > fin) return null;
   const k = ramp(t, a, b), o = ramp(t, a - 0.3, a) * (1 - ramp(t, fin - 0.25, fin)), m = Math.round(106 * k);
   return <div style={{position: 'absolute', left: 0, right: 0, top: 235, textAlign: 'center', opacity: o, fontFamily: 'JostV', color: '#fff8ea', textShadow: sombra}}>
     <div style={{fontFamily: 'Tiza', fontWeight: 700, fontSize: 210, lineHeight: 1, color: '#f6f1e4', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 22}}>{m ? <i style={{width: 74, height: 24, borderRadius: 5, background: '#f6f1e4', opacity: 0.93}} /> : null}{m}<span style={{fontSize: 130, alignSelf: 'flex-end', paddingBottom: 12}}>m</span></div>
