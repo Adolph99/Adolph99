@@ -1,6 +1,6 @@
 # Canal de Panamá
 
-Vídeo vertical 1080×1920, 30 fps, 146 s, en el estilo del canal Geomad: mapas de satélite reales con acercamientos, y escenas 3D de las esclusas como apoyo.
+Vídeo vertical 1080×1920, 60 fps, 114 s, en el estilo del canal Geomad: mapas de satélite reales con acercamientos, y escenas 3D de las esclusas como apoyo.
 
 - `src/timing.ts`: guion, pausas y `VOZ` (dónde está cada frase en `public/voz.wav`). **Manda la imagen**: cada frase se coloca donde la necesita la explicación; para dar más aire, se sube su pausa.
 - `src/tierra.ts`: globo y parches de foto satelital (región, istmo, canal, Gatún, Miraflores) con relieve y atmósfera. `src/mapa.ts`: ruta, perfil de alturas y barco sobre el mapa.

@@ -5,11 +5,12 @@ import {FAM} from './fonts';
 import {CAPTIONS, palabras} from './timing';
 const plain = (s: string) => s.replace(/\*/g, '');
 /** Trozos de ≈ 3 palabras, con el instante de cada palabra (medido en la voz). */
-const CH = CAPTIONS.flatMap((c) => {
+const CH = CAPTIONS.flatMap((c, n) => {
+  const sig = CAPTIONS[n + 1], fin = Math.min(c.b + 0.25, sig ? sig.a + palabras(sig.id)[0] : Infinity); // nunca tapa la frase siguiente
   const q = palabras(c.id), ws = plain(c.text).split(' ').map((w, i) => ({w, a: c.a + q[i]}));
   const out: {w: string; a: number}[][] = [[]]; for (const w of ws) {const l = out[out.length - 1]; if (l.length && l.map((x) => x.w).join(' ').length + w.w.length > 15) out.push([w]); else l.push(w);}
   if (out.length > 1 && out[out.length - 1].map((x) => x.w).join(' ').length < 4) out[out.length - 2].push(...out.pop()!);
-  return out.map((g, j) => ({g, a: g[0].a, b: j + 1 < out.length ? out[j + 1][0].a : c.b + 0.25}));
+  return out.map((g, j) => ({g, a: g[0].a, b: j + 1 < out.length ? out[j + 1][0].a : fin}));
 });
 export const Overlay: React.FC = () => {
   const t = useT(), c = CH.find((x) => t >= x.a && t < x.b); if (!c) return null; const s = c.g.map((x) => x.w).join(' '), size = Math.min(66, 1180 / (s.length * 0.6));
