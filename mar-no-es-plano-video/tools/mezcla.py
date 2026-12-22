@@ -31,6 +31,7 @@ fx(ini("S03") - .1, "aire_largo", -23, v=.8, dur=1.6, fin=.6); fx(cue("S03", "gi
 # S04: tiza
 for k, w in enumerate(("también", "enseñaron", "nivel", "mar", "igual", "todas")): fx(cue("S04", w), "paper_03" if k % 2 else "paper_01", -30, v=1.5 + .1 * k, dur=.4, fin=.15)
 fx(cue("S04", "no") - .08, "paper_01", -23, v=1.3, dur=.3, fin=.1); fx(cue("S04", "no") + .1, "paper_01", -22, v=1.1, dur=.3, fin=.1); fx(cue("S04", "no"), "golpe", -21, v=.8)
+fx(cue("S04", "no") + 2.5, "rumor", -22, dur=4.5, ini=.8, fin=1.6); fx(cue("S04", "no") + 2.6, "aire_largo", -23, v=.55, dur=2.4, fin=.9); fx(cue("S04", "no") + 4.1, "explosion_lejos", -20, v=.5, dur=2.4, fin=1.4)
 # S05–S06: Panamá y las columnas de agua
 fx(ini("S05"), "aire", -26, v=.8); fx(cue("S05", "panamá"), "golpe", -25, v=.8); fx(cue("S05", "pacífico"), "aire_largo", -26, v=.7, dur=1.4, fin=.6); fx(cue("S05", "veinte"), "campanita", -26); fx(cue("S05", "veinte") - .1, "splash_01", -29, v=.7)
 for i in range(9): fx(cue("S06", "menos") - .2 + i * .07, "campanita", -38, v=1.5 + (i * 37 % 7) * .12, dur=.3, fin=.2, pan=(i % 5 - 2) / 3)

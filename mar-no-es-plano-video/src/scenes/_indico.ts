@@ -24,6 +24,6 @@ export const indico = ({pinta = false, nx = 620} = {}) => {
     tr.set((s) => {const [x, y] = ruta(lerp(desde, 1, s)); return M.p(x, y, 0.05);}, (u - 0.022 * L - desde) / (1 - desde), op, {d: Math.round(20 * (1 - desde)), r: (camera.userData.d as number) * 0.001}); const [la, lo] = ruta(u), [a, b] = ruta(u + 0.01); barco(la, lo, (Math.atan2(b - lo, a - la) * 180) / Math.PI, t, op, L);
   };
   /** Cámara sobre el globo: mira (lat, lon) desde `d`. */
-  const mira = (lat: number, lon: number, d: number, inc: number, az: number, t: number, o: Parameters<typeof vista>[6] = {}) => {M.globo(1, lat, lon); vista(camera, [lon - H0.lon, (M.u.ex.value * geoide(lat, lon)) / 107, H0.lat - lat], d, inc, az, t, o); M.set({}, camera); at.set();};
+  const mira = (lat: number, lon: number, d: number, inc: number, az: number, t: number, o: Parameters<typeof vista>[6] = {}) => {M.globo(1, lat, lon); vista(camera, [lon - H0.lon, ((1 - M.u.papa.value) * M.u.ex.value * geoide(lat, lon)) / 107, H0.lat - lat], d, inc, az, t, o); M.set({}, camera); at.set();};
   return {scene, camera, W, M, N, tr, at, marca, barco, mira, normal};
 };
