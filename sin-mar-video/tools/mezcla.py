@@ -9,8 +9,8 @@ voz = load("voz.wav", "highpass=f=70,acompressor=threshold=-24dB:ratio=2.2:attac
 m = load("musica.ogg")[:N]; lv = np.sqrt(smooth((m ** 2).mean(1), 4000)) + 1e-4; lv = np.roll(lv, -2 * SR); m = m * ((db(-20) / lv) ** .6)[:, None]; m *= db(-20) / np.sqrt((m ** 2).mean()); t = np.arange(N) / SR; m = np.vstack([m, np.zeros((N - len(m), 2))]) * (np.clip(t / .4, 0, 1) * np.clip((DUR - t) / 1.6, 0, 1))[:, None]
 E = []
 def fx(t, f, g, **o): E.append((t, f, g, o))
-# mar del gancho: se corta al alejarse
-fx(0, "ola1", -27, dur=2.6, fin=1.0); fx(.9, "ola2", -28, fin=.8, pan=.3); fx(.35, "gaviota1", -31, dur=1.7, fin=.6, pan=-.4)
+# sin olas ni agua: molestaban
+ fx(.35, "gaviota1", -31, dur=1.7, fin=.6, pan=-.4)
 # los vuelos de cámara van sin sonido: el soplido molestaba
 # países que se levantan
 for q, g in ((2.95, -21), (4.25, -24), (6.0, -23), (24.85, -22), (34.95, -21), (41.0, -22), (49.15, -24), (49.95, -24), (50.7, -24), (51.64, -25), (52.47, -24), (53.2, -24), (53.93, -24), (57.3, -26), (58.5, -26), (59.3, -26), (60.0, -26), (61.15, -26), (62.0, -26), (75.55, -21), (79.1, -25), (79.75, -25), (80.4, -24), (81.45, -25), (82.45, -21), (100.95, -21), (102.05, -21), (114.3, -23), (114.64, -24), (114.98, -24)): fx(q, "golpe", g, v=.95 + (q * 11 % 7) * .04, dur=1.1, fin=.7); fx(q, "madera", g - 11, v=.7 + (q * 5 % 4) * .06)
@@ -21,7 +21,7 @@ for q in (20.75, 32.8):
 fx(22.0, "golpe", -21, dur=1.6, fin=1); fx(33.95, "golpe", -23, dur=1.4, fin=1)
 for i in range(4): fx(47.55 + .07 * i, "metal_01", -31, v=.8 + .06 * i)
 for q in (95.6, 96.85, 97.7): fx(q, "metal_01", -26, v=.72); fx(q, "golpe", -22, dur=1.0, fin=.6)
-fx(15.0, "ola2", -31, fin=.8); fx(27.0, "splash_02", -30); fx(30.6, "ola1", -32, fin=1); fx(63.7, "ola2", -31, fin=.8); fx(86.2, "ola1", -30, fin=1); fx(94.5, "rumor", -28, dur=4.2, ini=.6, fin=.8); fx(10.9, "rumor", -29, dur=2.6, ini=.4, fin=.8)
+ fx(94.5, "rumor", -28, dur=4.2, ini=.6, fin=.8); fx(10.9, "rumor", -29, dur=2.6, ini=.4, fin=.8)
 if "sin_efectos" in sys.argv: E = []
 sfx = np.zeros((N + SR * 6, 2)); cache = {}
 for q, f, g, o in E:
