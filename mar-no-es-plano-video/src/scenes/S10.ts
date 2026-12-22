@@ -31,6 +31,6 @@ export const build = (): Built => {
     camera.position.set(...dir(lat, lon, d)); const at = v3(dir(lerp(8, 9, z), L0, lerp(0.35, 0.80, e))); at.y += lerp(-0.12, -0.10, e); at.x += noise1(t * 0.7, 3) * 0.003; camera.lookAt(at);
     (G.u.sol.value as THREE.Vector3).set(...dir(35, lon - 50)).normalize(); const ex = lerp(0.1, 0.19, ramp(t, sub, lig)); G.set({ex, t, col: 0.85, lin: 0.8}, camera); cu.ex.value = ex; cu.t.value = t;
     cu.a.value = lerp(0, 1, ramp(t, ini + 0.15, tie + 0.7, (k) => k)); cu.b.value = ramp(t, sub - 0.45, lig + 0.15, (k) => k);
-    const pon = (r: typeof rl, la: number, ra: number, k: number, op = 1) => {r.set(k, op); r.mesh.position.set(...dir(la, L0 + 2, ra)); r.mesh.quaternion.copy(camera.quaternion);}; pon(rl, 37, 0.79, ramp(t, hun - 0.1, hun + 0.5)); pon(rc, -25, 0.82, ramp(t, cal - 0.75, cal - 0.15)); void fin;
+    const pon = (r: typeof rl, la: number, ra: number, k: number, op = 1) => {r.set(k, op); r.mesh.position.set(...dir(la, L0 + 2, ra)); r.mesh.quaternion.copy(camera.quaternion);}; pon(rl, 37, 0.79, ramp(t, hun - 0.1, hun + 0.5)); pon(rc, -11, 0.72, ramp(t, cal - 0.75, cal - 0.15)); void fin;
   }};
 };

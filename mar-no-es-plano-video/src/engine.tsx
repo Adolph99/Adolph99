@@ -1,10 +1,11 @@
 // Motor: three.js → AO + bloom + rayos de sol + profundidad de campo + etalonaje, todo determinista en función de t (segundos GLOBALES).
 import React, {useContext, useLayoutEffect, useRef} from 'react';
-import {useCurrentFrame} from 'remotion';
+import {getInputProps, useCurrentFrame} from 'remotion';
 import * as THREE from 'three';
 import {FPS} from './timing';
 
-export const RW = 810, RH = 1440; // resolución interna del 3D (se escala a 1080×1920)
+const bor = !!(getInputProps() as {borrador?: boolean}).borrador;
+export const RW = bor ? 432 : 810, RH = bor ? 768 : 1440; // resolución interna del 3D (se escala a 1080×1920); menor en el borrador
 export const SceneStart = React.createContext(0);
 export const useT = () => useCurrentFrame() / FPS + useContext(SceneStart);
 

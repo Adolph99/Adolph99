@@ -19,7 +19,7 @@ export const build = (): Built => {
     out.scene = scene; out.camera = cam; out.look = mio; const z = ramp(t, ini, acu, smooth);
     mar.update(t, 0.1); es.update(t); aim(cam, [lerp(1.5, 0.7, z), lerp(2.15, 1.95, z), lerp(10.6, 8.0, z)], [lerp(0.2, 0.0, z), lerp(1.75, 2.0, z), -3], t, 0.014);
     const p = ramp(t, vea - 0.25, vea + 0.1, easeOut) * (1 - ramp(t, pla + 0.55, pla + 0.9)); yo.set({...stand(t, 3), face: 1, turn: lerp(0.3, 0.85, ramp(t, mir - 0.2, mir + 0.2)), look: [0.7, 0.35], head: -0.05, mood: t > mir ? 'sonrisa' : 'neutral', hF: [lerp(0.15, lerp(0.42, 0.56, ramp(t, vea, pla + 0.3)), p), lerp(0.84, 1.42, p)], hB: [-0.15, 0.84]}, t); yo.at(0.05, suelo(0.05, 2.6) + 0.02, 2.6, cam, 1.05);
-    b.g.position.set(lerp(9.6, 6.4, ramp(t, ini, acu, (k) => k)), 0, -62); b.g.rotation.y = Math.PI * 0.94; b.flota(t, 0.5); lin.set(ramp(t, vea - 0.05, pla + 0.3), 1 - ramp(t, pla + 0.6, pla + 0.95)); lin.mesh.position.y = 0.6; void fin;
+    b.g.position.set(lerp(6.2, 3.4, ramp(t, ini, acu, (k) => k)), 0, -62); b.g.rotation.y = Math.PI * 0.94; b.flota(t, 0.5); lin.set(ramp(t, vea - 0.05, pla + 0.3), 1 - ramp(t, pla + 0.6, pla + 0.95)); lin.mesh.position.y = 0.6; void fin;
   }};
   return out;
 };

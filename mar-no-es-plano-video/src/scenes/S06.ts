@@ -29,6 +29,6 @@ export const build = (): Built => {
     lab(rC, cb.g.position.x, cb.g.position.y - 0.24, ramp(t, ini + 0.1, ini + 0.6)); lab(rP, pc.g.position.x, pc.g.position.y - 0.24, ramp(t, ini + 0.25, ini + 0.75));
     const os = 1 - ramp(t, ocu - 0.1, ocu + 0.2); lab(rS, cb.g.position.x, cb.g.position.y + H0 + 0.52, ramp(t, men, men + 0.4), os); lab(rs, pc.g.position.x, pc.g.position.y + H0 + 0.52, ramp(t, men, men + 0.4), os);
     lab(rM, pc.g.position.x - 0.1, pc.g.position.y + H + 0.52, ramp(t, ocu + 0.25, esp)); fl.set(0, [pc.g.position.x + 0.56, pc.g.position.y + 0.2 + H0 - 0.1, 0.45], [0, 1, 0], Math.max(0.0001, (H - H0) * 1.25));
-    yo.set({...stand(t, 3), face: 1, turn: 0.4, look: [t < pes ? 0.2 : 0.7, 1], head: -0.18, mood: t > ocu ? 'asombro' : 'neutral', hF: t < men ? [0.16, 1.2] : [0.2, 0.86]}, t); yo.at(-1.2, 0, 1.3, camera, 0.72); void fin;
+    yo.set({...stand(t, 3), face: 1, turn: 0.4, look: [t < pes ? 0.2 : 0.7, 1], head: -0.18, mood: t > ocu ? 'asombro' : 'neutral', hF: t < men ? [0.16, 1.2] : [0.2, 0.86]}, t); yo.at(-0.95, 0, 2.3, camera, 0.6); void fin;
   }};
 };
