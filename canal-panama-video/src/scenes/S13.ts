@@ -1,0 +1,21 @@
+// «¿Y sabes qué es lo más loco? Que no usan bombas para llenarlas.»
+import * as THREE from 'three';
+import {Built, aim, clamp, easeOut, lerp, ramp, rnd} from '../engine';
+import {Puffs} from '../kit';
+import {Stick, stand, mix, Pose} from '../stick';
+import {S, T, word} from '../timing';
+import {Canal, DIA, G, box, cyl, dia, mat} from './_canal';
+const pump = () => {const r = mat('#d8432f', 0.4, {metalness: 0.25}), k = mat('#2b3036', 0.45, {metalness: 0.5}), y = mat('#f2b632', 0.4), w = mat('#fffaf0', 0.4); const wheel = G(cyl(0.3, 0.3, 0.07, k, [0, 0, 0], [Math.PI / 2, 0, 0], 28), cyl(0.09, 0.09, 0.1, y, [0, 0, 0], [Math.PI / 2, 0, 0], 20), ...[0, 1, 2].map((i) => box(0.54, 0.06, 0.09, y, [0, 0, 0], [0, 0, (i * Math.PI) / 3]))); wheel.position.set(0, 0.52, 0.42); const g = G(box(1.0, 0.12, 0.7, k, [0, 0.06, 0]), cyl(0.36, 0.36, 0.72, r, [0, 0.52, 0], [Math.PI / 2, 0, 0], 32), box(0.5, 0.3, 0.5, r, [0, 0.95, 0]), cyl(0.13, 0.13, 0.5, k, [0, 1.25, 0]), cyl(0.18, 0.18, 0.07, y, [0, 1.5, 0]), cyl(0.12, 0.12, 0.5, k, [0.5, 0.5, 0], [0, 0, Math.PI / 2]), cyl(0.18, 0.18, 0.07, y, [0.74, 0.5, 0], [0, 0, Math.PI / 2]), cyl(0.13, 0.13, 0.05, w, [-0.28, 1.0, 0.27], [Math.PI / 2, 0, 0], 24), box(0.1, 0.015, 0.02, r, [-0.28, 1.0, 0.31], [0, 0, 0.6]), wheel); g.userData.wheel = wheel; return g;};
+export const build = (): Built => {
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(42, 0.5625, 0.05, 600); dia(scene, [0.5, 0.65, 0.75], 10, [-3, 5, -6], {clouds: 0.45, seed: 11}); const c = new Canal(scene, {trees: 380, mules: false}), tu = new Stick('tu', 1, {ppm: 900}); tu.rim = {color: '#fff3d0', side: 1, k: 0.4}; scene.add(tu.mesh); const pm = pump(); pm.scale.setScalar(0.62); scene.add(pm); const dust = new Puffs(scene, 40, {light: '#fff6e0', shade: '#b8a98c'});
+  const {from, to} = S('S13'), lo = word('b1', 'loco') - 0.1, b = T('b2').a, no = word('b2', 'no usan'); const Y = 3.6 + 0.14, look: Built['look'] = {...DIA, dof: 0.75}; const stamp = word('b2', 'bombas') + 0.1;
+  return {scene, camera, look, update(t) {
+    c.update(t, 1.02); const k = ramp(t, from - 0.1, lo + 0.2), z2 = ramp(t, b - 0.3, b + 0.2), s = 0.85;
+    const x0 = lerp(-2.75, -3.12, z2); const tk = (id: string) => {const q = T(id); return t > q.a && t < q.b ? 0.35 + 0.65 * Math.abs(Math.sin(t * 13) * Math.sin(t * 7.3)) : 0;};
+    const whisper: Pose = {...stand(t), lean: 0.1, head: 0.08, turn: 0.15, hF: [0.24, 1.44], hB: [-0.22, 0.86], look: [Math.sin(t * 3) * 0.3, 0]}, wow: Pose = {...stand(t), turn: 0, hF: [0.4, 1.52], hB: [-0.4, 1.52], look: [0, 0.1]}, point: Pose = {...stand(t), turn: 0.5, hF: [0.5, 1.12], hB: [-0.24, 0.86], look: [0.7, -0.5]}, nope: Pose = {...stand(t), turn: 0.05, head: Math.sin(t * 13) * 0.12, hF: [0.4 + Math.sin(t * 13) * 0.05, 1.4], hB: [-0.24, 0.88]};
+    let p = mix(whisper, wow, ramp(t, lo, lo + 0.18)); p = mix(p, point, ramp(t, b - 0.25, b)); p = mix(p, nope, ramp(t, stamp, stamp + 0.15)); tu.set({...p, talk: Math.max(tk('b1'), tk('b2')), mood: t < lo ? 'sonrisa' : t < b ? 'asombro' : 'sonrisa'}, t).at(x0, Y, -6, camera, s);
+    const dr = b - 0.12, u = clamp((t - dr) / 0.32), d = t - dr - 0.32, bye = ramp(t, stamp + 0.55, to + 0.15, (x) => x * x); pm.visible = t > dr; pm.position.set(-2.42 + bye * 1.4, Y + lerp(3, 0, u * u) + bye * 0.6 - bye * bye * 4, -5.95); pm.rotation.set(0, -0.35, d > 0 ? Math.sin(d * 40) * 0.05 * Math.exp(-d * 1.5) - bye * 1.8 : 0.1); pm.scale.set(0.62 * (1 + (d > 0 ? 0.2 * Math.exp(-d * 9) : 0)), 0.62 * (1 - (d > 0 ? 0.25 * Math.exp(-d * 9) : 0)), 0.62); (pm.userData.wheel as THREE.Group).rotation.z = -t * 9 * (1 - ramp(t, stamp, stamp + 0.2));
+    for (let i = 0; i < 40; i++) {const a = rnd(i) * 6.28, r = 0.2 + d * (0.9 + rnd(i, 1)); dust.set(i, {p: [-2.42 + Math.cos(a) * r * 0.8, Y + 0.08 + d * 0.25, -5.95 + Math.sin(a) * r * 0.5], s: 0.16 + d * 0.6, a: d > 0 && d < 0.7 ? 0.55 * (1 - d / 0.7) : 0});}
+    const hy = Y + 1.32; aim(camera, [lerp(lerp(-2.2, -2.55, k), -2.5, z2), lerp(hy + 0.12, hy + 0.35, z2), lerp(lerp(-2.6, -3.75, k), -0.9, z2)], [lerp(-2.75, -2.75, z2), lerp(hy + 0.03, hy - 0.42, z2), -6], t, 0.008); look.focus = lerp(3, 5.1, z2) - 0.6 * k * (1 - z2); look.focusRange = 1.6; void easeOut; void no;
+  }};
+};
