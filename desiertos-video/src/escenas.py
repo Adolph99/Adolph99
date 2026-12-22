@@ -34,8 +34,7 @@ PIE = np.array([(-26, -65), (-20, -63.6), (-17, -65.4), (-15, -68.6), (-12, -71.
 def costa(la): c = li(-71.3, -81., liso(-20, -4, la)); return c + (-75 - c) * (1 - liso(-46, -30, la))
 def merc(la): return geo.my(la)
 def aire(f, t):
-    A = f.aire; N, S = [], []        # N nubes, S sus sombras
-    def nube(lo, la, z, r, a, br, i): N.append((lo, la, z, r, a, br, i % 23 + t * .0016)); S.append((lo + .5, la - .3, .05, r * 1.05, a * .34, 0, i % 23 + t * .0016))
+    A = f.aire; vol = lambda P, base, tam, **o: P and A.append(("volumen", P, dict(base=base, tam=tam, **o)))     # nubes: ver volumen.py
     onda = lambda i, u, q=1.: np.sin(u * 5.2 + azar(i + 40) * 6.3 + t * .35) * q
     # viento que barre el mapa: «la tiene el aire»
     a = v_(t, 24.3, 28.4, .9, 1.2)
@@ -55,12 +54,17 @@ def aire(f, t):
     # lluvia del ecuador
     a = v_(t, 40.4, 47, 1, 1.4)
     if a > 0: A.append(estelas(t, 900, 4, .8, .30, lambda i, u: (-35 + azar(i) * 98 - u * .8, (azar(i + 3) - .5) * 13, li(5.0, 0, u)), lambda u, i: (.56, .78, 1, .75 * (1 - liso(.92, 1, u))), 2., a))
-    c = v_(t, 37.4, 46.4, 2.4, 1.4)
-    if c > 0:
-        for i in range(96): k = L(0, 1, c * 1.6 - float(azar(i + 9)) * .6); nube(-38 + azar(i) * 104 + t * .12, (azar(i + 2) - .5) * 13, 5.2 + 1.6 * azar(i + 4), (4.5 + azar(i + 7) ** 2 * 9) * (.5 + .5 * k), .74 * k, 1, i)
+    c = v_(t, 37.4, 45.2, .6, 1.7)
+    if c > 0:     # torres de tormenta del ecuador: crecen hacia arriba
+        P = []
+        for i in range(110):
+            k = L(0, 1, (t - 37.4) / 3.4 - float(azar(i + 9)) * .75); g = float(azar(i + 7)) ** 1.8; r = (3.6 + 5.6 * g) * (.4 + .6 * k); P.append((-40 + azar(i) * 108 + t * .10, (azar(i + 2) - .5) * 13, r, (2.8 + 7.2 * g) * k, k * c))
+        vol(P, 3.2, 25., sig=3.0, ero=.98, som=.6, mov=(-t * .10, 0, -t * .22))
     c = v_(t, 79.8, 87, .8, 1.2)
-    if c > 0:
-        for i in range(34): q = ((t - 80) * .23 + float(azar(i + 20))) % 1; s = L(0, .6, q); nube(-14 + azar(i) * 56, 18 + azar(i + 2) * 12, li(.4, 2.5, s), li(2.5, 6.8, s), c * .72 * L(0, .2, q) * (1 - L(.55, .95, q)), 1, i)
+    if c > 0:     # cúmulos que intentan crecer y se deshacen bajo la tapa
+        P = []
+        for i in range(34): q = ((t - 80) * .23 + float(azar(i + 20))) % 1; k = L(0, .45, q); P.append((-14 + azar(i) * 56, 18 + azar(i + 2) * 12, li(1.4, 3.6 + azar(i + 8), k), li(.5, 2.3, k), c * L(0, .15, q) * (1 - L(.5, .98, q))))
+        vol(P, .9, 9., sig=2.2, ero=1.0, som=.5, mov=(0, 0, -t * .2))
     # celdas: sube, viaja, se desvía y baja
     g1, g2, g3 = v_(t, 48.9, 70.4, 1, 1.9), v_(t, 88.6, 93.4, 1.2, 1), L(164, 165.6, t)
     if max(g1, g2, g3) > 0:
@@ -90,27 +94,30 @@ def aire(f, t):
     if a > 0:
         fr = L(105.2, 107.8, t) * 1.1
         def cam(i, u): l0 = 1.5 - fila(i, 84) * 18; q = liso(0, 1, u); return li(-44, pie(l0 - 7) + .2, u ** .95), l0 - 7 * q + onda(i, u, .5) * np.sin(np.pi * u), .6 + 3.2 * liso(.76, 1, u) ** 1.5 + azar(i + 9) * .6
-        A.extend(corriente(t, 84, cam, lambda u, i: (*mez((.30, .80, .92), (.74, .95, 1), liso(.6, 1, u)), liso(0, .10, u) * (1 - liso(.92, 1, u)) * (1 - liso(fr - .1, fr, u)) * .8), .15, .4, 4.6, a, sombra=.36, hilo=.16))
+        A.extend(corriente(t, 84, cam, lambda u, i: (*mez((.44, .78, .88), (.80, .94, 1), liso(.6, 1, u)), liso(0, .10, u) * (1 - liso(.92, 1, u)) * (1 - liso(fr - .1, fr, u)) * .8), .15, .4, 4.6, a, sombra=.36, hilo=.16))
     a = v_(t, 109.0, 112.3, .8, .6)
     if a > 0: A.append(estelas(t, 700, 4, 1.0, .26, lambda i, u: (pie(-7 - azar(i + 3) * 16) - .6 + azar(i) * 4.4 - u * .2, -7 - azar(i + 3) * 16, li(3.8, .3, u)), lambda u, i: (.56, .78, 1, .75 * (1 - liso(.92, 1, u))), 2., a))
-    c = v_(t, 106.8, 112.3, 1.6, .7)
-    if c > 0:
-        for i in range(86): la = -6 - float(azar(i)) * 17; nube(float(pie(la)) + .1 + azar(i + 3) * 3.6, la, 3.7 + azar(i + 8) * .7, 1.6 + azar(i + 5) * 2.6, c * .62, 1, i)
+    c = v_(t, 106.6, 112.4, .5, .8)
+    if c > 0:     # nubes retenidas en la ladera oriental
+        P = []
+        for i in range(95): la = -5.5 - float(azar(i)) * 17.5; k = L(0, 1, (t - 106.6) / 2.6 - float(azar(i + 9)) * .7); g = float(azar(i + 5)) ** 1.6; x = float(azar(i + 3)); P.append((float(pie(la)) + .3 + x * 4.2, la, (1.0 + 1.9 * g) * (.4 + .6 * k), (1.0 + 2.6 * g) * (1.1 - .5 * x) * k, k * c))
+        vol(P, 1.7, 7.6, sig=2.4, ero=.92, som=.6, mov=(t * .16, 0, -t * .12))
     # corriente de Humboldt y niebla
     a = v_(t, 113.2, 125.8, 1.2, 1.2)
     if a > 0:
         fr = L(113.2, 116.4, t) * 1.15
         def cam(i, u): la = li(-50, -4, u); d = fila(i, 64) ** 1.25; return costa(la) - .7 - d * 7.5 * (.72 + .4 * np.sin(la * .12 + 1)) - 9 * liso(-13, -4, la) * (.4 + d) + np.sin(u * 17 + d * 9 - t * .5) * (.18 + .55 * d), la, .08
         A.extend(corriente(t, 64, cam, lambda u, i: (*mez((.42, .72, .88), (.24, .48, .70), fila(i, 64)), liso(0, .08, u) * (1 - liso(.86, 1, u)) * (1 - liso(fr - .12, fr, u)) * .55), .075, .24, 4.2, a, pulsos=3, sombra=0, hilo=.13, aura=.07))
-    c = v_(t, 120.4, 125.8, 1.8, 1.2)
-    if c > 0:
-        for i in range(130): la = -14.5 - float(azar(i)) * 19; nube(li(-70.6, -81, float(liso(-20, -4, la))) - azar(i + 3) ** 1.5 * 3.6 + math.sin(t * .3 + i) * .2, la, .25 + .3 * azar(i + 8), 1.4 + azar(i + 5) * 2.4, c * (.24 + .28 * azar(i + 11)), 1.02, i)
+    c = v_(t, 120.2, 125.9, 1.8, 1.2)
+    if c > 0:     # camanchaca: manto bajo pegado a la costa
+        P = [(li(-70.7, -81, float(liso(-20, -4, la))) - x ** 1.4 * 4.2, la, 1.5 + 1.3 * azar(i + 5), .8 + .35 * azar(i + 6), c * (1 - .45 * x)) for i in range(120) for la, x in [(-14 - float(azar(i)) * 20, float(azar(i + 3)))]]
+        vol(P, .12, 9., sig=.34, ero=1.55, som=.15, mov=(-t * .22, -t * .10, -t * .04))
     # humedad que no llega al Gobi: el monzón choca con el Himalaya y se vuelve
     a = v_(t, 139.8, 144.6, .8, .8)
     if a > 0:
         fr = L(139.8, 142, t) * 1.15; tope = lambda x: 30.2 - np.clip((x - 76) / 14, 0, 1) * 3.2
         def cam(i, u): x = 70 + fila(i, 76) * 26; y = tope(x + 2); k = liso(.78, 1, u); return x + 5 * u - 2.5 * (1 - u) * onda(i, u, .4) + k * 1.5, li(4, y, np.clip(u / .82, 0, 1)) - 2.6 * k, .5 + 3.4 * np.sin(np.pi * np.clip((u - .66) / .40, 0, 1))
-        A.extend(corriente(t, 76, cam, lambda u, i: (*mez((.30, .80, .92), (.74, .95, 1), liso(.6, .9, u)), liso(0, .10, u) * (1 - liso(.86, 1, u)) * (1 - liso(fr - .1, fr, u)) * .8), .15, .36, 4.2, a, sombra=.36, hilo=.16))
+        A.extend(corriente(t, 76, cam, lambda u, i: (*mez((.44, .78, .88), (.80, .94, 1), liso(.6, .9, u)), liso(0, .10, u) * (1 - liso(.86, 1, u)) * (1 - liso(fr - .1, fr, u)) * .8), .15, .36, 4.2, a, sombra=.36, hilo=.16))
         def cam(i, u): y = 21 + fila(i, 34) * 22; return li(148, 119, u) + onda(i, u, .5), y + 4 * u + onda(i, u, .8), .8
         A.extend(corriente(t, 34, cam, lambda u, i: (.42, .84, .94, liso(0, .12, u) * (1 - liso(.45, .95, u)) * .7), .13, .36, 4.2, a, sombra=.3, hilo=.12))
     # polvo del Sáhara: pluma con volumen y granos finos
@@ -118,12 +125,11 @@ def aire(f, t):
     if a > 0:
         fr = li(0, 1.06, L(147.4, 154.2, t))
         def cam(i, u): return li(3 + azar(i + 2) * 26, -67 + azar(i + 3) * 14, u), li(20, -3.5, liso(.20, 1, u)) + (azar(i) - .5) * li(12, 15, u) + np.sin(u * 9 + i + t * .15) * (.5 + .9 * u) + 2.2 * np.sin(np.pi * u), .4 + 2.8 * np.sin(np.pi * np.clip(u * 1.05, 0, 1))
-        P, Q = [], []
-        for i in range(230):
-            q = (t * .030 + float(azar(i + 300))) % 1; ii = np.array([[i]]); lo, la, z = cam(ii, np.array([[q]])); b = a * liso(0, .12, q) * (1 - liso(.88, 1, q)) * (1 - liso(fr - .10, fr, q)); r = 5 + 7 * float(azar(i + 71)); e = (r, float(b), 1, i % 23 + t * .006); P.append((lo.item(), la.item(), z.item() * .8, e[0], e[1] * .24, 1, e[3])); Q.append((lo.item(), la.item() - .6, .05, r, e[1] * .10, 0, e[3]))
-        A.append(("nubes", Q)); A.append(("nubes", P, (.98, .74, .46)))
+        P = []
+        for i in range(210):
+            q = (t * .030 + float(azar(i + 300))) % 1; lo, la, z = cam(np.array([[i]]), np.array([[q]])); b = liso(0, .10, q) * (1 - liso(.86, 1, q)) * (1 - liso(fr - .10, fr, q)); P.append((lo.item(), la.item(), 2.6 + 4.2 * float(azar(i + 71)), 1.6 + 2.2 * float(azar(i + 33)), a * float(b)))
+        vol(P, .5, 26., sig=.13, ero=1.45, som=.14, tinte=(1.0, .72, .42), mov=(t * 1.9, t * .55, -t * .1))
         A.append(estelas(t, 1300, 12, .05, .05, cam, lambda u, i: (*mez((1, .66, .32), (1, .86, .60), azar(i + 4)), liso(0, .08, u) * (1 - liso(.90, 1, u)) * (1 - liso(fr - .08, fr, u)) * .62), 2.6, a))
-    if N: A.append(("nubes", [tuple(float(x) for x in n) for n in S])); A.append(("nubes", [tuple(float(x) for x in n) for n in sorted(N, key=lambda n: -n[1])]))
 
 # ---------- territorios y rótulos ----------
 OTROS = "HOR IRA TUR TAK PCO GRA PAT MON".split(); TODOS = "SAH ARA GOB SON ATA KAL AUS".split() + OTROS

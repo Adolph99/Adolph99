@@ -269,6 +269,9 @@ class Engine:
             s.set(s.pn, vp=vp, pr=(a * ASP, a), tinte=tinte); c.disable(moderngl.DEPTH_TEST); pinta(s.pn, [np.repeat(P, 6, 0), np.repeat(D, 6, 0), np.tile(e, (n, 1))], [("3f", ("cen",)), ("4f", ("dat",)), ("2f", ("esq",))], n * 6)
         for q in fr.aire:
             if q[0] == "nubes": nubes(*q[1:]); continue
+            if q[0] == "volumen":
+                if not hasattr(s, "vol"): import volumen; s.vol = volumen.Volumen(s)
+                s.vol.pinta(v, h0, q[1], **q[2]); continue
             if q[0] == "tapa":
                 _, (x0, y0, x1, y1, z), a = q; P = s.pos(v, np.array([x0, x1, x0, x1]), np.array([y0, y0, y1, y1]), np.full(4, z), h0); s.set(s.ptp, vp=vp, a=a); c.disable(moderngl.DEPTH_TEST); pinta(s.ptp, [P, np.array([(0, 0), (1, 0), (0, 1), (1, 1)], "f4")], [("3f", ("pos",)), ("2f", ("uv",))], 4, modo=moderngl.TRIANGLE_STRIP); continue
             _, (lon, lat, z), C, w, g, sombra = q; N, K = lon.shape; P = s.pos(v, lon, lat, z, h0); T = np.empty_like(P); T[:, 1:] = P[:, :-1] - P[:, 1:]; T[:, 0] = T[:, 1]; S = P + T
