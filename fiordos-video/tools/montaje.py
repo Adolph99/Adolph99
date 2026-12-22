@@ -8,7 +8,7 @@ G=[
 ("Mira cómo cae esta montaña. Más de mil metros de roca, directo al mar.",[("v",304761,1,.5),("f",5838582,.10,.30,1.0,1.12)],""),
 ("Sin playa. Sin arena. Solo pared, y agua color turquesa.",[("v",388206,0,.5),("f",3811244,.35,.62,1.0,1.08)],""),
 ("Desde arriba saltan cascadas de cientos de metros. Y ahí abajo, ese puntito blanco es un crucero.",[("f",287070,.5,.5,1.0,1.15),("f",6073537,.30,.42,1.0,1.35)],""),
-("Son los fiordos de Noruega. Y todo esto lo talló el hielo.",[("3","noruega",0,1)],"Noruega"),
+("Son los fiordos de Noruega. Y todo esto lo talló el hielo.",[("3","noruega",0,1)],""),
 ("Durante la última glaciación, este paisaje estaba enterrado. En algunas zonas, bajo casi tres kilómetros de hielo.",[("3","hielo",0,.20)],"Última glaciación"),
 ("Y ese hielo se movía muy lento, arrastrando rocas, como una lija gigante. Glaciación tras glaciación, convirtió valles de río en trincheras con forma de U.",[("3","lija",0,1)],"Esquema"),
 ("Hace unos diez mil años, el hielo se retiró. Y entró el mar.",[("3","hielo",.20,.97)],"Hace unos 10.000 años"),
@@ -27,7 +27,7 @@ G=[
 ("O sea, que estás viendo montaña molida.",[("f",3351522,.45,.70,1.0,1.0)],""),
 ("Para verlo desde arriba, subes por la Carretera de las Águilas. Once curvas cerradas, hasta unos seiscientos veinte metros.",[("f",926230,.25,.45,1.0,1.08),("f",2542116,.15,.5,1.0,1.05)],""),
 ("Y si quieres más, está Dalsnibba, a casi mil quinientos metros. Desde ahí, el fiordo parece una maqueta.",[("f",3691645,.5,.5,1.0,1.12),("3","dalsnibba",0,1)],"Dalsnibba · 1.476 m"),
-("Ahora mira esa repisa. A doscientos cincuenta metros sobre el agua hay una granja: Skageflå.",[("3","skagefla",0,.72)],"Skageflå · 250 m"),
+("Ahora mira esa repisa. A doscientos cincuenta metros sobre el agua hay una granja: Skageflå.",[("3","skagefla",0,.72)],""),
 ("Ahí vivió gente desde la Edad Media hasta mil novecientos dieciséis. Y durante un tiempo, se cuenta, solo se llegaba por una escalera de madera. Dice la leyenda que, cuando venía el cobrador de impuestos, el granjero simplemente… recogía la escalera.",[("3","skagefla",.72,1),("f",2721391,.35,.55,1.0,1.1),("v",10211,3,.25)],""),
 ("Pero toda esta belleza tiene un lado peligroso.",[("f",926230,.60,.45,1.1,1.0)],""),
 ("En el fiordo de al lado hay una montaña que se está abriendo. Se llama Åknes. Tiene una grieta, y partes de la ladera avanzan varios centímetros al año.",[("3","aknes",0,1)],"Åknes · zona aproximada"),
@@ -57,11 +57,11 @@ def plano(p,n,out):
 def listo(e): 
     return os.path.exists("log/avance.txt") and re.search(rf"^{e} ",open("log/avance.txt").read(),re.M)
 if __name__=="__main__":
-    t=0;segs=[];sub=[];falta=set()
+    t=0;etq=[];segs=[];sub=[];falta=set()
     for g,(tx,pl,ro) in enumerate(G):
         d=dur(tx);n=round(d*FPS);pes=[3 if p[0]=="3" and p[1]=="harina" else 1 for p in pl];ac=np.round(np.cumsum([0]+pes)/sum(pes)*n).astype(int)
         for k,p in enumerate(pl):
-            m=int(ac[k+1]-ac[k]);h=hashlib.md5(json.dumps([p,m]).encode()).hexdigest()[:8];out=f"seg/{g:02d}{k}_{h}.mp4";segs.append((out,p,m))
+            m=int(ac[k+1]-ac[k]);h=hashlib.md5(json.dumps([p,m]).encode()).hexdigest()[:8];out=f"seg/{g:02d}{k}_{h}.mp4";segs.append((out,p,m));p[0]=='3' and etq.append([t+int(ac[k])/FPS,m,p[1],p[2],p[3]])
             if p[0]=="3" and not listo(p[1]): falta.add(p[1]);continue
             if not os.path.exists(out): plano(p,m,out)
         # subtitulos por frases cortas
@@ -74,4 +74,4 @@ if __name__=="__main__":
         for a,b,x in zip(cu,cu[1:],tr): sub.append((t+a,t+b,x))
         if ro: sub.append((t+.3,t+d-.1,"@"+ro))
         t+=n/FPS
-    json.dump(dict(total=t,segs=[s[0] for s in segs],sub=sub),open("montaje.json","w"),ensure_ascii=False);print("total",round(t,1),"s · faltan:",sorted(falta))
+    json.dump(dict(total=t,segs=[s[0] for s in segs],sub=sub,etq=etq),open("montaje.json","w"),ensure_ascii=False);print("total",round(t,1),"s · faltan:",sorted(falta))

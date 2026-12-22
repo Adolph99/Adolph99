@@ -51,4 +51,6 @@ Fotos y vídeos de Pixabay (Pixabay Content License):
 - foto 5107756 — walker365 — https://pixabay.com/photos/geiranger-fjord-norway-landscape-5107756/
 - foto 5785227 — haysmits — https://pixabay.com/photos/cruise-ship-fjord-mountains-5785227/
 
-Texturas: «Photorealistic Texture Pack 1», OpenGameArt (CC0). Relieve: AWS Terrain Tiles. Satélite: Copernicus Sentinel-2 y NASA Blue Marble. Música provisional: `chasing-memories`, vitalezzz (CC0).
+Música y efectos CC0 de OpenGameArt: ver `granjero-omaha-video/public/CREDITOS.md`.
+
+Texturas: «Photorealistic Texture Pack 1», OpenGameArt (CC0). Relieve: AWS Terrain Tiles. Satélite: Copernicus Sentinel-2 y NASA Blue Marble.
