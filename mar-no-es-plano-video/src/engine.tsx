@@ -4,6 +4,7 @@ import {getInputProps, useCurrentFrame} from 'remotion';
 import * as THREE from 'three';
 import {FPS} from './timing';
 
+const OBTURADOR = 0.6; // parte de cada fotograma con el obturador abierto
 const bor = !!(getInputProps() as {borrador?: boolean}).borrador;
 export const RW = bor ? 432 : 810, RH = bor ? 768 : 1440; // resolución interna del 3D (se escala a 1080×1920); menor en el borrador
 export const SceneStart = React.createContext(0);
@@ -31,7 +32,8 @@ export type Look = {
   flash: number; fade: number; // blanco aditivo y fundido a negro
 };
 export const LOOK: Look = {exposure: 1, ao: 1, aoRadius: 0.7, bloom: 0.5, threshold: 1, shadows: '#2a4a6a', highlights: '#ffd9a8', tint: 0.35, sat: 1, contrast: 1.08, vignette: 0.55, grain: 0.05, sun: null, shafts: 0, shaftColor: '#ffd9a8', focus: 6, focusRange: 6, dof: 0, flash: 0, fade: 0};
-export type Built = {scene: THREE.Scene; camera: THREE.PerspectiveCamera; look: Partial<Look>; /** t = segundos GLOBALES. Mueve todo; puede cambiar `look`. */ update: (t: number) => void};
+export type Paso = {cam: THREE.PerspectiveCamera; globo: THREE.Matrix4};
+export type Built = {/** Cámara y globo `h` segundos más tarde: activa el desenfoque de movimiento. */ paso?: (h: number) => Paso; scene: THREE.Scene; camera: THREE.PerspectiveCamera; look: Partial<Look>; /** t = segundos GLOBALES. Mueve todo; puede cambiar `look`. */ update: (t: number) => void};
 
 let R: THREE.WebGLRenderer | null = null;
 export const renderer = () => {
@@ -55,7 +57,7 @@ const makePost = () => {
   const rt = (s: readonly [number, number]) => new THREE.WebGLRenderTarget(s[0], s[1], o);
   const lin = 'uniform float nr,fr; uniform sampler2D dep; float vz(vec2 p){float d=texture2D(dep,p).x; return nr*fr/(fr-d*(fr-nr));}\n';
   return {
-    main, ao: rt(h), aoB: rt(h), br: rt(q), b1: rt(q), b2: rt(q), c1: rt(e), c2: rt(e), dn: rt(q), dn2: rt(q),
+    main, mb: new THREE.WebGLRenderTarget(RW, RH, o), ao: rt(h), aoB: rt(h), br: rt(q), b1: rt(q), b2: rt(q), c1: rt(e), c2: rt(e), dn: rt(q), dn2: rt(q),
     scene: new THREE.Scene(), cam: new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), quad: new THREE.Mesh(new THREE.PlaneGeometry(2, 2)),
     AO: mk(lin + `uniform vec2 pj; uniform float rad; uniform vec2 px;
       vec3 P(vec2 p){float z=vz(p); return vec3((p*2.-1.)*pj*z,-z);}
@@ -67,6 +69,11 @@ const makePost = () => {
           vec3 w=P(q)-c; float L=length(w); o+=max(0.,dot(w/L,n)-.08)*smoothstep(rad*1.6,rad*.25,L); }
         gl_FragColor=vec4(vec3(clamp(1.-o/12.*2.6,0.,1.)),1.);}`, {dep: main.depthTexture, nr: 0, fr: 0, pj: new THREE.Vector2(), rad: 0.7, px: new THREE.Vector2(1 / RW, 1 / RH)}),
     AOB: mk(lin + `uniform sampler2D a; uniform vec2 px; void main(){float z=vz(v),s=0.,w=0.; for(int x=-2;x<=2;x++)for(int y=-2;y<=2;y++){vec2 q=v+vec2(x,y)*px; float k=exp(-abs(vz(q)-z)/(z*.03+.02)); s+=texture2D(a,q).x*k; w+=k;} gl_FragColor=vec4(vec3(s/w),1.);}`, {dep: main.depthTexture, nr: 0, fr: 0, a: null, px: new THREE.Vector2(1 / h[0], 1 / h[1])}),
+    // desenfoque de movimiento de cámara: cada punto se lleva a donde estaba y estará con el obturador abierto (gira con el globo; el fondo, solo con la cámara)
+    MB: mk(`uniform sampler2D a,dep; uniform mat4 A0,A1,F0,F1; uniform float zf; float h(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))));}
+      vec2 pr(mat4 m,vec4 c){vec4 q=m*c; return q.xy/q.w*.5+.5;}
+      void main(){float z=texture2D(dep,v).x; bool lej=z>.9999; vec4 c=vec4(v*2.-1.,(lej?zf:z)*2.-1.,1.); vec2 p0=lej?pr(F0,c):pr(A0,c),p1=lej?pr(F1,c):pr(A1,c),d=p1-p0; float L=length(d*vec2(.5625,1.)); if(L<.0006){gl_FragColor=texture2D(a,v);return;} d*=min(1.,.05/L); vec2 m=v;
+        vec3 s=vec3(0.); float j=h(gl_FragCoord.xy)-.5; for(int i=0;i<16;i++)s+=min(texture2D(a,m+d*((float(i)+.5+j)/16.-.5)).rgb,vec3(12.)); gl_FragColor=vec4(s/16.,1.);}`, {a: main.texture, dep: main.depthTexture, A0: new THREE.Matrix4(), A1: new THREE.Matrix4(), F0: new THREE.Matrix4(), F1: new THREE.Matrix4(), zf: 0.9}),
     BR: mk(`uniform sampler2D a; uniform float th; uniform vec2 px; void main(){vec3 c=vec3(0.); for(int x=0;x<2;x++)for(int y=0;y<2;y++)c+=min(texture2D(a,v+(vec2(x,y)-.5)*px*2.).rgb,vec3(12.)); c*=.25; float l=max(c.r,max(c.g,c.b)); gl_FragColor=vec4(c*smoothstep(th*.7,th*1.4,l),1.);}`, {a: main.texture, th: 1, px: new THREE.Vector2(1 / RW, 1 / RH)}),
     CP: mk(`uniform sampler2D a; uniform vec2 px; void main(){vec3 c=vec3(0.); for(int x=0;x<2;x++)for(int y=0;y<2;y++)c+=texture2D(a,v+(vec2(x,y)-.5)*px*2.).rgb; gl_FragColor=vec4(c*.25,1.);}`, {a: null, px: new THREE.Vector2()}),
     BL: mk(`uniform sampler2D a; uniform vec2 d; void main(){vec3 c=texture2D(a,v).rgb*.1964; c+=(texture2D(a,v+d*1.41).rgb+texture2D(a,v-d*1.41).rgb)*.2969; c+=(texture2D(a,v+d*3.29).rgb+texture2D(a,v-d*3.29).rgb)*.0945; c+=(texture2D(a,v+d*5.18).rgb+texture2D(a,v-d*5.18).rgb)*.0104; gl_FragColor=vec4(c,1.);}`, {a: null, d: new THREE.Vector2()}),
@@ -98,12 +105,19 @@ export const renderStage = (b: Built, out: HTMLCanvasElement, t: number) => {
   const set = (m: THREE.ShaderMaterial, u: Record<string, unknown>) => {for (const k in u) m.uniforms[k].value = u[k];};
   r.setRenderTarget(p.main); r.render(b.scene, cam);
   const nr = cam.near, fr = cam.far, ty = Math.tan((cam.fov * Math.PI) / 360) / cam.zoom;
+  let img = p.main.texture;
+  if (b.paso) {
+    const vp = (c: THREE.PerspectiveCamera) => {c.aspect = RW / RH; c.updateProjectionMatrix(); c.updateMatrixWorld(); return new THREE.Matrix4().multiplyMatrices(c.projectionMatrix, c.matrixWorldInverse);}, u = p.MB.uniforms;
+    const g = b.paso(0).globo, iv = vp(cam).invert(), solo = (m: THREE.Matrix4) => new THREE.Matrix4().makeTranslation(m.elements[12], m.elements[13], m.elements[14]);
+    [[-1, 'A0', 'F0'], [1, 'A1', 'F1']].forEach(([s, a, f]) => {const q = b.paso!((s as number) * OBTURADOR / 2 / FPS), v = vp(q.cam); u[a].value.copy(v).multiply(q.globo).multiply(g.clone().invert()).multiply(iv); u[f].value.copy(v).multiply(solo(q.globo)).multiply(solo(g).invert()).multiply(iv);});
+    const D = cam.position.distanceTo(new THREE.Vector3().setFromMatrixPosition(g)); u.zf.value = (cam.far / (cam.far - cam.near)) * (1 - cam.near / Math.min(D, cam.far * 0.98)); pass(p.MB, p.mb); img = p.mb.texture;
+  }
   if (L.ao > 0) {
     set(p.AO, {nr, fr, rad: L.aoRadius}); p.AO.uniforms.pj.value.set(ty * cam.aspect, ty); pass(p.AO, p.ao);
     set(p.AOB, {nr, fr, a: p.ao.texture}); pass(p.AOB, p.aoB);
   }
   const blur = (a: THREE.WebGLRenderTarget, c: THREE.WebGLRenderTarget, s: number, n = 1) => {for (let i = 0; i < n; i++) {set(p.BL, {a: a.texture}); p.BL.uniforms.d.value.set(s / a.width, 0); pass(p.BL, c); set(p.BL, {a: c.texture}); p.BL.uniforms.d.value.set(0, s / a.height); pass(p.BL, a);}};
-  p.BR.uniforms.th.value = L.threshold; pass(p.BR, p.b1); set(p.CP, {a: p.b1.texture}); p.CP.uniforms.px.value.set(1 / p.b1.width, 1 / p.b1.height); pass(p.CP, p.c1);
+  p.BR.uniforms.a.value = p.FX.uniforms.a.value = img; p.BR.uniforms.th.value = L.threshold; pass(p.BR, p.b1); set(p.CP, {a: p.b1.texture}); p.CP.uniforms.px.value.set(1 / p.b1.width, 1 / p.b1.height); pass(p.CP, p.c1);
   blur(p.b1, p.b2, 1); blur(p.c1, p.c2, 1.6, 2);
   if (L.dof > 0) {set(p.CP, {a: p.main.texture}); p.CP.uniforms.px.value.set(1 / RW, 1 / RH); pass(p.CP, p.dn); blur(p.dn, p.dn2, 1.1, 1);}
   let sun = 0; if (L.sun && L.shafts > 0) {V.copy(L.sun).project(cam); if (V.z < 1) sun = clamp(1.6 - Math.max(Math.abs(V.x), Math.abs(V.y)) * 0.6);}

@@ -1,12 +1,12 @@
 // TODO el vídeo es UNA SOLA TOMA sobre UN SOLO globo: gira, se acerca, se abre y se deforma. No hay cambios de escena.
 // Cada valor (cámara, altura del mar, corte…) es una pista continua cuyos puntos se colocan por PALABRA (cue), nunca en segundos fijos.
-import {Built, clamp, lerp, ramp, rnd, smooth} from '../engine';
+import {Built, Paso, clamp, lerp, ramp, rnd, smooth} from '../engine';
 import {DURATION, cue, span, tras} from '../timing';
 import {altura, geoide} from '../datos';
 import {LOOK_MAPA, Mapa, Vec, linea, pared, tiza, vista} from '../mapa';
 import {H0, indico} from './_indico';
 import {banderaPanama, columna, placas} from './_piezas';
-import {pista} from './_pista';
+import {pista, suave} from './_pista';
 const UF = 0.94, CX = -79.75, CY = 8.95, LC = -79.72;
 const N = 30, punto = (i: number, k: number): [number, number] => {const g = (i / N) * Math.PI * 2 + 0.1, r = lerp(29, 13, k); return [H0.lat - 1.5 + Math.sin(g) * r * 0.9, H0.lon + 1 + Math.cos(g) * r];};
 export const build = (): Built => {
@@ -23,27 +23,33 @@ export const build = (): Built => {
   const barH = (t: number) => lerp(64.5, H0.lon, ramp(t, 0.05, m0 + 0.1, smooth)); // gancho: el barco baja por el mar abierto en corte
   const barLon = (t: number) => lerp(64.5, H0.lon, ramp(t, i12 - 0.2, tu, smooth));
   // ---------- cámara: tiempo, lat, lon, distancia, inclinación, giro, altura del punto, ¿sigue la superficie?, encuadre ----------
-  const C: number[][] = [
-    [0, 3.48, 71.6, 60, 62, 0, 0, 1, 0.06], [na0, 3.48, 74, 55, 61, 0, 0, 1, 0.06], [t1 + 0.5, 1.5, 76.5, 196, 21, -5, 0, 1, 0.045], [f('S02', 'tormenta'), 2, 77.5, 218, 18, 3, 0, 1, 0.045], [f('S02', 'ola'), 3.5, 78.3, 186, 16, 10, 0, 1, 0.045], [gig, 6, 79, 160, 14, 4, 0, 1, 0.045], [ind + 0.1, 8.5, 79, 138, 24, 0, 0, 1, 0.045],
-    [h2, 5.5, 79, 88, 54, -3, 0, 1, 0.05], [pla - 0.1, 6, 79.4, 84, 53, 0, 0, 1, 0.05], [mon, 27, 86, 34, 60, 6, 0.9, 1, 0.03], [nim + 0.1, 27.3, 86.6, 31, 59, 11, 0.9, 1, 0.03],
-    [par + 0.1, 3, 104, 338, 8, -4, 0, 1, 0.03], [no + 1.9, 2, 112, 330, 6, -4, 0, 1, 0.03], [vet - 0.1, 8, 6, 334, 6, -3, 0, 1, 0.03], [lle - 0.55, 9.2, -74, 120, 3, -1, 0, 1, 0.03], [lle, 9.1, CX, 14.5, 0, 0, 0, 1, 0.03],
-    [oce, 8.85, CX, 12.9, 0, 0, 0, 1, 0.03], [pac + 0.45, CY + 0.12, CX, 7.5, 66, 88, -0.12, 0, 0.02], [car + 0.15, CY + 0.12, CX, 7.2, 66, 90, -0.12, 0, 0.02], [agp, CY, CX, 8.4, 47, 75, 0.42, 0, 0.06], [esp + 0.12, CY, CX, 7.7, 53, 88, 0.42, 0, 0.06],
-    [esp + 0.7, 9.4, -76, 62, 28, 50, 0.2, 0.3, 0.06], [lerp(esp + 0.12, hue + 0.1, 0.62), 8, 12, 205, 16, 12, 0, 0.7, 0.05], [hue + 0.1, 4, 78.8, 86, 44, -9, -2, 0, 0.05], [m7 + 0.5, 4, 78.8, 74, 55, 0, -2, 0, 0.05], [gra + 1, 4, 78.8, 82, 55, 4, -7, 0, 0.05],
-    [pie + 0.1, 3.7, 80, 82, 55, 5, -7, 0, 0.06], [don + 0.1, -1.5, 138, 77, 52, 9, -1.4, 0, 0.075], [masa + 0.6, -1.5, 141.5, 71, 51, 8, -1.2, 0, 0.075], [lev + 0.2, -1.5, 141.3, 71, 52, 3, 2.4, 0, 0.075], [men + 0.15, -1.5, 80, 80, 51, -3, -3.6, 0, 0.075], [bar, -1.5, 79, 74, 51, -3, -4, 0, 0.075], [fm + 0.35, -1.5, 78.9, 73, 51, -3, -5.2, 0, 0.075],
-    [est + 0.4, -2, 78, 222, 8, -4, 0, 1, 0.035], [t9 + 0.3, -4, 77, 206, 9, 3, 0, 1, 0.035], [tie + 0.3, 13.3, 78.8, 122, 57, 90, -12, 0, 0.05], [lig + 0.65, 12.3, 78.8, 116, 57, 90, -12, 0, 0.05],
-    [pen + 0.1, 8, 74.5, 192, 12, 20, 0, 1, 0.05], [rel + 0.45, 5, 79, 153, 32, -5, 0, 1, 0.05], [nin + 0.5, 3.48, barLon(nin + 0.5), 44, 62, 0, 0, 1, 0.06], [sig - 0.1, 3.48, barLon(sig - 0.1), 42, 62, 0, 0, 1, 0.06], [g12 + 0.9, 3.48, 78.6, 82, 56, 0, -1.5, 1, 0.06], [eso - 0.05, 3.48, 78.8, 81, 56, 0, -1.5, 1, 0.06], [FIN - 0.04, 3.48, 71.6, 60, 62, 0, 0, 1, 0.06],
+  // Los viajes largos empiezan mientras se dice la frase anterior y acaban dentro de la siguiente; `_` = ese valor pasa de largo sin parar en el punto.
+  const _ = NaN, C: number[][] = [
+    [0, 3.48, 71.6, 60, 62, 0, 0, 1, 0.06], [m0 + 0.2, 3.48, 73.8, 55, 61, 0, 0, 1, 0.06], [t1 + 0.85, 1.5, 76.6, 200, 21, -5, 0, 1, 0.045], [f('S02', 'tormenta'), 2, 77.5, 214, 18, 2, 0, 1, 0.045], [f('S02', 'ola'), 3.5, 78.3, 188, 16, 7, 0, 1, 0.045], [gig, 6, 79, 160, 15, 4, 0, 1, 0.045],
+    [h2 - 0.3, 5.5, 79, 90, 53, -2, 0, 1, 0.05], [pla - 0.95, 6, 79.2, 84, 53, -1, 0, 1, 0.05],
+    // al Himalaya y vuelta al globo entero
+    [niv - 0.05, 27, 86.2, 33, 60, 7, 0.9, 1, 0.03], [nim - 0.05, 27.2, 86.5, 32, 59, 10, 0.9, 1, 0.03], [no - 0.1, 3, 105, 334, 8, -4, 0, 1, 0.03], [no + 1.5, 2, 110, 332, 6, -4, 0, 1, 0.03],
+    // el geoide gira y el mismo giro lleva a Panamá, en espiral
+    [vet - 0.6, _, _, 332, 6, -3, 0, 1, 0.03], [vet - 0.1, 7, 12, _, _, _, _, _, _], [vet + 0.77, _, _, 190, _, _, _, _, _], [pan, 9, -72, 78, 8, 6, 0, 1, 0.03], [pan + 0.65, 9.02, -79.3, 28, 26, 34, _, _, _], [pan + 1.3, _, CX, 12.6, _, _, _, _, _], [vei + 0.3, CY + 0.12, CX, 7.6, 66, 88, -0.12, 0, 0.02],
+    [car - 0.1, CY + 0.12, CX, 7.2, 66, 90, -0.12, 0, 0.02], [agp + 0.3, CY, CX, 8.4, 48, 77, 0.42, 0, 0.06], [pes + 0.3, CY, CX, 8, 52, 86, 0.42, 0, 0.06],
+    // de Panamá a la India: se aleja desde «ocupa», cruza África y aterriza en «cien metros»
+    [esp - 0.6, CY, CX, 8.9, 52, 88, 0.42, 0, 0.06], [esp - 0.2, CY, _, 12, _, _, _, _, _], [esp + 0.25, _, -79, 26, 40, 68, _, _, _], [esp + 0.7, 9.3, -72, 62, _, _, _, _, _], [esp + 1.15, _, -44, 130, _, _, 0, 0, 0.05], [hue - 0.75, 8, 0, 194, 17, 14, _, _, _], [hue + 0.05, _, 53, 146, 28, -4, _, _, _], [hue + 0.8, 4, 78.2, 82, 50, -5, -2, 0, 0.05], [m7 + 0.55, 4, 78.8, 75, 55, 0, -2, 0, 0.05],
+    // India → Nueva Guinea → India, con la cámara subiendo un poco a mitad de camino
+    [gra + 0.3, 3.9, 79.2, 80, 55, 3, -6, 0, 0.055], [lerp(gra + 0.3, mas, 0.5), _, _, 104, 50, _, _, _, _], [mas, -1.5, 138.5, 77, 52, 9, -1.4, 0, 0.075], [masa + 0.8, -1.5, 141.4, 71, 51, 8, -1.2, 0, 0.075], [lev - 0.1, -1.5, 141.2, 71, 52, 3, 2.4, 0, 0.075], [lerp(lev - 0.1, men + 0.5, 0.5), _, _, 97, 50, _, _, _, _], [men + 0.5, -1.5, 80, 80, 51, -3, -3.6, 0, 0.075], [bar, -1.5, 79, 74, 51, -3, -4, 0, 0.075], [fm + 0.15, -1.5, 78.9, 73, 51, -3, -5.2, 0, 0.075],
+    [est + 0.5, -2, 78, 222, 8, -4, 0, 1, 0.035], [t9 + 0.1, -4, 77, 206, 9, 3, 0, 1, 0.035], [tie + 0.5, 13.3, 78.8, 122, 57, 90, -12, 0, 0.05], [lig - 0.1, 12.4, 78.8, 117, 57, 90, -12, 0, 0.05],
+    [agu, 7.5, 75.5, 184, 17, 14, 0, 1, 0.05], [rel + 0.6, 5.5, 77.5, 156, 30, -4, 0, 1, 0.05], [nin + 0.5, 3.48, barLon(nin + 0.5), 45, 62, 0, 0, 1, 0.06], [sig, 3.48, barLon(sig), 43, 62, 0, 0, 1, 0.06], [g12 + 1.2, 3.48, 78.6, 80, 56, 0, -1.5, 1, 0.06], [eso + 0.1, 3.48, 78.5, 80, 56, 0, -1.5, 1, 0.06], [FIN - 0.04, 3.48, 71.6, 60, 62, 0, 0, 1, 0.06],
   ];
-  const cam = [1, 2, 3, 4, 5, 6, 7, 8].map((c) => pista(C.map((k) => [k[0], c === 3 ? Math.log(k[c]) : k[c]] as [number, number])));
+  const cam = [1, 2, 3, 4, 5, 6, 7, 8].map((c) => suave(pista(C.filter((k) => !Number.isNaN(k[c])).map((k) => [k[0], c === 3 ? Math.log(k[c]) : k[c]] as [number, number])), 0.26, FIN - 0.04));
   // ---------- estado del globo ----------
-  const s9 = fm + 0.45, ex = pista([[na0, 15], [cu0 + 0.2, 2.5], [ind, 2.5], [h2 + 0.1, 11], [pla, 11], [mon, 0], [pue - 0.1, 0], [no + 1, 5.5], [no + 1.7, 5.5], [no + 3.1, 9.62] /* 9,62 = ×10.000 */, [vet, 9.62], [vet + 1.1, 0], [hue - 0.9, 0], [hue - 0.1, 3], [m7 + 0.5, 14], [pie, 14], [don, 1], [atr - 0.1, 1], [lev + 0.2, 9.5], [lev + 0.9, 5], [men, 3], [hun + 0.55, 9.5], [s9, 9.5], [s9 + 1.3, 0], [t9 + 0.6, 0], [tie + 0.3, 4], [lig + 0.65, 9], [i11 - 0.1, 9], [i11 + 1.2, 2.5], [i12 - 0.3, 2.5], [nin + 0.5, 15]]);
-  const col = pista([[pla, 1], [mon, 0], [pue - 0.1, 0], [no + 1, 1], [vet, 1], [vet + 1.1, 0], [hue - 0.5, 0], [m7, 0.9], [pie, 0.9], [don, 0], [atr - 0.1, 0], [lev + 0.2, 0.95], [lev + 0.9, 0.4], [men, 0.4], [hun + 0.5, 0.95], [s9, 0.95], [s9 + 1.2, 0], [t9 + 0.6, 0], [tie, 0.9], [i11, 0.9], [i11 + 1.2, 1]]);
-  const cal = pista([[no, 0], [no + 1, 1], [vet, 1], [vet + 1, 0], [pie, 0], [don, 1], [s9, 1], [s9 + 1, 0]]), nivel = pista([[pla, 0], [mon, 1], [pue - 0.1, 1], [no + 1, 0]]), papa = pista([[no + 1.7, 0], [no + 2.85, 1], [vet - 0.05, 1], [vet + 0.85, 0]]);
-  const rl = pista([[na0, 0.06], [cu0, 0.035], [pla, 0.045], [mon, 0.17], [nim + 0.15, 0.17], [par, 0.035], [hue - 0.8, 0.035], [m7, 0.06], [s9, 0.06], [s9 + 1.3, 0.035], [t9 + 0.5, 0.035], [tie, 0.06], [i11, 0.06], [i11 + 1.2, 0.035], [i12, 0.035], [nin, 0.06]]);
+  const sua = (P: [number, number][], q = 0.13) => suave(pista(P), q, FIN), s9 = fm + 0.45, ex = sua([[na0, 15], [cu0 + 0.2, 2.5], [ind, 2.5], [h2 + 0.1, 11], [pla - 0.2, 11], [mon + 0.25, 0], [pue - 0.1, 0], [no + 1, 5.5], [no + 1.7, 5.5], [no + 3.1, 9.62] /* 9,62 = ×10.000 */, [vet, 9.62], [vet + 1.1, 0], [hue - 0.9, 0], [hue - 0.1, 3], [m7 + 0.5, 14], [pie - 0.1, 14], [don + 0.4, 1], [atr - 0.1, 1], [lev + 0.2, 9.5], [lev + 0.9, 5], [men, 3], [hun + 0.55, 9.5], [s9, 9.5], [s9 + 1.3, 0], [t9 + 0.6, 0], [tie + 0.3, 4], [lig + 0.65, 9], [i11 - 0.1, 9], [i11 + 1.2, 2.5], [i12 - 0.3, 2.5], [nin + 0.5, 15]]);
+  const col = sua([[pla, 1], [mon, 0], [pue - 0.1, 0], [no + 1, 1], [vet, 1], [vet + 1.1, 0], [hue - 0.5, 0], [m7, 0.9], [pie - 0.2, 0.9], [don - 0.35, 0], [atr - 0.1, 0], [lev + 0.2, 0.95], [lev + 0.9, 0.4], [men, 0.4], [hun + 0.5, 0.95], [s9, 0.95], [s9 + 1.2, 0], [t9 + 0.6, 0], [tie, 0.9], [i11, 0.9], [i11 + 1.2, 1]]);
+  const cal = sua([[no, 0], [no + 1, 1], [vet, 1], [vet + 1, 0], [pie, 0], [don, 1], [s9, 1], [s9 + 1, 0]]), nivel = sua([[pla, 0], [mon, 1], [pue - 0.1, 1], [no + 1, 0]]), papa = sua([[no + 1.7, 0], [no + 2.85, 1], [vet - 0.05, 1], [vet + 0.85, 0]]);
+  const rl = sua([[na0, 0.06], [cu0, 0.035], [pla - 0.3, 0.045], [mon + 0.6, 0.17], [nim, 0.17], [par + 0.2, 0.035], [hue - 0.8, 0.035], [m7, 0.06], [s9, 0.06], [s9 + 1.3, 0.035], [t9 + 0.5, 0.035], [tie, 0.06], [i11, 0.06], [i11 + 1.2, 0.035], [i12, 0.035], [nin, 0.06]]);
   // cortes: el tajo avanza por la esfera desde el borde que no se ve hasta el sitio que toca, y se cierra igual
-  const cLat = pista([[na0, 3.6], [cu0 + 0.1, -88], [hue - 1.0, -88], [hue + 0.4, 4], [pie + 0.05, 4], [don, -1.5], [s9 - 0.1, -1.5], [s9 + 1.35, -88], [i12 - 0.55, -88], [nin + 0.15, 3.6]]), cLon = pista([[t9 + 0.15, 172], [tie - 0.05, H0.lon], [i11 - 0.15, H0.lon], [i11 + 1.35, 172]]), cPan = pista([[oce, -75.8], [pac + 0.1, LC], [car + 0.1, LC], [agp - 0.35, -75.8]]);
+  const cLat = sua([[na0, 3.6], [cu0 + 0.1, -88], [hue - 0.45, -88], [hue + 0.7, 4], [pie - 0.1, 4], [don + 0.4, -1.5], [s9 - 0.1, -1.5], [s9 + 1.35, -88], [i12 - 0.55, -88], [nin + 0.15, 3.6]]), cLon = sua([[t9 + 0.15, 172], [tie - 0.05, H0.lon], [i11 - 0.75, H0.lon], [i11 + 0.5, 172]]), cPan = sua([[oce, -75.8], [pac + 0.1, LC], [car + 0.1, LC], [agp - 0.35, -75.8]]);
   // continentes: de hoy a hace 120 millones de años mientras se nombra el océano; vuelven a su sitio cuando el fondo se hunde
-  const plV = pista([[est - 0.1, 1], [oc9 + 0.35, 0.42], [tet - 0.1, 0], [t9 + 0.45, 0], [hu0 + 0.45, 1]]), plK = pista([[s9 + 0.9, 0], [est - 0.05, 1], [hu0 + 0.45, 1], [hu0 + 0.8, 0]]);
-  const PA = pared(scene, M, 'lat', 4, -10, 235, -34, {batK: 0.42, nx: 1100, suelo: -57.2, lz: 0.36}), PL = pared(scene, M, 'lon', H0.lon, -89, 89, -42, {batK: 0.35, nx: 800, suelo: -57.2}), PP = pared(scene, P, 'lon', LC, 4.55, 12.45, -1.5, {batK: 0.34, modo: 1, suelo: -9}); PA.u.ma.value.set(141.5, -8.5, 12); PA.u.me.value.set(79, -14.5, 13);
+  const plV = sua([[est - 0.1, 1], [oc9 + 0.35, 0.42], [tet - 0.1, 0], [t9 + 0.45, 0], [hu0 + 0.45, 1]]), plK = pista([[s9 + 0.9, 0], [est - 0.05, 1], [hu0 + 0.45, 1], [hu0 + 0.8, 0]]);
+  const PA = pared(scene, M, 'lat', 4, -50, 235, -34, {batK: 0.42, nx: 1280, suelo: -57.2, lz: 0.45}), PL = pared(scene, M, 'lon', H0.lon, -89, 89, -42, {batK: 0.35, nx: 800, suelo: -57.2}), PP = pared(scene, P, 'lon', LC, 4.55, 12.45, -1.5, {batK: 0.34, modo: 1, suelo: -9}); PA.u.ma.value.set(141.5, -8.5, 12); PA.u.me.value.set(79, -14.5, 13);
   // ---------- tiza, líneas y columnas ----------
   const T = (s: string, a: number, c?: string) => tiza(scene, s, a, c), L = (n: number, r: number, c: string, k: number) => linea(scene, n, r, c, k), haz = (q: number, n: number, r: number, c: string, k: number) => Array.from({length: q}, () => L(n, r, c, k));
   const A2: [number, number][] = [[4.8, 78.8], [-8.2, 147.2]], re = A2.map(([a, b]) => {const v = geoide(a, b), g = v < 0 ? Math.trunc(v) : Math.round(v); /* −106 m, como en el gancho */ return T(`${g > 0 ? '+' : '−'}${Math.abs(g)} m`, 9.5, '#f8f3e6');});
@@ -54,7 +60,8 @@ export const build = (): Built => {
   /** Punto (este, altura, sur) alrededor de un lugar, llevado a la esfera. */
   const F = (x: number, y: number, z: number): Vec => M.curva(H0.lat - z, H0.lon + x, y), FP = (x: number, y: number, z: number): Vec => M.curva(CY - z, CX + x, y);
   const entre = (t: number, a: number, b: number) => t > a && t < b;
-  return {scene, camera, look: {...LOOK_MAPA}, update: (t) => {
+  const cam2 = camera.clone(); let paso: (h: number) => Paso; // dónde estarán la cámara y el globo `h` segundos después: de ahí sale el desenfoque de movimiento
+  return {scene, camera, look: {...LOOK_MAPA}, paso: (h) => paso(h), update: (t) => {
     const [la, lo, ld, inc, az, y, sup, sube] = cam.map((g) => g(t)), d = Math.exp(ld), e = ex(t), pp = papa(t), v1 = cLat(t), v2 = cLon(t), v3 = cPan(t), enPan = entre(t, vet, hue), r = rl(t);
     // globo
     M.set({t, ex: e, rel: r, col: col(t), cal: cal(t), niv: nivel(t), papa: ramp(pp, 0, 0.8), pk: ramp(t, ind - 0.35, ind + 0.75) * (1 - ramp(t, h2 - 0.7, h2 - 0.1))}); W.set({pk: 0});
@@ -66,7 +73,7 @@ export const build = (): Built => {
     const [iLo, iLa] = plac(plK(t), plV(t));
     // cámara
     const an0 = K.normal(3.6 + 0.9, barLon(t)), an = Math.atan2(an0[0], an0[1]), incl = ramp(t, i12, nin + 0.5) * (1 - ramp(t, sig - 0.15, g12 + 0.9)), s0 = (e * geoide(la, lo)) / 107;
-    vista(camera, [lo - H0.lon, y + sup * (1 - pp) * s0, H0.lat - la], d, inc, az, t, {sube, roll: -an * incl}); M.set({}, camera); P.set({}, camera); K.at.set();
+    vista(camera, [lo - H0.lon, y + sup * (1 - pp) * s0, H0.lat - la], d, inc, az, t, {sube, roll: -an * incl}); paso = (h) => {const [a1, o1, d1, i1, z1, y1, s1, b1] = cam.map((g) => g(t + h)); vista(cam2, [o1 - H0.lon, y1 + s1 * (1 - papa(t + h)) * (ex(t + h) * geoide(a1, o1)) / 107, H0.lat - a1], Math.exp(d1), i1, z1, t + h, {sube: b1, roll: -an * incl}); return {cam: cam2, globo: M.giro(a1, o1)};}; M.set({}, camera); P.set({}, camera); K.at.set();
     // la ruta y el barquito
     const u3 = UF + 0.035 * ramp(t, t1, por); K.tr.mesh.visible = K.N.g.visible = false;
     if (t < t1 - 0.2) {} else if (t < niv) K.marca(u3, t, ramp(t, t1 - 0.2, t1 + 0.3) * (1 - ramp(t, pla - 0.1, pla + 0.4)));
@@ -78,10 +85,10 @@ export const build = (): Built => {
     const f5 = 1 - ramp(t, car + 0.05, car + 0.35); rp.set(FP(LC - CX + 0.02, 0.46, 0.56), ramp(t, pac, pac + 0.45), f5, {cam: camera, s: 0.32}); rc.set(FP(LC - CX + 0.02, 0.3, -0.7), ramp(t, pac + 0.25, pac + 0.7), f5, {cam: camera, s: 0.32});
     const oE = ramp(t, niv - 0.35, niv + 0.05) * (1 - ramp(t, nim + 0.1, nim + 0.45)), yE = M.y(27.99, 86.93); hE.set((k) => M.curva(27.99, 86.93, lerp(yE + 0.1, yE + 1.5, k)), oE, oE); rE.set(M.curva(27.99, 86.93, yE + 2.2), ramp(t, niv - 0.25, niv + 0.3), oE, {cam: camera});
     n5.set((k) => FP(LC - CX + 0.02, 0, lerp(-1.4, 1.3, k)), ramp(t, vei - 0.3, vei + 0.9), 0.9 * f5, {d: 34}); r20.set(FP(LC - CX + 0.02, 0.17, 0.5), ramp(t, vei, alt), f5, {cam: camera, s: 0.7});
-    const s6 = 1 - ramp(t, esp + 0.12, esp + 0.5), e6 = ramp(t, car + 0.75, agp + 0.15, smooth) * s6, q6 = ramp(t, pes - 0.05, esp + 0.05, smooth), h6 = 0.92 * e6, ha = h6 + 0.24 * q6 * s6, gr = ramp(t, men6 - 0.1, sal + 0.5) * s6, en = enPan && t > car;
+    const s6 = 1 - ramp(t, esp - 0.02, esp + 0.5), e6 = ramp(t, car + 0.75, agp + 0.15, smooth) * s6, q6 = ramp(t, pes - 0.05, esp - 0.4, smooth), h6 = 0.92 * e6, ha = h6 + 0.24 * q6 * s6, gr = ramp(t, men6 - 0.1, sal + 0.5) * s6, en = enPan && t > car;
     ca.set(FP(0.35, 0, 0.5), en ? ha : 0, gr, t); cb.set(FP(0.35, 0, -0.5), en ? h6 : 0, gr, t); qp.set(FP(0.75, 0.02, 0.5), e6, s6, {cam: camera}); qc.set(FP(0.75, 0.02, -0.5), e6, s6, {cam: camera}); n6.set((k) => FP(0.6, h6, lerp(-0.9, 0.9, k)), q6, 0.9 * s6, {d: 22}); fl6.set((k) => FP(0.62, lerp(h6, ha, k), 0.83), q6, s6);
     // cien metros y gravedad
-    const z7 = H0.lat - 4 + 0.12, y7 = M.y(4, H0.lon), q7 = ramp(t, cie - 0.1, m7 + 0.3, smooth), o7 = 1 - ramp(t, es7, es7 + 0.35), g7 = 1 - ramp(t, pie - 0.05, pie + 0.4); bar7.set((k) => F(0, lerp(0, y7, k), z7), q7, o7); tick.forEach((l, i) => {const yy = (y7 * (i + 1)) / 5; l.set((k) => F(lerp(0, i === 4 ? 1.7 : 1, k), yy, z7), ramp(q7, (i + 0.6) / 5, (i + 1) / 5), o7);}); r7.set(F(-0.2, 3.6, z7), ramp(t, cie, m7 + 0.3), o7, {cam: camera});
+    const z7 = H0.lat - 4 + 0.12, y7 = M.y(4, H0.lon), q7 = ramp(t, cie + 0.15, m7 + 0.3, smooth), o7 = 1 - ramp(t, es7 + 0.1, es7 + 0.5), g7 = 1 - ramp(t, pie - 0.05, pie + 0.4); bar7.set((k) => F(0, lerp(0, y7, k), z7), q7, o7); tick.forEach((l, i) => {const yy = (y7 * (i + 1)) / 5; l.set((k) => F(lerp(0, i === 4 ? 1.7 : 1, k), yy, z7), ramp(q7, (i + 0.6) / 5, (i + 1) / 5), o7);}); r7.set(F(-0.2, 3.6, z7), ramp(t, cie + 0.2, m7 + 0.25), o7, {cam: camera});
     pl7.forEach((l, i) => {const x = (i - 7) * 2.6; l.set((k) => F(x, M.y(4, H0.lon + x) + lerp(5.5, -11, k), z7), ramp(t, es7 - 0.05, gra + 0.6), 0.9 * g7, {cola: 2.4, f: t * 0.9 + i * 0.37});});
     // más masa, menos masa
     const va = 1 - ramp(t, lev + 0.2, lev + 0.8), m8 = ramp(t, mas - 0.3, masa + 0.6, smooth), z8 = H0.lat + 1.5 + 0.1, A = 141.5; PA.u.mas.value = m8 * va; PA.u.men.value = ramp(t, d2, men + 0.7, smooth) * (1 - ramp(t, s9 + 0.2, s9 + 1.2));
@@ -89,7 +96,7 @@ export const build = (): Built => {
     tir.forEach((l, i) => {const g = Math.PI * (0.16 + (0.68 * i) / 8); l.set((k) => {const R = lerp(9.5, 5.6, k); return F(A - H0.lon + Math.cos(g) * R * 1.15, -8.5 + Math.sin(g) * R * 0.72, z8);}, m8, 0.9 * m8 * va, {cola: 1.8, f: t * 0.8 + rnd(i, 5)});});
     r8.set(F(0, -13.2, z8), ramp(t, fal - 0.05, fal + 0.7), 1 - ramp(t, s9 + 0.05, s9 + 0.4), {cam: camera});
     // el Tetis
-    const o9 = 1 - ramp(t, t9 + 0.5, t9 + 0.9); rT.set(M.curva(6, 82, 0.6), ramp(t, tet - 0.05, tet + 0.55), o9); rI.set(M.curva(iLa - 0.5, iLo, 0.6), ramp(t, est + 0.6, est + 1.0), 1 - ramp(t, tet - 0.5, tet - 0.2)); const v9 = plV(t), id = clamp(Math.round((1 - v9) * 4) - 1, 0, 3); anos.forEach((q, i) => q.set(M.curva(45, 77, 7), 1, i === id ? ramp(t, est + 0.35, est + 0.6) * o9 : 0, {cam: camera}));
+    const o9 = 1 - ramp(t, t9 + 0.5, t9 + 0.9); rT.set(M.curva(6, 82, 0.6), ramp(t, tet - 0.05, tet + 0.55), o9); rI.set(M.curva(iLa - 0.5, iLo, 0.6), ramp(t, est + 0.6, est + 1.0), 1 - ramp(t, tet - 0.5, tet - 0.2)); const v9 = plV(t), kA = clamp((1 - v9) * 4 - 1, 0, 3); anos.forEach((q, i) => q.set(M.curva(45, 77, 7), 1, (1 - ramp(Math.abs(kA - i), 0.3, 0.5)) * ramp(t, est + 0.35, est + 0.75) * o9, {cam: camera}));
     PL.u.losa.value = ramp(t, hu0 - 0.1, tie + 1, (k) => k); PL.u.plu.value = ramp(t, sub - 0.45, lig + 0.55, (k) => k);
     // ¿por qué no lo rellena?
     const f11 = ramp(t, q11, agu + 0.2), s11 = ramp(t, agu + 0.15, rel + 0.7, smooth), o11 = 1 - ramp(t, i12 - 0.35, i12 + 0.1); li.forEach((l, i) => l.set((k) => M.p(...punto(i, k), 0.2), f11, (mar[i] ? 1 : 0) * lerp(0.95, 0.6, s11) * o11, {cola: 1.9, f: t * 0.75 + rnd(i, 3)}));
