@@ -9,6 +9,10 @@ e = 20 * np.log10(np.sqrt((x[:len(x) // h * h].reshape(-1, h) ** 2).mean(1)) + 1
 for s, w, n, d in C["pausas"]:
     k = [i for i, q in enumerate(W) if q[0] == s and norm(q[1]) == norm(w)][n]; d *= C["escala"]
     a = int((W[k][2] + .1) * 100); b = int((W[k + 1][2] + .16) * 100); c = a + int(np.argmin(e[a:b]))
+    # un hueco de menos de 0,1 s puede ser la oclusión de una consonante DENTRO de la palabra («Te·tis»): entonces, el silencio más largo
+    q = [t for t in range(a, b) if e[t] < -45]; r = np.split(q, np.where(np.diff(q) > 1)[0] + 1) if q else []
+    mio = next((g for g in r if c in g), []); largo = max(r, key=len, default=[])
+    if len(mio) < 10 and len(largo) > len(mio) + 3: c = int(largo[len(largo) // 2]); print(f"corte movido tras «{w}»: {c / 100:.2f}")
     if e[c] > -50: raise SystemExit(f"sin silencio tras «{w}» ({s}): {e[c]:.0f} dB")
     cortes.append((k, c / 100 + .005, d))
 cortes.sort(); out, p, mas = [], 0, np.zeros((len(W), 2)); f = int(.008 * SR)
