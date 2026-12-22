@@ -136,9 +136,9 @@ def noruega():
     for mm in (m,w):
         for n in mm.node_tree.nodes:
             if n.type=='MAP_RANGE' and n.interpolation_type=='SMOOTHERSTEP': n.inputs["From Min"].default_value=60;n.inputs["From Max"].default_value=900
-    g=Vector((54.4,-105.3,0))   # Geiranger en el mapa: (E+150000)/10000
+    g=Vector((54.95,-106.12,0))   # Geiranger en el mapa: (E+150000)/10000, (N-7950000)/10000
     def f(u,t):
-        k=suave(u);h=165*(16/165)**k;o=Vector((60,-98,0)).lerp(g,min(1,k*1.25));mira(cam,o+Vector((0,-h*(.12+.55*k),h)),o)
+        k=suave(u);h=84*(21/84)**k;o=Vector((58,-103,0)).lerp(g,min(1,k*1.25));mira(cam,o+Vector((0,-h*(.12+.55*k),h)),o)
     return f
 @esc(14)
 def vuelo():

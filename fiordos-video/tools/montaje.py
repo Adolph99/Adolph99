@@ -32,7 +32,7 @@ G=[
 ("Pero toda esta belleza tiene un lado peligroso.",[("f",926230,.60,.45,1.1,1.0)],""),
 ("En el fiordo de al lado hay una montaña que se está abriendo. Se llama Åknes. Tiene una grieta, y partes de la ladera avanzan varios centímetros al año.",[("3","aknes",0,1)],"Åknes · zona aproximada"),
 ("Si un gran bloque cae al fiordo, el agua no tiene hacia dónde escapar. Se levanta. Los estudios calculan que en Geiranger podría subir más de treinta metros por la ladera. Y llegaría en cuestión de minutos.",[("3","ola",0,1)],"Simulación ilustrativa · ola exagerada"),
-("No es ciencia ficción. En mil novecientos treinta y cuatro, muy cerca, en Tafjord, una ladera cayó al agua. La ola superó los sesenta metros cerca del derrumbe. Murieron unas cuarenta personas.",[("3","tafjord",0,1)],"Tafjord, 1934 · ilustrativo"),
+("No es ciencia ficción. En mil novecientos treinta y cuatro, muy cerca, en Tafjord, una ladera cayó al agua. La ola superó los sesenta metros cerca del derrumbe. Murieron unas cuarenta personas.",[("3","tafjord",0,1)],"Tafjord, 1934 · ola exagerada"),
 ("Por eso hoy vigilan Åknes las veinticuatro horas, con GPS, láseres, radar y sensores dentro de la roca. Nadie sabe cuándo caerá. La idea es que la montaña avise antes.",[("3","sensores",0,1)],"Åknes · sensores ilustrativos"),
 ("Y aun así, en Geiranger viven poco más de doscientas personas. Al pie de las mismas paredes que lo hacen hermoso y peligroso.",[("f",6963913,.35,.6,1.0,1.12),("f",4933256,.6,.4,1.1,1.0)],"Geiranger"),
 ("Porque un fiordo no es un paisaje terminado. El hielo lo abrió, el mar lo llenó, y la montaña todavía se mueve.",[("3","cierre",0,1)],""),

@@ -37,4 +37,4 @@ for t0,n,e,u0,u1 in M["etq"]:
             A+=f"Dialogue: 2,{ti},E,,0,0,0,,{{\\pos({X:.2f},{Y:.2f}){al}}}{tx.replace('|',chr(92)+'N')}\n"
 open("sub.ass","w").write(A);open("lista.txt","w").write("".join(f"file '{os.path.abspath(s)}'\n" for s in M["segs"]))
 AU=sys.argv[2] if len(sys.argv)>2 else "mezcla.wav"
-subprocess.run(["ffmpeg","-v","error","-y","-f","concat","-safe","0","-i","lista.txt","-i",AU,"-map","0:v","-map","1:a","-t",str(T),"-vf","eq=saturation=1.04:contrast=1.03,vignette=PI/6.5,ass=sub.ass","-c:v","libx264","-preset","medium","-crf","25","-c:a","aac","-b:a","112k","-movflags","+faststart","-shortest",sys.argv[1] if len(sys.argv)>1 else "borrador.mp4"],check=True)
+subprocess.run(["ffmpeg","-v","error","-y","-f","concat","-safe","0","-i","lista.txt","-i",AU,"-map","0:v","-map","1:a","-t",str(T),"-vf","eq=saturation=1.05:contrast=1.02:gamma=1.05,vignette=PI/11,ass=sub.ass","-c:v","libx264","-preset","medium","-crf","30","-c:a","aac","-b:a","96k","-movflags","+faststart","-shortest",sys.argv[1] if len(sys.argv)>1 else "borrador.mp4"],check=True)
