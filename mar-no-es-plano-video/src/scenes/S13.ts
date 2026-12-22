@@ -8,8 +8,8 @@ export const build = (): Built => {
   const K = indico(), {scene, camera, M} = K, G = gancho(); const [ini] = span('S13'), vea = cue('S13', 'veas'), pla = cue('S13', 'plano'), acu = cue('S13', 'acuérdate'), niv = nivel(scene, 200, 150, 5), mio: Partial<Look> = {...LOOK_MAPA};
   const out: Built = {scene, camera, look: mio, update: (t) => {
     if (t >= acu - 0.12) {out.scene = G.scene; out.camera = G.camera; G.camera.aspect = camera.aspect; G.camera.updateProjectionMatrix(); G.update(t - DURATION); out.look = G.look; return;}
-    out.scene = scene; out.camera = camera; out.look = mio; const a = ramp(t, ini, vea, smooth), b = ramp(t, pla + 0.1, acu + 0.1, smooth), z = ramp(b, 0.55, 0.95); const p = K.barco(0.93, zoom(2.8, 0.21, b), t); M.set({t, ex: 0, rel: 0.2, col: 0, flu: 0.7, red: 0.5 * (1 - b), cerca: z});
-    vista(camera, [lerp(lerp(6, 2, a), p[0], b), 0, lerp(lerp(8, 4, a), p[2], b)], zoom(lerp(74, 62, a), 0.7, b), lerp(lerp(8, 46, a), 0, b), lerp(lerp(-10, 12, a), 26, b), t, {sube: lerp(0.05, 0.02, b)}); M.set({}, camera); niv.set(0.5 * ramp(t, vea - 0.3, pla) * (1 - ramp(b, 0, 0.4)), 2, 4, 40);
+    out.scene = scene; out.camera = camera; out.look = mio; const a = ramp(t, ini, vea, smooth), b = ramp(t, pla + 0.1, acu + 0.1, smooth), z = ramp(b, 0.34, 0.62); const p = K.barco(0.93, zoom(2.8, 0.21, b), t); M.set({t, ex: 0, rel: 0.2, col: 0, flu: 0.7, nub: 0.7 * (1 - ramp(b, 0, 0.35)), red: 0.5 * (1 - b), cerca: z});
+    vista(camera, [lerp(lerp(6, 2, a), p[0], b), 0, lerp(lerp(8, 4, a), p[2], b)], zoom(lerp(74, 62, a), 0.7, b), lerp(lerp(8, 46, a), 48, b), lerp(lerp(-10, 12, a), 26, b), t, {sube: lerp(0.05, 0.02, b)}); M.set({}, camera); niv.set(0.5 * ramp(t, vea - 0.3, pla) * (1 - ramp(b, 0, 0.4)), 2, 4, 40);
   }};
   return out;
 };

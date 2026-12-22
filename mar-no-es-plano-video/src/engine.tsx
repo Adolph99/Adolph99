@@ -76,10 +76,10 @@ const makePost = () => {
       void main(){ vec2 p=v-.5; float z=vz(v);
         vec3 c=texture2D(a,v).rgb; float l0=dot(c,vec3(.3,.6,.1));
         c*=mix(1.,texture2D(ao,v).x,aoK*(1.-smoothstep(1.,4.,l0)));
-        if(dof>0.){float k=clamp((abs(z-foc)-fr2)/(fr2*1.5+.5),0.,1.)*dof; c=mix(c,texture2D(dn,v).rgb,k);}
+        if(dof>0.){float k=clamp((abs(z-foc)-fr2)/(fr2*1.8),0.,1.)*dof; c=mix(c,texture2D(dn,v).rgb,k);}
         c+=(texture2D(b1,v).rgb*.6+texture2D(c1,v).rgb*.8)*bloom;
         if(sh>0.&&sun.z>0.){vec2 d=(sun.xy-v)/20.; vec2 q=v+d*h(gl_FragCoord.xy+sd); vec3 s=vec3(0.); float w=1.; for(int i=0;i<20;i++){s+=texture2D(c1,q).rgb*w; w*=.94; q+=d;} c+=s/20.*shc*sh*sun.z;}
-        c*=ex; c+=flash; c=aces(c*.9);
+        c+=vec3(1.,.70,.40)*(.012+.16*min(dot(c,vec3(.33)),.4))*pow(smoothstep(1.25,0.,length((v-vec2(-.02,1.03))*vec2(.75,1.))),2.); c*=ex; c+=flash; c=aces(c*.9);
         c=pow(max(c,0.),vec3(1./2.2)); float l=dot(c,vec3(.299,.587,.114)); c=mix(vec3(l),c,sat);
         vec3 g=mix(c*mix(vec3(1.),cs/max(dot(cs,vec3(.299,.587,.114)),.05),.75)+cs*.05*(1.-l),c*ch/max(dot(ch,vec3(.299,.587,.114)),.05),smoothstep(.15,.8,l)); c=mix(c,g,tint);
         c=mix(c,smoothstep(0.,1.,c),clamp((con-1.)*2.5,-.5,1.)); c*=1.-vig*.75*smoothstep(.3,1.05,length(p*vec2(.95,.85))*1.5);
@@ -92,8 +92,8 @@ const V = new THREE.Vector3();
 export const renderStage = (b: Built, out: HTMLCanvasElement, t: number) => {
   const r = renderer(); const p = (post ??= (() => {const x = makePost(); x.scene.add(x.quad); return x;})());
   b.camera.aspect = RW / RH; b.camera.updateProjectionMatrix();
-  b.update(t); b.camera.updateMatrixWorld();
-  const L = {...LOOK, ...b.look}, cam = b.camera;
+  b.update(t); b.camera.updateProjectionMatrix(); b.camera.updateMatrixWorld();
+  const L = {...LOOK, ...b.look}, cam = b.camera; const dc = cam.userData.d as number | undefined; if (dc) {if (!L.focus) {L.focus = dc; L.focusRange = dc * 0.24;} if (!L.aoRadius) L.aoRadius = dc * 0.018;}
   const pass = (m: THREE.ShaderMaterial, rt: THREE.WebGLRenderTarget | null) => {p.quad.material = m; r.setRenderTarget(rt); r.render(p.scene, p.cam);};
   const set = (m: THREE.ShaderMaterial, u: Record<string, unknown>) => {for (const k in u) m.uniforms[k].value = u[k];};
   r.setRenderTarget(p.main); r.render(b.scene, cam);
