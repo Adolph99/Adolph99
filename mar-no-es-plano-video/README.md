@@ -1,5 +1,5 @@
 # El mar no es plano
-Reel vertical (1080×1920, 30 fps, ~77 s) sobre por qué el mar está más alto en unos sitios que en otros. Estilo del canal ge0map: **siempre mapas vistos desde arriba**, con acercamientos, relieve real; el 3D (cortes, columnas de agua) sale del propio mapa y solo para explicar. Sin personajes ni maquetas; lo único modelado es el barco.
+Reel vertical (1080×1920, 30 fps, ~92 s) sobre por qué el mar está más alto en unos sitios que en otros. Estilo del canal ge0map: **siempre mapas vistos desde arriba**, con acercamientos, relieve real; el 3D (cortes, columnas de agua) sale del propio mapa y solo para explicar. Sin personajes ni maquetas; lo único modelado es el barco.
 
 Tono de documental: un solo sol bajo y cálido (`src/luz.ts`), sombras reales del relieve, calima y desenfoque de cámara. Texto mínimo y en tiza; subtítulos pequeños en `src/Overlay.tsx`.
 

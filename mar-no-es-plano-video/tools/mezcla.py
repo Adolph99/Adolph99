@@ -3,7 +3,7 @@ Uso: python3 tools/mezcla.py [--sin-musica]"""
 import subprocess, json, os, re, sys, unicodedata, numpy as np
 SR, P = 48000, "public/"
 T = json.load(open("src/tiempos.json")); E = T["escenas"]; ids = list(E); fin = E[ids[-1]][-1][2]
-DUR = np.ceil((fin + (.45 if "S13" in E else 2.2)) * 30) / 30; N = int(SR * DUR); HAY = T["voz"] and os.path.exists(P + "voz.wav")
+DUR = np.ceil((fin + (.45 if "S13" in E else 1.7)) * 30) / 30; N = int(SR * DUR); HAY = T["voz"] and os.path.exists(P + "voz.wav")
 norm = lambda w: re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFD", w.lower()))
 def cue(s, w, n=0, f=False): m = [x for x in E[s] if norm(x[0]) == norm(w)][n]; return m[2 if f else 1]
 ini = lambda s: 0 if s == ids[0] else max(E[ids[ids.index(s) - 1]][-1][2] + .04, E[s][0][1] - .16)
@@ -29,7 +29,7 @@ fx(cue("S03", "gigante"), "explosion_lejos", -21, v=.6, dur=2.2, fin=1.2); fx(cu
 # S04: tiza
 for k, w in enumerate(("también", "enseñaron", "nivel", "mar", "igual", "todas")): fx(cue("S04", w), "paper_03" if k % 2 else "paper_01", -30, v=1.5 + .1 * k, dur=.4, fin=.15)
 fx(cue("S04", "no") - .08, "paper_01", -23, v=1.3, dur=.3, fin=.1); fx(cue("S04", "no") + .1, "paper_01", -22, v=1.1, dur=.3, fin=.1); fx(cue("S04", "no"), "golpe", -21, v=.8)
-fx(cue("S04", "no") + 2.5, "rumor", -22, dur=4.5, ini=.8, fin=1.6); fx(cue("S04", "no") + 4.1, "explosion_lejos", -20, v=.5, dur=2.4, fin=1.4)
+fx(cue("S04", "no") + 1.6, "rumor", -22, dur=3.4, ini=.6, fin=1.6); fx(cue("S04", "no") + 2.9, "explosion_lejos", -20, v=.5, dur=2.4, fin=1.4)
 # S05–S06: Panamá y las columnas de agua
 fx(cue("S05", "panamá"), "golpe", -25, v=.8); fx(cue("S05", "veinte"), "campanita", -26)
 for i in range(9): fx(cue("S06", "menos") - .2 + i * .07, "campanita", -38, v=1.5 + (i * 37 % 7) * .12, dur=.3, fin=.2, pan=(i % 5 - 2) / 3)
