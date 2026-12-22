@@ -77,16 +77,6 @@ export const atmosfera = (scene: THREE.Object3D, M: Mapa) => {
   const C = new THREE.Vector3(), u = {C: {value: C}, op: {value: 0}}, m = new THREE.ShaderMaterial({transparent: true, depthWrite: false, side: THREE.BackSide, blending: THREE.AdditiveBlending, uniforms: u, vertexShader: 'varying vec3 w; void main(){vec4 q=modelMatrix*vec4(position,1.); w=q.xyz; gl_Position=projectionMatrix*viewMatrix*q;}', fragmentShader: `varying vec3 w; uniform vec3 C; uniform float op; void main(){vec3 d=normalize(w-cameraPosition); float b=length(cross(d,C-cameraPosition))/${RT.toFixed(5)}-1.; vec3 q=normalize(cameraPosition+d*dot(C-cameraPosition,d)-C); float s=.45+.75*max(0.,dot(q,normalize(vec3(-.55,.35,-.75)))); float a=b>0.?exp(-b*62.)*.95+exp(-b*15.)*.30:1.25*exp(b*9.); gl_FragColor=vec4(vec3(.10,.27,.80)*a*s*op*.8,1.);}`});
   const x = new THREE.Mesh(new THREE.SphereGeometry(RT * 1.32, 96, 64), m); x.frustumCulled = false; x.renderOrder = -2; scene.add(x); return {set: () => {const T = M.u.tg.value as THREE.Vector2; C.set(T.x - M.lo, -RT, M.la - T.y); x.position.copy(C); u.op.value = M.u.esf.value; x.visible = u.op.value > 0.01;}};
 };
-/** Barquito dibujado, de cara a la cámara: sustituye al barco real cuando el mapa se ve desde lejos. */
-export const barquito = (scene: THREE.Object3D) => {
-  const tx = paint(640, 400, (c) => {
-    const casco = () => {c.beginPath(); c.moveTo(40, 262); c.lineTo(604, 262); c.quadraticCurveTo(576, 300, 540, 346); c.lineTo(92, 346); c.quadraticCurveTo(58, 316, 40, 262); c.closePath();}, piezas: [number, number, number, number][] = [[72, 118, 62, 134], [84, 82, 20, 40]]; [3, 4, 4, 3, 3, 2].forEach((n, i) => {for (let j = 0; j < n; j++) piezas.push([152 + i * 66, 220 - j * 37, 59, 31]);});
-    const todo = (o: number) => {casco(); c.fill(); if (o) c.stroke(); piezas.forEach(([x, y, w, h]) => {c.beginPath(); c.roundRect(x, y, w, h, 5); c.fill(); if (o) c.stroke();});};
-    c.lineJoin = 'round'; c.shadowColor = 'rgba(0,6,16,.85)'; c.shadowBlur = 26; c.lineWidth = 26; c.strokeStyle = c.fillStyle = 'rgba(2,12,26,.92)'; todo(1); c.shadowBlur = 0; c.fillStyle = '#fbf6ea'; todo(0); c.fillStyle = 'rgba(2,12,26,.92)'; for (let i = 0; i < 3; i++) c.fillRect(84 + i * 15, 134, 9, 9);
-  });
-  const m = new THREE.MeshBasicMaterial({map: tx, transparent: true, depthTest: false, depthWrite: false, toneMapped: false}), g = new THREE.PlaneGeometry(1, 0.625); g.translate(0, 0.17, 0); const x = new THREE.Mesh(g, m); x.renderOrder = 38; x.frustumCulled = false; scene.add(x);
-  return {mesh: x, /** ancho en unidades del mapa; giro en radianes */ set: (p: Vec, ancho: number, op: number, cam: THREE.Camera, giro = 0) => {x.visible = op > 0.01; m.opacity = op; x.position.set(...p); x.scale.setScalar(ancho); x.quaternion.copy(cam.quaternion); if (giro) x.rotateZ(giro);}};
-};
 /** Texto de tiza escrito sobre el mapa. */
 export const tiza = (scene: THREE.Object3D, text: string, alto: number, color = '#f3efe4') => {
   const L = text.split('\n'), px = 190, c0 = document.createElement('canvas').getContext('2d')!; c0.font = `700 ${px}px Tiza`; const ME = 0.56 * px, ancho = (l: string) => (l[0] === '−' ? ME : 0) + c0.measureText(l.replace('−', '')).width, w = Math.max(...L.map(ancho)) + 70, h = L.length * px * 1.02 + 50;
