@@ -1,6 +1,8 @@
 """publicar/palabras.json (palabra, segundo) → publicar/subtitulos.ass (incrustados, palabra a palabra) y subtitulos.srt. Uso: python3 tools/subtitulos.py"""
 import json
-W = json.load(open("publicar/palabras.json")); FIN = 112.95; MAX = 23; Y = 1500; Y44 = 1650      # Y44: mientras están el «44» y «PAÍSES SIN MAR»
+W = json.load(open("publicar/palabras.json")); FIN = 112.95; MAX = 23; Y = 1500
+# líneas que se apartan de un rótulo del mapa (desde, hasta, altura), siempre por encima de lo que tapa Instagram (y > 1600)
+APARTA = [(20.9, 23.7, 1130), (48.4, 49.9, 1240), (98.1, 100.7, 1560)]
 FLOJAS = set("a al con contra de del el en es la lo los más muy ni no o para pero por que qué se si sin su tan te tu un y dos hay está ¿de ¿tu son río barco llegar tienen parece dentro 400 44 120 3.800 1879 san lago sí navega".split())
 # ---------- trozos de una línea ----------
 F = []; f = []
@@ -29,7 +31,7 @@ A = ["[Script Info]", "ScriptType: v4.00+", "PlayResX: 1080", "PlayResY: 1920", 
 R = []
 for k, p in enumerate(T):
     a = W[p[0]][1]; sig = W[T[k + 1][0]][1] if k + 1 < len(T) else FIN; dur = .28 + .055 * len(W[p[-1]][0]); b = sig if sig - W[p[-1]][1] < dur + .45 else W[p[-1]][1] + dur + .15
-    R.append((a, b, " ".join(W[j][0] for j in p))); y = Y44 if 20.6 < a < 24.1 else Y
+    R.append((a, b, " ".join(W[j][0] for j in p))); y = next((v for p0, p1, v in APARTA if p0 < a < p1), Y)
     for n, j in enumerate(p):
         u = W[j][1]; v = W[p[n + 1]][1] if n + 1 < len(p) else b
         x = " ".join(("{\\1c&H2BBCFF&}" + W[q][0] + "{\\1c&HF2F8FC&}") if q == j else W[q][0] for q in p); e = ("\\fad(70,0)" if n == 0 else "") + ("\\fad(0,90)" if n == len(p) - 1 and b < sig and n else "")
