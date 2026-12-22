@@ -1,6 +1,7 @@
 import React, {useEffect, useState} from 'react';
 import {AbsoluteFill, Composition, Sequence, continueRender, delayRender, registerRoot} from 'remotion';
 import {fontsReady} from './fonts';
+import {texReady} from './tex';
 import {Built, FadeWrap, SceneStart, Stage} from './engine';
 import {DURATION, FADE, FPS, SCENES} from './timing';
 import {Overlay} from './Overlay';
@@ -8,7 +9,7 @@ const ctx = (require as unknown as {context: (d: string, r: boolean, x: RegExp) 
 const MAP = Object.fromEntries(ctx.keys().map((k) => [k.slice(2, 5), ctx(k).build]));
 const Video: React.FC = () => {
   const [ok, setOk] = useState(false); const [h] = useState(() => delayRender('fuentes'));
-  useEffect(() => {fontsReady.then(() => {setOk(true);});}, []);
+  useEffect(() => {Promise.all([fontsReady, texReady]).then(() => {setOk(true);});}, []);
   useEffect(() => {if (ok) continueRender(h);}, [ok, h]);
   if (!ok) return null;
   return (

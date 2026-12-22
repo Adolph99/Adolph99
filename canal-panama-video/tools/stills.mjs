@@ -15,10 +15,10 @@ const q = times.map((s, i) => [i, Number(s)]);
 await Promise.all([0, 1].map(async () => {
   while (q.length) {
     const [i, s] = q.shift();
-    const T0 = Date.now(); await renderStill({serveUrl, composition, frame: Math.min(composition.durationInFrames - 1, Math.round(s * composition.fps)), output: path.join(dir, `${String(i).padStart(3, '0')}.png`), scale: 0.5, logLevel: 'error', puppeteerInstance: browser, chromiumOptions: {gl: 'swangle'}, timeoutInMilliseconds: 120000});
+    const T0 = Date.now(); await renderStill({serveUrl, composition, frame: Math.min(composition.durationInFrames - 1, Math.round(s * composition.fps)), output: path.join(dir, `${String(i).padStart(3, '0')}.png`), scale: Number(process.env.ESC ?? 0.33), logLevel: 'error', puppeteerInstance: browser, chromiumOptions: {gl: 'swangle'}, timeoutInMilliseconds: 120000});
     console.log(s, ((Date.now() - T0) / 1000).toFixed(1) + ' s');
   }
 }));
 await browser.close({silent: true});
-execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', '1', '-i', path.join(dir, '%03d.png'), '-vf', `tile=${Math.min(4, times.length)}x${Math.ceil(times.length / 4)}:padding=8`, '-frames:v', '1', outFile]);
+execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', '1', '-i', path.join(dir, '%03d.png'), '-vf', `tile=${Math.min(6, times.length)}x${Math.ceil(times.length / 6)}:padding=8`, '-frames:v', '1', outFile]);
 rmSync(dir, {recursive: true});

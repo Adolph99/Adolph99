@@ -1,17 +1,14 @@
-// «La otra opción es rodear toda Sudamérica: hasta 13 mil kilómetros más.» Mapa real de América con las dos rutas.
 import * as THREE from 'three';
-import {Built, aim, lerp, ramp} from '../engine';
+import {Built, lerp, ramp} from '../engine';
+import {cintas, pon} from '../cintas';
+import {LOOK_T, Tierra, ll} from '../tierra';
 import {S, T, word} from '../timing';
-import {DIA, dia, makeShip} from './_canal';
-import {drawTube, halo, label, relief} from './_lib';
+/** Por el canal o rodeando el cabo de Hornos (Nueva York – San Francisco). */
+const C1: [number, number][] = [[40.4, -73.7], [34, -73.5], [25, -73], [20, -74], [14, -77.5], [9.4, -79.9], [8.7, -79.5], [6.8, -80.4], [8, -86], [13.5, -96], [18.5, -106], [23.5, -112.5], [31, -118.8], [37.6, -123]];
+const C2: [number, number][] = [[40.4, -73.7], [34, -62], [22, -47], [6, -34], [-7, -33], [-18, -36.5], [-32, -47], [-45, -58], [-54.5, -63], [-57, -67.5], [-54, -76], [-42, -78], [-25, -76], [-10, -83], [3, -92], [14, -104], [23, -114], [31, -119.6], [37.6, -123]];
+const curva = (c: [number, number][], h: number) => new THREE.CatmullRomCurve3(c.map(([a, b]) => new THREE.Vector3(a, b, 0)), false, 'centripetal').getPoints(260).map((p) => ll(p.x, p.y, h));
 export const build = (): Built => {
-  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(40, 0.5625, 0.1, 600); dia(scene, [-0.6, 0.65, 0.4], 26, [0, 0, 0]); (scene.fog as THREE.FogExp2).density = 0.002; const m = relief(scene, 'america', [-134, -24, -62, 54], 34, {hill: 1.5, blur: 1.2, seg: 320});
-  const pt = (l: [number, number][]) => l.map(([a, b]) => m.at(a, b, 0.42)); const corta = drawTube(pt([[-73.6, 40.2], [-73, 32], [-74, 20], [-79.7, 9.4], [-80, 7], [-90, 9], [-106, 17.5], [-116, 28], [-123, 37.5]]), 0.17, new THREE.MeshBasicMaterial({color: '#7dffb0'}), 220);
-  const larga = drawTube(pt([[-73.6, 40.2], [-62, 28], [-46, 10], [-32.5, -3], [-32.5, -11], [-38, -24], [-50, -38], [-61, -51], [-65, -57], [-73, -56.5], [-78, -48], [-76.5, -33], [-74, -20], [-84, -6], [-90, 4], [-106, 15.5], [-117, 27], [-123.4, 37.2]]), 0.2, new THREE.MeshBasicMaterial({color: '#ff4a36'}), 420); scene.add(corta.me, larga.me);
-  const dot = (lo: number, la: number, s: string, dx: number, dz: number, c = '#fffbe8', h = 0.9) => {const p = m.at(lo, la, 0.5), b = new THREE.Mesh(new THREE.SphereGeometry(0.32, 20, 14), new THREE.MeshBasicMaterial({color: c})); b.position.set(...p); const l = label(s, h, c, {stroke: 'rgba(15,40,60,.8)'}); l.position.set(p[0] + dx, 1.4, p[2] + dz); l.rotation.x = -1.25; scene.add(b, l); return {b, l};}; const ny = dot(-73.6, 40.2, 'Nueva York', 2.6, -1.2), sf = dot(-123, 37.5, 'San Francisco', 1.6, -1.6), pa = dot(-79.7, 9, 'Panamá', 3.4, 0.2, '#7dffb0');
-  const sud = label('SUDAMÉRICA', 1.15, '#fffbe8', {stroke: 'rgba(30,60,30,.5)'}); sud.position.set(...m.at(-59, -12, 2.4)); sud.rotation.x = -1.35; scene.add(sud); const ship = makeShip({name: ''}); ship.scale.setScalar(0.16); scene.add(ship); const gl = halo(scene, '#ff8a70', 3, 1); const {from, to} = S('S21'), ro = word('c3', 'rodear') - 0.05, fin = word('c4', 'kilómetros') + 0.3;
-  return {scene, camera, look: {...DIA, ao: 0.7}, update(t) {
-    m.update(t); corta.set(ramp(t, from, ro - 0.1)); const k = ramp(t, ro, fin, (x) => x * 0.75 + (x * x * (3 - 2 * x)) * 0.25); larga.set(k); const p = larga.curve.getPointAt(Math.max(0.001, k)), q = larga.curve.getPointAt(Math.min(1, k + 0.012)), q0 = larga.curve.getPointAt(Math.max(0, k - 0.012)); ship.position.copy(p).setY(0.62 + Math.sin(t * 5) * 0.04); ship.rotation.y = Math.atan2(-(q.x - q0.x), -(q.z - q0.z)); gl.position.copy(p).setY(0.7); gl.material.opacity = 0.35;
-    const a = ramp(t, ro - 0.2, word('c3', 'Sudamérica') + 0.2), b = ramp(t, T('c4').a - 0.1, fin + 0.2); aim(camera, [lerp(-1.5, 2, a) - b * 1.6, lerp(38, 44, a) + b * 23, lerp(8, 28, a) - b * 6], [lerp(-2, 1.5, a) - b * 1.2, 0, lerp(-12, 7, a) - b * 6.2], t, 0.02); void ny; void sf; void pa; void to;
-  }};
+  const w = new Tierra(), a = cintas([curva(C1, 25)], {w: 11, color: '#7fe3ff', hdr: 1.6}), b = cintas([curva(C2, 25)], {w: 12, color: '#ff7a3d', hdr: 1.7}), bf = cintas([curva(C2, 26)], {w: 7, color: '#fff2e0', hdr: 1.6, flow: true, speed: 0.55, tail: 0.25}); w.scene.add(a, b, bf);
+  return {scene: w.scene, camera: w.camera, look: LOOK_T, update: (t) => {const s = S('S21'), z = ramp(t, s.from - 0.3, s.from + 1.1), k = ramp(t, s.from, s.to, (q) => q); w.mira(lerp(4, -7, z), lerp(-79, -80, z), lerp(9000, 24500, z), 0, lerp(3, -2, k), 0, 130); w.u.t.value = t; w.u.sol.value.set(-0.25, 0.9, -0.12).normalize(); pon(a, {hasta: ramp(t, s.from + 0.1, s.from + 0.9)}); const g = ramp(t, word('c3', 'rodear') - 0.1, T('c4').a + 0.5); pon(b, {hasta: g}); pon(bf, {t, a: ramp(g, 0.98, 1)});},
+    hud: (h, t) => {const q = ramp(t, S('S21').from + 0.5, S('S21').from + 0.8), n = ramp(t, word('c4', '13') - 0.25, word('c4', 'kilómetros') + 0.1); h.tag(ll(40.4, -73.7, 25), 'Nueva York', {size: 40, w: 700, a: q, dy: -44, dx: 60, dot: true}); h.tag(ll(37.6, -122.4, 25), 'San Francisco', {size: 40, w: 700, a: q, dy: -44, dx: 60, dot: true}); h.tag(ll(9, -79.7, 25), 'Canal', {size: 44, w: 700, a: q, dx: -120, dy: 30, color: '#a9edff'}); h.text(540, 1560, `+${(Math.round(n * 130) * 100).toLocaleString('es-ES', {useGrouping: 'always'} as never).replace(/[.,\s]/g, '.')} km`, {size: 124, a: ramp(t, word('c4', '13') - 0.3, word('c4', '13') - 0.1), color: '#ffb58c'});}};
 };

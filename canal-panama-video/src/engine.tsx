@@ -3,6 +3,7 @@ import React, {useContext, useLayoutEffect, useRef} from 'react';
 import {useCurrentFrame} from 'remotion';
 import * as THREE from 'three';
 import {FPS} from './timing';
+import {Hud} from './hud';
 
 export const RW = 810, RH = 1440; // resolución interna del 3D (se escala a 1080×1920)
 export const SceneStart = React.createContext(0);
@@ -29,8 +30,8 @@ export type Look = {
   focus: number; focusRange: number; dof: number; // metros; dof 0..1
   flash: number; fade: number; // blanco aditivo y fundido a negro
 };
-export const LOOK: Look = {exposure: 1, ao: 1, aoRadius: 0.7, bloom: 0.5, threshold: 1, shadows: '#2a4a6a', highlights: '#ffd9a8', tint: 0.35, sat: 1, contrast: 1.08, vignette: 0.55, grain: 0.05, sun: null, shafts: 0, shaftColor: '#ffd9a8', focus: 6, focusRange: 6, dof: 0, flash: 0, fade: 0};
-export type Built = {scene: THREE.Scene; camera: THREE.PerspectiveCamera; look: Partial<Look>; /** t = segundos GLOBALES. Mueve todo; puede cambiar `look`. */ update: (t: number) => void};
+export const LOOK: Look = {exposure: 1, ao: 1, aoRadius: 0.7, bloom: 0.5, threshold: 1, shadows: '#1c3350', highlights: '#fff0dc', tint: 0.14, sat: 1.04, contrast: 1.07, vignette: 0.4, grain: 0.022, sun: null, shafts: 0, shaftColor: '#ffd9a8', focus: 6, focusRange: 6, dof: 0, flash: 0, fade: 0};
+export type Built = {scene: THREE.Scene; camera: THREE.PerspectiveCamera; look: Partial<Look>; /** t = segundos GLOBALES. Mueve todo; puede cambiar `look`. */ update: (t: number) => void; /** Pasada previa (reflejos). */ pre?: (r: THREE.WebGLRenderer) => void; /** Rótulos, anclados al mundo 3D. */ hud?: (h: Hud, t: number) => void};
 
 let R: THREE.WebGLRenderer | null = null;
 export const renderer = () => {
@@ -38,7 +39,7 @@ export const renderer = () => {
     const canvas = document.createElement('canvas');
     R = new THREE.WebGLRenderer({canvas, antialias: false, powerPreference: 'high-performance'});
     R.setPixelRatio(1); R.setSize(RW, RH, false);
-    R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.toneMapping = THREE.NoToneMapping; R.autoClear = true;
+    R.shadowMap.enabled = true; R.localClippingEnabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.toneMapping = THREE.NoToneMapping; R.autoClear = true;
   }
   return R;
 };
@@ -90,9 +91,9 @@ let post: P | null = null;
 const V = new THREE.Vector3();
 export const renderStage = (b: Built, out: HTMLCanvasElement, t: number) => {
   const r = renderer(); const p = (post ??= (() => {const x = makePost(); x.scene.add(x.quad); return x;})());
-  b.camera.aspect = RW / RH; b.camera.updateProjectionMatrix();
-  V.copy(b.camera.position); b.update(t); if (V.distanceTo(b.camera.position) > 0.04) b.update(t); // las láminas miran a la cámara: si se movió, se recolocan
-  b.camera.updateMatrixWorld();
+  b.camera.aspect = RW / RH;
+  b.update(t); b.camera.updateProjectionMatrix();
+  b.camera.updateMatrixWorld(); b.pre?.(r);
   const L = {...LOOK, ...b.look}, cam = b.camera;
   const pass = (m: THREE.ShaderMaterial, rt: THREE.WebGLRenderTarget | null) => {p.quad.material = m; r.setRenderTarget(rt); r.render(p.scene, p.cam);};
   const set = (m: THREE.ShaderMaterial, u: Record<string, unknown>) => {for (const k in u) m.uniforms[k].value = u[k];};
@@ -110,7 +111,8 @@ export const renderStage = (b: Built, out: HTMLCanvasElement, t: number) => {
   const f = p.FX; set(f, {nr, fr, ao: p.aoB.texture, b1: p.b1.texture, c1: p.c1.texture, dn: p.dn.texture, aoK: L.ao, bloom: L.bloom, ex: L.exposure, sat: L.sat, con: L.contrast, vig: L.vignette, gr: L.grain, tint: L.tint, sh: L.shafts, foc: L.focus, fr2: L.focusRange, dof: L.dof, flash: L.flash, fade: L.fade, sd: (Math.round(t * 30) % 97) * 1.37});
   f.uniforms.cs.value.set(L.shadows).convertLinearToSRGB(); f.uniforms.ch.value.set(L.highlights).convertLinearToSRGB(); f.uniforms.shc.value.set(L.shaftColor); f.uniforms.sun.value.set(V.x * 0.5 + 0.5, V.y * 0.5 + 0.5, sun);
   pass(f, null);
-  const x = out.getContext('2d')!; x.drawImage(r.domElement, 0, 0, RW, RH, 0, 0, out.width, out.height);
+  const x = out.getContext('2d')!; x.imageSmoothingQuality = 'high'; x.drawImage(r.domElement, 0, 0, RW, RH, 0, 0, out.width, out.height);
+  b.hud?.(new Hud(x, cam), t);
 };
 
 const cache = new Map<string, Built>();
@@ -123,7 +125,7 @@ export const Stage: React.FC<{id: string; build: () => Built}> = ({id, build}) =
     if (!b) {if (cache.size >= 2) {const [k, o] = cache.entries().next().value!; drop(o); cache.delete(k);} b = build(); cache.set(id, b);}
     renderStage(b, ref.current!, t); if (!seen.has(b)) seen.set(b, new Set()); seen.get(b)!.add(b.scene as THREE.Scene);
   }, [t, id, build]);
-  return <canvas ref={ref} width={RW} height={RH} style={{width: 1080, height: 1920, display: 'block'}} />;
+  return <canvas ref={ref} width={1080} height={1920} style={{width: 1080, height: 1920, display: 'block'}} />;
 };
 /** Cámara con temblor de mano orgánico. amp en metros. */
 export const aim = (cam: THREE.PerspectiveCamera, pos: [number, number, number], look: [number, number, number], t: number, amp = 0.01, roll = 0) => {

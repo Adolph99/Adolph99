@@ -1,23 +1,13 @@
-// «Y del otro lado te toca lo mismo, pero al revés: se vacía el agua y vas bajando hasta el mar.» Dos planos: desde el lago y en corte.
-import * as THREE from 'three';
-import {Built, aim, lerp, ramp} from '../engine';
-import {Stick, stand} from '../stick';
+import {Built, clamp, lerp, ramp} from '../engine';
+import {pon} from '../cintas';
+import {Esclusas, H, P, W} from '../esclusas';
+import {Mapa, latlon, sG, sM, sPM} from '../mapa';
+import {LOOK_T, ll} from '../tierra';
 import {S, T, word} from '../timing';
-import {Canal, TARDE, W, cyl, tarde} from './_canal';
-import {Birds, fill, onShip} from './_lib';
-export const build = (): Built => {
-  const mk = (cut: boolean) => {const scene = new THREE.Scene(); const s = tarde(scene, cut ? [0.75, 0.42, 0.65] : [0.16, 0.2, 1], 34, [0, 4, -20]); fill(scene, [0.4, 0.8, -1], '#cfe0ff', 1.1); const c = new Canal(scene, {cut, trees: cut ? 420 : 520, seaColor: '#1c6484'}); const tu = new Stick('tu', 1, {ppm: 480}); tu.rim = {color: '#ffd9a0', side: 1, k: 0.7}; scene.add(tu.mesh); return {scene, s, c, tu, birds: new Birds(scene, 8, [-8, 15, -20], 14, 0.9, '#fff3df')};};
-  const A = mk(false), B = mk(true), camera = new THREE.PerspectiveCamera(46, 0.5625, 0.1, 700); const yl = new THREE.MeshBasicMaterial({color: '#ffd34a'}), arr = [0, 1, 2].map(() => {const g = new THREE.Group(), a = cyl(0.13, 0.13, 1.1, yl), b = new THREE.Mesh(new THREE.ConeGeometry(0.36, 0.62, 18), yl); b.position.y = -0.8; b.rotation.x = Math.PI; g.add(a, b); B.scene.add(g); return g;});
-  const {from, to} = S('S16'), cut = T('n3').a - 0.12, rv = word('n2', 'al revés'), look: Built['look'] = {...TARDE};
-  const out: Built = {scene: A.scene, camera, look, update(t) {
-    if (t < cut) {
-      out.scene = A.scene; A.birds.update(t, 1.6); const s = A.c.update(t, lerp(3.2, 2.62, ramp(t, from - 0.2, cut + 0.1, (x) => x)), {rev: true}); const k = ramp(t, from - 0.2, cut + 0.2); camera.fov = 48; Object.assign(look, {sun: A.s.sunPos, shafts: 0.18, shaftColor: '#ffc983'});
-      aim(camera, [lerp(-10, -6.5, k), lerp(19, 21.5, k), lerp(-80, -67, k)], [0, lerp(6, 3, k), lerp(-42, -27, k)], t, 0.02); const w = ramp(t, rv, rv + 0.3); A.tu.set({...stand(t), back: true, hF: [0.3, lerp(0.86, 1.6, w)], hB: [-0.3, 0.86]}, t); onShip(A.c.ship, A.tu, [0, 2.0, -6.2], camera, 0.7); void s;
-    } else {
-      out.scene = B.scene; B.birds.update(t, 1.6); const mar = word('n3', 'hasta'), u = ramp(t, cut, mar - 0.1, (x) => x), v = ramp(t, mar - 0.1, to + 0.1, (x) => x); const p = t < mar - 0.1 ? lerp(0.86, 0.44, u) : lerp(0.44, 0.02, 1 - (1 - v) ** 1.4), s = B.c.update(t, p, {rev: true}); camera.fov = 42; Object.assign(look, {sun: null, shafts: 0});
-      const k = ramp(t, cut, to + 0.2); aim(camera, [lerp(25, 31, k), s.y + lerp(4, 7, k), s.z + lerp(9, 8, k)], [0, s.y + lerp(0.9, 1.4, k), s.z + lerp(3.4, 2.5, k)], t, 0.018); B.tu.set({...stand(t), face: -1, turn: 0.3, mood: 'sonrisa', look: [0.2, -0.6], hF: [0.3, 1.0], hB: [-0.4, 1.7 + Math.sin(t * 9) * 0.06]}, t); onShip(B.c.ship, B.tu, [0, 2.0, -6.2], camera, 0.75);
-      arr.forEach((a, i) => {const q = (t * 0.9 + i / 3) % 1, on = s.boil[0] > 0.05 ? 1 : 0; a.position.set(W / 2 + 0.3, s.y + 0.1 - q * 2.2, s.z + 2.6 + (i - 1) * 2.6); a.scale.setScalar(Math.max(0.001, on * Math.sin(Math.PI * q) * 1.25));});
-    }
-  }};
-  return out;
-};
+import {doble, mix, pista} from './_x';
+/** Al revés: se vacía el agua y el barco baja hasta el mar. */
+const baja = (): Built => {const e = new Esclusas({corte: true, segundo: false, semilla: 1}), x = W / 2 + 0.5; return e.built({}, (t) => {const v = T('n3').b - 0.1; e.sube(t, pista(t, [[T('n3').a - 0.2, 2.9], [v, 2.55], [S('S16').to + 0.1, 0.02]], (q) => q), true); const g = e.barco.g.position, c = ramp(t, v, S('S16').to); e.mira(mix([206, 86, -P * 2.1], [262, 84, 60], c), mix([0, 36, -P * 2.62], [0, 16, -P * 0.95], c), 47); e.sombra([0, g.y, g.z], 190);},
+  (h, t) => {const a = ramp(t, word('n3', 'vacía') - 0.1, word('n3', 'vacía') + 0.1) * (1 - ramp(t, T('n3').b, T('n3').b + 0.2)), y = e.niveles[2]; for (const z of [-P * 2 - 36, -P * 2.5, -P * 3 + 36]) {const A = h.xy([x, y - 3, z]), B = h.xy([x, y - 14, z]); h.line([A, B], {w: 12, a}); h.line([{x: B.x - 24, y: B.y - 28}, B, {x: B.x + 24, y: B.y - 28}], {w: 12, a});} h.tag([x, -6, 60], 'Mar', {size: 60, a: ramp(t, word('n3', 'mar'), word('n3', 'mar') + 0.3)}); h.nota('Esquema ilustrativo, alturas exageradas');});};
+/** Primero el mapa: el barco llega a las esclusas del lado Pacífico. */
+export const build = (): Built => {const w = new Mapa({ex: 1.5, nave: 0.0085, w: 6}), t0 = T('n3').a - 0.12; return doble({scene: w.scene, camera: w.camera, look: LOOK_T, update: (t) => {const k = clamp((t - S('S16').from) / (t0 - S('S16').from)), q = 1 - (1 - k) ** 2, s = lerp(sPM - 0.16, sPM - 0.02, q), c = latlon(lerp(s + 0.02, sPM + 0.012, q)); w.u.t.value = t; w.mira(c[0], c[1], lerp(24, 15.5, q), lerp(56, 46, q), lerp(140, 158, q)); pon(w.ruta, {a: 0.75}); pon(w.hecho, {hasta: s, a: 1}); w.barcoEn(s, 0.12);},
+  hud: (h, t) => {const a = ramp(t, word('n2', 'lo') - 0.2, word('n2', 'lo') + 0.1), b = ramp(t, word('n2', 'pero'), word('n2', 'pero') + 0.3); h.tag(ll(9.0175, -79.6125, 0.1), 'Pedro Miguel', {size: 54, a, line: true, dx: -150, dy: -230, sub: '1 escalón', subSize: 36}); h.tag(ll(8.9965, -79.5915, 0.1), 'Miraflores', {size: 54, a: b, line: true, dx: 190, dy: -190, sub: '2 escalones', subSize: 36});}}, baja(), t0);};
