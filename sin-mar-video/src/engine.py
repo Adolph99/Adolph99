@@ -2,7 +2,7 @@
 import math, os, pickle, numpy as np, moderngl, shapely, cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import geo
-W, H, FPS = 1080, 1920, 30; FOV = math.radians(34); ASP = H / W; DIST = ASP / 2 / math.tan(FOV / 2); HERE = os.path.dirname(__file__)
+W, H, FPS = 1080, 1920, 60; FOV = math.radians(34); ASP = H / W; DIST = ASP / 2 / math.tan(FOV / 2); HERE = os.path.dirname(__file__)
 AMBAR, CIAN, ROJO, BLANCO = (1., .62, .14), (.45, .90, 1.), (1., .27, .20), (1., 1., 1.)
 clamp = lambda x, a=0., b=1.: max(a, min(b, x))
 def ss(t, a, b): x = clamp((t - a) / (b - a) if b != a else float(t >= a)); return x * x * x * (x * (6 * x - 15) + 10)
@@ -33,7 +33,7 @@ class View:
 def plan(cam, t0, t1):
     """qué recorte de cada nivel de zoom necesita la toma"""
     box = {}
-    for t in np.arange(t0, t1 + 1e-6, 2 / FPS):
+    for t in np.arange(t0, t1 + 1e-6, 1 / 15):
         v = cam.at(t); f = v.zc - math.floor(v.zc); b = v.merc()
         for z, u in ((math.floor(v.zc), 1 - f), (math.floor(v.zc) + 1, f)):
             if u > .03: o = box.get(z, b); box[z] = (min(o[0], b[0]), min(o[1], b[1]), max(o[2], b[2]), max(o[3], b[3]))
@@ -56,8 +56,9 @@ in vec2 p; in float z; out vec4 o; uniform sampler2D cA,cB,cC,m0,m1; uniform vec
 float ins(vec2 u){vec2 d=min(u,1.-u); return smoothstep(0.,.03,min(d.x,d.y));}
 float mval(int g,vec2 u,float l){vec4 a=g<4?textureLod(m0,u,l):textureLod(m1,u,l); return a[g<4?g:g-4];}
 void main(){
- vec2 a=p*vec2(uA.z,-uA.w)+uA.xy,b=p*vec2(uB.z,-uB.w)+uB.xy,c=p*vec2(uC.z,-uC.w)+uC.xy; vec4 t=texture(cC,c); t=mix(t,texture(cB,b),ins(b)); t=mix(t,texture(cA,a),ins(a)*wA);
- vec2 u=p*mk.zw+mk.xy; float any=0.; if(G>=0&&mval(G,u,0.)<.5) discard;
+ vec2 u=p*mk.zw+mk.xy; if(G>=0&&mval(G,u,0.)<.5) discard;
+ vec2 a=p*vec2(uA.z,-uA.w)+uA.xy,b=p*vec2(uB.z,-uB.w)+uB.xy,c=p*vec2(uC.z,-uC.w)+uC.xy; float ib=ins(b); vec4 t=vec4(0.); if(ib<1.) t=texture(cC,c); t=mix(t,texture(cB,b),ib); t=mix(t,texture(cA,a),ins(a)*wA);
+ float any=0.;
  vec3 k=t.rgb; float s=t.a*2.; float sh=1.; vec3 ad=vec3(0.); vec3 tn=vec3(1.); float tk=0.;
  for(int i=0;i<ng;i++){ if(G>=0&&i!=G) continue; float m=G>=0?1.:mval(i,u,0.); float b3=mval(i,u,3.5),b5=mval(i,u,5.); any=max(any,m*tint[i].a);
   tn=mix(tn,tint[i].rgb,m); tk=max(tk,m*glow[i]*.62); ad+=tint[i].rgb*glow[i]*(m*pow(1.-b3,1.4)*.30+(1.-m)*(b5*.26+b3*.10));
@@ -90,7 +91,7 @@ POST_F = """
 #version 330
 in vec2 u; out vec4 o; uniform sampler2D tx; uniform float t,fade,vig; float h(vec2 p){p=fract(p*vec2(.1031,.1030)+t*.137); p+=dot(p,p.yx+33.33); return fract((p.x+p.y)*p.x*43.7);}
 void main(){vec3 k=texture(tx,u).rgb; vec3 b=max(textureLod(tx,u,4.).rgb-.42,0.)*.10+max(textureLod(tx,u,6.).rgb-.36,0.)*.16; k+=b; k=pow(k,vec3(.90))*1.20; k=mix(k,k*k*(3.-2.*min(k,1.)),.34); vec3 x=max(k-.72,0.); k=min(k,.72)+.28*(1.-exp(-x/.28)); float l=dot(k,vec3(.3,.55,.15)); k=mix(vec3(l),k,1.10); k*=mix(vec3(.93,.99,1.07),vec3(1.05,1.,.94),smoothstep(.05,.6,l));
- vec2 q=(u-.5)*vec2(1.,1.15); k*=1.-vig*smoothstep(.28,.80,length(q)); k+=(h(gl_FragCoord.xy)-.5)*.022; o=vec4(k*fade,1.);}
+ vec2 q=(u-.5)*vec2(1.,1.15); k*=1.-vig*smoothstep(.28,.80,length(q)); k+=(h(gl_FragCoord.xy)-.5)*.007; o=vec4(k*fade,1.);}
 """
 
 class Engine:
@@ -142,7 +143,7 @@ class Engine:
             a = np.concatenate(seg); s.lin[key] = (s.c.vertex_array(s.pl, [(s.c.buffer(a.astype("f4").tobytes()), "4f 2f/i", "q", "d")]), len(a), a[:, 5].max())
         return s.lin[key]
     # ---------- texto y dibujos ----------
-    def text(s, st, font="barlow-condensed-latin-600-normal", px=150, track=.0, shadow=.55):
+    def text(s, st, font="barlow-condensed-latin-600-normal", px=150, track=.0, shadow=.75):
         k = (st, font, px, track)
         if k not in s.txt:
             f = ImageFont.truetype(f"{HERE}/../public/fonts/{font}.ttf", px); m = int(px * .35); wd = [f.getlength(c) + track * px for c in st]; asc, desc = f.getmetrics(); w = int(sum(wd) - track * px) + 2 * m; h = asc + desc + 2 * m; im = Image.new("L", (w, h), 0); d = ImageDraw.Draw(im)
@@ -175,7 +176,7 @@ class Engine:
             for n in g["who"]:
                 a = s.tris(n, simple)
                 if hit(a[2]): a[0].render()
-        for i in (0, 1): 
+        for i in ((0, 1) if len(gs) > 4 else (0,)):
             s.mm_blit(i); s.mt[i].build_mipmaps(); s.mt[i].use(6 + i)
         c.blend_func = moderngl.SRC_ALPHA, moderngl.ONE_MINUS_SRC_ALPHA; s.fm.use(); s.fm.clear(.02, .05, .08, 1, depth=1); c.enable(moderngl.DEPTH_TEST); c.disable(moderngl.BLEND); pad = lambda q, d: q + [d] * (8 - len(q))
         s.set(s.pt, cA=0, cB=1, cC=2, m0=6, m1=7, mk=mk, dim=fr.dim, desat=fr.desat, hom=v.hom, ng=len(gs), tint=pad([(*g["col"], g["on"]) for g in gs], (0, 0, 0, 0)), lifts=pad([g["lift"] for g in gs], 0.), glow=pad([g["k"] for g in gs], 0.), eye=tuple(v.eye), haze=.09 * math.sin(v.p), G=-1, lift=0.); s.vt.render()
@@ -185,7 +186,8 @@ class Engine:
             for n in g["who"]:
                 a = s.tris(n, simple)
                 if hit(a[2]): a[1].render()
-            s.set(s.pt, G=i, lift=g["lift"]); s.vt.render()
+            s.set(s.pt, G=i, lift=g["lift"]); r0, r1, sc = s.zona(v, [s.geom(n, simple).bounds for n in g["who"]], g["lift"])
+            if r1 > r0 and sc: s.fm.scissor = sc; s.vt.render(vertices=(r1 - r0) * s.gx * 6, first=r0 * s.gx * 6); s.fm.scissor = None
         c.enable(moderngl.BLEND); s.fm.depth_mask = False; k = s.res[0] / W; s.set(s.pl, org=org, res=s.res)
         def line(key, make, col, a, w, lift=0, dash=None, rng=(-1, 9), cap=0, depth=True):
             va, n, _ = s.line_vao(key, make); (c.enable if depth else c.disable)(moderngl.DEPTH_TEST); s.set(s.pl, col=(*col, a), wpx=w * k, lift=lift, dash=(0, 0, 0, 0) if not dash else dash, rng=rng, cap=cap); va.render(moderngl.TRIANGLE_STRIP, vertices=4, instances=n)
@@ -207,6 +209,13 @@ class Engine:
             anc = ((q["x"] - v.x) / v.w, -(q["y"] - v.y) / v.w) if md < 2 else (q["x"] * k, (H - q["y"]) * k); s.set(s.ps, tx=8, anc=anc, siz=sz, pivot=q["pivot"], lift=q["lift"], rot=q["rot"], mode=md, res=s.res, right=right, col=(*q["col"], q["a"]), wipe=(q["wipe"], 0)); s.vq.render(moderngl.TRIANGLE_STRIP, vertices=4)
         s.fm.depth_mask = True; c.copy_framebuffer(s.fr, s.fm); s.rt.build_mipmaps(); s.rt.use(0); s.fo.use(); c.disable(moderngl.BLEND); s.set(s.pp, tx=0, t=(t * 7.13) % 5, fade=fr.fade, vig=.32); s.vpst.render(moderngl.TRIANGLES, vertices=3)
         return np.frombuffer(s.fo.read(components=3), np.uint8).reshape(H, W, 3)[::-1]
+    def zona(s, v, bs, lift):
+        """filas de la malla y recorte de pantalla que ocupa un grupo de países"""
+        a, b = v.foot(1.2), np.array(bs); x0, y0, x1, y1 = np.clip((b[:, 0].min() - v.x) / v.w, a[0], a[2]), np.clip((v.y - b[:, 3].max()) / v.w, a[1], a[3]), np.clip((b[:, 2].max() - v.x) / v.w, a[0], a[2]), np.clip((v.y - b[:, 1].min()) / v.w, a[1], a[3])
+        if x1 <= x0 or y1 <= y0: return 0, 0, None
+        gx, gy = np.meshgrid(np.linspace(x0, x1, 9), np.linspace(y0, y1, 9)); q = lambda z: np.c_[gx.ravel(), gy.ravel(), np.full(81, z), np.ones(81)] @ v.vp.T
+        lo, su, hi = (c[:, :2] / np.maximum(c[:, 3:], .05) for c in (q(-7000 * v.kz), q(0.), q(lift + 7000 * v.kz))); r = (su[:, 1] + 1.22) / 2.34 * s.gy; al = np.vstack([lo, su, hi]); X0, Y0, X1, Y1 = ((c * .5 + .5) for c in (*al.min(0), *al.max(0))); w, h = s.res
+        k = lambda c, m: int(np.clip(c * m, 0, m)); sc = (k(X0 - .02, w), k(Y0 - .02, h), 0, 0); sc = (*sc[:2], k(X1 + .02, w) - sc[0], k(Y1 + .02, h) - sc[1]); return int(np.clip(r.min() - 3, 0, s.gy)), int(np.clip(r.max() + 4, 0, s.gy)), sc if sc[2] > 0 and sc[3] > 0 else None
     def mm_blit(s, i):
         from ctypes import c_int
         s.gl_blit(s.mm.glo, i, s.mf1[i].glo)

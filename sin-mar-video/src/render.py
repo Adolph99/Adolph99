@@ -23,7 +23,7 @@ if __name__ == "__main__":
         for q in ims: o.paste(q, (x, 0)); x += q.width
         o.save(a[0], quality=92)
     elif m == "tramo":
-        p, f0, f1 = a[0], int(a[1]), int(a[2]); E = Engine(); preparar(E); last = -1; ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "12", "-pix_fmt", "yuv420p", "-threads", "2", p], stdin=subprocess.PIPE)
+        p, f0, f1 = a[0], int(a[1]), int(a[2]); E = Engine(); preparar(E); last = -1; ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "superfast", "-crf", "9", "-pix_fmt", "yuv420p", "-threads", "2", p], stdin=subprocess.PIPE)
         t0 = time.time()
         for n in range(f0, f1):
             t = n / FPS; i = toma(t)
