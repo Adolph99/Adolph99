@@ -1,16 +1,15 @@
-// «A ti también te enseñaron que el nivel del mar es igual en todas partes, ¿verdad? Pues no.»  «0 m» por todo el mapa → aparecen las alturas reales.
+// «A ti también te enseñaron que el nivel del mar es igual en todas partes, ¿verdad? Pues no.»  El globo entero con una cuadrícula lisa → aparecen las alturas reales.
 import {Built, easeOut, lerp, ramp, smooth} from '../engine';
 import {cue, span} from '../timing';
 import {geoide} from '../datos';
-import {LOOK_MAPA, nivel, tiza, vista} from '../mapa';
-import {H0, indico} from './_indico';
+import {LOOK_MAPA, tiza} from '../mapa';
+import {indico} from './_indico';
 const P: [number, number][] = [[4.8, 78.8], [-8.2, 147.2]];
 export const build = (): Built => {
-  const K = indico(), {scene, camera, M} = K; const [ini, fin] = span('S04'), niv = cue('S04', 'nivel'), par = cue('S04', 'partes'), pue = cue('S04', 'pues'), no = cue('S04', 'no');
-  const pl = nivel(scene, 260, 190, 5), re = P.map(([a, b]) => {const g = Math.round(geoide(a, b)); return tiza(scene, `${g > 0 ? '+' : '−'}${Math.abs(g)} m`, 7, '#f8f3e6');});
+  const K = indico(), {scene, camera, M} = K; const [ini, fin] = span('S04'), niv = cue('S04', 'nivel'), pue = cue('S04', 'pues'), no = cue('S04', 'no');
+  const re = P.map(([a, b]) => {const g = Math.round(geoide(a, b)); return tiza(scene, `${g > 0 ? '+' : '−'}${Math.abs(g)} m`, 9.5, '#f8f3e6');});
   return {scene, camera, look: {...LOOK_MAPA}, update: (t) => {
-    const a = ramp(t, ini, par, smooth), s = ramp(t, pue - 0.1, no + 0.32, easeOut); M.set({t, ex: 15 * s, rel: 0.3, col: s, red: 0.6}, camera);
-    vista(camera, [34, 0, -5], lerp(268, 256, a) - 6 * s, lerp(8, 26, a) + 16 * s, lerp(0, -7, a), t, {sube: 0.055}); M.set({}, camera); pl.set(0.75 * ramp(t, niv - 0.4, niv + 0.4), 32, 5, 75, 0.6);
-    P.forEach(([la, lo], i) => {const x = lo - H0.lon, xt = x + [10, -15][i], z = H0.lat - la, y = M.y(la, lo); re[i].set([xt, Math.max(y, 0) + 4.5, z], ramp(t, no - 0.05 + i * 0.05, no + 0.25 + i * 0.05), 1, {cam: camera});}); void fin;
+    const a = ramp(t, ini, fin, (k) => k), s = ramp(t, pue - 0.1, no + 0.32, easeOut); M.set({t, ex: 9 * s, rel: 0.09, col: s, red: 0.4, niv: ramp(t, niv - 0.45, niv + 0.35) * (1 - 0.8 * s)});
+    K.mira(1, lerp(76, 112, ramp(a, 0, 1, smooth)), 344 - 12 * s, 6, -4, t, {sube: 0.03}); K.marca(0, 0); P.forEach(([la, lo], i) => {const [x, y, z] = M.p(la + 7, lo + [6, -6][i], 7); re[i].set([x, y, z], ramp(t, no - 0.05 + i * 0.05, no + 0.25 + i * 0.05), 1, {cam: camera});});
   }};
 };

@@ -28,3 +28,5 @@ Si en la grabación cambia alguna frase, hay que corregirla antes en `guion.json
 - El hueco del Índico: −106 m respecto al nivel de referencia (elipsoide). El relieve está muy exagerado, y se avisa en pantalla.
 - La causa sigue en debate: por eso el guion dice «apunta a» y «habría hecho».
 - Los 20 cm entre el Pacífico y el Caribe son una media.
+
+**Globo**: `Mapa.globo(k, lat, lon)` curva el mapa plano en una esfera (con halo de atmósfera). De lejos, el barco real se desvanece y quedan la ruta discontinua y el barquito (`K.marca`). Referencia de estilo: los reels del canal (globo Blue Marble, relieve contenido, sin desenfoque de maqueta).

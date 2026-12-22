@@ -7,23 +7,25 @@ import {RUIDO, SOL, Vec} from './luz';
 export {nave} from './nave';
 export type {Vec} from './luz';
 export const FONDO = '#030b14';
-export const LOOK_MAPA: Partial<Look> = {exposure: 1.22, ao: 0.85, aoRadius: 0, bloom: 0.55, threshold: 0.95, shadows: '#0c2c40', highlights: '#ffdfb0', tint: 0.3, sat: 1.05, contrast: 1.13, vignette: 0.66, grain: 0.035, dof: 0.5, focus: 0};
-export const RAMPA = `vec3 rampa(float n){vec3 a=vec3(.16,.02,.42),b=vec3(.08,.09,.62),c=vec3(.02,.30,.62),e=vec3(.03,.55,.52),f=vec3(.78,.60,.14),g=vec3(.95,.24,.09); float x=clamp((n+107.)/192.,0.,1.)*5.; return x<1.?mix(a,b,x):x<2.?mix(b,c,x-1.):x<3.?mix(c,e,x-2.):x<4.?mix(e,f,x-3.):mix(f,g,x-4.);}`;
+export const LOOK_MAPA: Partial<Look> = {exposure: 1.22, ao: 0.4, aoRadius: 0, bloom: 0.42, threshold: 0.95, shadows: '#0c2c40', highlights: '#ffdfb0', tint: 0.3, sat: 1.04, contrast: 1.1, vignette: 0.5, grain: 0.03, dof: 0, focus: 0};
+export const RAMPA = `vec3 rampa(float n){vec3 a=vec3(.34,.03,.72),b=vec3(.16,.10,.80),c=vec3(.03,.22,.62),e=vec3(.05,.24,.50),f=vec3(.85,.36,.08),g=vec3(.95,.13,.05); float x=clamp((n+107.)/192.,0.,1.)*5.; return x<1.?mix(a,b,x):x<2.?mix(b,c,x-1.):x<3.?mix(c,e,x-2.):x<4.?mix(e,f,x-3.):mix(f,g,x-4.);}`;
 // geoide bicúbico: sin aristas aunque la cámara se acerque
 const GEO = `uniform sampler2D geo; vec4 cub(float x){float a=x*x,b=a*x; return vec4(-b+3.*a-3.*x+1.,3.*b-6.*a+4.,-3.*b+3.*a+3.*x+1.,b)/6.;} float geoN(vec2 ll){vec2 u=vec2((ll.x+180.)/360.*720.,(90.-ll.y)/180.*360.)-.5,f=fract(u); u-=f; vec4 X=cub(f.x),Y=cub(f.y),c=u.xxyy+vec4(-.5,1.5,-.5,1.5),s=vec4(X.x+X.y,X.z+X.w,Y.x+Y.y,Y.z+Y.w),o=(c+vec4(X.y,X.w,Y.y,Y.w)/s)/vec4(720.,720.,360.,360.); float sx=s.x/(s.x+s.y),sy=s.z/(s.z+s.w); return mix(mix(texture2D(geo,o.yw).r,texture2D(geo,o.xw).r,sx),mix(texture2D(geo,o.yz).r,texture2D(geo,o.xz).r,sx),sy);}`;
 const ALTO = GEO + `uniform sampler2D hT,mk; uniform vec4 bb; uniform float ex,rel,salto; float alto(vec2 ll){vec2 u=vec2((ll.x-bb.x)/(bb.y-bb.x),(bb.w-ll.y)/(bb.w-bb.z)); float h=max(texture2D(hT,u).r,0.); return ex*geoN(ll)/107.+rel*h+salto*(texture2D(mk,u).g*2.-1.);}`;
 /** Capa para pintar países (banderas y fronteras) sobre el relieve. */
 export const pintura = (r: Reg, W: number, dib: (c: CanvasRenderingContext2D, ruta: (x: Ring) => void, x: (lon: number) => number, y: (lat: number) => number) => void) => {const [a, b, c0, d] = REG[r], H = Math.round((W * (d - c0)) / (b - a)), X = (lo: number) => ((lo - a) / (b - a)) * W, Y = (la: number) => ((d - la) / (d - c0)) * H; const t = paint(W, H, (c) => dib(c, (q) => {c.beginPath(); q.forEach(([lo, la], i) => c[i ? 'lineTo' : 'moveTo'](X(lo), Y(la))); c.closePath();}, X, Y)); t.flipY = false; t.needsUpdate = true; return t;};
-type Ops = {t?: number; ex?: number; rel?: number; col?: number; dark?: number; pk?: number; salto?: number; cerca?: number; luz?: number; red?: number; rell?: number};
+type Ops = {t?: number; ex?: number; rel?: number; col?: number; dark?: number; pk?: number; salto?: number; cerca?: number; niv?: number; luz?: number; red?: number; rell?: number};
+const RT = 180 / Math.PI; // radio de la Tierra en unidades del mapa (1 = 1°)
+const CURVA = 'uniform float esf; uniform vec2 tg; vec3 arriba(vec2 q){float a=radians(q.x-tg.x),f=radians(q.y),g=radians(tg.y); return vec3(cos(f)*sin(a),sin(f)*sin(g)+cos(f)*cos(g)*cos(a),-(sin(f)*cos(g)-cos(f)*sin(g)*cos(a)));}';
 export class Mapa {
   mesh: THREE.Mesh; u: Record<string, {value: any}>; lo: number; la: number;
   constructor(scene: THREE.Object3D, public reg: Reg, {nx = 560, det, pinta, centro, borde = 3, lift = 0, hoyo}: {nx?: number; det?: Reg; pinta?: THREE.Texture; centro?: [number, number]; borde?: number; lift?: number; hoyo?: Reg} = {}) {
     const [a, b, c, d] = REG[reg], ny = Math.round((nx * (d - c)) / (b - a)); [this.lo, this.la] = centro ?? [(a + b) / 2, (c + d) / 2]; const g = new THREE.PlaneGeometry(b - a, d - c, nx, ny); g.rotateX(-Math.PI / 2); g.translate((a + b) / 2 - this.lo, lift, this.la - (c + d) / 2);
     const v = (x: unknown) => ({value: x}), dd = det ? REG[det] : [0, 1, 0, 1], hh = hoyo ? REG[hoyo] : [0, 0, 0, 0], vacio = new THREE.DataTexture(new Uint8Array([0, 0, 0, 0]), 1, 1); vacio.needsUpdate = true;
     this.u = {geo: v(D.geoTex), hT: v(D.hT[reg]), mk: v(D.map[reg + '_m'] ?? vacio), bb: v(new THREE.Vector4(a, b, c, d)), map: v(D.map[reg]), mapD: v(det ? D.map[det] : vacio), db: v(new THREE.Vector4(...(dd as Vec), dd[3])), hy: v(new THREE.Vector4(...(hh as Vec), hh[3])), pin: v(pinta ?? vacio), dk: v(det ? 1 : 0), org: v(new THREE.Vector2(this.lo, this.la)), clip: v(new THREE.Vector4(0, 0, 0, 0)), bd: v(borde),
-      ex: v(0), rel: v(0), salto: v(0), t: v(0), col: v(0), dark: v(1), pk: v(0), cerca: v(0), luz: v(0.74), red: v(0.5), rell: v(0), sol: v(SOL), cd: v(50), cam: v(new THREE.Vector3()), fondo: v(new THREE.Color(FONDO))};
-    const m = new THREE.ShaderMaterial({uniforms: this.u, transparent: !!borde, side: THREE.DoubleSide, vertexShader: ALTO + 'uniform vec2 org; varying vec2 ll; varying vec3 w; void main(){ll=vec2(position.x+org.x,org.y-position.z); vec3 p=position; p.y+=alto(ll); w=p; gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}',
-      fragmentShader: ALTO + RAMPA + RUIDO + `uniform sampler2D map,mapD,pin; uniform vec4 db,hy,clip; uniform float t,col,dark,pk,cerca,luz,red,rell,dk,bd,cd; uniform vec3 cam,fondo,sol; varying vec2 ll; varying vec3 w;
+      ex: v(0), rel: v(0), salto: v(0), t: v(0), col: v(0), dark: v(1), pk: v(0), cerca: v(0), niv: v(0), esf: v(0), tg: v(new THREE.Vector2(this.lo, this.la)), luz: v(0.74), red: v(0.5), rell: v(0), sol: v(SOL), cd: v(50), cam: v(new THREE.Vector3()), fondo: v(new THREE.Color(FONDO))};
+    const m = new THREE.ShaderMaterial({uniforms: this.u, transparent: !!borde, side: THREE.DoubleSide, vertexShader: ALTO + CURVA + 'uniform vec2 org; varying vec2 ll; varying vec3 w,sn; void main(){ll=vec2(position.x+org.x,org.y-position.z); vec3 p=position; p.y+=alto(ll); sn=vec3(0.,1.,0.); if(esf>.001){vec3 d=arriba(vec2(ll.x,abs(ll.y)>84.8?sign(ll.y)*90.:ll.y)); sn=mix(sn,d,esf); p=mix(p,vec3(tg.x-org.x,-57.29578,org.y-tg.y)+(57.29578+p.y)*d,esf);} w=p; gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}',
+      fragmentShader: ALTO + RAMPA + RUIDO + `uniform sampler2D map,mapD,pin; uniform vec4 db,hy,clip; uniform float t,col,dark,pk,cerca,niv,esf,luz,red,rell,dk,bd,cd; uniform vec3 cam,fondo,sol; varying vec2 ll; varying vec3 w,sn;
       float caja(vec4 b,float f){vec2 a=min(ll-b.xz,b.yw-ll); return clamp(min(a.x,a.y)/f,0.,1.);}
       float bajo(vec2 p){vec2 u=vec2((p.x-bb.x)/(bb.y-bb.x),(bb.w-p.y)/(bb.w-bb.z)); vec2 bo=min(u,1.-u); return rel*max(texture2D(hT,u).r,0.)*smoothstep(0.,.035,min(bo.x,bo.y))+ex*texture2D(geo,vec2((p.x+180.)/360.,(90.-p.y)/180.)).r/107.;}
       // sombra del relieve: se camina hacia el sol y se mira si algo tapa
@@ -34,27 +36,36 @@ export class Mapa {
         if(hy.y>hy.x&&caja(hy,bd<1.5?.8:3.6)>=1.)discard;
         vec2 u=vec2((ll.x-bb.x)/(bb.y-bb.x),(bb.w-ll.y)/(bb.w-bb.z)); vec3 M=texture2D(map,u).rgb; float T=texture2D(mk,u).r;
         if(dk>.5){vec2 q=vec2((ll.x-db.x)/(db.y-db.x),(db.w-ll.y)/(db.w-db.z)); float k=caja(db,2.5); if(k>0.)M=mix(M,texture2D(mapD,q).rgb,k);}
-        float N=geoN(ll),e=2.2,mar=1.-smoothstep(.3,.7,T); float xg=ex*1.7; vec3 n=normalize(vec3(-xg/107.*(geoN(ll+vec2(e,0.))-geoN(ll-vec2(e,0.)))/(2.*e),1.,xg/107.*(geoN(ll+vec2(0.,e))-geoN(ll-vec2(0.,e)))/(2.*e)));
-        vec3 V=normalize(cam-w),L=sol; float s=mix(1.,.16+1.62*max(0.,dot(n,L)),clamp(ex*.35,0.,1.)); float sm=cerca>.98?1.:sombra(ll,w.y); if(rel>.004&&cerca<.98){float e1=(bb.y-bb.x)/1000.*1.6; vec3 nr=normalize(vec3(bajo(ll-vec2(e1,0.))-bajo(ll+vec2(e1,0.)),2.*e1,bajo(ll+vec2(0.,e1))-bajo(ll-vec2(0.,e1)))); sm*=mix(1.,smoothstep(-.10,.62,dot(nr,L)/L.y),1.-mar);}
+        float N=geoN(ll),e=2.2,mar=1.-smoothstep(.3,.7,T); float xg=ex*1.3; vec3 n=normalize(vec3(-xg/107.*(geoN(ll+vec2(e,0.))-geoN(ll-vec2(e,0.)))/(2.*e),1.,xg/107.*(geoN(ll+vec2(0.,e))-geoN(ll-vec2(0.,e)))/(2.*e)));
+        vec3 V=normalize(cam-w),L=sol; float s=mix(1.,.42+1.15*max(0.,dot(n,L)),clamp(ex*.35,0.,1.)); float sm=cerca>.98?1.:sombra(ll,0.); if(rel>.004&&cerca<.98){float e1=(bb.y-bb.x)/1000.*1.6; vec3 nr=normalize(vec3(bajo(ll-vec2(e1,0.))-bajo(ll+vec2(e1,0.)),2.*e1,bajo(ll+vec2(0.,e1))-bajo(ll-vec2(0.,e1)))); sm*=mix(1.,smoothstep(-.10,.62,dot(nr,L)/L.y),1.-mar);}
         vec3 o=M*luz; float lm=dot(o,vec3(.3,.6,.1));
         // países pintados sobre el relieve
         vec4 P=texture2D(pin,u); if(pk>0.){vec3 c=P.rgb*clamp(lm*5.2+.12,.1,1.35); o=mix(o,c,P.a*pk);}
         // mar: color según la altura real
-        vec3 R=rampa(N); vec3 ag=mix(o*.60,mix(R,vec3(dot(R,vec3(.3,.5,.2))),.10)*(.20+lm*3.0),col);
+        vec3 R=rampa(N); float aN=N<0.?smoothstep(-18.,-88.,N):smoothstep(14.,66.,N); vec3 ag=mix(o*.86,R*(.17+lm*2.6),col*aN*.88);
         if(cerca>0.){vec2 q=ll*70.; float fq=length(fwidth(q)),fd=1./(1.+fq*fq*1.6),e2=.06+fq*.6; float h0=oh(q),hx=oh(q+vec2(e2,0.)),hy2=oh(q+vec2(0.,e2)); vec3 on=normalize(vec3(-(hx-h0)/e2*.48*fd,1.,(hy2-h0)/e2*.48*fd)); float fr=.02+.98*pow(1.-max(0.,dot(on,V)),5.); vec3 rf=reflect(-V,on); vec3 cielo=mix(vec3(.34,.36,.38),vec3(.05,.17,.29),clamp(rf.y*1.5,0.,1.)); float am=fb(ll*9.+t*.02);
           vec3 c=mix(vec3(.002,.026,.046),vec3(.005,.072,.104),am)*(.55+.9*max(0.,dot(on,L))); c+=vec3(.01,.12,.12)*smoothstep(.30,.75,h0)*.55; c=mix(c,cielo,fr*.75); float sp=max(0.,dot(rf,L)); c+=vec3(1.5,1.12,.72)*(pow(sp,240.)*2.6*fd+pow(sp,18.)*.045); c+=vec3(.55,.6,.6)*smoothstep(.72,.86,h0+.18*(am-.5))*.35*fd; ag=mix(ag,c,cerca);}
-        o=mix(mix(o,o*.7+R*lm*1.3,col*.28),ag,mar)*mix(1.,s,mix(.75,1.,mar)); 
+        o=mix(o,ag,mar)*mix(1.,s,mix(.75,1.,mar)); 
         // sol y sombra: luz cálida, sombra azulada
-        o*=mix(mix(vec3(.17,.25,.38),vec3(.40,.52,.68),mar),vec3(1.30,1.14,.92),mix(sm,1.,.0)); { float sp=max(0.,dot(reflect(-L,n),V)); o+=mar*(1.-cerca)*sm*vec3(1.,.80,.56)*pow(sp,5.)*.035; }
+        o*=mix(mix(vec3(.17,.25,.38),vec3(.40,.52,.68),mar),vec3(1.30,1.14,.92),mix(sm,1.,.0)); { float sp=max(0.,dot(reflect(-L,n),V)); o+=mar*(1.-cerca)*(1.-esf)*sm*vec3(1.,.80,.56)*pow(sp,5.)*.035; }
         // retícula
         vec2 G=ll/10.,gg=abs(fract(G-.5)-.5)/max(fwidth(G),vec2(1e-5)); o+=red*mar*vec3(.12,.4,.46)*(1.-smoothstep(.2,1.1,min(gg.x,gg.y)))*.28;
-        float lej=length(cam-w)/cd,bru=smoothstep(1.2,3.,lej); o=mix(o,vec3(.085,.135,.185)*(.55+.9*max(0.,dot(-V,vec3(L.x,0.,L.z)))),bru*.6);
-        float k=bd>0.?caja(bb,bd):1.; k=k*k*(3.-2.*k)*smoothstep(-64.,-52.,ll.y); gl_FragColor=vec4(o*dark,k);}`}); this.mesh = new THREE.Mesh(g, m); this.mesh.frustumCulled = false; scene.add(this.mesh);
+        {vec2 g=abs(fract(ll/7.5-.5)-.5)/max(fwidth(ll/7.5),vec2(1e-5)); o+=niv*vec3(.55,.92,1.)*(1.-smoothstep(.5,1.6,min(g.x,g.y)))*.42;}
+        if(esf>.001){float c=clamp(dot(sn,V),0.,1.); o*=mix(1.,.50+.62*max(0.,dot(sn,normalize(vec3(-.42,.80,-.42)))),esf*(1.-cerca)); o=mix(o,vec3(.09,.27,.78),pow(1.-c,3.2)*.8*esf*(1.-cerca));}
+        float lej=length(cam-w)/cd,bru=smoothstep(1.2,3.,lej); o=mix(o,vec3(.085,.135,.185)*(.55+.9*max(0.,dot(-V,vec3(L.x,0.,L.z)))),bru*.6*(1.-esf));
+        float k=bd>0.?mix(caja(bb,bd),1.,bb.y-bb.x>359.?esf:0.):1.; k=k*k*(3.-2.*k)*mix(smoothstep(-64.,-52.,ll.y),1.,esf); gl_FragColor=vec4(o*dark,k);}`}); this.mesh = new THREE.Mesh(g, m); this.mesh.frustumCulled = false; scene.add(this.mesh);
   }
   set(o: Ops, cam?: THREE.Camera) {for (const k in o) this.u[k].value = (o as Record<string, number>)[k]; if (cam) {this.u.cam.value.copy(cam.position); if (cam.userData.d) this.u.cd.value = cam.userData.d;}}
   /** Altura de la superficie dibujada. */
   y(lat: number, lon: number) {return (this.u.ex.value * geoide(lat, lon)) / 107 + this.u.rel.value * Math.max(0, altura(this.reg, lat, lon));}
-  p(lat: number, lon: number, alt = 0): Vec {return [lon - this.lo, this.y(lat, lon) + alt, this.la - lat];}
+  p(lat: number, lon: number, alt = 0): Vec {return this.curva(lat, lon, this.y(lat, lon) + alt);}
+  /** Pasa (lat, lon, altura) al mundo 3D: plano, o curvado en globo si `esf` = 1 (tangente en `tg`, donde mira la cámara). */
+  curva(lat: number, lon: number, y: number): Vec {
+    const k = this.u.esf.value as number, x = lon - this.lo, z = this.la - lat; if (k < 0.001) return [x, y, z]; const G = Math.PI / 180, T = this.u.tg.value as THREE.Vector2, a = (lon - T.x) * G, f = lat * G, g = T.y * G, r = RT + y;
+    const d = [Math.cos(f) * Math.sin(a), Math.sin(f) * Math.sin(g) + Math.cos(f) * Math.cos(g) * Math.cos(a), -(Math.sin(f) * Math.cos(g) - Math.cos(f) * Math.sin(g) * Math.cos(a))]; return [lerp(x, T.x - this.lo + r * d[0], k), lerp(y, r * d[1] - RT, k), lerp(z, this.la - T.y + r * d[2], k)];
+  }
+  /** Curva el mapa: k 0 = plano, 1 = globo. */
+  globo(k: number, lat: number, lon: number) {this.u.esf.value = k; this.u.tg.value.set(lon, lat);}
   /** Corta el mapa: eje 'lat' o 'lon', se conserva el lado `s` (+1 mayores, −1 menores). */
   corta(eje: 'lat' | 'lon', v: number, s: 1 | -1, on = true) {this.u.clip.value.set(eje === 'lat' ? 0 : 1, v, s, on ? 1 : 0);}
 }
@@ -64,6 +75,21 @@ export const vista = (cam: THREE.PerspectiveCamera, p: Vec, d: number, inc: numb
   cam.near = d * 0.03; cam.far = d * 9 + 60; cam.position.copy(c).addScaledVector(off, d).add(new THREE.Vector3(noise1(t * 0.7, 1) * n, noise1(t * 0.6, 2) * n, noise1(t * 0.65, 3) * n)); cam.up.copy(s); cam.lookAt(c); cam.userData.d = d; if (roll) cam.rotateZ(roll);
 };
 export const zoom = (a: number, b: number, k: number) => a * Math.pow(b / a, k);
+/** Halo azul de la atmósfera alrededor del globo. */
+export const atmosfera = (scene: THREE.Object3D, M: Mapa) => {
+  const C = new THREE.Vector3(), u = {C: {value: C}, op: {value: 0}}, m = new THREE.ShaderMaterial({transparent: true, depthWrite: false, side: THREE.BackSide, blending: THREE.AdditiveBlending, uniforms: u, vertexShader: 'varying vec3 w; void main(){vec4 q=modelMatrix*vec4(position,1.); w=q.xyz; gl_Position=projectionMatrix*viewMatrix*q;}', fragmentShader: `varying vec3 w; uniform vec3 C; uniform float op; void main(){vec3 d=normalize(w-cameraPosition); float b=length(cross(d,C-cameraPosition))/${RT.toFixed(5)}-1.; vec3 q=normalize(cameraPosition+d*dot(C-cameraPosition,d)-C); float s=.45+.75*max(0.,dot(q,normalize(vec3(-.55,.35,-.75)))); float a=b>0.?exp(-b*62.)*.95+exp(-b*15.)*.30:1.25*exp(b*9.); gl_FragColor=vec4(vec3(.16,.42,1.)*a*s*op,1.);}`});
+  const x = new THREE.Mesh(new THREE.SphereGeometry(RT * 1.32, 96, 64), m); x.frustumCulled = false; x.renderOrder = -2; scene.add(x); return {set: () => {const T = M.u.tg.value as THREE.Vector2; C.set(T.x - M.lo, -RT, M.la - T.y); x.position.copy(C); u.op.value = M.u.esf.value; x.visible = u.op.value > 0.01;}};
+};
+/** Barquito dibujado, de cara a la cámara: sustituye al barco real cuando el mapa se ve desde lejos. */
+export const barquito = (scene: THREE.Object3D) => {
+  const tx = paint(640, 400, (c) => {
+    const casco = () => {c.beginPath(); c.moveTo(40, 262); c.lineTo(604, 262); c.quadraticCurveTo(576, 300, 540, 346); c.lineTo(92, 346); c.quadraticCurveTo(58, 316, 40, 262); c.closePath();}, piezas: [number, number, number, number][] = [[72, 118, 62, 134], [84, 82, 20, 40]]; [3, 4, 4, 3, 3, 2].forEach((n, i) => {for (let j = 0; j < n; j++) piezas.push([152 + i * 66, 220 - j * 37, 59, 31]);});
+    const todo = (o: number) => {casco(); c.fill(); if (o) c.stroke(); piezas.forEach(([x, y, w, h]) => {c.beginPath(); c.roundRect(x, y, w, h, 5); c.fill(); if (o) c.stroke();});};
+    c.lineJoin = 'round'; c.shadowColor = 'rgba(0,6,16,.85)'; c.shadowBlur = 26; c.lineWidth = 26; c.strokeStyle = c.fillStyle = 'rgba(2,12,26,.92)'; todo(1); c.shadowBlur = 0; c.fillStyle = '#fbf6ea'; todo(0); c.fillStyle = 'rgba(2,12,26,.92)'; for (let i = 0; i < 3; i++) c.fillRect(84 + i * 15, 134, 9, 9);
+  });
+  const m = new THREE.MeshBasicMaterial({map: tx, transparent: true, depthTest: false, depthWrite: false, toneMapped: false}), g = new THREE.PlaneGeometry(1, 0.625); g.translate(0, 0.17, 0); const x = new THREE.Mesh(g, m); x.renderOrder = 38; x.frustumCulled = false; scene.add(x);
+  return {mesh: x, /** ancho en unidades del mapa; giro en radianes */ set: (p: Vec, ancho: number, op: number, cam: THREE.Camera, giro = 0) => {x.visible = op > 0.01; m.opacity = op; x.position.set(...p); x.scale.setScalar(ancho); x.quaternion.copy(cam.quaternion); if (giro) x.rotateZ(giro);}};
+};
 /** Texto de tiza escrito sobre el mapa. */
 export const tiza = (scene: THREE.Object3D, text: string, alto: number, color = '#f3efe4') => {
   const L = text.split('\n'), px = 190, c0 = document.createElement('canvas').getContext('2d')!; c0.font = `700 ${px}px Tiza`; const ME = 0.56 * px, ancho = (l: string) => (l[0] === '−' ? ME : 0) + c0.measureText(l.replace('−', '')).width, w = Math.max(...L.map(ancho)) + 70, h = L.length * px * 1.02 + 50;

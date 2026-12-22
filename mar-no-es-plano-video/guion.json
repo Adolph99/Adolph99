@@ -1,5 +1,5 @@
 {"escenas": [
- {"id": "S01", "texto": "Imagínate que vas en *este barco.* Ahora mismo estás *bajando* más de *cien metros,* y no te das cuenta."},
+ {"id": "S01", "texto": "Vas en *este barco.* Ahora mismo estás *bajando* más de *cien metros,* y no te das cuenta."},
  {"id": "S02", "texto": "Tranquilo, no te estás *hundiendo.* Mira a tu alrededor: no hay ni *una ola.*"},
  {"id": "S03", "texto": "Estás cruzando un *hueco gigante* en el mar, al sur de la *India.* Sí, un *hueco.* Porque el mar *no es plano.*"},
  {"id": "S04", "texto": "A ti también te enseñaron que el *nivel del mar* es igual en todas partes, ¿verdad? *Pues no.*"},
