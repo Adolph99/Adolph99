@@ -1,6 +1,6 @@
 # Canal de Panamá
 
-Vídeo vertical 1080×1920, 30 fps, 135 s, en el estilo del canal Geomad: mapas de satélite reales con acercamientos, y escenas 3D de las esclusas como apoyo.
+Vídeo vertical 1080×1920, 30 fps, 146 s, en el estilo del canal Geomad: mapas de satélite reales con acercamientos, y escenas 3D de las esclusas como apoyo.
 
 - `src/timing.ts`: guion, pausas y `VOZ` (dónde está cada frase en `public/voz.wav`). **Manda la imagen**: cada frase se coloca donde la necesita la explicación; para dar más aire, se sube su pausa.
 - `src/tierra.ts`: globo y parches de foto satelital (región, istmo, canal, Gatún, Miraflores) con relieve y atmósfera. `src/mapa.ts`: ruta, perfil de alturas y barco sobre el mapa.
@@ -12,7 +12,7 @@ Vídeo vertical 1080×1920, 30 fps, 135 s, en el estilo del canal Geomad: mapas 
 
 - `npm install`, y `node tools/tiempos.mjs` para ver los tiempos.
 - `node tools/stills.mjs hoja.png 5 30 60`: hoja de fotogramas.
-- `python3 tools/musica.py` (FluidSynth) y `python3 tools/mezcla.py`: sonido.
+- `python3 tools/musica.py` (FluidSynth), `python3 tools/efectos.py` (efectos tonales, sin ruido) y `python3 tools/mezcla.py`: sonido.
 - `node tools/render.mjs [S05 …]`: rinde escenas en paralelo y monta `out/canal.mp4`.
 - Texturas: `tools/sat.py` (mosaico anual), `tools/sat2.py` (tomas nítidas de un solo día), `tools/ele.py` (relieve), `tools/texturas.py` (quita nubes, color, agua, relieve), `tools/materiales.py` (hormigón, roca, hierba, hojas) y `tools/ruta.py` (ruta por el agua).
 
