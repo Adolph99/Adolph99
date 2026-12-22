@@ -56,7 +56,7 @@ FRASES.forEach((c, i) => {mete(c.a, c.b - c.a, c.b - c.a); const f = i + 1 < FRA
 /** Segundo de vídeo → segundo de guion. Acelera y frena con suavidad dentro de cada pausa. */
 export const guion = (v: number) => {let q = tramos[0]; for (const x of tramos) if (v >= x.v) q = x; const x = v - q.v; if (x >= q.dv) return q.g + q.dg + (x - q.dv); const r = Math.min(0.25, q.dv / 3), c = (q.dg - q.dv) / (q.dv - r || 1), I = (u: number) => (u < r ? (u * u) / (2 * r) : u < q.dv - r ? u - r / 2 : q.dv - r - (q.dv - u) ** 2 / (2 * r)); return q.g + x + c * (r ? I(x) : 0);};
 /** Segundo de guion → segundo de vídeo. */
-export const video = (g: number) => {let a = 0, b = gv + 10; for (let i = 0; i < 50; i++) {const m = (a + b) / 2; if (guion(m) < g) a = m; else b = m;} return (a + b) / 2;};
+export const video = (g: number) => {if (g <= 0) return 0; let a = 0, b = gv + 10; for (let i = 0; i < 50; i++) {const m = (a + b) / 2; if (guion(m) < g) a = m; else b = m;} return (a + b) / 2;};
 export const DURATION = Math.ceil(gv * FPS) / FPS;
 export const CAPTIONS = FRASES.map((c) => {const a = video(c.a); return {...c, a, b: a + c.b - c.a};});
 export const SCENES = GUIONES.map((s, i) => ({id: s.id, from: video(s.from), to: i + 1 < GUIONES.length ? video(s.to) : DURATION}));
