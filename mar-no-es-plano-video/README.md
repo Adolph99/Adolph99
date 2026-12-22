@@ -38,3 +38,5 @@ En S04 el globo se deforma hasta el geoide EGM96 exagerado ×10.000 (`papa` en `
 **Luz** (`mapa.ts`): la luz usa un relieve más marcado que la forma (`rs`), con sombras arrojadas (`sombra`), oclusión ambiental del terreno (`oclu`) y agua con rizado, brillo de sol y plataforma costera; así hay volumen sin exagerar el mapa.
 
 **Una sola toma** (`src/scenes/toma.ts`): todo el vídeo es un único globo. No hay escenas: la cámara, la altura del mar, los cortes y los continentes son pistas continuas (`_pista.ts`) con puntos colocados por palabra. Los cortes (`corta` + `pared`) se abren en la propia esfera y las placas de hace 120 millones de años giran en el sombreador del globo (`placas` en `_piezas.ts`).
+
+**Gancho (S00).** Se graba aparte: `audio/gancho.wav` y `audio/gancho.json` (sus palabras con segundos, y `dur` = lo que ocupa con la pausa final). Mientras no exista el `.wav`, los tiempos son estimados y va en silencio. Después: `python3 tools/pausar.py && python3 tools/mezcla.py`.

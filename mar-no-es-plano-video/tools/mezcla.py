@@ -16,13 +16,14 @@ def pico(x): w = SR // 10; e = np.convolve((x ** 2).mean(1), np.ones(w) / w, "sa
 fit = lambda x: np.vstack([x, np.zeros((max(0, N - len(x)), 2))])[:N]
 voz = fit(load("voz.wav", "highpass=f=70,acompressor=threshold=-24dB:ratio=2.4:attack=10:release=160:makeup=2.5")) if HAY else np.zeros((N, 2))
 # Música: el momento en que entra el bajo (GOLPE, segundos dentro del tema) cae justo en «Pues NO», cuando aparece la forma real de la Tierra.
-MUS, GOLPE = ("musica_b.ogg", 27.47) if "--musica-b" in sys.argv else ("musica.ogg", 27.42)
-m = load(MUS, "equalizer=f=2200:t=q:w=0.9:g=-3.5"); m = fit(m[int((GOLPE - cue("S04", "no")) * SR):]); m = m / np.sqrt((m ** 2).mean()) * db(-20); t = np.arange(N) / SR
+MUS, GOLPE = ("musica_b.ogg", 27.47) if "--musica-b" in sys.argv else ("musica.ogg", 34.42)
+m = load(MUS, "equalizer=f=2200:t=q:w=0.9:g=-3.5"); q = int((GOLPE - cue("S04", "no")) * SR); m = fit(m[q:] if q >= 0 else np.vstack([np.zeros((-q, 2)), m])); m = m / np.sqrt((m ** 2).mean()) * db(-20); t = np.arange(N) / SR
 if "--sin-musica" in sys.argv: m *= 0
 m *= (np.clip(t / .25, 0, 1) * np.clip((DUR - t) / .8, 0, 1))[:, None]
 F = []
 def fx(t, f, g, **o): F.append((t, f, g, o))
 # Sin olas, chapoteos ni soplidos de aire (ralentizados suenan a ola): lo pidió Geomat.
+if "S00" in E: fx(cue("S00", "metros"), "golpe", -21, v=.5)
 # S01–S02: el barco, y la bajada
 b = tras("S01", "metros") - .25
 fx(b - .05, "golpe", -20, v=.55)
