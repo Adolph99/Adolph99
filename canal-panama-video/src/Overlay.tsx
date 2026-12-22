@@ -2,11 +2,11 @@
 import React from 'react';
 import {clamp, ramp, useT} from './engine';
 import {FAM} from './fonts';
-import {CAPTIONS, peso} from './timing';
+import {CAPTIONS, palabras} from './timing';
 const plain = (s: string) => s.replace(/\*/g, '');
-/** Trozos de ≈ 3 palabras, con el instante de cada palabra (proporcional a las letras). */
+/** Trozos de ≈ 3 palabras, con el instante de cada palabra (medido en la voz). */
 const CH = CAPTIONS.flatMap((c) => {
-  const p = plain(c.text), ws: {w: string; a: number}[] = []; let i = 0; const n = p.split(' ').reduce((a, w) => a + peso(w), 0); for (const w of p.split(' ')) {ws.push({w, a: c.a + ((c.b - c.a) * i) / n}); i += peso(w);}
+  const q = palabras(c.id), ws = plain(c.text).split(' ').map((w, i) => ({w, a: c.a + q[i]}));
   const out: {w: string; a: number}[][] = [[]]; for (const w of ws) {const l = out[out.length - 1]; if (l.length && l.map((x) => x.w).join(' ').length + w.w.length > 15) out.push([w]); else l.push(w);}
   if (out.length > 1 && out[out.length - 1].map((x) => x.w).join(' ').length < 4) out[out.length - 2].push(...out.pop()!);
   return out.map((g, j) => ({g, a: g[0].a, b: j + 1 < out.length ? out[j + 1][0].a : c.b + 0.25}));

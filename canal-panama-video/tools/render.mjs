@@ -14,5 +14,6 @@ if (toca.length) {
     await renderMedia({serveUrl, composition, codec: 'h264', crf: 15, muted: true, frameRange: [s.a, s.b], outputLocation: `${P}/_${s.id}.mp4`, concurrency: toca.length ? 1 : 3, imageFormat: 'jpeg', jpegQuality: 95, puppeteerInstance: browser, chromiumOptions, timeoutInMilliseconds: to, logLevel: 'error', x264Preset: 'medium'}); renameSync(`${P}/_${s.id}.mp4`, `${P}/${s.id}.mp4`); await browser.close({silent: true}); console.log(s.id, s.b - s.a + 1, 'fotogramas', ((Date.now() - t) / 1000).toFixed(0) + ' s');}}));
   rmSync(serveUrl, {recursive: true, force: true});
 }
+const faltan = SCENES.filter((s) => !existsSync(`${P}/${s.id}.mp4`)).map((s) => s.id); if (faltan.length) {console.log('faltan', faltan.join(' ')); process.exit(0);}
 writeFileSync(`${P}/l.txt`, SCENES.map((s) => `file '${P}/${s.id}.mp4'`).join('\n')); const au = existsSync('public/mezcla.wav') ? ['-i', 'public/mezcla.wav', '-map', '0:v', '-map', '1:a', '-c:a', 'aac', '-b:a', '256k'] : [];
 execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', `${P}/l.txt`, ...au, '-c:v', 'copy', '-movflags', '+faststart', '-t', String(DURATION), 'out/canal.mp4']); console.log('out/canal.mp4');

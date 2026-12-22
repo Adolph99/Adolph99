@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import {FPS, FADE, guion} from './timing';
 import {Hud} from './hud';
 
-export const RW = 810, RH = 1440; // resolución interna del 3D (se escala a 1080×1920)
+export const RW = 1080, RH = 1920; // resolución interna del 3D
 export const SceneStart = React.createContext(0);
 export const useT = () => useCurrentFrame() / FPS + useContext(SceneStart);
 
