@@ -1,7 +1,7 @@
 # El mar no es plano
-Reel vertical (1080×1920, 30 fps, ~77 s) sobre por qué el mar está más alto en unos sitios que en otros. Estilo del canal ge0map: **siempre mapas vistos desde arriba**, con acercamientos, relieve real y corrientes animadas; el 3D (cortes, columnas de agua) sale del propio mapa y solo para explicar. Sin personajes ni maquetas; lo único modelado es el barco.
+Reel vertical (1080×1920, 30 fps, ~77 s) sobre por qué el mar está más alto en unos sitios que en otros. Estilo del canal ge0map: **siempre mapas vistos desde arriba**, con acercamientos, relieve real; el 3D (cortes, columnas de agua) sale del propio mapa y solo para explicar. Sin personajes ni maquetas; lo único modelado es el barco.
 
-Tono de documental: un solo sol bajo y cálido (`src/luz.ts`), sombras reales del relieve, nubes con sombra, calima y desenfoque de cámara. Texto mínimo y en tiza; subtítulos pequeños en `src/Overlay.tsx`.
+Tono de documental: un solo sol bajo y cálido (`src/luz.ts`), sombras reales del relieve, calima y desenfoque de cámara. Texto mínimo y en tiza; subtítulos pequeños en `src/Overlay.tsx`.
 
 ## Cuando llegue la voz
 ```bash
@@ -22,7 +22,7 @@ Si en la grabación cambia alguna frase, hay que corregirla antes en `guion.json
 - `src/nave.ts`: portacontenedores 3D con sombra y estela.
 - `src/datos.ts`: carga mapas, alturas y geoide. `src/engine.tsx`, `kit.ts`: motor y utilidades.
 - `src/Overlay.tsx`: subtítulos y notas.
-- `tools/datos.py`: prepara el geoide y las costas. `tools/mapas.py`: hornea los mapas de satélite con relieve y las corrientes (`public/datos/`). Procedencia en `public/CREDITOS.md`.
+- `tools/datos.py`: prepara el geoide y las costas. `tools/mapas.py`: hornea los mapas de satélite con relieve (`public/datos/`). Procedencia en `public/CREDITOS.md`.
 
 ## Cuidado con los datos
 - El hueco del Índico: −106 m respecto al nivel de referencia (elipsoide). El relieve está muy exagerado, y se avisa en pantalla.
