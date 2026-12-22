@@ -1,0 +1,556 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: S,Barlow Condensed SemiBold,110,&H00F2F8FC,&H00F2F8FC,&H00140E0A,&H60000000,0,0,0,0,100,100,1.4,0,1,6,4,5,40,40,40,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.51,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Este{\1c&HF2F8FC&} es el mapa
+Dialogue: 0,0:00:00.51,0:00:00.59,S,,0,0,0,,{\pos(540,1500)}Este {\1c&H2BBCFF&}es{\1c&HF2F8FC&} el mapa
+Dialogue: 0,0:00:00.59,0:00:00.75,S,,0,0,0,,{\pos(540,1500)}Este es {\1c&H2BBCFF&}el{\1c&HF2F8FC&} mapa
+Dialogue: 0,0:00:00.75,0:00:01.07,S,,0,0,0,,{\pos(540,1500)}Este es el {\1c&H2BBCFF&}mapa{\1c&HF2F8FC&}
+Dialogue: 0,0:00:01.07,0:00:01.15,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}de{\1c&HF2F8FC&} todos los desiertos
+Dialogue: 0,0:00:01.15,0:00:01.39,S,,0,0,0,,{\pos(540,1500)}de {\1c&H2BBCFF&}todos{\1c&HF2F8FC&} los desiertos
+Dialogue: 0,0:00:01.39,0:00:01.55,S,,0,0,0,,{\pos(540,1500)}de todos {\1c&H2BBCFF&}los{\1c&HF2F8FC&} desiertos
+Dialogue: 0,0:00:01.55,0:00:02.11,S,,0,0,0,,{\pos(540,1500)}de todos los {\1c&H2BBCFF&}desiertos{\1c&HF2F8FC&}
+Dialogue: 0,0:00:02.11,0:00:02.19,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}del{\1c&HF2F8FC&} planeta.
+Dialogue: 0,0:00:02.19,0:00:02.67,S,,0,0,0,,{\pos(540,1500)}del {\1c&H2BBCFF&}planeta.{\1c&HF2F8FC&}
+Dialogue: 0,0:00:02.67,0:00:03.39,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}¿Notas{\1c&HF2F8FC&} algo?
+Dialogue: 0,0:00:03.39,0:00:03.93,S,,0,0,0,,{\pos(540,1500)}¿Notas {\1c&H2BBCFF&}algo?{\1c&HF2F8FC&}
+Dialogue: 0,0:00:03.93,0:00:04.65,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Mira{\1c&HF2F8FC&} otra vez.
+Dialogue: 0,0:00:04.65,0:00:04.89,S,,0,0,0,,{\pos(540,1500)}Mira {\1c&H2BBCFF&}otra{\1c&HF2F8FC&} vez.
+Dialogue: 0,0:00:04.89,0:00:05.29,S,,0,0,0,,{\pos(540,1500)}Mira otra {\1c&H2BBCFF&}vez.{\1c&HF2F8FC&}
+Dialogue: 0,0:00:05.29,0:00:05.61,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}El{\1c&HF2F8FC&} Sáhara, Arabia,
+Dialogue: 0,0:00:05.61,0:00:06.33,S,,0,0,0,,{\pos(540,1500)}El {\1c&H2BBCFF&}Sáhara,{\1c&HF2F8FC&} Arabia,
+Dialogue: 0,0:00:06.33,0:00:07.24,S,,0,0,0,,{\pos(540,1500)}El Sáhara, {\1c&H2BBCFF&}Arabia,{\1c&HF2F8FC&}
+Dialogue: 0,0:00:07.24,0:00:08.04,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Sonora,{\1c&HF2F8FC&} en México.
+Dialogue: 0,0:00:08.04,0:00:08.12,S,,0,0,0,,{\pos(540,1500)}Sonora, {\1c&H2BBCFF&}en{\1c&HF2F8FC&} México.
+Dialogue: 0,0:00:08.12,0:00:08.68,S,,0,0,0,,{\pos(540,1500)}Sonora, en {\1c&H2BBCFF&}México.{\1c&HF2F8FC&}
+Dialogue: 0,0:00:08.68,0:00:08.84,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Y{\1c&HF2F8FC&} al otro lado
+Dialogue: 0,0:00:08.84,0:00:09.00,S,,0,0,0,,{\pos(540,1500)}Y {\1c&H2BBCFF&}al{\1c&HF2F8FC&} otro lado
+Dialogue: 0,0:00:09.00,0:00:09.16,S,,0,0,0,,{\pos(540,1500)}Y al {\1c&H2BBCFF&}otro{\1c&HF2F8FC&} lado
+Dialogue: 0,0:00:09.16,0:00:09.40,S,,0,0,0,,{\pos(540,1500)}Y al otro {\1c&H2BBCFF&}lado{\1c&HF2F8FC&}
+Dialogue: 0,0:00:09.40,0:00:09.56,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}del{\1c&HF2F8FC&} ecuador:
+Dialogue: 0,0:00:09.56,0:00:10.12,S,,0,0,0,,{\pos(540,1500)}del {\1c&H2BBCFF&}ecuador:{\1c&HF2F8FC&}
+Dialogue: 0,0:00:10.12,0:00:10.20,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}el{\1c&HF2F8FC&} Kalahari,
+Dialogue: 0,0:00:10.20,0:00:10.92,S,,0,0,0,,{\pos(540,1500)}el {\1c&H2BBCFF&}Kalahari,{\1c&HF2F8FC&}
+Dialogue: 0,0:00:10.92,0:00:11.61,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Atacama,{\1c&HF2F8FC&} Australia.
+Dialogue: 0,0:00:11.61,0:00:12.81,S,,0,0,0,,{\pos(540,1500)}Atacama, {\1c&H2BBCFF&}Australia.{\1c&HF2F8FC&}
+Dialogue: 0,0:00:12.81,0:00:13.21,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Casi{\1c&HF2F8FC&} todos los grandes
+Dialogue: 0,0:00:13.21,0:00:13.45,S,,0,0,0,,{\pos(540,1500)}Casi {\1c&H2BBCFF&}todos{\1c&HF2F8FC&} los grandes
+Dialogue: 0,0:00:13.45,0:00:13.61,S,,0,0,0,,{\pos(540,1500)}Casi todos {\1c&H2BBCFF&}los{\1c&HF2F8FC&} grandes
+Dialogue: 0,0:00:13.61,0:00:14.01,S,,0,0,0,,{\pos(540,1500)}Casi todos los {\1c&H2BBCFF&}grandes{\1c&HF2F8FC&}
+Dialogue: 0,0:00:14.01,0:00:14.57,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}desiertos{\1c&HF2F8FC&} calientes
+Dialogue: 0,0:00:14.57,0:00:15.13,S,,0,0,0,,{\pos(540,1500)}desiertos {\1c&H2BBCFF&}calientes{\1c&HF2F8FC&}
+Dialogue: 0,0:00:15.13,0:00:15.37,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}están{\1c&HF2F8FC&} en la misma línea.
+Dialogue: 0,0:00:15.37,0:00:15.53,S,,0,0,0,,{\pos(540,1500)}están {\1c&H2BBCFF&}en{\1c&HF2F8FC&} la misma línea.
+Dialogue: 0,0:00:15.53,0:00:15.61,S,,0,0,0,,{\pos(540,1500)}están en {\1c&H2BBCFF&}la{\1c&HF2F8FC&} misma línea.
+Dialogue: 0,0:00:15.61,0:00:15.93,S,,0,0,0,,{\pos(540,1500)}están en la {\1c&H2BBCFF&}misma{\1c&HF2F8FC&} línea.
+Dialogue: 0,0:00:15.93,0:00:16.44,S,,0,0,0,,{\pos(540,1500)}están en la misma {\1c&H2BBCFF&}línea.{\1c&HF2F8FC&}
+Dialogue: 0,0:00:16.44,0:00:16.76,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Dos{\1c&HF2F8FC&} cinturones,
+Dialogue: 0,0:00:16.76,0:00:17.48,S,,0,0,0,,{\pos(540,1500)}Dos {\1c&H2BBCFF&}cinturones,{\1c&HF2F8FC&}
+Dialogue: 0,0:00:17.48,0:00:17.72,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}uno{\1c&HF2F8FC&} al norte
+Dialogue: 0,0:00:17.72,0:00:17.88,S,,0,0,0,,{\pos(540,1500)}uno {\1c&H2BBCFF&}al{\1c&HF2F8FC&} norte
+Dialogue: 0,0:00:17.88,0:00:18.20,S,,0,0,0,,{\pos(540,1500)}uno al {\1c&H2BBCFF&}norte{\1c&HF2F8FC&}
+Dialogue: 0,0:00:18.20,0:00:18.28,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}y{\1c&HF2F8FC&} otro al sur,
+Dialogue: 0,0:00:18.28,0:00:18.60,S,,0,0,0,,{\pos(540,1500)}y {\1c&H2BBCFF&}otro{\1c&HF2F8FC&} al sur,
+Dialogue: 0,0:00:18.60,0:00:18.68,S,,0,0,0,,{\pos(540,1500)}y otro {\1c&H2BBCFF&}al{\1c&HF2F8FC&} sur,
+Dialogue: 0,0:00:18.68,0:00:19.08,S,,0,0,0,,{\pos(540,1500)}y otro al {\1c&H2BBCFF&}sur,{\1c&HF2F8FC&}
+Dialogue: 0,0:00:19.08,0:00:19.16,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}que{\1c&HF2F8FC&} rondan los treinta
+Dialogue: 0,0:00:19.16,0:00:19.56,S,,0,0,0,,{\pos(540,1500)}que {\1c&H2BBCFF&}rondan{\1c&HF2F8FC&} los treinta
+Dialogue: 0,0:00:19.56,0:00:19.72,S,,0,0,0,,{\pos(540,1500)}que rondan {\1c&H2BBCFF&}los{\1c&HF2F8FC&} treinta
+Dialogue: 0,0:00:19.72,0:00:20.12,S,,0,0,0,,{\pos(540,1500)}que rondan los {\1c&H2BBCFF&}treinta{\1c&HF2F8FC&}
+Dialogue: 0,0:00:20.12,0:00:20.44,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}grados{\1c&HF2F8FC&} de latitud.
+Dialogue: 0,0:00:20.44,0:00:20.60,S,,0,0,0,,{\pos(540,1500)}grados {\1c&H2BBCFF&}de{\1c&HF2F8FC&} latitud.
+Dialogue: 0,0:00:20.60,0:00:21.15,S,,0,0,0,,{\pos(540,1500)}grados de {\1c&H2BBCFF&}latitud.{\1c&HF2F8FC&}
+Dialogue: 0,0:00:21.15,0:00:21.63,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}No{\1c&HF2F8FC&} es casualidad.
+Dialogue: 0,0:00:21.63,0:00:21.79,S,,0,0,0,,{\pos(540,1500)}No {\1c&H2BBCFF&}es{\1c&HF2F8FC&} casualidad.
+Dialogue: 0,0:00:21.79,0:00:22.67,S,,0,0,0,,{\pos(540,1500)}No es {\1c&H2BBCFF&}casualidad.{\1c&HF2F8FC&}
+Dialogue: 0,0:00:22.67,0:00:22.83,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Y{\1c&HF2F8FC&} la culpa
+Dialogue: 0,0:00:22.83,0:00:22.99,S,,0,0,0,,{\pos(540,1500)}Y {\1c&H2BBCFF&}la{\1c&HF2F8FC&} culpa
+Dialogue: 0,0:00:22.99,0:00:23.39,S,,0,0,0,,{\pos(540,1500)}Y la {\1c&H2BBCFF&}culpa{\1c&HF2F8FC&}
+Dialogue: 0,0:00:23.39,0:00:23.47,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}no{\1c&HF2F8FC&} la tiene la arena.
+Dialogue: 0,0:00:23.47,0:00:23.63,S,,0,0,0,,{\pos(540,1500)}no {\1c&H2BBCFF&}la{\1c&HF2F8FC&} tiene la arena.
+Dialogue: 0,0:00:23.63,0:00:23.95,S,,0,0,0,,{\pos(540,1500)}no la {\1c&H2BBCFF&}tiene{\1c&HF2F8FC&} la arena.
+Dialogue: 0,0:00:23.95,0:00:24.11,S,,0,0,0,,{\pos(540,1500)}no la tiene {\1c&H2BBCFF&}la{\1c&HF2F8FC&} arena.
+Dialogue: 0,0:00:24.11,0:00:24.46,S,,0,0,0,,{\pos(540,1500)}no la tiene la {\1c&H2BBCFF&}arena.{\1c&HF2F8FC&}
+Dialogue: 0,0:00:24.46,0:00:24.86,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}La{\1c&HF2F8FC&} tiene el aire.
+Dialogue: 0,0:00:24.86,0:00:25.26,S,,0,0,0,,{\pos(540,1500)}La {\1c&H2BBCFF&}tiene{\1c&HF2F8FC&} el aire.
+Dialogue: 0,0:00:25.26,0:00:25.42,S,,0,0,0,,{\pos(540,1500)}La tiene {\1c&H2BBCFF&}el{\1c&HF2F8FC&} aire.
+Dialogue: 0,0:00:25.42,0:00:25.90,S,,0,0,0,,{\pos(540,1500)}La tiene el {\1c&H2BBCFF&}aire.{\1c&HF2F8FC&}
+Dialogue: 0,0:00:25.90,0:00:26.22,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Todo{\1c&HF2F8FC&} empieza
+Dialogue: 0,0:00:26.22,0:00:26.70,S,,0,0,0,,{\pos(540,1500)}Todo {\1c&H2BBCFF&}empieza{\1c&HF2F8FC&}
+Dialogue: 0,0:00:26.70,0:00:26.86,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}muy{\1c&HF2F8FC&} lejos del desierto:
+Dialogue: 0,0:00:26.86,0:00:27.18,S,,0,0,0,,{\pos(540,1500)}muy {\1c&H2BBCFF&}lejos{\1c&HF2F8FC&} del desierto:
+Dialogue: 0,0:00:27.18,0:00:27.34,S,,0,0,0,,{\pos(540,1500)}muy lejos {\1c&H2BBCFF&}del{\1c&HF2F8FC&} desierto:
+Dialogue: 0,0:00:27.34,0:00:27.80,S,,0,0,0,,{\pos(540,1500)}muy lejos del {\1c&H2BBCFF&}desierto:{\1c&HF2F8FC&}
+Dialogue: 0,0:00:27.80,0:00:28.12,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}en{\1c&HF2F8FC&} el ecuador.
+Dialogue: 0,0:00:28.12,0:00:28.20,S,,0,0,0,,{\pos(540,1500)}en {\1c&H2BBCFF&}el{\1c&HF2F8FC&} ecuador.
+Dialogue: 0,0:00:28.20,0:00:28.76,S,,0,0,0,,{\pos(540,1500)}en el {\1c&H2BBCFF&}ecuador.{\1c&HF2F8FC&}
+Dialogue: 0,0:00:28.76,0:00:29.16,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Ahí{\1c&HF2F8FC&} el sol pega casi
+Dialogue: 0,0:00:29.16,0:00:29.24,S,,0,0,0,,{\pos(540,1500)}Ahí {\1c&H2BBCFF&}el{\1c&HF2F8FC&} sol pega casi
+Dialogue: 0,0:00:29.24,0:00:29.48,S,,0,0,0,,{\pos(540,1500)}Ahí el {\1c&H2BBCFF&}sol{\1c&HF2F8FC&} pega casi
+Dialogue: 0,0:00:29.48,0:00:29.80,S,,0,0,0,,{\pos(540,1500)}Ahí el sol {\1c&H2BBCFF&}pega{\1c&HF2F8FC&} casi
+Dialogue: 0,0:00:29.80,0:00:30.04,S,,0,0,0,,{\pos(540,1500)}Ahí el sol pega {\1c&H2BBCFF&}casi{\1c&HF2F8FC&}
+Dialogue: 0,0:00:30.04,0:00:30.20,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}de{\1c&HF2F8FC&} frente todo el año.
+Dialogue: 0,0:00:30.20,0:00:30.60,S,,0,0,0,,{\pos(540,1500)}de {\1c&H2BBCFF&}frente{\1c&HF2F8FC&} todo el año.
+Dialogue: 0,0:00:30.60,0:00:30.68,S,,0,0,0,,{\pos(540,1500)}de frente {\1c&H2BBCFF&}todo{\1c&HF2F8FC&} el año.
+Dialogue: 0,0:00:30.68,0:00:30.76,S,,0,0,0,,{\pos(540,1500)}de frente todo {\1c&H2BBCFF&}el{\1c&HF2F8FC&} año.
+Dialogue: 0,0:00:30.76,0:00:31.16,S,,0,0,0,,{\pos(540,1500)}de frente todo el {\1c&H2BBCFF&}año.{\1c&HF2F8FC&}
+Dialogue: 0,0:00:31.16,0:00:31.80,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Calienta{\1c&HF2F8FC&} la tierra,
+Dialogue: 0,0:00:31.80,0:00:31.88,S,,0,0,0,,{\pos(540,1500)}Calienta {\1c&H2BBCFF&}la{\1c&HF2F8FC&} tierra,
+Dialogue: 0,0:00:31.88,0:00:32.28,S,,0,0,0,,{\pos(540,1500)}Calienta la {\1c&H2BBCFF&}tierra,{\1c&HF2F8FC&}
+Dialogue: 0,0:00:32.28,0:00:32.76,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}calienta{\1c&HF2F8FC&} el mar,
+Dialogue: 0,0:00:32.76,0:00:32.84,S,,0,0,0,,{\pos(540,1500)}calienta {\1c&H2BBCFF&}el{\1c&HF2F8FC&} mar,
+Dialogue: 0,0:00:32.84,0:00:33.08,S,,0,0,0,,{\pos(540,1500)}calienta el {\1c&H2BBCFF&}mar,{\1c&HF2F8FC&}
+Dialogue: 0,0:00:33.08,0:00:33.24,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}y{\1c&HF2F8FC&} el aire se llena
+Dialogue: 0,0:00:33.24,0:00:33.32,S,,0,0,0,,{\pos(540,1500)}y {\1c&H2BBCFF&}el{\1c&HF2F8FC&} aire se llena
+Dialogue: 0,0:00:33.32,0:00:33.64,S,,0,0,0,,{\pos(540,1500)}y el {\1c&H2BBCFF&}aire{\1c&HF2F8FC&} se llena
+Dialogue: 0,0:00:33.64,0:00:33.80,S,,0,0,0,,{\pos(540,1500)}y el aire {\1c&H2BBCFF&}se{\1c&HF2F8FC&} llena
+Dialogue: 0,0:00:33.80,0:00:34.12,S,,0,0,0,,{\pos(540,1500)}y el aire se {\1c&H2BBCFF&}llena{\1c&HF2F8FC&}
+Dialogue: 0,0:00:34.12,0:00:34.28,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}de{\1c&HF2F8FC&} humedad.
+Dialogue: 0,0:00:34.28,0:00:34.84,S,,0,0,0,,{\pos(540,1500)}de {\1c&H2BBCFF&}humedad.{\1c&HF2F8FC&}
+Dialogue: 0,0:00:34.84,0:00:35.32,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Ese{\1c&HF2F8FC&} aire caliente sube.
+Dialogue: 0,0:00:35.32,0:00:35.64,S,,0,0,0,,{\pos(540,1500)}Ese {\1c&H2BBCFF&}aire{\1c&HF2F8FC&} caliente sube.
+Dialogue: 0,0:00:35.64,0:00:36.20,S,,0,0,0,,{\pos(540,1500)}Ese aire {\1c&H2BBCFF&}caliente{\1c&HF2F8FC&} sube.
+Dialogue: 0,0:00:36.20,0:00:36.68,S,,0,0,0,,{\pos(540,1500)}Ese aire caliente {\1c&H2BBCFF&}sube.{\1c&HF2F8FC&}
+Dialogue: 0,0:00:36.68,0:00:36.92,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Y{\1c&HF2F8FC&} mientras sube,
+Dialogue: 0,0:00:36.92,0:00:37.24,S,,0,0,0,,{\pos(540,1500)}Y {\1c&H2BBCFF&}mientras{\1c&HF2F8FC&} sube,
+Dialogue: 0,0:00:37.24,0:00:37.64,S,,0,0,0,,{\pos(540,1500)}Y mientras {\1c&H2BBCFF&}sube,{\1c&HF2F8FC&}
+Dialogue: 0,0:00:37.64,0:00:37.80,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}se{\1c&HF2F8FC&} enfría.
+Dialogue: 0,0:00:37.80,0:00:38.40,S,,0,0,0,,{\pos(540,1500)}se {\1c&H2BBCFF&}enfría.{\1c&HF2F8FC&}
+Dialogue: 0,0:00:38.40,0:00:38.48,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Y{\1c&HF2F8FC&} el aire frío no
+Dialogue: 0,0:00:38.48,0:00:38.56,S,,0,0,0,,{\pos(540,1500)}Y {\1c&H2BBCFF&}el{\1c&HF2F8FC&} aire frío no
+Dialogue: 0,0:00:38.56,0:00:38.88,S,,0,0,0,,{\pos(540,1500)}Y el {\1c&H2BBCFF&}aire{\1c&HF2F8FC&} frío no
+Dialogue: 0,0:00:38.88,0:00:39.28,S,,0,0,0,,{\pos(540,1500)}Y el aire {\1c&H2BBCFF&}frío{\1c&HF2F8FC&} no
+Dialogue: 0,0:00:39.28,0:00:39.36,S,,0,0,0,,{\pos(540,1500)}Y el aire frío {\1c&H2BBCFF&}no{\1c&HF2F8FC&}
+Dialogue: 0,0:00:39.36,0:00:39.60,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}puede{\1c&HF2F8FC&} cargar tanta agua,
+Dialogue: 0,0:00:39.60,0:00:40.00,S,,0,0,0,,{\pos(540,1500)}puede {\1c&H2BBCFF&}cargar{\1c&HF2F8FC&} tanta agua,
+Dialogue: 0,0:00:40.00,0:00:40.24,S,,0,0,0,,{\pos(540,1500)}puede cargar {\1c&H2BBCFF&}tanta{\1c&HF2F8FC&} agua,
+Dialogue: 0,0:00:40.24,0:00:40.56,S,,0,0,0,,{\pos(540,1500)}puede cargar tanta {\1c&H2BBCFF&}agua,{\1c&HF2F8FC&}
+Dialogue: 0,0:00:40.56,0:00:40.80,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}así{\1c&HF2F8FC&} que la suelta.
+Dialogue: 0,0:00:40.80,0:00:40.96,S,,0,0,0,,{\pos(540,1500)}así {\1c&H2BBCFF&}que{\1c&HF2F8FC&} la suelta.
+Dialogue: 0,0:00:40.96,0:00:41.12,S,,0,0,0,,{\pos(540,1500)}así que {\1c&H2BBCFF&}la{\1c&HF2F8FC&} suelta.
+Dialogue: 0,0:00:41.12,0:00:41.62,S,,0,0,0,,{\pos(540,1500)}así que la {\1c&H2BBCFF&}suelta.{\1c&HF2F8FC&}
+Dialogue: 0,0:00:41.62,0:00:41.94,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Y{\1c&HF2F8FC&} entonces llueve.
+Dialogue: 0,0:00:41.94,0:00:42.42,S,,0,0,0,,{\pos(540,1500)}Y {\1c&H2BBCFF&}entonces{\1c&HF2F8FC&} llueve.
+Dialogue: 0,0:00:42.42,0:00:43.06,S,,0,0,0,,{\pos(540,1500)}Y entonces {\1c&H2BBCFF&}llueve.{\1c&HF2F8FC&}
+Dialogue: 0,0:00:43.06,0:00:43.30,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Por{\1c&HF2F8FC&} eso, cerca del
+Dialogue: 0,0:00:43.30,0:00:43.62,S,,0,0,0,,{\pos(540,1500)}Por {\1c&H2BBCFF&}eso,{\1c&HF2F8FC&} cerca del
+Dialogue: 0,0:00:43.62,0:00:43.94,S,,0,0,0,,{\pos(540,1500)}Por eso, {\1c&H2BBCFF&}cerca{\1c&HF2F8FC&} del
+Dialogue: 0,0:00:43.94,0:00:44.10,S,,0,0,0,,{\pos(540,1500)}Por eso, cerca {\1c&H2BBCFF&}del{\1c&HF2F8FC&}
+Dialogue: 0,0:00:44.10,0:00:44.58,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}ecuador,{\1c&HF2F8FC&} el mapa
+Dialogue: 0,0:00:44.58,0:00:44.66,S,,0,0,0,,{\pos(540,1500)}ecuador, {\1c&H2BBCFF&}el{\1c&HF2F8FC&} mapa
+Dialogue: 0,0:00:44.66,0:00:44.90,S,,0,0,0,,{\pos(540,1500)}ecuador, el {\1c&H2BBCFF&}mapa{\1c&HF2F8FC&}
+Dialogue: 0,0:00:44.90,0:00:45.06,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}se{\1c&HF2F8FC&} pinta de verde:
+Dialogue: 0,0:00:45.06,0:00:45.38,S,,0,0,0,,{\pos(540,1500)}se {\1c&H2BBCFF&}pinta{\1c&HF2F8FC&} de verde:
+Dialogue: 0,0:00:45.38,0:00:45.46,S,,0,0,0,,{\pos(540,1500)}se pinta {\1c&H2BBCFF&}de{\1c&HF2F8FC&} verde:
+Dialogue: 0,0:00:45.46,0:00:45.81,S,,0,0,0,,{\pos(540,1500)}se pinta de {\1c&H2BBCFF&}verde:{\1c&HF2F8FC&}
+Dialogue: 0,0:00:45.81,0:00:46.13,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}la{\1c&HF2F8FC&} Amazonía,
+Dialogue: 0,0:00:46.13,0:00:46.93,S,,0,0,0,,{\pos(540,1500)}la {\1c&H2BBCFF&}Amazonía,{\1c&HF2F8FC&}
+Dialogue: 0,0:00:46.93,0:00:47.09,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}el{\1c&HF2F8FC&} Congo, Indonesia.
+Dialogue: 0,0:00:47.09,0:00:47.65,S,,0,0,0,,{\pos(540,1500)}el {\1c&H2BBCFF&}Congo,{\1c&HF2F8FC&} Indonesia.
+Dialogue: 0,0:00:47.65,0:00:48.45,S,,0,0,0,,{\pos(540,1500)}el Congo, {\1c&H2BBCFF&}Indonesia.{\1c&HF2F8FC&}
+Dialogue: 0,0:00:48.45,0:00:48.85,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Pero{\1c&HF2F8FC&} ese aire
+Dialogue: 0,0:00:48.85,0:00:49.01,S,,0,0,0,,{\pos(540,1500)}Pero {\1c&H2BBCFF&}ese{\1c&HF2F8FC&} aire
+Dialogue: 0,0:00:49.01,0:00:49.41,S,,0,0,0,,{\pos(540,1500)}Pero ese {\1c&H2BBCFF&}aire{\1c&HF2F8FC&}
+Dialogue: 0,0:00:49.41,0:00:49.57,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}no{\1c&HF2F8FC&} se queda ahí.
+Dialogue: 0,0:00:49.57,0:00:49.73,S,,0,0,0,,{\pos(540,1500)}no {\1c&H2BBCFF&}se{\1c&HF2F8FC&} queda ahí.
+Dialogue: 0,0:00:49.73,0:00:50.05,S,,0,0,0,,{\pos(540,1500)}no se {\1c&H2BBCFF&}queda{\1c&HF2F8FC&} ahí.
+Dialogue: 0,0:00:50.05,0:00:50.37,S,,0,0,0,,{\pos(540,1500)}no se queda {\1c&H2BBCFF&}ahí.{\1c&HF2F8FC&}
+Dialogue: 0,0:00:50.37,0:00:50.69,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Ya{\1c&HF2F8FC&} soltó su agua,
+Dialogue: 0,0:00:50.69,0:00:51.09,S,,0,0,0,,{\pos(540,1500)}Ya {\1c&H2BBCFF&}soltó{\1c&HF2F8FC&} su agua,
+Dialogue: 0,0:00:51.09,0:00:51.17,S,,0,0,0,,{\pos(540,1500)}Ya soltó {\1c&H2BBCFF&}su{\1c&HF2F8FC&} agua,
+Dialogue: 0,0:00:51.17,0:00:51.49,S,,0,0,0,,{\pos(540,1500)}Ya soltó su {\1c&H2BBCFF&}agua,{\1c&HF2F8FC&}
+Dialogue: 0,0:00:51.49,0:00:51.65,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}y{\1c&HF2F8FC&} arriba,
+Dialogue: 0,0:00:51.65,0:00:52.13,S,,0,0,0,,{\pos(540,1500)}y {\1c&H2BBCFF&}arriba,{\1c&HF2F8FC&}
+Dialogue: 0,0:00:52.13,0:00:52.21,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}a{\1c&HF2F8FC&} más de diez kilómetros
+Dialogue: 0,0:00:52.21,0:00:52.29,S,,0,0,0,,{\pos(540,1500)}a {\1c&H2BBCFF&}más{\1c&HF2F8FC&} de diez kilómetros
+Dialogue: 0,0:00:52.29,0:00:52.37,S,,0,0,0,,{\pos(540,1500)}a más {\1c&H2BBCFF&}de{\1c&HF2F8FC&} diez kilómetros
+Dialogue: 0,0:00:52.37,0:00:52.61,S,,0,0,0,,{\pos(540,1500)}a más de {\1c&H2BBCFF&}diez{\1c&HF2F8FC&} kilómetros
+Dialogue: 0,0:00:52.61,0:00:53.33,S,,0,0,0,,{\pos(540,1500)}a más de diez {\1c&H2BBCFF&}kilómetros{\1c&HF2F8FC&}
+Dialogue: 0,0:00:53.33,0:00:53.41,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}de{\1c&HF2F8FC&} altura,
+Dialogue: 0,0:00:53.41,0:00:53.89,S,,0,0,0,,{\pos(540,1500)}de {\1c&H2BBCFF&}altura,{\1c&HF2F8FC&}
+Dialogue: 0,0:00:53.89,0:00:54.29,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}empieza{\1c&HF2F8FC&} a viajar.
+Dialogue: 0,0:00:54.29,0:00:54.45,S,,0,0,0,,{\pos(540,1500)}empieza {\1c&H2BBCFF&}a{\1c&HF2F8FC&} viajar.
+Dialogue: 0,0:00:54.45,0:00:54.97,S,,0,0,0,,{\pos(540,1500)}empieza a {\1c&H2BBCFF&}viajar.{\1c&HF2F8FC&}
+Dialogue: 0,0:00:54.97,0:00:55.29,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Una{\1c&HF2F8FC&} parte
+Dialogue: 0,0:00:55.29,0:00:55.53,S,,0,0,0,,{\pos(540,1500)}Una {\1c&H2BBCFF&}parte{\1c&HF2F8FC&}
+Dialogue: 0,0:00:55.53,0:00:55.69,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}va{\1c&HF2F8FC&} hacia el norte.
+Dialogue: 0,0:00:55.69,0:00:55.93,S,,0,0,0,,{\pos(540,1500)}va {\1c&H2BBCFF&}hacia{\1c&HF2F8FC&} el norte.
+Dialogue: 0,0:00:55.93,0:00:56.01,S,,0,0,0,,{\pos(540,1500)}va hacia {\1c&H2BBCFF&}el{\1c&HF2F8FC&} norte.
+Dialogue: 0,0:00:56.01,0:00:56.41,S,,0,0,0,,{\pos(540,1500)}va hacia el {\1c&H2BBCFF&}norte.{\1c&HF2F8FC&}
+Dialogue: 0,0:00:56.41,0:00:56.57,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}La{\1c&HF2F8FC&} otra, hacia el sur.
+Dialogue: 0,0:00:56.57,0:00:56.81,S,,0,0,0,,{\pos(540,1500)}La {\1c&H2BBCFF&}otra,{\1c&HF2F8FC&} hacia el sur.
+Dialogue: 0,0:00:56.81,0:00:57.05,S,,0,0,0,,{\pos(540,1500)}La otra, {\1c&H2BBCFF&}hacia{\1c&HF2F8FC&} el sur.
+Dialogue: 0,0:00:57.05,0:00:57.13,S,,0,0,0,,{\pos(540,1500)}La otra, hacia {\1c&H2BBCFF&}el{\1c&HF2F8FC&} sur.
+Dialogue: 0,0:00:57.13,0:00:57.45,S,,0,0,0,,{\pos(540,1500)}La otra, hacia el {\1c&H2BBCFF&}sur.{\1c&HF2F8FC&}
+Dialogue: 0,0:00:57.45,0:00:57.59,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}¿Y{\1c&HF2F8FC&} por qué no llega
+Dialogue: 0,0:00:57.59,0:00:58.01,S,,0,0,0,,{\pos(540,1500)}¿Y {\1c&H2BBCFF&}por{\1c&HF2F8FC&} qué no llega
+Dialogue: 0,0:00:58.01,0:00:58.09,S,,0,0,0,,{\pos(540,1500)}¿Y por {\1c&H2BBCFF&}qué{\1c&HF2F8FC&} no llega
+Dialogue: 0,0:00:58.09,0:00:58.25,S,,0,0,0,,{\pos(540,1500)}¿Y por qué {\1c&H2BBCFF&}no{\1c&HF2F8FC&} llega
+Dialogue: 0,0:00:58.25,0:00:58.57,S,,0,0,0,,{\pos(540,1500)}¿Y por qué no {\1c&H2BBCFF&}llega{\1c&HF2F8FC&}
+Dialogue: 0,0:00:58.57,0:00:58.81,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}hasta{\1c&HF2F8FC&} los polos?
+Dialogue: 0,0:00:58.81,0:00:58.89,S,,0,0,0,,{\pos(540,1500)}hasta {\1c&H2BBCFF&}los{\1c&HF2F8FC&} polos?
+Dialogue: 0,0:00:58.89,0:00:59.36,S,,0,0,0,,{\pos(540,1500)}hasta los {\1c&H2BBCFF&}polos?{\1c&HF2F8FC&}
+Dialogue: 0,0:00:59.36,0:01:00.00,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Porque{\1c&HF2F8FC&} la Tierra gira.
+Dialogue: 0,0:01:00.00,0:01:00.08,S,,0,0,0,,{\pos(540,1500)}Porque {\1c&H2BBCFF&}la{\1c&HF2F8FC&} Tierra gira.
+Dialogue: 0,0:01:00.08,0:01:00.56,S,,0,0,0,,{\pos(540,1500)}Porque la {\1c&H2BBCFF&}Tierra{\1c&HF2F8FC&} gira.
+Dialogue: 0,0:01:00.56,0:01:01.12,S,,0,0,0,,{\pos(540,1500)}Porque la Tierra {\1c&H2BBCFF&}gira.{\1c&HF2F8FC&}
+Dialogue: 0,0:01:01.12,0:01:01.36,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Ese{\1c&HF2F8FC&} giro lo va desviando,
+Dialogue: 0,0:01:01.36,0:01:01.76,S,,0,0,0,,{\pos(540,1500)}Ese {\1c&H2BBCFF&}giro{\1c&HF2F8FC&} lo va desviando,
+Dialogue: 0,0:01:01.76,0:01:01.92,S,,0,0,0,,{\pos(540,1500)}Ese giro {\1c&H2BBCFF&}lo{\1c&HF2F8FC&} va desviando,
+Dialogue: 0,0:01:01.92,0:01:02.08,S,,0,0,0,,{\pos(540,1500)}Ese giro lo {\1c&H2BBCFF&}va{\1c&HF2F8FC&} desviando,
+Dialogue: 0,0:01:02.08,0:01:02.71,S,,0,0,0,,{\pos(540,1500)}Ese giro lo va {\1c&H2BBCFF&}desviando,{\1c&HF2F8FC&}
+Dialogue: 0,0:01:02.71,0:01:03.11,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}hasta{\1c&HF2F8FC&} que deja
+Dialogue: 0,0:01:03.11,0:01:03.19,S,,0,0,0,,{\pos(540,1500)}hasta {\1c&H2BBCFF&}que{\1c&HF2F8FC&} deja
+Dialogue: 0,0:01:03.19,0:01:03.43,S,,0,0,0,,{\pos(540,1500)}hasta que {\1c&H2BBCFF&}deja{\1c&HF2F8FC&}
+Dialogue: 0,0:01:03.43,0:01:03.51,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}de{\1c&HF2F8FC&} avanzar.
+Dialogue: 0,0:01:03.51,0:01:04.07,S,,0,0,0,,{\pos(540,1500)}de {\1c&H2BBCFF&}avanzar.{\1c&HF2F8FC&}
+Dialogue: 0,0:01:04.07,0:01:04.31,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Por{\1c&HF2F8FC&} el camino se enfría,
+Dialogue: 0,0:01:04.31,0:01:04.39,S,,0,0,0,,{\pos(540,1500)}Por {\1c&H2BBCFF&}el{\1c&HF2F8FC&} camino se enfría,
+Dialogue: 0,0:01:04.39,0:01:04.71,S,,0,0,0,,{\pos(540,1500)}Por el {\1c&H2BBCFF&}camino{\1c&HF2F8FC&} se enfría,
+Dialogue: 0,0:01:04.71,0:01:04.87,S,,0,0,0,,{\pos(540,1500)}Por el camino {\1c&H2BBCFF&}se{\1c&HF2F8FC&} enfría,
+Dialogue: 0,0:01:04.87,0:01:05.35,S,,0,0,0,,{\pos(540,1500)}Por el camino se {\1c&H2BBCFF&}enfría,{\1c&HF2F8FC&}
+Dialogue: 0,0:01:05.35,0:01:05.43,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}se{\1c&HF2F8FC&} vuelve pesado,
+Dialogue: 0,0:01:05.43,0:01:05.91,S,,0,0,0,,{\pos(540,1500)}se {\1c&H2BBCFF&}vuelve{\1c&HF2F8FC&} pesado,
+Dialogue: 0,0:01:05.91,0:01:06.36,S,,0,0,0,,{\pos(540,1500)}se vuelve {\1c&H2BBCFF&}pesado,{\1c&HF2F8FC&}
+Dialogue: 0,0:01:06.36,0:01:06.68,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}y{\1c&HF2F8FC&} cerca de los
+Dialogue: 0,0:01:06.68,0:01:06.92,S,,0,0,0,,{\pos(540,1500)}y {\1c&H2BBCFF&}cerca{\1c&HF2F8FC&} de los
+Dialogue: 0,0:01:06.92,0:01:07.00,S,,0,0,0,,{\pos(540,1500)}y cerca {\1c&H2BBCFF&}de{\1c&HF2F8FC&} los
+Dialogue: 0,0:01:07.00,0:01:07.16,S,,0,0,0,,{\pos(540,1500)}y cerca de {\1c&H2BBCFF&}los{\1c&HF2F8FC&}
+Dialogue: 0,0:01:07.16,0:01:07.56,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}treinta{\1c&HF2F8FC&} grados...
+Dialogue: 0,0:01:07.56,0:01:08.20,S,,0,0,0,,{\pos(540,1500)}treinta {\1c&H2BBCFF&}grados...{\1c&HF2F8FC&}
+Dialogue: 0,0:01:08.20,0:01:08.76,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}baja.{\1c&HF2F8FC&}
+Dialogue: 0,0:01:08.76,0:01:09.00,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Y{\1c&HF2F8FC&} aquí está la
+Dialogue: 0,0:01:09.00,0:01:09.32,S,,0,0,0,,{\pos(540,1500)}Y {\1c&H2BBCFF&}aquí{\1c&HF2F8FC&} está la
+Dialogue: 0,0:01:09.32,0:01:09.48,S,,0,0,0,,{\pos(540,1500)}Y aquí {\1c&H2BBCFF&}está{\1c&HF2F8FC&} la
+Dialogue: 0,0:01:09.48,0:01:09.64,S,,0,0,0,,{\pos(540,1500)}Y aquí está {\1c&H2BBCFF&}la{\1c&HF2F8FC&}
+Dialogue: 0,0:01:09.64,0:01:09.96,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}clave{\1c&HF2F8FC&} de todo.
+Dialogue: 0,0:01:09.96,0:01:10.12,S,,0,0,0,,{\pos(540,1500)}clave {\1c&H2BBCFF&}de{\1c&HF2F8FC&} todo.
+Dialogue: 0,0:01:10.12,0:01:10.52,S,,0,0,0,,{\pos(540,1500)}clave de {\1c&H2BBCFF&}todo.{\1c&HF2F8FC&}
+Dialogue: 0,0:01:10.52,0:01:10.92,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}¿Has{\1c&HF2F8FC&} inflado una llanta
+Dialogue: 0,0:01:10.92,0:01:11.40,S,,0,0,0,,{\pos(540,1500)}¿Has {\1c&H2BBCFF&}inflado{\1c&HF2F8FC&} una llanta
+Dialogue: 0,0:01:11.40,0:01:11.48,S,,0,0,0,,{\pos(540,1500)}¿Has inflado {\1c&H2BBCFF&}una{\1c&HF2F8FC&} llanta
+Dialogue: 0,0:01:11.48,0:01:11.88,S,,0,0,0,,{\pos(540,1500)}¿Has inflado una {\1c&H2BBCFF&}llanta{\1c&HF2F8FC&}
+Dialogue: 0,0:01:11.88,0:01:11.96,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}con{\1c&HF2F8FC&} una bomba de mano?
+Dialogue: 0,0:01:11.96,0:01:12.04,S,,0,0,0,,{\pos(540,1500)}con {\1c&H2BBCFF&}una{\1c&HF2F8FC&} bomba de mano?
+Dialogue: 0,0:01:12.04,0:01:12.44,S,,0,0,0,,{\pos(540,1500)}con una {\1c&H2BBCFF&}bomba{\1c&HF2F8FC&} de mano?
+Dialogue: 0,0:01:12.44,0:01:12.52,S,,0,0,0,,{\pos(540,1500)}con una bomba {\1c&H2BBCFF&}de{\1c&HF2F8FC&} mano?
+Dialogue: 0,0:01:12.52,0:01:12.92,S,,0,0,0,,{\pos(540,1500)}con una bomba de {\1c&H2BBCFF&}mano?{\1c&HF2F8FC&}
+Dialogue: 0,0:01:12.92,0:01:13.00,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}La{\1c&HF2F8FC&} bomba se calienta,
+Dialogue: 0,0:01:13.00,0:01:13.32,S,,0,0,0,,{\pos(540,1500)}La {\1c&H2BBCFF&}bomba{\1c&HF2F8FC&} se calienta,
+Dialogue: 0,0:01:13.32,0:01:13.48,S,,0,0,0,,{\pos(540,1500)}La bomba {\1c&H2BBCFF&}se{\1c&HF2F8FC&} calienta,
+Dialogue: 0,0:01:13.48,0:01:13.96,S,,0,0,0,,{\pos(540,1500)}La bomba se {\1c&H2BBCFF&}calienta,{\1c&HF2F8FC&}
+Dialogue: 0,0:01:13.96,0:01:14.36,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}porque{\1c&HF2F8FC&} estás
+Dialogue: 0,0:01:14.36,0:01:14.60,S,,0,0,0,,{\pos(540,1500)}porque {\1c&H2BBCFF&}estás{\1c&HF2F8FC&}
+Dialogue: 0,0:01:14.60,0:01:15.08,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}apretando{\1c&HF2F8FC&} el aire.
+Dialogue: 0,0:01:15.08,0:01:15.24,S,,0,0,0,,{\pos(540,1500)}apretando {\1c&H2BBCFF&}el{\1c&HF2F8FC&} aire.
+Dialogue: 0,0:01:15.24,0:01:15.64,S,,0,0,0,,{\pos(540,1500)}apretando el {\1c&H2BBCFF&}aire.{\1c&HF2F8FC&}
+Dialogue: 0,0:01:15.64,0:01:15.88,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Con{\1c&HF2F8FC&} el cielo pasa igual.
+Dialogue: 0,0:01:15.88,0:01:15.96,S,,0,0,0,,{\pos(540,1500)}Con {\1c&H2BBCFF&}el{\1c&HF2F8FC&} cielo pasa igual.
+Dialogue: 0,0:01:15.96,0:01:16.36,S,,0,0,0,,{\pos(540,1500)}Con el {\1c&H2BBCFF&}cielo{\1c&HF2F8FC&} pasa igual.
+Dialogue: 0,0:01:16.36,0:01:16.60,S,,0,0,0,,{\pos(540,1500)}Con el cielo {\1c&H2BBCFF&}pasa{\1c&HF2F8FC&} igual.
+Dialogue: 0,0:01:16.60,0:01:17.08,S,,0,0,0,,{\pos(540,1500)}Con el cielo pasa {\1c&H2BBCFF&}igual.{\1c&HF2F8FC&}
+Dialogue: 0,0:01:17.08,0:01:17.24,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}El{\1c&HF2F8FC&} aire que baja
+Dialogue: 0,0:01:17.24,0:01:17.56,S,,0,0,0,,{\pos(540,1500)}El {\1c&H2BBCFF&}aire{\1c&HF2F8FC&} que baja
+Dialogue: 0,0:01:17.56,0:01:17.72,S,,0,0,0,,{\pos(540,1500)}El aire {\1c&H2BBCFF&}que{\1c&HF2F8FC&} baja
+Dialogue: 0,0:01:17.72,0:01:18.12,S,,0,0,0,,{\pos(540,1500)}El aire que {\1c&H2BBCFF&}baja{\1c&HF2F8FC&}
+Dialogue: 0,0:01:18.12,0:01:18.28,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}se{\1c&HF2F8FC&} aprieta,
+Dialogue: 0,0:01:18.28,0:01:18.87,S,,0,0,0,,{\pos(540,1500)}se {\1c&H2BBCFF&}aprieta,{\1c&HF2F8FC&}
+Dialogue: 0,0:01:18.87,0:01:19.27,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}se{\1c&HF2F8FC&} calienta y se vuelve
+Dialogue: 0,0:01:19.27,0:01:19.75,S,,0,0,0,,{\pos(540,1500)}se {\1c&H2BBCFF&}calienta{\1c&HF2F8FC&} y se vuelve
+Dialogue: 0,0:01:19.75,0:01:19.83,S,,0,0,0,,{\pos(540,1500)}se calienta {\1c&H2BBCFF&}y{\1c&HF2F8FC&} se vuelve
+Dialogue: 0,0:01:19.83,0:01:19.99,S,,0,0,0,,{\pos(540,1500)}se calienta y {\1c&H2BBCFF&}se{\1c&HF2F8FC&} vuelve
+Dialogue: 0,0:01:19.99,0:01:20.47,S,,0,0,0,,{\pos(540,1500)}se calienta y se {\1c&H2BBCFF&}vuelve{\1c&HF2F8FC&}
+Dialogue: 0,0:01:20.47,0:01:20.95,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}todavía{\1c&HF2F8FC&} más seco.
+Dialogue: 0,0:01:20.95,0:01:21.19,S,,0,0,0,,{\pos(540,1500)}todavía {\1c&H2BBCFF&}más{\1c&HF2F8FC&} seco.
+Dialogue: 0,0:01:21.19,0:01:21.59,S,,0,0,0,,{\pos(540,1500)}todavía más {\1c&H2BBCFF&}seco.{\1c&HF2F8FC&}
+Dialogue: 0,0:01:21.59,0:01:21.91,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Es{\1c&HF2F8FC&} como una tapa
+Dialogue: 0,0:01:21.91,0:01:22.15,S,,0,0,0,,{\pos(540,1500)}Es {\1c&H2BBCFF&}como{\1c&HF2F8FC&} una tapa
+Dialogue: 0,0:01:22.15,0:01:22.23,S,,0,0,0,,{\pos(540,1500)}Es como {\1c&H2BBCFF&}una{\1c&HF2F8FC&} tapa
+Dialogue: 0,0:01:22.23,0:01:22.71,S,,0,0,0,,{\pos(540,1500)}Es como una {\1c&H2BBCFF&}tapa{\1c&HF2F8FC&}
+Dialogue: 0,0:01:22.71,0:01:22.87,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}sobre{\1c&HF2F8FC&} el suelo.
+Dialogue: 0,0:01:22.87,0:01:22.95,S,,0,0,0,,{\pos(540,1500)}sobre {\1c&H2BBCFF&}el{\1c&HF2F8FC&} suelo.
+Dialogue: 0,0:01:22.95,0:01:23.39,S,,0,0,0,,{\pos(540,1500)}sobre el {\1c&H2BBCFF&}suelo.{\1c&HF2F8FC&}
+Dialogue: 0,0:01:23.39,0:01:23.63,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Las{\1c&HF2F8FC&} nubes
+Dialogue: 0,0:01:23.63,0:01:24.03,S,,0,0,0,,{\pos(540,1500)}Las {\1c&H2BBCFF&}nubes{\1c&HF2F8FC&}
+Dialogue: 0,0:01:24.03,0:01:24.11,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}no{\1c&HF2F8FC&} pueden crecer.
+Dialogue: 0,0:01:24.11,0:01:24.43,S,,0,0,0,,{\pos(540,1500)}no {\1c&H2BBCFF&}pueden{\1c&HF2F8FC&} crecer.
+Dialogue: 0,0:01:24.43,0:01:24.83,S,,0,0,0,,{\pos(540,1500)}no pueden {\1c&H2BBCFF&}crecer.{\1c&HF2F8FC&}
+Dialogue: 0,0:01:24.83,0:01:24.99,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}La{\1c&HF2F8FC&} lluvia no llega.
+Dialogue: 0,0:01:24.99,0:01:25.47,S,,0,0,0,,{\pos(540,1500)}La {\1c&H2BBCFF&}lluvia{\1c&HF2F8FC&} no llega.
+Dialogue: 0,0:01:25.47,0:01:25.63,S,,0,0,0,,{\pos(540,1500)}La lluvia {\1c&H2BBCFF&}no{\1c&HF2F8FC&} llega.
+Dialogue: 0,0:01:25.63,0:01:26.03,S,,0,0,0,,{\pos(540,1500)}La lluvia no {\1c&H2BBCFF&}llega.{\1c&HF2F8FC&}
+Dialogue: 0,0:01:26.03,0:01:26.27,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Y{\1c&HF2F8FC&} debajo de esa tapa
+Dialogue: 0,0:01:26.27,0:01:26.59,S,,0,0,0,,{\pos(540,1500)}Y {\1c&H2BBCFF&}debajo{\1c&HF2F8FC&} de esa tapa
+Dialogue: 0,0:01:26.59,0:01:26.75,S,,0,0,0,,{\pos(540,1500)}Y debajo {\1c&H2BBCFF&}de{\1c&HF2F8FC&} esa tapa
+Dialogue: 0,0:01:26.75,0:01:26.91,S,,0,0,0,,{\pos(540,1500)}Y debajo de {\1c&H2BBCFF&}esa{\1c&HF2F8FC&} tapa
+Dialogue: 0,0:01:26.91,0:01:27.32,S,,0,0,0,,{\pos(540,1500)}Y debajo de esa {\1c&H2BBCFF&}tapa{\1c&HF2F8FC&}
+Dialogue: 0,0:01:27.32,0:01:27.88,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}nace{\1c&HF2F8FC&} un desierto.
+Dialogue: 0,0:01:27.88,0:01:28.04,S,,0,0,0,,{\pos(540,1500)}nace {\1c&H2BBCFF&}un{\1c&HF2F8FC&} desierto.
+Dialogue: 0,0:01:28.04,0:01:28.68,S,,0,0,0,,{\pos(540,1500)}nace un {\1c&H2BBCFF&}desierto.{\1c&HF2F8FC&}
+Dialogue: 0,0:01:28.68,0:01:29.00,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Son{\1c&HF2F8FC&} dos secadoras
+Dialogue: 0,0:01:29.00,0:01:29.16,S,,0,0,0,,{\pos(540,1500)}Son {\1c&H2BBCFF&}dos{\1c&HF2F8FC&} secadoras
+Dialogue: 0,0:01:29.16,0:01:29.72,S,,0,0,0,,{\pos(540,1500)}Son dos {\1c&H2BBCFF&}secadoras{\1c&HF2F8FC&}
+Dialogue: 0,0:01:29.72,0:01:30.36,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}gigantes,{\1c&HF2F8FC&} una en cada
+Dialogue: 0,0:01:30.36,0:01:30.60,S,,0,0,0,,{\pos(540,1500)}gigantes, {\1c&H2BBCFF&}una{\1c&HF2F8FC&} en cada
+Dialogue: 0,0:01:30.60,0:01:30.76,S,,0,0,0,,{\pos(540,1500)}gigantes, una {\1c&H2BBCFF&}en{\1c&HF2F8FC&} cada
+Dialogue: 0,0:01:30.76,0:01:30.92,S,,0,0,0,,{\pos(540,1500)}gigantes, una en {\1c&H2BBCFF&}cada{\1c&HF2F8FC&}
+Dialogue: 0,0:01:30.92,0:01:31.24,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}mitad{\1c&HF2F8FC&} del planeta.
+Dialogue: 0,0:01:31.24,0:01:31.40,S,,0,0,0,,{\pos(540,1500)}mitad {\1c&H2BBCFF&}del{\1c&HF2F8FC&} planeta.
+Dialogue: 0,0:01:31.40,0:01:31.92,S,,0,0,0,,{\pos(540,1500)}mitad del {\1c&H2BBCFF&}planeta.{\1c&HF2F8FC&}
+Dialogue: 0,0:01:31.92,0:01:32.24,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Y{\1c&HF2F8FC&} hay un lugar
+Dialogue: 0,0:01:32.24,0:01:32.48,S,,0,0,0,,{\pos(540,1500)}Y {\1c&H2BBCFF&}hay{\1c&HF2F8FC&} un lugar
+Dialogue: 0,0:01:32.48,0:01:32.64,S,,0,0,0,,{\pos(540,1500)}Y hay {\1c&H2BBCFF&}un{\1c&HF2F8FC&} lugar
+Dialogue: 0,0:01:32.64,0:01:33.12,S,,0,0,0,,{\pos(540,1500)}Y hay un {\1c&H2BBCFF&}lugar{\1c&HF2F8FC&}
+Dialogue: 0,0:01:33.12,0:01:33.36,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}donde{\1c&HF2F8FC&} todo salió
+Dialogue: 0,0:01:33.36,0:01:33.60,S,,0,0,0,,{\pos(540,1500)}donde {\1c&H2BBCFF&}todo{\1c&HF2F8FC&} salió
+Dialogue: 0,0:01:33.60,0:01:34.00,S,,0,0,0,,{\pos(540,1500)}donde todo {\1c&H2BBCFF&}salió{\1c&HF2F8FC&}
+Dialogue: 0,0:01:34.00,0:01:34.32,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}mal{\1c&HF2F8FC&} al mismo tiempo.
+Dialogue: 0,0:01:34.32,0:01:34.48,S,,0,0,0,,{\pos(540,1500)}mal {\1c&H2BBCFF&}al{\1c&HF2F8FC&} mismo tiempo.
+Dialogue: 0,0:01:34.48,0:01:34.72,S,,0,0,0,,{\pos(540,1500)}mal al {\1c&H2BBCFF&}mismo{\1c&HF2F8FC&} tiempo.
+Dialogue: 0,0:01:34.72,0:01:35.19,S,,0,0,0,,{\pos(540,1500)}mal al mismo {\1c&H2BBCFF&}tiempo.{\1c&HF2F8FC&}
+Dialogue: 0,0:01:35.19,0:01:36.07,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Atacama,{\1c&HF2F8FC&}
+Dialogue: 0,0:01:36.07,0:01:36.23,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}en{\1c&HF2F8FC&} el norte de Chile.
+Dialogue: 0,0:01:36.23,0:01:36.39,S,,0,0,0,,{\pos(540,1500)}en {\1c&H2BBCFF&}el{\1c&HF2F8FC&} norte de Chile.
+Dialogue: 0,0:01:36.39,0:01:36.63,S,,0,0,0,,{\pos(540,1500)}en el {\1c&H2BBCFF&}norte{\1c&HF2F8FC&} de Chile.
+Dialogue: 0,0:01:36.63,0:01:36.79,S,,0,0,0,,{\pos(540,1500)}en el norte {\1c&H2BBCFF&}de{\1c&HF2F8FC&} Chile.
+Dialogue: 0,0:01:36.79,0:01:37.27,S,,0,0,0,,{\pos(540,1500)}en el norte de {\1c&H2BBCFF&}Chile.{\1c&HF2F8FC&}
+Dialogue: 0,0:01:37.27,0:01:37.43,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}El{\1c&HF2F8FC&} desierto
+Dialogue: 0,0:01:37.43,0:01:37.91,S,,0,0,0,,{\pos(540,1500)}El {\1c&H2BBCFF&}desierto{\1c&HF2F8FC&}
+Dialogue: 0,0:01:37.91,0:01:38.15,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}más{\1c&HF2F8FC&} seco del mundo,
+Dialogue: 0,0:01:38.15,0:01:38.55,S,,0,0,0,,{\pos(540,1500)}más {\1c&H2BBCFF&}seco{\1c&HF2F8FC&} del mundo,
+Dialogue: 0,0:01:38.55,0:01:38.63,S,,0,0,0,,{\pos(540,1500)}más seco {\1c&H2BBCFF&}del{\1c&HF2F8FC&} mundo,
+Dialogue: 0,0:01:38.63,0:01:39.03,S,,0,0,0,,{\pos(540,1500)}más seco del {\1c&H2BBCFF&}mundo,{\1c&HF2F8FC&}
+Dialogue: 0,0:01:39.03,0:01:39.19,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}sin{\1c&HF2F8FC&} contar los polos.
+Dialogue: 0,0:01:39.19,0:01:39.59,S,,0,0,0,,{\pos(540,1500)}sin {\1c&H2BBCFF&}contar{\1c&HF2F8FC&} los polos.
+Dialogue: 0,0:01:39.59,0:01:39.67,S,,0,0,0,,{\pos(540,1500)}sin contar {\1c&H2BBCFF&}los{\1c&HF2F8FC&} polos.
+Dialogue: 0,0:01:39.67,0:01:40.20,S,,0,0,0,,{\pos(540,1500)}sin contar los {\1c&H2BBCFF&}polos.{\1c&HF2F8FC&}
+Dialogue: 0,0:01:40.20,0:01:41.00,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Primero:{\1c&HF2F8FC&}
+Dialogue: 0,0:01:41.00,0:01:41.24,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}está{\1c&HF2F8FC&} dentro del cinturón.
+Dialogue: 0,0:01:41.24,0:01:41.56,S,,0,0,0,,{\pos(540,1500)}está {\1c&H2BBCFF&}dentro{\1c&HF2F8FC&} del cinturón.
+Dialogue: 0,0:01:41.56,0:01:41.72,S,,0,0,0,,{\pos(540,1500)}está dentro {\1c&H2BBCFF&}del{\1c&HF2F8FC&} cinturón.
+Dialogue: 0,0:01:41.72,0:01:42.36,S,,0,0,0,,{\pos(540,1500)}está dentro del {\1c&H2BBCFF&}cinturón.{\1c&HF2F8FC&}
+Dialogue: 0,0:01:42.36,0:01:42.52,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}El{\1c&HF2F8FC&} aire baja
+Dialogue: 0,0:01:42.52,0:01:42.84,S,,0,0,0,,{\pos(540,1500)}El {\1c&H2BBCFF&}aire{\1c&HF2F8FC&} baja
+Dialogue: 0,0:01:42.84,0:01:43.16,S,,0,0,0,,{\pos(540,1500)}El aire {\1c&H2BBCFF&}baja{\1c&HF2F8FC&}
+Dialogue: 0,0:01:43.16,0:01:43.24,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}y{\1c&HF2F8FC&} lo seca.
+Dialogue: 0,0:01:43.24,0:01:43.40,S,,0,0,0,,{\pos(540,1500)}y {\1c&H2BBCFF&}lo{\1c&HF2F8FC&} seca.
+Dialogue: 0,0:01:43.40,0:01:43.79,S,,0,0,0,,{\pos(540,1500)}y lo {\1c&H2BBCFF&}seca.{\1c&HF2F8FC&}
+Dialogue: 0,0:01:43.79,0:01:44.51,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Segundo:{\1c&HF2F8FC&}
+Dialogue: 0,0:01:44.51,0:01:44.75,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}los{\1c&HF2F8FC&} Andes.
+Dialogue: 0,0:01:44.75,0:01:45.31,S,,0,0,0,,{\pos(540,1500)}los {\1c&H2BBCFF&}Andes.{\1c&HF2F8FC&}
+Dialogue: 0,0:01:45.31,0:01:45.47,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}La{\1c&HF2F8FC&} humedad que viene
+Dialogue: 0,0:01:45.47,0:01:45.87,S,,0,0,0,,{\pos(540,1500)}La {\1c&H2BBCFF&}humedad{\1c&HF2F8FC&} que viene
+Dialogue: 0,0:01:45.87,0:01:45.95,S,,0,0,0,,{\pos(540,1500)}La humedad {\1c&H2BBCFF&}que{\1c&HF2F8FC&} viene
+Dialogue: 0,0:01:45.95,0:01:46.27,S,,0,0,0,,{\pos(540,1500)}La humedad que {\1c&H2BBCFF&}viene{\1c&HF2F8FC&}
+Dialogue: 0,0:01:46.27,0:01:46.35,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}de{\1c&HF2F8FC&} la Amazonía choca
+Dialogue: 0,0:01:46.35,0:01:46.43,S,,0,0,0,,{\pos(540,1500)}de {\1c&H2BBCFF&}la{\1c&HF2F8FC&} Amazonía choca
+Dialogue: 0,0:01:46.43,0:01:47.15,S,,0,0,0,,{\pos(540,1500)}de la {\1c&H2BBCFF&}Amazonía{\1c&HF2F8FC&} choca
+Dialogue: 0,0:01:47.15,0:01:47.55,S,,0,0,0,,{\pos(540,1500)}de la Amazonía {\1c&H2BBCFF&}choca{\1c&HF2F8FC&}
+Dialogue: 0,0:01:47.55,0:01:47.79,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}contra{\1c&HF2F8FC&} una muralla
+Dialogue: 0,0:01:47.79,0:01:47.95,S,,0,0,0,,{\pos(540,1500)}contra {\1c&H2BBCFF&}una{\1c&HF2F8FC&} muralla
+Dialogue: 0,0:01:47.95,0:01:48.43,S,,0,0,0,,{\pos(540,1500)}contra una {\1c&H2BBCFF&}muralla{\1c&HF2F8FC&}
+Dialogue: 0,0:01:48.43,0:01:48.59,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}con{\1c&HF2F8FC&} cumbres de más
+Dialogue: 0,0:01:48.59,0:01:48.99,S,,0,0,0,,{\pos(540,1500)}con {\1c&H2BBCFF&}cumbres{\1c&HF2F8FC&} de más
+Dialogue: 0,0:01:48.99,0:01:49.07,S,,0,0,0,,{\pos(540,1500)}con cumbres {\1c&H2BBCFF&}de{\1c&HF2F8FC&} más
+Dialogue: 0,0:01:49.07,0:01:49.23,S,,0,0,0,,{\pos(540,1500)}con cumbres de {\1c&H2BBCFF&}más{\1c&HF2F8FC&}
+Dialogue: 0,0:01:49.23,0:01:49.39,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}de{\1c&HF2F8FC&} seis mil metros,
+Dialogue: 0,0:01:49.39,0:01:49.63,S,,0,0,0,,{\pos(540,1500)}de {\1c&H2BBCFF&}seis{\1c&HF2F8FC&} mil metros,
+Dialogue: 0,0:01:49.63,0:01:49.87,S,,0,0,0,,{\pos(540,1500)}de seis {\1c&H2BBCFF&}mil{\1c&HF2F8FC&} metros,
+Dialogue: 0,0:01:49.87,0:01:50.27,S,,0,0,0,,{\pos(540,1500)}de seis mil {\1c&H2BBCFF&}metros,{\1c&HF2F8FC&}
+Dialogue: 0,0:01:50.27,0:01:50.35,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}y{\1c&HF2F8FC&} la lluvia
+Dialogue: 0,0:01:50.35,0:01:50.43,S,,0,0,0,,{\pos(540,1500)}y {\1c&H2BBCFF&}la{\1c&HF2F8FC&} lluvia
+Dialogue: 0,0:01:50.43,0:01:50.91,S,,0,0,0,,{\pos(540,1500)}y la {\1c&H2BBCFF&}lluvia{\1c&HF2F8FC&}
+Dialogue: 0,0:01:50.91,0:01:51.07,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}se{\1c&HF2F8FC&} queda del otro lado.
+Dialogue: 0,0:01:51.07,0:01:51.39,S,,0,0,0,,{\pos(540,1500)}se {\1c&H2BBCFF&}queda{\1c&HF2F8FC&} del otro lado.
+Dialogue: 0,0:01:51.39,0:01:51.47,S,,0,0,0,,{\pos(540,1500)}se queda {\1c&H2BBCFF&}del{\1c&HF2F8FC&} otro lado.
+Dialogue: 0,0:01:51.47,0:01:51.71,S,,0,0,0,,{\pos(540,1500)}se queda del {\1c&H2BBCFF&}otro{\1c&HF2F8FC&} lado.
+Dialogue: 0,0:01:51.71,0:01:51.98,S,,0,0,0,,{\pos(540,1500)}se queda del otro {\1c&H2BBCFF&}lado.{\1c&HF2F8FC&}
+Dialogue: 0,0:01:51.98,0:01:52.86,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Tercero:{\1c&HF2F8FC&}
+Dialogue: 0,0:01:52.86,0:01:53.02,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}el{\1c&HF2F8FC&} mar.
+Dialogue: 0,0:01:53.02,0:01:53.34,S,,0,0,0,,{\pos(540,1500)}el {\1c&H2BBCFF&}mar.{\1c&HF2F8FC&}
+Dialogue: 0,0:01:53.34,0:01:53.74,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Frente{\1c&HF2F8FC&} a la costa pasa
+Dialogue: 0,0:01:53.74,0:01:53.82,S,,0,0,0,,{\pos(540,1500)}Frente {\1c&H2BBCFF&}a{\1c&HF2F8FC&} la costa pasa
+Dialogue: 0,0:01:53.82,0:01:53.98,S,,0,0,0,,{\pos(540,1500)}Frente a {\1c&H2BBCFF&}la{\1c&HF2F8FC&} costa pasa
+Dialogue: 0,0:01:53.98,0:01:54.30,S,,0,0,0,,{\pos(540,1500)}Frente a la {\1c&H2BBCFF&}costa{\1c&HF2F8FC&} pasa
+Dialogue: 0,0:01:54.30,0:01:54.54,S,,0,0,0,,{\pos(540,1500)}Frente a la costa {\1c&H2BBCFF&}pasa{\1c&HF2F8FC&}
+Dialogue: 0,0:01:54.54,0:01:54.62,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}la{\1c&HF2F8FC&} corriente de Humboldt,
+Dialogue: 0,0:01:54.62,0:01:54.94,S,,0,0,0,,{\pos(540,1500)}la {\1c&H2BBCFF&}corriente{\1c&HF2F8FC&} de Humboldt,
+Dialogue: 0,0:01:54.94,0:01:55.02,S,,0,0,0,,{\pos(540,1500)}la corriente {\1c&H2BBCFF&}de{\1c&HF2F8FC&} Humboldt,
+Dialogue: 0,0:01:55.02,0:01:55.82,S,,0,0,0,,{\pos(540,1500)}la corriente de {\1c&H2BBCFF&}Humboldt,{\1c&HF2F8FC&}
+Dialogue: 0,0:01:55.82,0:01:55.90,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}que{\1c&HF2F8FC&} trae agua fría
+Dialogue: 0,0:01:55.90,0:01:56.14,S,,0,0,0,,{\pos(540,1500)}que {\1c&H2BBCFF&}trae{\1c&HF2F8FC&} agua fría
+Dialogue: 0,0:01:56.14,0:01:56.46,S,,0,0,0,,{\pos(540,1500)}que trae {\1c&H2BBCFF&}agua{\1c&HF2F8FC&} fría
+Dialogue: 0,0:01:56.46,0:01:56.78,S,,0,0,0,,{\pos(540,1500)}que trae agua {\1c&H2BBCFF&}fría{\1c&HF2F8FC&}
+Dialogue: 0,0:01:56.78,0:01:56.94,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}desde{\1c&HF2F8FC&} el sur.
+Dialogue: 0,0:01:56.94,0:01:57.10,S,,0,0,0,,{\pos(540,1500)}desde {\1c&H2BBCFF&}el{\1c&HF2F8FC&} sur.
+Dialogue: 0,0:01:57.10,0:01:57.36,S,,0,0,0,,{\pos(540,1500)}desde el {\1c&H2BBCFF&}sur.{\1c&HF2F8FC&}
+Dialogue: 0,0:01:57.36,0:01:57.92,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Ese{\1c&HF2F8FC&} frío enfría el aire
+Dialogue: 0,0:01:57.92,0:01:58.24,S,,0,0,0,,{\pos(540,1500)}Ese {\1c&H2BBCFF&}frío{\1c&HF2F8FC&} enfría el aire
+Dialogue: 0,0:01:58.24,0:01:58.80,S,,0,0,0,,{\pos(540,1500)}Ese frío {\1c&H2BBCFF&}enfría{\1c&HF2F8FC&} el aire
+Dialogue: 0,0:01:58.80,0:01:58.96,S,,0,0,0,,{\pos(540,1500)}Ese frío enfría {\1c&H2BBCFF&}el{\1c&HF2F8FC&} aire
+Dialogue: 0,0:01:58.96,0:01:59.28,S,,0,0,0,,{\pos(540,1500)}Ese frío enfría el {\1c&H2BBCFF&}aire{\1c&HF2F8FC&}
+Dialogue: 0,0:01:59.28,0:01:59.44,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}por{\1c&HF2F8FC&} debajo, y el aire
+Dialogue: 0,0:01:59.44,0:01:59.84,S,,0,0,0,,{\pos(540,1500)}por {\1c&H2BBCFF&}debajo,{\1c&HF2F8FC&} y el aire
+Dialogue: 0,0:01:59.84,0:02:00.00,S,,0,0,0,,{\pos(540,1500)}por debajo, {\1c&H2BBCFF&}y{\1c&HF2F8FC&} el aire
+Dialogue: 0,0:02:00.00,0:02:00.08,S,,0,0,0,,{\pos(540,1500)}por debajo, y {\1c&H2BBCFF&}el{\1c&HF2F8FC&} aire
+Dialogue: 0,0:02:00.08,0:02:00.40,S,,0,0,0,,{\pos(540,1500)}por debajo, y el {\1c&H2BBCFF&}aire{\1c&HF2F8FC&}
+Dialogue: 0,0:02:00.40,0:02:00.80,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}frío{\1c&HF2F8FC&} no sube.
+Dialogue: 0,0:02:00.80,0:02:00.88,S,,0,0,0,,{\pos(540,1500)}frío {\1c&H2BBCFF&}no{\1c&HF2F8FC&} sube.
+Dialogue: 0,0:02:00.88,0:02:01.30,S,,0,0,0,,{\pos(540,1500)}frío no {\1c&H2BBCFF&}sube.{\1c&HF2F8FC&}
+Dialogue: 0,0:02:01.30,0:02:01.54,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Se{\1c&HF2F8FC&} forma niebla,
+Dialogue: 0,0:02:01.54,0:02:01.94,S,,0,0,0,,{\pos(540,1500)}Se {\1c&H2BBCFF&}forma{\1c&HF2F8FC&} niebla,
+Dialogue: 0,0:02:01.94,0:02:02.42,S,,0,0,0,,{\pos(540,1500)}Se forma {\1c&H2BBCFF&}niebla,{\1c&HF2F8FC&}
+Dialogue: 0,0:02:02.42,0:02:02.50,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}pero{\1c&HF2F8FC&} casi nunca lluvia.
+Dialogue: 0,0:02:02.50,0:02:02.74,S,,0,0,0,,{\pos(540,1500)}pero {\1c&H2BBCFF&}casi{\1c&HF2F8FC&} nunca lluvia.
+Dialogue: 0,0:02:02.74,0:02:03.06,S,,0,0,0,,{\pos(540,1500)}pero casi {\1c&H2BBCFF&}nunca{\1c&HF2F8FC&} lluvia.
+Dialogue: 0,0:02:03.06,0:02:03.70,S,,0,0,0,,{\pos(540,1500)}pero casi nunca {\1c&H2BBCFF&}lluvia.{\1c&HF2F8FC&}
+Dialogue: 0,0:02:03.70,0:02:03.94,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Un{\1c&HF2F8FC&} desierto
+Dialogue: 0,0:02:03.94,0:02:04.50,S,,0,0,0,,{\pos(540,1500)}Un {\1c&H2BBCFF&}desierto{\1c&HF2F8FC&}
+Dialogue: 0,0:02:04.50,0:02:04.66,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}con{\1c&HF2F8FC&} tres candados.
+Dialogue: 0,0:02:04.66,0:02:04.90,S,,0,0,0,,{\pos(540,1500)}con {\1c&H2BBCFF&}tres{\1c&HF2F8FC&} candados.
+Dialogue: 0,0:02:04.90,0:02:05.64,S,,0,0,0,,{\pos(540,1500)}con tres {\1c&H2BBCFF&}candados.{\1c&HF2F8FC&}
+Dialogue: 0,0:02:05.64,0:02:05.96,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}En{\1c&HF2F8FC&} Arica,
+Dialogue: 0,0:02:05.96,0:02:06.52,S,,0,0,0,,{\pos(540,1500)}En {\1c&H2BBCFF&}Arica,{\1c&HF2F8FC&}
+Dialogue: 0,0:02:06.52,0:02:06.60,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}una{\1c&HF2F8FC&} ciudad de esa costa,
+Dialogue: 0,0:02:06.60,0:02:07.00,S,,0,0,0,,{\pos(540,1500)}una {\1c&H2BBCFF&}ciudad{\1c&HF2F8FC&} de esa costa,
+Dialogue: 0,0:02:07.00,0:02:07.08,S,,0,0,0,,{\pos(540,1500)}una ciudad {\1c&H2BBCFF&}de{\1c&HF2F8FC&} esa costa,
+Dialogue: 0,0:02:07.08,0:02:07.32,S,,0,0,0,,{\pos(540,1500)}una ciudad de {\1c&H2BBCFF&}esa{\1c&HF2F8FC&} costa,
+Dialogue: 0,0:02:07.32,0:02:07.72,S,,0,0,0,,{\pos(540,1500)}una ciudad de esa {\1c&H2BBCFF&}costa,{\1c&HF2F8FC&}
+Dialogue: 0,0:02:07.72,0:02:08.12,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}pasaron{\1c&HF2F8FC&} más de catorce
+Dialogue: 0,0:02:08.12,0:02:08.28,S,,0,0,0,,{\pos(540,1500)}pasaron {\1c&H2BBCFF&}más{\1c&HF2F8FC&} de catorce
+Dialogue: 0,0:02:08.28,0:02:08.44,S,,0,0,0,,{\pos(540,1500)}pasaron más {\1c&H2BBCFF&}de{\1c&HF2F8FC&} catorce
+Dialogue: 0,0:02:08.44,0:02:08.84,S,,0,0,0,,{\pos(540,1500)}pasaron más de {\1c&H2BBCFF&}catorce{\1c&HF2F8FC&}
+Dialogue: 0,0:02:08.84,0:02:09.08,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}años{\1c&HF2F8FC&} seguidos sin que
+Dialogue: 0,0:02:09.08,0:02:09.56,S,,0,0,0,,{\pos(540,1500)}años {\1c&H2BBCFF&}seguidos{\1c&HF2F8FC&} sin que
+Dialogue: 0,0:02:09.56,0:02:09.72,S,,0,0,0,,{\pos(540,1500)}años seguidos {\1c&H2BBCFF&}sin{\1c&HF2F8FC&} que
+Dialogue: 0,0:02:09.72,0:02:09.80,S,,0,0,0,,{\pos(540,1500)}años seguidos sin {\1c&H2BBCFF&}que{\1c&HF2F8FC&}
+Dialogue: 0,0:02:09.80,0:02:09.88,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}se{\1c&HF2F8FC&} registrara lluvia.
+Dialogue: 0,0:02:09.88,0:02:10.44,S,,0,0,0,,{\pos(540,1500)}se {\1c&H2BBCFF&}registrara{\1c&HF2F8FC&} lluvia.
+Dialogue: 0,0:02:10.44,0:02:11.00,S,,0,0,0,,{\pos(540,1500)}se registrara {\1c&H2BBCFF&}lluvia.{\1c&HF2F8FC&}
+Dialogue: 0,0:02:11.00,0:02:11.56,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Tiene{\1c&HF2F8FC&} el océano enfrente.
+Dialogue: 0,0:02:11.56,0:02:11.64,S,,0,0,0,,{\pos(540,1500)}Tiene {\1c&H2BBCFF&}el{\1c&HF2F8FC&} océano enfrente.
+Dialogue: 0,0:02:11.64,0:02:12.28,S,,0,0,0,,{\pos(540,1500)}Tiene el {\1c&H2BBCFF&}océano{\1c&HF2F8FC&} enfrente.
+Dialogue: 0,0:02:12.28,0:02:12.92,S,,0,0,0,,{\pos(540,1500)}Tiene el océano {\1c&H2BBCFF&}enfrente.{\1c&HF2F8FC&}
+Dialogue: 0,0:02:12.92,0:02:13.16,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Y{\1c&HF2F8FC&} no llovía.
+Dialogue: 0,0:02:13.16,0:02:13.32,S,,0,0,0,,{\pos(540,1500)}Y {\1c&H2BBCFF&}no{\1c&HF2F8FC&} llovía.
+Dialogue: 0,0:02:13.32,0:02:13.88,S,,0,0,0,,{\pos(540,1500)}Y no {\1c&H2BBCFF&}llovía.{\1c&HF2F8FC&}
+Dialogue: 0,0:02:13.88,0:02:14.20,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Y{\1c&HF2F8FC&} si al principio
+Dialogue: 0,0:02:14.20,0:02:14.36,S,,0,0,0,,{\pos(540,1500)}Y {\1c&H2BBCFF&}si{\1c&HF2F8FC&} al principio
+Dialogue: 0,0:02:14.36,0:02:14.44,S,,0,0,0,,{\pos(540,1500)}Y si {\1c&H2BBCFF&}al{\1c&HF2F8FC&} principio
+Dialogue: 0,0:02:14.44,0:02:14.84,S,,0,0,0,,{\pos(540,1500)}Y si al {\1c&H2BBCFF&}principio{\1c&HF2F8FC&}
+Dialogue: 0,0:02:14.84,0:02:15.00,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}te{\1c&HF2F8FC&} fijaste en el Gobi,
+Dialogue: 0,0:02:15.00,0:02:15.40,S,,0,0,0,,{\pos(540,1500)}te {\1c&H2BBCFF&}fijaste{\1c&HF2F8FC&} en el Gobi,
+Dialogue: 0,0:02:15.40,0:02:15.56,S,,0,0,0,,{\pos(540,1500)}te fijaste {\1c&H2BBCFF&}en{\1c&HF2F8FC&} el Gobi,
+Dialogue: 0,0:02:15.56,0:02:15.64,S,,0,0,0,,{\pos(540,1500)}te fijaste en {\1c&H2BBCFF&}el{\1c&HF2F8FC&} Gobi,
+Dialogue: 0,0:02:15.64,0:02:16.12,S,,0,0,0,,{\pos(540,1500)}te fijaste en el {\1c&H2BBCFF&}Gobi,{\1c&HF2F8FC&}
+Dialogue: 0,0:02:16.12,0:02:16.20,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}en{\1c&HF2F8FC&} Asia, tenías razón:
+Dialogue: 0,0:02:16.20,0:02:16.52,S,,0,0,0,,{\pos(540,1500)}en {\1c&H2BBCFF&}Asia,{\1c&HF2F8FC&} tenías razón:
+Dialogue: 0,0:02:16.52,0:02:16.92,S,,0,0,0,,{\pos(540,1500)}en Asia, {\1c&H2BBCFF&}tenías{\1c&HF2F8FC&} razón:
+Dialogue: 0,0:02:16.92,0:02:17.27,S,,0,0,0,,{\pos(540,1500)}en Asia, tenías {\1c&H2BBCFF&}razón:{\1c&HF2F8FC&}
+Dialogue: 0,0:02:17.27,0:02:17.67,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}ese{\1c&HF2F8FC&} no está
+Dialogue: 0,0:02:17.67,0:02:17.83,S,,0,0,0,,{\pos(540,1500)}ese {\1c&H2BBCFF&}no{\1c&HF2F8FC&} está
+Dialogue: 0,0:02:17.83,0:02:17.99,S,,0,0,0,,{\pos(540,1500)}ese no {\1c&H2BBCFF&}está{\1c&HF2F8FC&}
+Dialogue: 0,0:02:17.99,0:02:18.07,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}en{\1c&HF2F8FC&} la línea.
+Dialogue: 0,0:02:18.07,0:02:18.15,S,,0,0,0,,{\pos(540,1500)}en {\1c&H2BBCFF&}la{\1c&HF2F8FC&} línea.
+Dialogue: 0,0:02:18.15,0:02:18.55,S,,0,0,0,,{\pos(540,1500)}en la {\1c&H2BBCFF&}línea.{\1c&HF2F8FC&}
+Dialogue: 0,0:02:18.55,0:02:18.71,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Su{\1c&HF2F8FC&} sequía
+Dialogue: 0,0:02:18.71,0:02:19.19,S,,0,0,0,,{\pos(540,1500)}Su {\1c&H2BBCFF&}sequía{\1c&HF2F8FC&}
+Dialogue: 0,0:02:19.19,0:02:19.43,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}tiene{\1c&HF2F8FC&} otra causa:
+Dialogue: 0,0:02:19.43,0:02:19.67,S,,0,0,0,,{\pos(540,1500)}tiene {\1c&H2BBCFF&}otra{\1c&HF2F8FC&} causa:
+Dialogue: 0,0:02:19.67,0:02:20.07,S,,0,0,0,,{\pos(540,1500)}tiene otra {\1c&H2BBCFF&}causa:{\1c&HF2F8FC&}
+Dialogue: 0,0:02:20.07,0:02:20.55,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}queda{\1c&HF2F8FC&} lejísimos del mar,
+Dialogue: 0,0:02:20.55,0:02:21.19,S,,0,0,0,,{\pos(540,1500)}queda {\1c&H2BBCFF&}lejísimos{\1c&HF2F8FC&} del mar,
+Dialogue: 0,0:02:21.19,0:02:21.35,S,,0,0,0,,{\pos(540,1500)}queda lejísimos {\1c&H2BBCFF&}del{\1c&HF2F8FC&} mar,
+Dialogue: 0,0:02:21.35,0:02:21.67,S,,0,0,0,,{\pos(540,1500)}queda lejísimos del {\1c&H2BBCFF&}mar,{\1c&HF2F8FC&}
+Dialogue: 0,0:02:21.67,0:02:21.75,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}y{\1c&HF2F8FC&} las montañas le cierran
+Dialogue: 0,0:02:21.75,0:02:21.91,S,,0,0,0,,{\pos(540,1500)}y {\1c&H2BBCFF&}las{\1c&HF2F8FC&} montañas le cierran
+Dialogue: 0,0:02:21.91,0:02:22.39,S,,0,0,0,,{\pos(540,1500)}y las {\1c&H2BBCFF&}montañas{\1c&HF2F8FC&} le cierran
+Dialogue: 0,0:02:22.39,0:02:22.47,S,,0,0,0,,{\pos(540,1500)}y las montañas {\1c&H2BBCFF&}le{\1c&HF2F8FC&} cierran
+Dialogue: 0,0:02:22.47,0:02:22.95,S,,0,0,0,,{\pos(540,1500)}y las montañas le {\1c&H2BBCFF&}cierran{\1c&HF2F8FC&}
+Dialogue: 0,0:02:22.95,0:02:23.03,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}el{\1c&HF2F8FC&} paso a la humedad.
+Dialogue: 0,0:02:23.03,0:02:23.27,S,,0,0,0,,{\pos(540,1500)}el {\1c&H2BBCFF&}paso{\1c&HF2F8FC&} a la humedad.
+Dialogue: 0,0:02:23.27,0:02:23.35,S,,0,0,0,,{\pos(540,1500)}el paso {\1c&H2BBCFF&}a{\1c&HF2F8FC&} la humedad.
+Dialogue: 0,0:02:23.35,0:02:23.43,S,,0,0,0,,{\pos(540,1500)}el paso a {\1c&H2BBCFF&}la{\1c&HF2F8FC&} humedad.
+Dialogue: 0,0:02:23.43,0:02:23.99,S,,0,0,0,,{\pos(540,1500)}el paso a la {\1c&H2BBCFF&}humedad.{\1c&HF2F8FC&}
+Dialogue: 0,0:02:23.99,0:02:24.55,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Ahora{\1c&HF2F8FC&} vuelve
+Dialogue: 0,0:02:24.55,0:02:24.95,S,,0,0,0,,{\pos(540,1500)}Ahora {\1c&H2BBCFF&}vuelve{\1c&HF2F8FC&}
+Dialogue: 0,0:02:24.95,0:02:25.03,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}al{\1c&HF2F8FC&} Sáhara, porque falta
+Dialogue: 0,0:02:25.03,0:02:25.59,S,,0,0,0,,{\pos(540,1500)}al {\1c&H2BBCFF&}Sáhara,{\1c&HF2F8FC&} porque falta
+Dialogue: 0,0:02:25.59,0:02:25.75,S,,0,0,0,,{\pos(540,1500)}al Sáhara, {\1c&H2BBCFF&}porque{\1c&HF2F8FC&} falta
+Dialogue: 0,0:02:25.75,0:02:26.15,S,,0,0,0,,{\pos(540,1500)}al Sáhara, porque {\1c&H2BBCFF&}falta{\1c&HF2F8FC&}
+Dialogue: 0,0:02:26.15,0:02:26.31,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}lo{\1c&HF2F8FC&} más increíble.
+Dialogue: 0,0:02:26.31,0:02:26.47,S,,0,0,0,,{\pos(540,1500)}lo {\1c&H2BBCFF&}más{\1c&HF2F8FC&} increíble.
+Dialogue: 0,0:02:26.47,0:02:27.11,S,,0,0,0,,{\pos(540,1500)}lo más {\1c&H2BBCFF&}increíble.{\1c&HF2F8FC&}
+Dialogue: 0,0:02:27.11,0:02:27.43,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Cada{\1c&HF2F8FC&} año,
+Dialogue: 0,0:02:27.43,0:02:27.75,S,,0,0,0,,{\pos(540,1500)}Cada {\1c&H2BBCFF&}año,{\1c&HF2F8FC&}
+Dialogue: 0,0:02:27.75,0:02:27.83,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}el{\1c&HF2F8FC&} viento levanta polvo
+Dialogue: 0,0:02:27.83,0:02:28.15,S,,0,0,0,,{\pos(540,1500)}el {\1c&H2BBCFF&}viento{\1c&HF2F8FC&} levanta polvo
+Dialogue: 0,0:02:28.15,0:02:28.55,S,,0,0,0,,{\pos(540,1500)}el viento {\1c&H2BBCFF&}levanta{\1c&HF2F8FC&} polvo
+Dialogue: 0,0:02:28.55,0:02:28.95,S,,0,0,0,,{\pos(540,1500)}el viento levanta {\1c&H2BBCFF&}polvo{\1c&HF2F8FC&}
+Dialogue: 0,0:02:28.95,0:02:29.11,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}del{\1c&HF2F8FC&} Sáhara y lo lleva
+Dialogue: 0,0:02:29.11,0:02:29.59,S,,0,0,0,,{\pos(540,1500)}del {\1c&H2BBCFF&}Sáhara{\1c&HF2F8FC&} y lo lleva
+Dialogue: 0,0:02:29.59,0:02:29.67,S,,0,0,0,,{\pos(540,1500)}del Sáhara {\1c&H2BBCFF&}y{\1c&HF2F8FC&} lo lleva
+Dialogue: 0,0:02:29.67,0:02:29.83,S,,0,0,0,,{\pos(540,1500)}del Sáhara y {\1c&H2BBCFF&}lo{\1c&HF2F8FC&} lleva
+Dialogue: 0,0:02:29.83,0:02:30.15,S,,0,0,0,,{\pos(540,1500)}del Sáhara y lo {\1c&H2BBCFF&}lleva{\1c&HF2F8FC&}
+Dialogue: 0,0:02:30.15,0:02:30.31,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}por{\1c&HF2F8FC&} encima del Atlántico.
+Dialogue: 0,0:02:30.31,0:02:30.63,S,,0,0,0,,{\pos(540,1500)}por {\1c&H2BBCFF&}encima{\1c&HF2F8FC&} del Atlántico.
+Dialogue: 0,0:02:30.63,0:02:30.71,S,,0,0,0,,{\pos(540,1500)}por encima {\1c&H2BBCFF&}del{\1c&HF2F8FC&} Atlántico.
+Dialogue: 0,0:02:30.71,0:02:31.40,S,,0,0,0,,{\pos(540,1500)}por encima del {\1c&H2BBCFF&}Atlántico.{\1c&HF2F8FC&}
+Dialogue: 0,0:02:31.40,0:02:32.04,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Millones{\1c&HF2F8FC&} de toneladas
+Dialogue: 0,0:02:32.04,0:02:32.20,S,,0,0,0,,{\pos(540,1500)}Millones {\1c&H2BBCFF&}de{\1c&HF2F8FC&} toneladas
+Dialogue: 0,0:02:32.20,0:02:32.84,S,,0,0,0,,{\pos(540,1500)}Millones de {\1c&H2BBCFF&}toneladas{\1c&HF2F8FC&}
+Dialogue: 0,0:02:32.84,0:02:33.16,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}caen{\1c&HF2F8FC&} sobre la Amazonía,
+Dialogue: 0,0:02:33.16,0:02:33.40,S,,0,0,0,,{\pos(540,1500)}caen {\1c&H2BBCFF&}sobre{\1c&HF2F8FC&} la Amazonía,
+Dialogue: 0,0:02:33.40,0:02:33.48,S,,0,0,0,,{\pos(540,1500)}caen sobre {\1c&H2BBCFF&}la{\1c&HF2F8FC&} Amazonía,
+Dialogue: 0,0:02:33.48,0:02:34.20,S,,0,0,0,,{\pos(540,1500)}caen sobre la {\1c&H2BBCFF&}Amazonía,{\1c&HF2F8FC&}
+Dialogue: 0,0:02:34.20,0:02:34.60,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}cargadas{\1c&HF2F8FC&} de fósforo,
+Dialogue: 0,0:02:34.60,0:02:34.68,S,,0,0,0,,{\pos(540,1500)}cargadas {\1c&H2BBCFF&}de{\1c&HF2F8FC&} fósforo,
+Dialogue: 0,0:02:34.68,0:02:35.40,S,,0,0,0,,{\pos(540,1500)}cargadas de {\1c&H2BBCFF&}fósforo,{\1c&HF2F8FC&}
+Dialogue: 0,0:02:35.40,0:02:35.56,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}un{\1c&HF2F8FC&} alimento
+Dialogue: 0,0:02:35.56,0:02:35.96,S,,0,0,0,,{\pos(540,1500)}un {\1c&H2BBCFF&}alimento{\1c&HF2F8FC&}
+Dialogue: 0,0:02:35.96,0:02:36.12,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}para{\1c&HF2F8FC&} las plantas.
+Dialogue: 0,0:02:36.12,0:02:36.20,S,,0,0,0,,{\pos(540,1500)}para {\1c&H2BBCFF&}las{\1c&HF2F8FC&} plantas.
+Dialogue: 0,0:02:36.20,0:02:36.71,S,,0,0,0,,{\pos(540,1500)}para las {\1c&H2BBCFF&}plantas.{\1c&HF2F8FC&}
+Dialogue: 0,0:02:36.71,0:02:37.11,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}El{\1c&HF2F8FC&} lugar más seco
+Dialogue: 0,0:02:37.11,0:02:37.51,S,,0,0,0,,{\pos(540,1500)}El {\1c&H2BBCFF&}lugar{\1c&HF2F8FC&} más seco
+Dialogue: 0,0:02:37.51,0:02:37.75,S,,0,0,0,,{\pos(540,1500)}El lugar {\1c&H2BBCFF&}más{\1c&HF2F8FC&} seco
+Dialogue: 0,0:02:37.75,0:02:38.07,S,,0,0,0,,{\pos(540,1500)}El lugar más {\1c&H2BBCFF&}seco{\1c&HF2F8FC&}
+Dialogue: 0,0:02:38.07,0:02:38.23,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}del{\1c&HF2F8FC&} mapa ayuda
+Dialogue: 0,0:02:38.23,0:02:38.71,S,,0,0,0,,{\pos(540,1500)}del {\1c&H2BBCFF&}mapa{\1c&HF2F8FC&} ayuda
+Dialogue: 0,0:02:38.71,0:02:39.03,S,,0,0,0,,{\pos(540,1500)}del mapa {\1c&H2BBCFF&}ayuda{\1c&HF2F8FC&}
+Dialogue: 0,0:02:39.03,0:02:39.27,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}a{\1c&HF2F8FC&} alimentar al más verde.
+Dialogue: 0,0:02:39.27,0:02:39.75,S,,0,0,0,,{\pos(540,1500)}a {\1c&H2BBCFF&}alimentar{\1c&HF2F8FC&} al más verde.
+Dialogue: 0,0:02:39.75,0:02:39.99,S,,0,0,0,,{\pos(540,1500)}a alimentar {\1c&H2BBCFF&}al{\1c&HF2F8FC&} más verde.
+Dialogue: 0,0:02:39.99,0:02:40.23,S,,0,0,0,,{\pos(540,1500)}a alimentar al {\1c&H2BBCFF&}más{\1c&HF2F8FC&} verde.
+Dialogue: 0,0:02:40.23,0:02:40.85,S,,0,0,0,,{\pos(540,1500)}a alimentar al más {\1c&H2BBCFF&}verde.{\1c&HF2F8FC&}
+Dialogue: 0,0:02:40.85,0:02:41.25,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Así{\1c&HF2F8FC&} que la próxima vez
+Dialogue: 0,0:02:41.25,0:02:41.41,S,,0,0,0,,{\pos(540,1500)}Así {\1c&H2BBCFF&}que{\1c&HF2F8FC&} la próxima vez
+Dialogue: 0,0:02:41.41,0:02:41.49,S,,0,0,0,,{\pos(540,1500)}Así que {\1c&H2BBCFF&}la{\1c&HF2F8FC&} próxima vez
+Dialogue: 0,0:02:41.49,0:02:41.97,S,,0,0,0,,{\pos(540,1500)}Así que la {\1c&H2BBCFF&}próxima{\1c&HF2F8FC&} vez
+Dialogue: 0,0:02:41.97,0:02:42.13,S,,0,0,0,,{\pos(540,1500)}Así que la próxima {\1c&H2BBCFF&}vez{\1c&HF2F8FC&}
+Dialogue: 0,0:02:42.13,0:02:42.29,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}que{\1c&HF2F8FC&} veas un desierto,
+Dialogue: 0,0:02:42.29,0:02:42.61,S,,0,0,0,,{\pos(540,1500)}que {\1c&H2BBCFF&}veas{\1c&HF2F8FC&} un desierto,
+Dialogue: 0,0:02:42.61,0:02:42.69,S,,0,0,0,,{\pos(540,1500)}que veas {\1c&H2BBCFF&}un{\1c&HF2F8FC&} desierto,
+Dialogue: 0,0:02:42.69,0:02:43.17,S,,0,0,0,,{\pos(540,1500)}que veas un {\1c&H2BBCFF&}desierto,{\1c&HF2F8FC&}
+Dialogue: 0,0:02:43.17,0:02:43.25,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}no{\1c&HF2F8FC&} mires la arena.
+Dialogue: 0,0:02:43.25,0:02:43.57,S,,0,0,0,,{\pos(540,1500)}no {\1c&H2BBCFF&}mires{\1c&HF2F8FC&} la arena.
+Dialogue: 0,0:02:43.57,0:02:43.73,S,,0,0,0,,{\pos(540,1500)}no mires {\1c&H2BBCFF&}la{\1c&HF2F8FC&} arena.
+Dialogue: 0,0:02:43.73,0:02:44.12,S,,0,0,0,,{\pos(540,1500)}no mires la {\1c&H2BBCFF&}arena.{\1c&HF2F8FC&}
+Dialogue: 0,0:02:44.12,0:02:44.60,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Mira{\1c&HF2F8FC&} hacia arriba.
+Dialogue: 0,0:02:44.60,0:02:44.76,S,,0,0,0,,{\pos(540,1500)}Mira {\1c&H2BBCFF&}hacia{\1c&HF2F8FC&} arriba.
+Dialogue: 0,0:02:44.76,0:02:45.16,S,,0,0,0,,{\pos(540,1500)}Mira hacia {\1c&H2BBCFF&}arriba.{\1c&HF2F8FC&}
+Dialogue: 0,0:02:45.16,0:02:45.32,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}El{\1c&HF2F8FC&} desierto empieza
+Dialogue: 0,0:02:45.32,0:02:45.72,S,,0,0,0,,{\pos(540,1500)}El {\1c&H2BBCFF&}desierto{\1c&HF2F8FC&} empieza
+Dialogue: 0,0:02:45.72,0:02:46.12,S,,0,0,0,,{\pos(540,1500)}El desierto {\1c&H2BBCFF&}empieza{\1c&HF2F8FC&}
+Dialogue: 0,0:02:46.12,0:02:46.20,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}en{\1c&HF2F8FC&} el cielo.
+Dialogue: 0,0:02:46.20,0:02:46.28,S,,0,0,0,,{\pos(540,1500)}en {\1c&H2BBCFF&}el{\1c&HF2F8FC&} cielo.
+Dialogue: 0,0:02:46.28,0:02:47.20,S,,0,0,0,,{\pos(540,1500)}en el {\1c&H2BBCFF&}cielo.{\1c&HF2F8FC&}

@@ -134,7 +134,7 @@ def aire(f, t):
 # ---------- territorios y rótulos ----------
 OTROS = "HOR IRA TUR TAK PCO GRA PAT MON".split(); TODOS = "SAH ARA GOB SON ATA KAL AUS".split() + OTROS
 def pinta(f, t):
-    e = f.e; W_ = f.v.w * 360; mundo = float(np.clip((W_ - 90) / 120, 0, 1)); f.borders = float(np.interp(W_, [30, 100, 250], [.09, .05, .03])); f.dim, f.desat = .98 - .10 * mundo, .04 + .08 * mundo; f.fade = L(-.25, .3, t) * (1 - L(168.1, 168.95, t)); Z = {}
+    e = f.e; W_ = f.v.w * 360; mundo = float(np.clip((W_ - 90) / 120, 0, 1)); f.borders = 0.; f.dim, f.desat = 1. - .05 * mundo, .04 * mundo; f.fade = L(-.25, .3, t) * (1 - L(168.1, 168.95, t)); Z = {}
     def pon(q, k, lift=0., col=ARENA, edge=None, w=3.):
         """varias capas pueden pedir la misma zona: manda la más alta"""
         for c in q.split() if isinstance(q, str) else q:

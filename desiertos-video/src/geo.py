@@ -98,7 +98,7 @@ _LAG = None
 PROF = np.array([-9000, -6200, -4600, -3200, -1800, -700, -160, -30, 0], np.float32); MAR = np.array([[2, 7, 16], [4, 14, 28], [6, 22, 40], [8, 30, 51], [11, 39, 62], [16, 50, 74], [22, 61, 84], [28, 71, 92], [32, 77, 97]], np.float32)
 def _bloque(z, k, x0, y0, x1, y1):
     """un trozo de textura calculado a k veces más detalle y reducido: sombreado fino, color real y fondo marino"""
-    zs = z + int(math.log2(k)); m = 32; X0, Y0, X1, Y1 = x0 * k - m, y0 * k - m, x1 * k + m, y1 * k + m; N = 256 << zs
+    zs = z + int(math.log2(k)); m = 96; X0, Y0, X1, Y1 = x0 * k - m, y0 * k - m, x1 * k + m, y1 * k + m; N = 256 << zs
     f = mosaic("ng", zs, X0, Y0, X1, Y1).astype(np.float32); h = mosaic("te", zs, X0, Y0, X1, Y1); G = lambda a, r: cv2.GaussianBlur(a, (0, 0), r)
     mar = G(cv2.dilate(np.clip((30 - np.abs(f - np.array([2, 5, 20], np.float32)).sum(2)) / 12, 0, 1), np.ones((3, 3))), .6)
     la_ = np.degrees(np.arctan(np.sinh(np.pi * (1 - 2 * (np.arange(Y0, Y1) + .5) / N))))[:, None]; mar = np.maximum(mar, G(((la_ > 62) & (h < -12) & (f.max(2) - f.min(2) < 60) & (cv2.erode((f.min(2) > 150).astype(np.uint8), np.ones((41, 41))) == 0)).astype(np.float32), .8))
@@ -108,15 +108,21 @@ def _bloque(z, k, x0, y0, x1, y1):
         for az, al, w in ((-45, 40, .62), (0, 45, .20), (-90, 45, .18)): a_, b_ = math.radians(az), math.radians(al); lx, ly, lz = math.sin(a_) * math.cos(b_), -math.cos(a_) * math.cos(b_), math.sin(b_); s = s + w * np.clip((-gx * lx - gy * ly + lz) / n / lz, 0, 1.9)
         return s
     polo = G(((np.abs(la_) > 60) & (f.min(2) > 190) & (h < 1200)).astype(np.float32), 9) * (1 - mar); H = np.maximum(np.maximum(h, 0), 1200 * polo); st = .74 * luz(H, E) + .26 * luz(G(H, 5), E * 1.7); st = np.clip(.16 + .84 * st, .10, 1.75); sm = np.clip(.30 + .70 * luz(G(np.minimum(h, 0), 1.1), E * 1.5), .45, 1.5)
+    def oclusion(a, e):
+        """luz ambiente: lo hundido respecto a su entorno (de 1 a 32 px) recibe menos cielo; las crestas, un poco más"""
+        t = np.zeros_like(a); r = np.zeros_like(a)
+        for q, w in ((1.5, .20), (4, .26), (11, .30), (30, .34)): u = (G(a, q) - a) / (q * px) * e; t += w * np.clip(u, 0, 1.2); r += w * np.clip(-u, 0, .6)
+        return np.exp(-2.6 * t) * (1 + .38 * r)
+    st = np.clip(st * oclusion(H, E * 1.5), .08, 1.85); sm = np.clip(sm * oclusion(np.minimum(h, 0), E * 1.1), .40, 1.6)
     l = f @ np.array([.3, .55, .15], np.float32); d = .60 * (l - G(l, 14)) + .55 * (l - G(l, 1.6)); hielo = np.clip((l - 185) / 40, 0, 1) * np.clip(1 - (f[..., 0] - f[..., 2] - 14) / 20, 0, 1); arena = np.clip((l - 105) / 45, 0, 1) * (1 - hielo); f = f * (1 + np.clip(d * (1 + .35 * arena) / (l + 26), -.5, .6) * (1 - .6 * hielo))[..., None]; f = 255 * np.clip(f / 255, 0, 1.2) ** (.86 + .22 * arena)[..., None]; f = f * (1 - .16 * hielo[..., None])
     c = np.dstack([np.interp(np.minimum(h, 0), PROF, MAR[:, i]) for i in range(3)]).astype(np.float32); lago = (h > 60) & (lat > -58); c[lago] = (15, 47, 67); a = mar[..., None]; o = np.dstack([f * (1 - a) + c * a, 128 * (st * (1 - mar) + sm * mar), H * (1 - ((mar > .5) & (h < 60)))]).astype(np.float32)[m:-m, m:-m]
     return cv2.resize(o, (x1 - x0, y1 - y0), interpolation=cv2.INTER_AREA) if k > 1 else o
 def loseta(z, i, j):
     """loseta de 512 px del nivel z, guardada en cache/fino: (color + sombreado, altura)"""
-    n = (256 << z) // 512; i %= n; p = f"{CACHE}/fino8/{z}_{i}_{j}.npz"
+    n = (256 << z) // 512; i %= n; p = f"{CACHE}/fino9/{z}_{i}_{j}.npz"
     if os.path.exists(p): d = np.load(p); return d["c"], d["h"]
     o = _bloque(z, 1 << min(2, 8 - z), i * 512, j * 512, i * 512 + 512, j * 512 + 512); c, h = np.clip(o[..., :4], 0, 255).astype(np.uint8), o[..., 4].astype(np.float16)
-    os.makedirs(f"{CACHE}/fino8", exist_ok=True); q = p[:-4] + f".{os.getpid()}.npz"; np.savez(q, c=c, h=h); os.replace(q, p); return c, h
+    os.makedirs(f"{CACHE}/fino9", exist_ok=True); q = p[:-4] + f".{os.getpid()}.npz"; np.savez(q, c=c, h=h); os.replace(q, p); return c, h
 def losetas(z, x0, y0, x1, y1): return [(z, i, j) for j in range(y0 // 512, (y1 - 1) // 512 + 1) for i in range(x0 // 512, (x1 - 1) // 512 + 1)]
 def _fino(z, x0, y0, x1, y1):
     W, H = x1 - x0, y1 - y0; c, h = np.zeros((H, W, 4), np.uint8), np.zeros((H, W), np.float32)
