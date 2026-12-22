@@ -139,4 +139,4 @@ export class Esclusas {
   mira(p: V3, a: V3, fov = 42, rollo = 0) {const c = this.camera; c.fov = fov; c.position.set(...p); c.up.set(0, 1, 0); c.lookAt(...a); if (rollo) c.rotateZ(rollo); c.near = 4; c.far = 7000;}
   built(look: Built['look'], update: (t: number) => void, hud?: Built['hud']): Built {return {scene: this.scene, camera: this.camera, look: {...LOOK_E, ...look}, update, hud, pre: (r) => this.agua.pre(r, this.scene, this.camera, this.nb)};}
 }
-export const LOOK_E: Built['look'] = {ao: 0.85, aoRadius: 4, bloom: 0.22, threshold: 1.6, vignette: 0.48, tint: 0.1, exposure: 1.0, contrast: 1.14, sat: 0.9, oliva: 1};
+export const LOOK_E: Built['look'] = {ao: 1.35, aoRadius: 7, bloom: 0.22, threshold: 1.6, vignette: 0.48, tint: 0.1, exposure: 1.0, contrast: 1.14, sat: 0.9, oliva: 1};

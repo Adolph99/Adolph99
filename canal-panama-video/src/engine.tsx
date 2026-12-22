@@ -75,7 +75,7 @@ const makePost = () => {
       float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
       void main(){ vec2 p=v-.5; float z=vz(v);
         vec3 c=texture2D(a,v).rgb; float l0=dot(c,vec3(.3,.6,.1));
-        c*=mix(1.,texture2D(ao,v).x,aoK*(1.-smoothstep(1.,4.,l0)));
+        c*=max(.06,mix(1.,texture2D(ao,v).x,aoK*(1.-smoothstep(1.,4.,l0))));
         if(dof>0.){float k=clamp((abs(z-foc)-fr2)/(fr2*1.5+.5),0.,1.)*dof; c=mix(c,texture2D(dn,v).rgb,k);}
         c+=(texture2D(b1,v).rgb*.6+texture2D(c1,v).rgb*.8)*bloom;
         if(sh>0.&&sun.z>0.){vec2 d=(sun.xy-v)/20.; vec2 q=v+d*h(gl_FragCoord.xy+sd); vec3 s=vec3(0.); float w=1.; for(int i=0;i<20;i++){s+=texture2D(c1,q).rgb*w; w*=.94; q+=d;} c+=s/20.*shc*sh*sun.z;}
