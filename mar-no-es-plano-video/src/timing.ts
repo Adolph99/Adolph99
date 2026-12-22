@@ -7,7 +7,7 @@ const E = T.escenas as unknown as Record<string, W[]>;
 const ids = Object.keys(E);
 export const HAY_VOZ = T.voz;
 const last = E[ids[ids.length - 1]];
-export const DURATION = Math.ceil((last[last.length - 1][2] + 0.45) * FPS) / FPS;
+export const DURATION = Math.ceil((last[last.length - 1][2] + (E.S13 ? 0.45 : 1.0)) * FPS) / FPS;
 const start = (i: number) => (i === 0 ? 0 : Math.max(E[ids[i - 1]][E[ids[i - 1]].length - 1][2] + 0.04, E[ids[i]][0][1] - 0.16));
 export const SCENES = ids.map((id, i) => ({id, from: start(i), to: i + 1 < ids.length ? start(i + 1) : DURATION}));
 export const span = (id: string) => {const s = SCENES.find((x) => x.id === id)!; return [s.from, s.to] as const;};

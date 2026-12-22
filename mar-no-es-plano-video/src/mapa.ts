@@ -27,7 +27,7 @@ export class Mapa {
       float caja(vec4 b,float f){vec2 a=min(ll-b.xz,b.yw-ll); return clamp(min(a.x,a.y)/f,0.,1.);}
       float bajo(vec2 p){vec2 u=vec2((p.x-bb.x)/(bb.y-bb.x),(bb.w-p.y)/(bb.w-bb.z)); vec2 bo=min(u,1.-u); return rel*max(texture2D(hT,u).r,0.)*smoothstep(0.,.035,min(bo.x,bo.y))+ex*texture2D(geo,vec2((p.x+180.)/360.,(90.-p.y)/180.)).r/107.;}
       // sombra del relieve: se camina hacia el sol y se mira si algo tapa
-      float sombra(vec2 p,float h0){if(rel<.004)return 1.; float r=1.,mx=rel*7.5/sol.y,j=hh(gl_FragCoord.xy); for(int i=0;i<18;i++){float q=(float(i)+.35+.65*j)/18.,d=.02*rel/.1+mx*q*q; float h=bajo(p+vec2(sol.x,-sol.z)*d); r=min(r,.5+.5*(h0+.012*rel/.1+sol.y*d-h)/(.10*d+.008)); if(r<0.)break;} r=clamp(r,0.,1.); return r*r*(3.-2.*r);}
+      float sombra(vec2 p,float h0){if(rel<.004||cerca>.98)return 1.; float r=1.,mx=rel*7.5/sol.y,j=hh(gl_FragCoord.xy); for(int i=0;i<14;i++){float q=(float(i)+.35+.65*j)/14.,d=.02*rel/.1+mx*q*q; float h=bajo(p+vec2(sol.x,-sol.z)*d); r=min(r,.5+.5*(h0+.012*rel/.1+sol.y*d-h)/(.10*d+.008)); if(r<0.)break;} r=clamp(r,0.,1.); return r*r*(3.-2.*r);}
       float nubes(vec2 p){vec2 q=p*nf+vec2(t*.10,t*.03); float a=fb(q*.085+3.7),b=fb(q*.42+vec2(fb(q*.2)*1.6,0.)); return smoothstep(.60,.86,a*.72+b*.50);}
       float oh(vec2 q){float a=.55*sin(dot(q,vec2(.62,.95))+t*1.1+1.8*ns(q*.23)),b=.38*sin(dot(q,vec2(1.55,.70))-t*1.5+2.2*ns(q*.4+5.)); return (a+b)*.16+ns(mat2(.80,.60,-.60,.80)*q*1.7+vec2(t*.8,-t*.3))*.34+ns(mat2(.36,.93,-.93,.36)*q*3.9-vec2(t*.9,t*.5))*.19+ns(mat2(-.28,.96,-.96,-.28)*q*8.1+vec2(-t*1.1,t))*.08;}
       void main(){

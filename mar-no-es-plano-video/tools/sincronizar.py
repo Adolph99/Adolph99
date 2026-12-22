@@ -7,6 +7,7 @@ import sys, json, re, subprocess, os, difflib, unicodedata
 import numpy as np
 SR = 16000
 G = json.load(open(os.environ.get("GUION", "guion.json")))["escenas"]
+G = [e for e in G if not e.get("sin_grabar")]  # frases del guion que no están en la voz
 SPS = 6.9  # sílabas por segundo (ritmo medio de los últimos audios)
 NUM = {"2023": 7, "2005": 5, "1947": 9}
 def silabas(w):
@@ -91,14 +92,31 @@ def por_whisper(path, base):
             for q, s, e in reparte(list(range(i0, i1)), R[j0].start, R[j1 - 1].end): out[q] = (s, e); fijo.add(q)
         if op in ("replace", "delete", "insert"): print("  distinto → guion:", " ".join(w for _, w in W[i0:i1]), "| voz:", "".join(w.word for w in R[j0:j1]))
     print(f"whisper: {ok}/{len(W)} palabras coinciden"); return [(k, *out[k]) for k in range(len(W))]
+def por_palabras(path, base):
+    """Tiempos de tools/reconocer.py: [[palabra, inicio, inicio de su última sílaba], ...]."""
+    R = [[w, x + .08, y + .08] for w, x, y in json.load(open(path))]; R[0][1] -= .08  # el reconocedor se adelanta ~0,1 s (medido contra la energía de la voz)
+    fin = [min(r[2] + .16, R[j + 1][1]) if j + 1 < len(R) else r[2] + .16 for j, r in enumerate(R)]
+    a, b = [norm(w) for _, w in W], [norm(r[0]) for r in R]; out, ok = {}, 0
+    for op, i0, i1, j0, j1 in difflib.SequenceMatcher(None, a, b, False).get_opcodes():
+        if op == "equal":
+            for k in range(i1 - i0): out[i0 + k] = (R[j0 + k][1], fin[j0 + k]); ok += 1
+        elif op == "replace":
+            for q, s, e in reparte(list(range(i0, i1)), R[j0][1], fin[j1 - 1]): out[q] = (s, e)
+        if op != "equal": print("  distinto → guion:", " ".join(w for _, w in W[i0:i1]), "| voz:", " ".join(r[0] for r in R[j0:j1]))
+    for k in range(len(W)):  # palabra no oída: hueco entre sus vecinas
+        if k not in out: s = out[k - 1][1] if k else 0; e = next((out[q][0] for q in range(k + 1, len(W)) if q in out), s + .1); out[k] = (max(0, min(s, e - .06)), e)
+    print(f"reconocedor: {ok}/{len(W)} palabras iguales"); dif = [abs(out[k][0] - s) for k, s, _ in base]; print(f"diferencia con el alineado por pausas: media {np.mean(dif):.2f} s, máx {max(dif):.2f} s")
+    return [(k, *out[k]) for k in range(len(W))]
 def main():
     if len(sys.argv) < 2: T, fin = provisional(); voz = False
     else:
         src = sys.argv[1]; voz = True
         if "--solo-tiempos" not in sys.argv: subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-af", "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.08", "-ac", "1", "-ar", "48000", "public/voz.wav"], check=True); src = "public/voz.wav"
         x = leer(src); T, c = por_pausas(x); print(f"coste medio por frase {c:.2f} (menos de 0.6 = bien)"); fin = len(x) / SR
-        try: T = por_whisper(src, T)
-        except Exception as e: print("sin whisper:", type(e).__name__, "→ alineado por pausas")
+        if os.environ.get("PALABRAS"): T = por_palabras(os.environ["PALABRAS"], T)
+        else:
+          try: T = por_whisper(src, T)
+          except Exception as e: print("sin whisper:", type(e).__name__, "→ alineado por pausas")
     esc = [[] for _ in G]; prev = 0
     for k, a, b in T: a = max(a, prev - .02); b = max(b, a + .06); prev = b; esc[W[k][0]].append([W[k][1], round(a, 3), round(b, 3)])
     json.dump({"voz": voz, "fin": round(max(fin, prev), 3), "escenas": {G[i]["id"]: e for i, e in enumerate(esc)}}, open(os.environ.get("SALIDA", "src/tiempos.json"), "w"), ensure_ascii=False, indent=0)

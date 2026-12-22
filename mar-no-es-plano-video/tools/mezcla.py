@@ -3,7 +3,7 @@ Uso: python3 tools/mezcla.py [--sin-musica]"""
 import subprocess, json, os, re, sys, unicodedata, numpy as np
 SR, P = 48000, "public/"
 T = json.load(open("src/tiempos.json")); E = T["escenas"]; ids = list(E); fin = E[ids[-1]][-1][2]
-DUR = np.ceil((fin + .45) * 30) / 30; N = int(SR * DUR); HAY = T["voz"] and os.path.exists(P + "voz.wav")
+DUR = np.ceil((fin + (.45 if "S13" in E else 1.0)) * 30) / 30; N = int(SR * DUR); HAY = T["voz"] and os.path.exists(P + "voz.wav")
 norm = lambda w: re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFD", w.lower()))
 def cue(s, w, n=0, f=False): m = [x for x in E[s] if norm(x[0]) == norm(w)][n]; return m[2 if f else 1]
 ini = lambda s: 0 if s == ids[0] else max(E[ids[ids.index(s) - 1]][-1][2] + .04, E[s][0][1] - .16)
@@ -42,8 +42,9 @@ fx(ini("S09"), "aire_largo", -25, v=.7, dur=1.4, fin=.6); fx(cue("S09", "2023"),
 fx(ini("S10"), "rumor", -23, dur=ini("S11") - ini("S10"), ini=.5, fin=.6); fx(cue("S10", "hundió"), "explosion_lejos", -21, v=.5, dur=2, fin=1.2); fx(cue("S10", "subir"), "aire_largo", -23, v=.5, dur=2, fin=.6)
 # S11–S13
 mar(ini("S11"), ini("S12"), -27); fx(cue("S11", "rellena") + .1, "campanita", -27, v=1.3)
-mar(ini("S12"), ini("S13"), -29); fx(cue("S12", "bajada"), "campanita", -29); fx(cue("S12", "gravedad"), "explosion_lejos", -23, v=.55, dur=2, fin=1.2)
-mar(ini("S13"), DUR, -23); fx(cue("S13", "mires"), "gaviota1", -31, pan=-.4); fx(cue("S13", "acuérdate") - .2, "aire", -26, v=.8)
+mar(ini("S12"), ini("S13") if "S13" in E else cue("S12", "eso"), -29); fx(cue("S12", "bajada"), "campanita", -29); fx(cue("S12", "gravedad"), "explosion_lejos", -23, v=.55, dur=2, fin=1.2)
+if "S13" in E: mar(ini("S13"), DUR, -23); fx(cue("S13", "mires"), "gaviota1", -31, pan=-.4); fx(cue("S13", "acuérdate") - .2, "aire", -26, v=.8)
+else: mar(cue("S12", "eso"), DUR, -23); fx(cue("S12", "eso") - .1, "aire_largo", -25, v=.7, dur=1.5, fin=.6); fx(cue("S12", "nada", f=True) + .1, "gaviota1", -32, pan=-.4)
 sfx = np.zeros((N + SR * 6, 2)); cache = {}
 for t0, f, g, o in F:
     if f not in cache: cache[f] = load(f"sfx/{f}.ogg").mean(1)

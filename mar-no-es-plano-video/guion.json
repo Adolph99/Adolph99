@@ -11,5 +11,5 @@
  {"id": "S10", "texto": "Su fondo *se hundió* en la Tierra, y eso habría hecho subir *roca caliente* y más ligera."},
  {"id": "S11", "texto": "Y ya sé lo que estás pensando: ¿por qué el agua *no rellena* el hueco?"},
  {"id": "S12", "texto": "Porque para el agua no hay *ninguna bajada.* Ella sigue a la *gravedad,* igual que tú. Por eso *no sentiste nada.*"},
- {"id": "S13", "texto": "Así que, la próxima vez que mires el mar y lo veas *plano…* acuérdate de *este barco.*"}
+ {"id": "S13", "sin_grabar": true, "texto": "Así que, la próxima vez que mires el mar y lo veas *plano…* acuérdate de *este barco.*"}
 ]}

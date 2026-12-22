@@ -5,10 +5,10 @@ import {cue, span} from '../timing';
 import {LOOK_MAPA, linea, nivel, vista, zoom} from '../mapa';
 import {indico, ruta} from './_indico';
 export const U0 = (t: number) => {const a = cue('S01', 'bajando') - 0.2, b = cue('S01', 'metros', 0, true) + 0.2; return lerp(0, 0.93, ramp(t, a, b, smooth)) + 0.004 * t;};
-export const build = (): Built => {
+export const build = (): Built & {K: ReturnType<typeof indico>} => {
   const K = indico(), {scene, camera, M} = K; const [, fin] = span('S01'), aho = cue('S01', 'ahora'), baj = cue('S01', 'bajando'), met = cue('S01', 'metros', 0, true);
   const niv = nivel(scene, 130, 90, 2.5), est = linea(scene, 90, 0.07, '#8ff4ff', 1.6), cae = linea(scene, 2, 0.05, '#ffffff', 1.3);
-  return {scene, camera, look: {...LOOK_MAPA}, update: (t) => {
+  return {K, scene, camera, look: {...LOOK_MAPA}, update: (t) => {
     const z = ramp(t, aho - 0.1, met - 0.1, smooth), u = U0(t), e = ramp(t, baj - 0.5, met - 0.2, smooth); const d = zoom(0.76 - 0.03 * Math.min(t, 2), 34, z) - 1.2 * ramp(t, met, fin), L = zoom(0.21, 2.6, z);
     M.set({t, ex: 10 * e, rel: 0.16, cerca: 1 - ramp(z, 0.42, 0.68), nub: 0.7 * ramp(z, 0.75, 1), flu: 0.9 * ramp(z, 0.5, 0.85), col: 0.8 * e, lin: 0.8 * e, red: 0.5 * z}, camera);
     const p = K.barco(u, L, t), sz = ramp(t, baj - 0.3, met, smooth); vista(camera, [p[0], lerp(p[1], p[1] * 0.4, sz), lerp(p[2], p[2] - 2, sz)], d, 50 * (1 - ramp(z, 0.02, 0.5, smooth)) + 52 * ramp(z, 0.35, 1, smooth), lerp(26, -24, z), t, {sube: lerp(0.02, 0.0, z)}); M.set({}, camera);
