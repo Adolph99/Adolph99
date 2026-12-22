@@ -73,23 +73,23 @@ void main(){
  vec3 k=t.rgb; {vec3 g=textureLod(cC,c,3.2).rgb; if(ib>=1.) g=mix(textureLod(cB,b,4.2).rgb,textureLod(cA,a,5.2).rgb,ins(a)*wA); float ar=smoothstep(.36,.62,k.r)*smoothstep(1.08,1.25,k.r/max(k.b,.01)); k=max(k+(k-g)*(.35+.30*ar),0.); k=mix(k,vec3(dot(k,vec3(.3,.55,.15))),.14*ar)*(1.-.17*ar);} float s=t.a*2.; float sh=1.; vec3 ad=vec3(0.); vec3 tn=vec3(1.); float tk=0.,bajo=0.;
  for(int i=0;i<ng;i++){ if(G>=0&&i!=G) continue; float m=G>=0?1.:mval(i,u,0.); float b3=mval(i,u,3.5),b5=mval(i,u,5.); any=max(any,m*tint[i].a);
   tn=mix(tn,tint[i].rgb,m); tk=max(tk,m*glow[i]*.62); ad+=tint[i].rgb*glow[i]*(m*pow(1.-b3,1.4)*.16+(1.-m)*(b5*.13+b3*.05));
-  if(G<0&&lifts[i]>0.){float q=0.; for(int j=1;j<7;j++){float e=float(j)/6.; q=max(q,mval(i,u-vec2(.86,-.42)*lifts[i]*mk.zw*1.75*e,.8+2.6*e)*(1.-.35*e));} sh*=1.-.80*q*(1.-m)*min(1.,lifts[i]*60.); bajo=max(bajo,smoothstep(.08,.5,mval(i,u,1.2))*min(1.,lifts[i]*120.));} }
- {float som=0.; vec2 D=normalize(vec2(-.72,.69)); for(int j=1;j<8;j++){float e=.0016*pow(float(j),1.55); vec2 pp=p+D*e,uu=pp*vec2(uB.z,-uB.w)+uB.xy; som=max(som,smoothstep(0.,.35,((texture(hB,uu).r-h0)*kz-z-e*.62)/e));} sh*=1.-.50*som*smoothstep(62.,57.,abs(degrees(atan(sinh(3.14159265*(1.-2.*(gq.y-p.y*gq.z)))))));}
- if(tn.r>tn.b) tk*=1.-.8*smoothstep(.05,.13,t.b-1.3*t.r); float l=dot(k,vec3(.3,.55,.15)); float off=1.-any; k=mix(k,vec3(l),desat*off); k*=mix(1.,dim,off); k=mix(k,k*(.60+tn*.40)*1.02,min(1.,tk*1.15)); k*=s*sh; 
+  if(G<0&&lifts[i]>0.){float q=0.; for(int j=1;j<7;j++){float e=float(j)/6.; q=max(q,mval(i,u-vec2(.86,-.42)*lifts[i]*mk.zw*1.75*e,.8+2.6*e)*(1.-.35*e));} sh*=(1.-.80*q*(1.-m)*min(1.,lifts[i]*60.))*(1.-.75*max(b5,b3)*(1.-m)*min(1.,lifts[i]*70.)); bajo=max(bajo,smoothstep(.08,.5,mval(i,u,1.2))*min(1.,lifts[i]*120.));} }
+ {float som=0.; vec2 D=normalize(vec2(-.72,.69)); for(int j=1;j<8;j++){float e=.0016*pow(float(j),1.55); vec2 pp=p+D*e,uu=pp*vec2(uB.z,-uB.w)+uB.xy; som=max(som,smoothstep(0.,.35,((texture(hB,uu).r-h0)*kz-z-e*.62)/e));} sh*=1.-.58*som*smoothstep(62.,57.,abs(degrees(atan(sinh(3.14159265*(1.-2.*(gq.y-p.y*gq.z)))))));}
+ if(tn.r>tn.b) tk*=1.-.8*smoothstep(.05,.13,t.b-1.3*t.r); float l=dot(k,vec3(.3,.55,.15)); float off=1.-any; k=mix(k,vec3(l),desat*off); k*=mix(1.,dim,off); k=mix(k,k*(.60+tn*.40)*1.02,min(1.,tk*1.15)); float lu=s*sh; k*=lu*mix(vec3(.84,.97,1.18),vec3(1.06,1.01,.92),smoothstep(.30,1.15,lu));   // sombra fría, luz cálida
  if(G>=0) k*=1.+.08*min(1.,lifts[G]*50.); k+=ad*(.55+.45*s)*.8; k*=1.-.93*bajo;
  float la=degrees(atan(sinh(3.14159265*(1.-2.*(gq.y-p.y*gq.z))))),lo=(gq.x+p.x*gq.z)*360.-180.; float agua=smoothstep(.0,.06,t.b-1.15*t.r);
  float bd=capa.x*banda(la,28.,7.5)+capa.y*banda(la,-28.,7.5); float lb=1.-.80*smoothstep(.12,.50,dot(k,vec3(.3,.55,.15))); k=k*(1.+.40*bd*lb)+vec3(.27,.140,.032)*bd*lb;
  k=k*(1.+capa.z*exp(-la*la/70.)*.35)+vec3(.46,.15,.025)*capa.z*exp(-la*la/55.)*.62;
  float cst=mix(-71.3,-81.,smoothstep(-20.,-4.,la)); cst=mix(cst,-75.,smoothstep(-30.,-46.,la)); k+=vec3(.01,.10,.17)*capa.w*agua*smoothstep(8.,0.,abs(lo-cst+3.))*smoothstep(-52.,-38.,la)*smoothstep(-2.,-10.,la);
  k=mix(vec3(.022,.048,.082),k,smoothstep(84.,76.,la)*smoothstep(-83.,-72.,la)*mix(1.,.55,smoothstep(-58.,-66.,la)));
- float d=length(vec3(p,z)-eye)-length(eye); k=mix(k,vec3(.40,.47,.54),1.-exp(-max(d,0.)*haze*(1.+.9*max(d,0.)))); o=vec4(k,1.);}
+ float d=length(vec3(p,z)-eye)-length(eye); k=mix(k,vec3(.17,.27,.39),1.-exp(-max(d,0.)*haze*(1.+.9*max(d,0.)))); o=vec4(k,1.);}
 """
 WALL_V = COMMON + "in vec3 q; uniform vec3 org; uniform float lift; out float s; out vec2 p; out vec3 P; out vec2 gd; void main(){p=(q.xy+org.xy)*org.z*vec2(1.,-1.); s=q.z; gd=q.xy*360.; P=vec3(p,alt(p)+lift*(q.z*1.03-.03)); gl_Position=vp*vec4(P,1.);}"
 WALL_F = """
 #version 330
 in float s; in vec2 p,gd; in vec3 P; out vec4 o; uniform vec4 col; uniform float glow,lift,haze; uniform vec3 eye;
 void main(){vec2 e=normalize(abs(dFdx(p))+abs(dFdy(p))+1e-9); vec3 k=mix(vec3(.050,.040,.032),vec3(.30,.225,.155),pow(s,1.3))*(.66+.34*e.x); k+=col.rgb*glow*.10*pow(s,8.);
- float d=length(P-eye)-length(eye); k=mix(k,vec3(.40,.47,.54),1.-exp(-max(d,0.)*haze*(1.+.9*max(d,0.)))); o=vec4(k,1.);}
+ float d=length(P-eye)-length(eye); k=mix(k,vec3(.17,.27,.39),1.-exp(-max(d,0.)*haze*(1.+.9*max(d,0.)))); o=vec4(k,1.);}
 """
 LINE_V = COMMON + """in vec4 q; in vec2 d; uniform vec3 org; uniform float lift,wpx; uniform vec2 res; out vec2 e; out float dd; out float len; out vec2 pp; uniform float cap;
 void main(){int i=gl_VertexID; float en=float(i&1), sd=float((i>>1)&1)*2.-1.; vec2 a=(q.xy+org.xy)*org.z*vec2(1.,-1.),b=(q.zw+org.xy)*org.z*vec2(1.,-1.); vec4 A=vp*vec4(a,alt(a)+lift,1.),B=vp*vec4(b,alt(b)+lift,1.);
@@ -227,10 +227,10 @@ class Engine:
         for i in range(max(1, -(-len(gs) // 4))):
             s.mm_blit(i); s.mt[i].build_mipmaps(); s.mt[i].use((6, 7, 9)[i])
         c.blend_func = moderngl.SRC_ALPHA, moderngl.ONE_MINUS_SRC_ALPHA; s.fm.use(); s.fm.clear(.02, .05, .08, 1, depth=1); c.enable(moderngl.DEPTH_TEST); c.disable(moderngl.BLEND); pad = lambda q, d: q + [d] * (12 - len(q))
-        s.set(s.pt, cA=0, cB=1, cC=2, m0=6, m1=7, m2=9, mk=mk, sesgo=0., dim=fr.dim, desat=fr.desat, hom=v.hom, ng=len(gs), tint=pad([(*g["col"], g["on"]) for g in gs], (0, 0, 0, 0)), lifts=pad([g["lift"] for g in gs], 0.), glow=pad([g["k"] for g in gs], 0.), eye=tuple(v.eye), haze=.30 * math.sin(v.p) ** 1.5, gq=(v.x, v.y, v.w, 0.), capa=tuple(fr.capa), G=-1, lift=0.); s.vt.render()
+        s.set(s.pt, cA=0, cB=1, cC=2, m0=6, m1=7, m2=9, mk=mk, sesgo=0., dim=fr.dim, desat=fr.desat, hom=v.hom, ng=len(gs), tint=pad([(*g["col"], g["on"]) for g in gs], (0, 0, 0, 0)), lifts=pad([g["lift"] for g in gs], 0.), glow=pad([g["k"] for g in gs], 0.), eye=tuple(v.eye), haze=.075 * math.sin(v.p) ** 1.5, gq=(v.x, v.y, v.w, 0.), capa=tuple(fr.capa), G=-1, lift=0.); s.vt.render()
         for i, g in enumerate(gs):
             if g["lift"] <= 1e-4: continue
-            s.set(s.pw, org=org, lift=g["lift"], col=(*g["col"], 1), glow=g["k"], eye=tuple(v.eye), haze=.30 * math.sin(v.p) ** 1.5)
+            s.set(s.pw, org=org, lift=g["lift"], col=(*g["col"], 1), glow=g["k"], eye=tuple(v.eye), haze=.075 * math.sin(v.p) ** 1.5)
             for n in g["who"]:
                 a = s.tris(n, simple)
                 if hit(a[2]): a[1].render()

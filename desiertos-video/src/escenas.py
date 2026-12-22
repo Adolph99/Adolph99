@@ -59,12 +59,12 @@ def aire(f, t):
         P = []
         for i in range(110):
             k = L(0, 1, (t - 37.4) / 3.4 - float(azar(i + 9)) * .75); g = float(azar(i + 7)) ** 1.8; r = (3.6 + 5.6 * g) * (.4 + .6 * k); P.append((-40 + azar(i) * 108 + t * .10, (azar(i + 2) - .5) * 13, r, (2.8 + 7.2 * g) * k, k * c))
-        vol(P, 3.2, 25., sig=3.0, ero=.98, som=.6, mov=(-t * .10, 0, -t * .22))
+        vol(P, 3.2, 14., sig=3.0, ero=.98, som=.7, mov=(-t * .10, 0, -t * .13))
     c = v_(t, 79.8, 87, .8, 1.2)
     if c > 0:     # cúmulos que intentan crecer y se deshacen bajo la tapa
         P = []
         for i in range(34): q = ((t - 80) * .23 + float(azar(i + 20))) % 1; k = L(0, .45, q); P.append((-14 + azar(i) * 56, 18 + azar(i + 2) * 12, li(1.4, 3.6 + azar(i + 8), k), li(.5, 2.3, k), c * L(0, .15, q) * (1 - L(.5, .98, q))))
-        vol(P, .9, 9., sig=2.2, ero=1.0, som=.5, mov=(0, 0, -t * .2))
+        vol(P, .9, 5., sig=2.2, ero=1.0, som=.6, mov=(0, 0, -t * .12))
     # celdas: sube, viaja, se desvía y baja
     g1, g2, g3 = v_(t, 48.9, 70.4, 1, 1.9), v_(t, 88.6, 93.4, 1.2, 1), L(164, 165.6, t)
     if max(g1, g2, g3) > 0:
@@ -101,7 +101,7 @@ def aire(f, t):
     if c > 0:     # nubes retenidas en la ladera oriental
         P = []
         for i in range(95): la = -5.5 - float(azar(i)) * 17.5; k = L(0, 1, (t - 106.6) / 2.6 - float(azar(i + 9)) * .7); g = float(azar(i + 5)) ** 1.6; x = float(azar(i + 3)); P.append((float(pie(la)) + .3 + x * 4.2, la, (1.0 + 1.9 * g) * (.4 + .6 * k), (1.0 + 2.6 * g) * (1.1 - .5 * x) * k, k * c))
-        vol(P, 1.7, 7.6, sig=2.4, ero=.92, som=.6, mov=(t * .16, 0, -t * .12))
+        vol(P, 1.7, 4.3, sig=2.4, ero=.92, som=.7, mov=(t * .16, 0, -t * .07))
     # corriente de Humboldt y niebla
     a = v_(t, 113.2, 125.8, 1.2, 1.2)
     if a > 0:

@@ -6,6 +6,7 @@ Vídeo vertical 1080×1920, 2:49, para @ge0mad_. Todo sobre un mapa real visto d
 - `src/volumen.py`: nubes, niebla y polvo con volumen (densidad 3D, luz y sombra).
 - `src/zonas.py`: contornos de los desiertos y las selvas. `src/escenas.py`: cámara, tiempos y contenido de cada momento.
 - `src/precarga.py`: calcula una vez las losetas del mapa (color, sombreado fino y fondo marino).
+- `tools/subtitulos.py`: `publicar/palabras.json` (segundo de cada palabra) → subtítulos incrustados y .srt.
 - `tools/mezcla.py`: voz + música + golpes suaves (sin sonidos de cámara). `cache/` (descargas) no se guarda en git; `CACHE` permite reutilizar otra.
 
 ```

@@ -9,7 +9,7 @@ const vec3 S=vec3(-.52,.50,.69); const int N=60;
 vec4 C(vec2 p){vec2 k=(p-caja.xy)/(caja.zw-caja.xy); if(k.x<=0.||k.y<=0.||k.x>=1.||k.y>=1.) return vec4(0.); return texture(cob,k);}
 float dens(vec3 p,bool fina){vec4 c=C(p.xy); if(c.r<=1e-4) return 0.; float z=(p.z-alt.x)*gr,h=z/c.r; if(h<=0.||h>=1.) return 0.;
  vec3 r=(vec3((p.xy+pie)*gr,z)+mov)/tam; float q=c.g*smoothstep(0.,.07,h)*pow(1.-h,.55); if(q<=.02) return 0.; float n=texture(rui,r).r; float u=1.-q*ero; float d=clamp((n-u)/(1.-u),0.,1.);
- if(fina&&d>0.){vec3 w=r+.05*(texture(rui,r*2.+.21).rgr-.5); float e=texture(rui,w*2.7+.37).g*.62+texture(rui,w*6.1+.11).g*.38; d=clamp((d-(1.-e)*.42*(1.-d*.6))/(1.-.30),0.,1.);} return d*(.35+.65*c.g);}
+ if(fina&&d>0.){vec3 w=r+.05*(texture(rui,r*2.+.21).rgr-.5); float e=texture(rui,w*2.7+.37).g*.62+texture(rui,w*6.1+.11).g*.38; d=clamp((d-(1.-e)*.62*(1.-d*.55))/(1.-.40),0.,1.);} return d*(.35+.65*c.g);}
 float ign(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))));}
 void main(){
  vec4 a=ivp*vec4(u,-1.,1.),b=ivp*vec4(u,1.,1.); vec3 A=a.xyz/a.w,D=normalize(b.xyz/b.w-A); vec3 lo=vec3(caja.xy,alt.x),hi=vec3(caja.zw,alt.y),i=1./D,t0=(lo-A)*i,t1=(hi-A)*i,m=min(t0,t1),M=max(t0,t1); float tn=max(max(m.x,m.y),m.z),tf=min(min(M.x,M.y),M.z);
@@ -18,8 +18,8 @@ void main(){
  if(tf>max(tn,0.)){float ds=(tf-tn)/float(N),x=tn+ds*ign(gl_FragCoord.xy); float mu=dot(D,S),fase=.80+.45*pow(max(mu,0.),6.)+.12*mu*mu;
   for(int k=0;k<N&&T>.015;k++,x+=ds){vec3 p=A+D*x; float d=dens(p,true); if(d<=.002) continue;
    float od=0.,l=alt.z/gr*.09; vec3 q=p; for(int j=0;j<5;j++){q+=S*l; od+=dens(q,false)*l*gr; l*=1.55;}
-   float h=clamp((p.z-alt.x)*gr/max(C(p.xy).r,1e-3),0.,1.), e=od*sig, sol=exp(-e)*.80+exp(-e*.20)*.20, polvo=1.-.45*exp(-d*5.);
-   vec3 li=vec3(1.02,.96,.87)*sol*fase*polvo+mix(vec3(.13,.17,.24),vec3(.36,.43,.53),h)*.50; float ab=exp(-d*sig*ds*gr*1.7); L+=T*(1.-ab)*li; T*=ab;}}
+   float h=clamp((p.z-alt.x)*gr/max(C(p.xy).r,1e-3),0.,1.), e=od*sig, sol=exp(-e)*.86+exp(-e*.20)*.14, polvo=1.-.45*exp(-d*5.); float oc=0.; {vec3 z=p; float m=alt.z/gr*.10; for(int j=0;j<3;j++){z.z+=m; oc+=dens(z,false)*m*gr; m*=1.8;} oc=exp(-oc*sig*.55);}   // oclusión: cuánto cielo ve cada punto
+   vec3 li=vec3(1.02,.96,.87)*sol*fase*polvo+mix(vec3(.10,.14,.21),vec3(.46,.55,.68),oc*(.35+.65*h))*.52; float ab=exp(-d*sig*ds*gr*1.7); L+=T*(1.-ab)*li; T*=ab;}}
  float al=1.-T; o=vec4(L*tinte,al+(1.-al)*sh);}
 """
 PEGA = "#version 330\nin vec2 u; out vec4 o; uniform sampler2D im; uniform vec2 px; void main(){vec2 k=u*.5+.5; vec4 s=texture(im,k)*.36; s+=(texture(im,k+vec2(px.x,0.))+texture(im,k-vec2(px.x,0.))+texture(im,k+vec2(0.,px.y))+texture(im,k-vec2(0.,px.y)))*.11; s+=(texture(im,k+px)+texture(im,k-px)+texture(im,k+px*vec2(1.,-1.))+texture(im,k-px*vec2(1.,-1.)))*.05; o=s;}"
@@ -35,7 +35,7 @@ def ruido(n=80):
     v = (np.stack([nor(R), nor(G)], -1) * 255).astype("u1"); np.save(p, v); return v
 class Volumen:
     def __init__(s, e):
-        c = s.c = e.c; s.e = e; n = ruido(); s.tr = c.texture3d(n.shape[:3], 2, n.tobytes()); s.tr.repeat_x = s.tr.repeat_y = s.tr.repeat_z = True; s.tr.filter = moderngl.LINEAR, moderngl.LINEAR; f = float(os.environ.get("VOL", .8)); r = (int(e.sal[0] * f), int(e.sal[1] * f)); s.im = c.texture(r, 4, dtype="f2"); s.im.filter = moderngl.LINEAR, moderngl.LINEAR; s.im.repeat_x = s.im.repeat_y = False; s.fb = c.framebuffer([s.im])
+        c = s.c = e.c; s.e = e; n = ruido(); s.tr = c.texture3d(n.shape[:3], 2, n.tobytes()); s.tr.repeat_x = s.tr.repeat_y = s.tr.repeat_z = True; s.tr.filter = moderngl.LINEAR, moderngl.LINEAR; f = float(os.environ.get("VOL", 1)); r = (int(e.sal[0] * f), int(e.sal[1] * f)); s.im = c.texture(r, 4, dtype="f2"); s.im.filter = moderngl.LINEAR, moderngl.LINEAR; s.im.repeat_x = s.im.repeat_y = False; s.fb = c.framebuffer([s.im])
         s.pr, s.pp = c.program(vertex_shader=VERT, fragment_shader=FRAG), c.program(vertex_shader=VERT, fragment_shader=PEGA); q = c.buffer(np.array([-1, -1, 1, -1, -1, 1, 1, 1], "f4").tobytes()); s.va, s.vp = c.vertex_array(s.pr, [(q, "2f", "q")]), c.vertex_array(s.pp, [(q, "2f", "q")]); s.tc = None
     def pinta(s, v, h0, P, base, tam, sig=1.5, ero=.8, som=.5, tinte=(1, 1, 1), mov=(0, 0, 0)):
         """P: filas lon, lat, radio, altura (grados) y densidad 0…1 de cada bulto; base: altura de la base en grados"""
