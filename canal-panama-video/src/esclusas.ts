@@ -61,7 +61,8 @@ class Puerta {
     this.a = hoja(1); this.b = hoja(-1); this.g.add(this.a, this.b); this.g.position.set(x, base, z);
   }
   /** k: 0 cerrada, 1 abierta (recogida contra el muro). La punta mira al lago, que empuja y sella. */
-  set(k: number) {const r = lerp(FI, Math.PI / 2, smooth(clamp(k))); this.a.rotation.y = -r; this.b.rotation.y = r;}
+  set(k: number) {const r = lerp(FI, Math.PI / 2, smooth(clamp(k))); this.a.rotation.y = -r; this.b.rotation.y = r; if (this.corte) {this.a.scale.x = Math.max(0.01, 1 - k * 1.15); this.a.visible = this.a.scale.x > 0.02;}}
+  corte = false; // en corte no hay muro delantero: la hoja de delante se recoge para no tapar el barco
 }
 // ---------- árboles ----------
 let AG: THREE.BufferGeometry | null = null, PG: THREE.BufferGeometry | null = null;
@@ -91,7 +92,7 @@ export class Esclusas {
       const ag = A.lamina(W, L + G - 1, [0, 0, (zc(k) + zc(k + 1)) / 2], {ola: 0.09, alfa: corte ? 0.82 : 1}); s.add(ag); this.cam.push(ag); s.add(A.lamina(W, L + G - 1, [X(X2), (k + (k === 1 ? 1 : 0)) * H + (k === 1 ? 0 : 0.02), (zc(k) + zc(k + 1)) / 2], {ola: 0.09}));
       if (corte) {const c0 = caraAgua(A.u); c0.rotation.y = Math.PI / 2; s.add(c0); this.caras.push(c0 as never);}
     }
-    for (let k = 0; k < 4; k++) {const base = (k === 0 ? 0 : k - 1) * H - FONDO + (k ? H : 0), top = Math.min(3, k + 1) * H + BORDE, p = new Puerta(top - base - 0.5, zc(k), base), p2 = new Puerta(top - base - 0.5, zc(k), base, X(X2)); p.set(0); p2.set(k === 2 ? 1 : 0); this.puertas.push(p); this.puertas2.push(p2); s.add(p.g, p2.g);}
+    for (let k = 0; k < 4; k++) {const base = (k === 0 ? 0 : k - 1) * H - FONDO + (k ? H : 0), top = Math.min(3, k + 1) * H + BORDE, p = new Puerta(top - base - 0.5, zc(k), base), p2 = new Puerta(top - base - 0.5, zc(k), base, X(X2)); p.corte = corte; p.set(0); p2.set(k === 2 ? 1 : 0); this.puertas.push(p); this.puertas2.push(p2); s.add(p.g, p2.g);}
     // muros de aproximación y edificio de control
     const ap = X(X2 / 2); s.add(caja(MURO, 20, 210, m.hormigon, [ap, H * 0.5 + BORDE - 10 - 4, 5 + 105], 22)); s.add(caja(MURO, LAGO + 20, 190, m.hormigon, [ap, (LAGO + BORDE - 12) / 2, zc(3) - G / 2 - 95], 22)); if (!corte) {s.add(caja(MURO, 22, 90, m.hormigon, [-W / 2 - MURO / 2, H * 0.5 + BORDE - 15, 50], 22)); s.add(caja(MURO, 26, 70, m.hormigon, [-W / 2 - MURO / 2, LAGO + BORDE - 13, zc(3) - 40], 22));}
     const torre = (z: number, y: number) => {const g = new THREE.Group(); g.add(caja(9, 8, 26, m.blanco, [0, 4, 0])); g.add(caja(9.2, 1.7, 26.2, m.vidrio, [0, 5.4, 0])); g.add(caja(7, 5, 9, m.blanco, [0, 10.4, 0])); g.add(caja(7.2, 2, 9.2, m.vidrio, [0, 11, 0])); for (const [w, h, l, yy] of [[8.4, 3, 21, 8], [6.6, 2.8, 7.6, 12.9]] as const) {const r = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 1, h, 4, 1).rotateY(Math.PI / 4), m.teja); r.scale.set(w, 1, l * 0.78); r.position.y = yy + h / 2; r.castShadow = true; g.add(r);} g.position.set(ap, y, z); s.add(g);}; torre(zc(2) - 30, LAGO + BORDE); torre(zc(1) - 44, 2 * H + BORDE);
