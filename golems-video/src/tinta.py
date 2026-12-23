@@ -73,7 +73,9 @@ def esfera(tex, giro=0., cab=0., luz=(-.52, -.62, .59), frio=(.56, .50, .68), ho
     if tex == "latam":
         T = cv2.imread(f"{AQ}/../public/globo_latam.png")[..., ::-1].astype(np.float32); m = cv2.remap(T, ((lon / (2 * np.pi) + .5) * T.shape[1] - .5).astype(np.float32), ((lat / np.pi + .5) * T.shape[0] - .5).astype(np.float32), cv2.INTER_AREA if 0 else cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
     else:
-        T = _bandera(tex); u = lon / np.pi * (1.0 if tex != "eu" else 1.25) + .5; v = lat / np.pi * (1.02 if tex != "eu" else 1.12) + .5; m = cv2.remap(T, (u * T.shape[1] - .5).astype(np.float32), (v * T.shape[0] - .5).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+        T = _bandera(tex); u = lon / np.pi * (1.0 if tex != "eu" else 1.25) + .5; v = lat / np.pi * (1.02 if tex != "eu" else 1.12) + .5
+        if tex == "cn": u, v = lon / np.pi * .74 + .30, lat / np.pi * .86 + .43      # las estrellas quedan en la frente
+        m = cv2.remap(T, (u * T.shape[1] - .5).astype(np.float32), (v * T.shape[0] - .5).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
     m = m / 255; m = m * .93 + .03; rn = np.random.default_rng(5); n = cv2.GaussianBlur(rn.normal(size=(s, s)).astype(np.float32), (0, 0), 26); n = n / n.std() * .030; L = np.array(luz) / np.linalg.norm(luz); d = x * L[0] + y * L[1] + z * L[2] + n
     e = lambda a, w=.012: np.clip((d - a) / w + .5, 0, 1)[..., None]; som = np.array(hondo) + (np.array(frio) - np.array(hondo)) * e(-.12); som = som + (1 - som) * e(.24); m = m * som; m = m + (1 - m) * .16 * np.clip((d - .55) / .45, 0, 1)[..., None]; gr = cv2.GaussianBlur(rn.normal(size=(s, s)).astype(np.float32), (0, 0), 1.2); m = m * (1 + gr[..., None] * .05)
     a = np.clip((1 - np.sqrt(r2)) * R + .5, 0, 1); o = np.dstack([np.clip(m, 0, 1) * a[..., None], a]); return skia.Image.fromarray((o * 255).astype(np.uint8).copy(), colorType=skia.kRGBA_8888_ColorType)

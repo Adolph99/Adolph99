@@ -1,6 +1,6 @@
-# Golems: Europa, América Latina y Estados Unidos
+# Golems: Europa, América Latina, Estados Unidos y China
 
-Edit vertical de 15 s con la misma puesta en escena que el reel «Golems aura farming» (instagram.com/reel/DgnpOsbRa9u), redibujada desde cero: personajes de manga con cabeza esférica. Los atacantes son Europa, el aldeano es América Latina y los golems son Estados Unidos.
+Edit vertical de 15 s con la misma puesta en escena que el reel «Golems aura farming» (instagram.com/reel/DgnpOsbRa9u), redibujada desde cero: personajes de manga con cabeza esférica. Los atacantes son Europa, el aldeano es América Latina y los golems son Estados Unidos y China. Sin textos en pantalla: se entiende por las banderas.
 
 - `src/tinta.py`: tinta de grosor variable, tramas rayadas y cabezas esféricas con banderas.
 - `src/personajes.py`: los personajes. `src/escenas.py`: fondos, cámara, los cinco planos y el acabado.
@@ -14,4 +14,4 @@ tools/render_todo.sh out/golems_ligera.mp4                          # para revis
 AUDIO=reel.mp4 ESC=1 FPS=60 CRF=18 tools/render_todo.sh out/golems.mp4   # calidad final, 1080×1920
 ```
 
-Procedencia: banderas de flag-icons (MIT); fronteras de Natural Earth (dominio público); tipografía Bangers (OFL). Los dibujos son propios; no se usa ninguna imagen del reel.
+Procedencia: banderas de flag-icons (MIT); fronteras de Natural Earth (dominio público). Los dibujos son propios; no se usa ninguna imagen del reel.
