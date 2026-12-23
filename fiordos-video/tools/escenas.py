@@ -40,6 +40,9 @@ def mat_hielo(estria=(1,1,1),nb=True,esc=5,grieta='x'):
     bp=n.new("ShaderNodeBump");bp.inputs["Strength"].default_value=.75;bp.inputs["Distance"].default_value=.05;l.new(ml.outputs[0],bp.inputs["Height"]);l.new(bp.outputs[0],b.inputs["Normal"])
     if nb: niebla(m)
     return m
+def anillo(fin=369,mar=-45,baja=0,p=2):
+    """terreno real alrededor del modelo (100 m); hueco donde esta el detallado: x 0..45, y 0..-fin/10"""
+    z=np.load(S+"/geix_z.npy");z=np.where(z<0,mar,z)-baja;z[454:450+fin-4,454:896]=-600;z=z[::p,::p];m=mat_terreno(S+"/geix_tex.png",ext=(-45,-77,135,122),bump=False);malla("anillo",z,-45,45,.1*p,m);return m
 def geiranger(z="z.npy",cerca=(1500,2900,600,2600),agua=True,cielo_kw={},paso=2,arb=None,radio=1.6,k=2,maxn=600000):
     """arb: puntos (x,y) km del recorrido junto a los que se plantan arboles"""
     Z=np.load(S+"/"+z);M=np.load(S+"/mar.npy");r0,r1,c0,c1=cerca;m=mat_terreno(S+"/tex_h.png",ao=S+"/ao_h.png");L=Z[::4,::4].copy();L-=14
@@ -47,6 +50,7 @@ def geiranger(z="z.npy",cerca=(1500,2900,600,2600),agua=True,cielo_kw={},paso=2,
     if arb is not None: bosque(co,s_,r0,c0,k,arb,radio,maxn=maxn)
     w=mat_agua() if agua else None
     if agua: plano("mar",22,-18,900,900,0,w)
+    anillo(mar=-45 if agua else -260)
     for mm in [q for q in bpy.data.materials if q.use_nodes]:   # aire mas limpio en planos cercanos
         for q in mm.node_tree.nodes:
             if q.type=='MAP_RANGE' and q.interpolation_type=='SMOOTHERSTEP': q.inputs["From Min"].default_value=1.2;q.inputs["From Max"].default_value=62
@@ -182,12 +186,21 @@ def vuelo():
     return f
 @esc(26)
 def hielo():
-    Z,_=geiranger("z_seco.npy",agua=False,cerca=(1780,2830,820,2180),cielo_kw=dict(elev=30,az=215));h,wd=Z[::6,::6].shape;X,Y=np.meshgrid(np.arange(wd)*.06,np.arange(h)*.06)
-    dom=ruido(h,wd,90,3,5);m=mat_hielo((1,1,.3),esc=3.2);I=malla("hielo",Z[::6,::6]*0,0,0,.06,m);wa=mat_agua((.02,.13,.15));mar=plano("mar",22,-18,900,900,-1,wa);cam=camara(24)
+    # malla de hielo de 100 m sobre toda la zona (x -45..90, y 45..-77); la superficie copia suavemente el relieve de debajo
+    Z,_=geiranger("z_seco.npy",agua=False,cerca=(1780,2830,820,2180),cielo_kw=dict(elev=24,az=215));gz=np.load(S+"/geix_z.npy");PX=.15;gz=nd.zoom(gz,.1/PX,order=1);h,wd=gz.shape;PX=(135/(wd-1)+122/(h-1))/2;X,Y=np.meshgrid(np.arange(wd)*PX-45,45-np.arange(h)*PX)
+    bed=nd.gaussian_filter(np.maximum(gz,0),4.7);bed=bed-nd.gaussian_filter(bed,40);dom=ruido(h,wd,36,3,5);fi=ruido(h,wd,6,8,4);m=mat_hielo((1,1,.3),esc=3.2);I=malla("hielo",gz*0,-45,45,PX,m);wa=mat_agua((.02,.13,.15));mar=plano("mar",22,-18,900,900,-1,wa);cam=camara(24)
+    for q in m.node_tree.nodes:
+        if q.type=='MAP_RANGE':
+            if abs(q.inputs["From Max"].default_value-.016)<1e-4: q.inputs["To Min"].default_value=.62   # grietas suaves
+            if q.interpolation_type=='SMOOTHERSTEP': q.inputs["From Min"].default_value=1.2;q.inputs["From Max"].default_value=62
     def f(u,t):
-        k=suave((u-.08)/.24);niv=2300-1640*k-150*min(1,max(0,(u-.30)/.2))-960*suave((u-.48)/.24);g=niv+dom*38+(X-20)*9*(1-k);setz(I,g);I.hide_render=u>.725
+        if u<.12: v=min(1,u/.12);niv=900+1270*suave(v/.97);k=.02
+        else: k=suave((u-.08)/.24);niv=2300-1640*k-150*min(1,max(0,(u-.30)/.2))-960*suave((u-.48)/.24);niv=min(niv,2170)
+        g=niv+dom*45+fi*9+bed*.16+(X-20).clip(-20,25)*9*(1-k);setz(I,g);I.hide_render=u>.725
         mar.location.z=1+(-.300+.300*suave((u-.74)/.22) if u>.6 else -.6);olas(wa,t)
-        q=suave(u*.96);mira(cam,Vector((8.6,-27.6,4.9)).lerp(Vector((10.8,-26.3,2.55)),q),Vector((16,-19.5,1.1)).lerp(Vector((15.6,-21.9,.15)),q))
+        q=suave(u*.96);a=Vector((8.6,-27.6,4.9)).lerp(Vector((10.8,-26.3,2.55)),q);b=Vector((16,-19.5,1.1)).lerp(Vector((15.6,-21.9,.15)),q)
+        if u<.12: e=1-lineal(u/.12);a=a+Vector((-1.6,-1.4,.7))*e;b=b+Vector((-.4,.3,0))*e
+        mira(cam,a,b)
     return f
 @esc(16)
 def lija():
@@ -356,14 +369,14 @@ ESC["_sens"]=False
 def sensores():
     ESC["_sens"]=True;return aknes()
 def _ola(nombre,cam_ini,cam_fin,mir_ini,mir_fin,vel,amp,t0=.14,cerca=(1200,2500,250,2300)):
-    Z=np.load(S+"/z.npy");m=mat_terreno(S+"/tex_h.png",ao=S+"/ao_h.png");L=np.where(np.load(S+"/mar.npy"),-14,Z)[:2900:2,::2].copy();nr=ruido(*L.shape,9,31,3);gs=np.hypot(*np.gradient(nd.gaussian_filter(L,1),20));L=L+nr*np.clip(gs,0,1.4)*9*(L>4);malla("tierra",L,0,0,.02,m)
+    Z=np.load(S+"/z.npy");m=mat_terreno(S+"/tex_h.png",ao=S+"/ao_h.png");L=np.where(np.load(S+"/mar.npy"),-14,Z)[:2900:2,::2].copy();nr=ruido(*L.shape,9,31,3);gs=np.hypot(*np.gradient(nd.gaussian_filter(L,1),20));L=L+nr*np.clip(gs,0,1.4)*9*(L>4);malla("tierra",L,0,0,.02,m);mx_=anillo(fin=289)
     D=np.load(S+f"/dist_{nombre}.npy");M=np.isfinite(D);idx=nd.distance_transform_edt(~M,return_distances=False,return_indices=True);D=D[tuple(idx)];D=nd.gaussian_filter(D,1.0)
     fuera=nd.distance_transform_edt(~M)*40;w=mat_agua((.010,.075,.085),18,.06);A=malla("agua",Z[::4,::4]*0,0,0,.04,w)
     # la cresta brilla: mezcla por altura
     n,l=nodos(w);g=n.new("ShaderNodeNewGeometry");sx=n.new("ShaderNodeSeparateXYZ");l.new(g.outputs["Position"],sx.inputs[0]);mr=n.new("ShaderNodeMapRange");mr.inputs["From Min"].default_value=.03;mr.inputs["From Max"].default_value=amp*.00085;l.new(sx.outputs["Z"],mr.inputs[0]);cr=n.new("ShaderNodeValToRGB");cr.color_ramp.elements[0].color=(.010,.075,.085,1);cr.color_ramp.elements[1].color=(.86,.96,1,1);qe=cr.color_ramp.elements.new(.45);qe.color=(.03,.24,.27,1);qe=cr.color_ramp.elements.new(.80);qe.color=(.16,.52,.56,1);l.new(mr.outputs[0],cr.inputs[0]);l.new(cr.outputs[0],n["Principled BSDF"].inputs["Base Color"])
     fw=mat_agua();plano('lejos',22,-18,900,900,-.045,fw);cielo(32,215,5.2,.95);cam=camara(26);dx=D/1000
     if 1:   # vista muy alta: menos bruma
-        for mm in (m,w,fw):
+        for mm in (m,mx_,w,fw):
             for q in mm.node_tree.nodes:
                 if q.type=='MAP_RANGE' and q.interpolation_type=='SMOOTHERSTEP': q.inputs["From Min"].default_value=9 if nombre=="aknes" else 5;q.inputs["From Max"].default_value=90 if nombre=="aknes" else 60
     def f(u,t):
