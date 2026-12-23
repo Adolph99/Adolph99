@@ -135,10 +135,10 @@ def aire(f, t):
 OTROS = "HOR IRA TUR TAK PCO GRA PAT MON".split(); TODOS = "SAH ARA GOB SON ATA KAL AUS".split() + OTROS
 def pinta(f, t):
     e = f.e; W_ = f.v.w * 360; mundo = float(np.clip((W_ - 90) / 120, 0, 1)); f.borders = 0.; f.dim, f.desat = 1. - .05 * mundo, .04 * mundo; f.fade = L(-.25, .3, t) * (1 - L(168.1, 168.95, t)); Z = {}
-    def pon(q, k, lift=0., col=ARENA, edge=None, w=3., luz=0.):
+    def pon(q, k, lift=0., col=ARENA, edge=None, w=3., luz=0., pot=1.):
         """varias capas pueden pedir la misma zona: manda la más alta"""
         for c in q.split() if isinstance(q, str) else q:
-            n = dict(k=k, lift=lift, col=col, edge=k if edge is None else edge, wpx=w, on=min(1., k), luz=luz); o = Z.get(c); Z[c] = n if o is None else dict(n if k >= o["k"] else o, k=max(k, o["k"]), lift=max(lift, o["lift"]), edge=max(n["edge"], o["edge"]), on=max(n["on"], o["on"]), luz=max(luz, o["luz"]))
+            n = dict(k=k, lift=lift, col=col, edge=k if edge is None else edge, wpx=w, on=min(1., k), luz=luz, pot=pot); o = Z.get(c); Z[c] = n if o is None else dict(n if k >= o["k"] else o, k=max(k, o["k"]), lift=max(lift, o["lift"]), edge=max(n["edge"], o["edge"]), on=max(n["on"], o["on"]), luz=max(luz, o["luz"]))
     # gancho: mapa a media luz; los desiertos se van encendiendo tenues y cada uno brilla más al nombrarlo. Después vuelve la luz de día
     ini = 1 - L(26.3, 28.6, t); dia = L(13.0, 16.4, t); f.noche = 1 - dia
     if ini > 0:
@@ -147,7 +147,7 @@ def pinta(f, t):
             a = .05 + .27 * i; e_ = L(a - .35, a + 1.15, t)
             for c in q.split():
                 n = NOM.get(c, 99); d = L(n - .15, n + .45, t); luz = .46 * e_ * baja; luz += (1.0 - .18 * L(n + .6, n + 1.8, t) - luz) * d
-                pon(c, e_ * ini * .9, (.0035 * e_ + .0065 * d * (1 - dia) + .0025 * dia) * ini, edge=ini * .9 * max(dia, .16 * e_ + .30 * d), w=1.7, luz=luz * (1 - dia))
+                pon(c, e_ * ini * .9, (.0035 * e_ + .0065 * d * (1 - dia) + .0025 * dia) * ini, edge=ini * .9 * max(dia, .07 * e_ + .12 * d), w=1.7, luz=luz * (1 - dia), pot=1. if dia >= 1 else dict(ATA=2.6, SON=2., PCO=1.6).get(c, 1.))     # los desiertos estrechos alumbran algo más, para que se note en sus montañas
     k = v_(t, 86.1, 94.4, .9, 1.4); pon("SAH", k, .022 * pop(t, 86.1, .8) * (1 - L(88.6, 90.2, t) * .75) * (1 - L(93, 94.4, t)), AMBAR, w=2.8)
     k = v_(t, 88.6, 94.4, 1, 1.4); pon([c for c in TODOS if c != "SAH"], k * .9, .007 * k, w=1.7)
     k = v_(t, 94.4, 135.2, .8, .8); pon("ATA", k, .022 * pop(t, 95.2, .8) * (1 - .55 * L(112.4, 114, t)) * k, AMBAR, w=2.8); pon("PCO PAT MON", k * .28, 0, w=2, edge=k * .3)
