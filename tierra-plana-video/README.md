@@ -4,7 +4,7 @@ Vídeo vertical 1080×1920, 1:32, en bucle, para @ge0mad_. Una sola toma: un map
 
 - `src/motor.py`: mapa que se dobla (k = 0 disco, 1 esfera), cámara, luz, líneas, barcos, rótulos. `src/geo.py`: datos de la NASA (de `mapa-realista/`).
 - `src/toma.py`: cámara y contenido, colocados por palabra (`cue`/`c`). `guion.json`: texto de los subtítulos.
-- `tools/simbolos.py`: símbolo de quien habla (mapa plano a la derecha, globo a la izquierda), desde el tercer turno.
+- `tools/simbolos.py`: símbolo de quien habla (mapa plano a la derecha, globo a la izquierda), desde el segundo turno.
 - `audio/`: voces originales y palabras con tiempos. `tools/repartir.py` monta el diálogo (`public/voz.wav`, `src/tiempos.json`).
 
 ```

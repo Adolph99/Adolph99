@@ -26,7 +26,7 @@ def pega(im, n, a=1., pulso=0.):
     so = Image.new("RGBA", (w, w)); ImageDraw.Draw(so).ellipse([g - 2, g - 2, w - g + 2, w - g + 2], fill=(0, 0, 0, 150)); cap.alpha_composite(so.filter(ImageFilter.GaussianBlur(9 * e))); cap.alpha_composite(ic, (g, g)); cap.putalpha(cap.getchannel("A").point(lambda x: int(x * a)))
     x = LADO[n] * e - w / 2; im.alpha_composite(cap, (round(x), round(Y * e - w / 2))); return im
 
-DESDE = 2                                                     # los dos primeros turnos van sin símbolo (lo pidió Geomat)
+DESDE = 1                                                     # el primer turno va sin símbolo; salen desde el segundo (lo pidió Geomat)
 def turnos():
     """[(símbolo, inicio, fin)] uniendo turnos seguidos de la misma voz"""
     O = []; J = json.load(open("src/tiempos.json"))
