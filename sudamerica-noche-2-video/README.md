@@ -2,7 +2,7 @@
 
 Vídeo vertical 1080×1920, 2:50, para @ge0mad_. Continúa el reel DhK_-hjNLyI. Un solo mapa nocturno real; la cámara va de un lugar a otro.
 
-Decisión del autor del canal: en este vídeo el país **no se ilumina** al nombrarlo; solo se dibuja su límite geográfico.
+Decisión del autor del canal: en este vídeo el país **no se ilumina** al nombrarlo; solo se dibuja su límite geográfico. La cámara no se acerca a las ciudades: el país entero queda siempre a la vista. El terreno va oscurecido (`OSC` en `src/motor.py`; 1 = sin oscurecer).
 
 - `guion.md` y `guion_tts.txt`: guion y texto para la voz. La voz recibida empieza en «Mira, justo aquí…».
 - `src/capas.py`: capas del mapa (noche, día y luces) y parches de detalle. `src/geo.py`: descargas, relieve y fronteras.

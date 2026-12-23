@@ -3,7 +3,7 @@ import os, sys, math, json, functools; sys.path.insert(0, os.path.dirname(os.pat
 import numpy as np, cv2, geo; from PIL import Image, ImageDraw, ImageFont, ImageFilter
 from capas import D, R8, PARCHES
 ESC = float(os.environ.get("ESC", .5)); FPS = int(os.environ.get("FPS", 30)); W, H = int(round(1080 * ESC)), int(round(1920 * ESC)); RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-ORO, BLANCO, CIAN, ROJO, NARANJA = (1., .79, .25), (1., 1., 1.), (.38, .86, 1.), (1., .30, .22), (1., .55, .18); ANCLA = .425
+ORO, BLANCO, CIAN, ROJO, NARANJA = (1., .79, .25), (1., 1., 1.), (.38, .86, 1.), (1., .30, .22), (1., .55, .18); ANCLA = .425; OSC = float(os.environ.get("OSC", .50))      # OSC: cuánto queda del terreno oscuro (1 = como en la primera versión)
 clamp = lambda x, a=0., b=1.: max(a, min(b, x))
 def ss(t, a, b): x = clamp((t - a) / (b - a) if b != a else float(t >= a)); return x * x * x * (x * (6 * x - 15) + 10)
 def vis(t, a, b, d=.5): return ss(t, a, a + d) * (1 - ss(t, b - d, b))
@@ -127,7 +127,9 @@ class Cuadro:
     def limite(s, c, a, traza=1., col=ORO):
         """solo el límite geográfico: el país no se ilumina y el resto del mapa no cambia"""
         if a > .003:
-            for q in pais(c, nivel(s.v.w * 360)): s.trazo(s.v.px(q), a, 2.7, col, traza, px=True, brillo=.8)
+            for q in pais(c, nivel(s.v.w * 360)):
+                q = s.v.px(q); d = np.ptp(q, 0).max() / ESC      # sin islotes que ensucien el trazo (salvo Galápagos)
+                if d > 70 or c == "ECU": s.trazo(q, a, 2.5 if d > 200 else 1.5, col, traza, px=True, brillo=.8 if d > 200 else .4)
     def trazo(s, pts, a, ancho=4., col=ORO, hasta=1., desde=0., px=False, brillo=1., guion=None, fase=0.):
         if a <= .003 or hasta <= desde: return
         q = np.asarray(pts, float) if px else s.v.ll([p[0] for p in pts], [p[1] for p in pts]); s.lineas.append((corta(q, desde, hasta), a, ancho, col, brillo, guion, fase))
@@ -137,7 +139,7 @@ class Cuadro:
         if pulso is not None:
             for k in (0, .5): u = ((s.t - pulso) / 2.6 + k) % 1; s.circ(c, r * (1 + 1.25 * u), a * .55 * (1 - u) ** 1.5 * min(1, u * 8) * clamp((s.t - pulso) / .4), col, 2., .4)
     def circ(s, c, r, a, col, ancho, br): an = np.linspace(0, 2 * np.pi, 120); s.lineas.append((np.c_[c[0] + np.cos(an) * r * ESC, c[1] + np.sin(an) * r * ESC], a, ancho, col, br, None, 0)) if a > .003 else None
-    def punto(s, lon, lat, a, col=(255 / 255, .75, .22), r=9.):
+    def punto(s, lon, lat, a, col=(1., .75, .22), r=6.5):
         if a <= .003: return
         c = s.v.ll(lon, lat)[0]; s.disco(c, r + 3.4, a, BLANCO); s.disco(c, r, a, col)
     def disco(s, c, r, a, col):
@@ -152,7 +154,7 @@ class Cuadro:
         if a <= .003: return
         c = s.v.ll(lon, lat)[0]; d = np.array([dx, dy]) * ESC; f = fuente(800, max(6, round(tam * ESC))); w = ancho_txt(txt, f, 1.5 * ESC)
         if punto:
-            u = d / (np.linalg.norm(d) + 1e-6); fin = d - np.array([np.sign(dx) * 4 * ESC if abs(dx) > abs(dy) else 0, -np.sign(-dy) * 0]); l = max(0, np.linalg.norm(fin) - (6 if abs(dx) > abs(dy) else tam * .75) * ESC); s.lineas.append((np.array([c + u * 14 * ESC, c + u * max(14 * ESC, l)]), a * .75, 1.8, BLANCO, 0., None, 0)); s.punto(lon, lat, a)
+            u = d / (np.linalg.norm(d) + 1e-6); fin = d - np.array([np.sign(dx) * 4 * ESC if abs(dx) > abs(dy) else 0, -np.sign(-dy) * 0]); l = max(0, np.linalg.norm(fin) - (6 if abs(dx) > abs(dy) else tam * .75) * ESC); s.lineas.append((np.array([c + u * 11 * ESC, c + u * max(11 * ESC, l)]), a * .75, 1.8, BLANCO, 0., None, 0)); s.punto(lon, lat, a)
         x = c[0] + d[0] + (w / 2 if dx > 30 else -w / 2 if dx < -30 else 0); y = c[1] + d[1]; s.sprite(sprite_txt(txt, tam, col), x, y, a)
         if sub: s.sprite(sprite_txt(sub, tam * .82, ORO, 700), x if abs(dx) <= 30 else c[0] + d[0] + np.sign(dx) * ancho_txt(sub, fuente(700, max(6, round(tam * .82 * ESC))), 1.5 * ESC) / 2, y + tam * 1.12 * ESC, a)
     def capsula(s, txt, bs, a): s.sprite(sprite_pais(txt, tuple(bs)), W / 2, H * .118 - (1 - a) * 14 * ESC, a)
@@ -185,13 +187,13 @@ def compone(f, n=0):
                 if hay: dd = dd * (1 - al) + pd.pinta(v) * al
     y0, y1 = v.ll(-75, 15.6)[0][1], v.ll(-75, 12.6)[0][1]
     if y1 > 0: r = np.clip((np.arange(H, dtype=np.float32) - y0) / (y1 - y0), 0, 1); m = m * (r * r * (3 - 2 * r))[:, None, None]
-    o = np.clip(m[..., :3], 0, 255) / 255; o = o * o; L = np.clip(m[..., 3], 0, 255) / 255; L = L * L * f.gana
+    o = np.clip(m[..., :3], 0, 255) / 255; o = o * o; o = o * (OSC + (1 - OSC) * np.clip(o.max(2, keepdims=True) / .55, 0, 1)); L = np.clip(m[..., 3], 0, 255) / 255; L = L * L * f.gana
     if f.luz is not None: L = L * f.luz; o = o * (.72 + .28 * f.luz[..., None])
     if hay: k = f.dia[..., None]; d = np.clip(dd, 0, 255) / 255; o = o * (1 - k) + d * k; L = L * (1 - .93 * f.dia)
     n_ = 4; l = cv2.resize(L, (W // n_, H // n_), interpolation=cv2.INTER_AREA); e = ESC / n_; b = G(l, 5 * e) * .75 + G(l, 15 * e) * .62 + G(l, 46 * e) * .50; b = cv2.resize(b, (W, H), interpolation=cv2.INTER_LINEAR)
     c = np.sqrt(np.clip(L, 0, 1))[..., None]; o = o + (CAL * (1 - c) + FRI * c) * (L * (1.75 - .75 * b8))[..., None] + np.array([1., .70, .38], np.float32) * b[..., None] * (.80 - .42 * b8)
     for q in f.brillos: o = o + q
-    g = v.w * 360; a = clamp((g - 5) / 5) * clamp((60 - g) / 14) * .20
+    g = v.w * 360; a = clamp((g - 5) / 5) * clamp((60 - g) / 14) * .15
     if a > .01 and n is not None:
         z = np.zeros((H, W), np.uint8); cv2.polylines(z, [np.round(v.px(q) * 16).astype(np.int32) for c in SUR for q in pais(c, nivel(g))], True, 255, 1, cv2.LINE_AA, 4); z = (z.astype(np.float32) / 255 * a)[..., None]; o = o * (1 - z) + np.array([.62, .68, .90], np.float32) * z
     # trazos: núcleo nítido + resplandor
