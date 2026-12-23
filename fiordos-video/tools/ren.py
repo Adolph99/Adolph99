@@ -9,5 +9,5 @@ for y in b:
 os.rename("f16","f16_v");os.makedirs("f16")
 for x,y in R:
     o,n=[f"{z[0]:02d}_{z[1][3][0]}" for z in (x,y)];os.rename("f16_v/"+o,"f16/"+n);so,sn=segn(A,*x),segn(m16,*y)
-    if x[1][3]==y[1][3] and os.path.exists(so): shutil.copy2(so,sn)
+    if so!=sn and x[1][3]==y[1][3] and os.path.exists(so): shutil.copy2(so,sn)
 print("sin usar",os.listdir("f16_v"));[os.rename("f16_v/"+d,"viejo/v2_"+d) for d in os.listdir("f16_v")];os.rmdir("f16_v")

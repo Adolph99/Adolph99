@@ -16,6 +16,7 @@ def tp(g,w,n=0):
 INI=[max(0,[q for q in PAL if q[0]==g][0][3]-.12) if g else 0. for g in range(len(GV))]+[FINV+COLA]
 INI[2]-=.6   # la cascada entra en la pausa, antes de la frase
 # planos: (grupo, desde_palabra|None, tipo, datos, rotulo)
+# a: como f, pero con el agua y las nubes en movimiento (anim.py)
 # f: id,(x,y,z) foto casi quieta (sin ningun movimiento)   v: id,t0,(x,y0),(x,y1),z   3: escena,[(palabra|"ini"|"fin",u)...]
 P=[
 (0,None,"v",(10345,1,(.5,.5),(.5,.5),1),""),
@@ -30,15 +31,14 @@ P=[
 (10,None,"3",("sogne_corte",[("ini",.345),("hielo",.44),("grueso",.55),("costa",.69),("fin",.818)]),"Corte del fiordo · altura exagerada"),
 (11,None,"3",("sogne_corte",[("ini",.822),("Un",.83),("mar",.965),("fin",1)]),"Corte del fiordo · altura exagerada"),
 (12,None,"3",("vuelo",[("ini",0),("fin",24/126)],(0,24)),"Geirangerfjord"),
-(13,None,"f",(1760598,(.5,.40,1.0)),"Las Siete Hermanas"),
+(13,None,"a",(1760598,(.5,.40,1.0)),"Las Siete Hermanas"),
 (14,None,"3",("colgados",[("ini",0),("glaciar",.15),("pequeños",.26),("Cuando",.38),("derritió",.50),("colgados",.70),("agua",.76),("fin",1)]),"Esquema"),
-(15,None,"f",(2721378,(.60,.5,1.0)),"El Pretendiente"),
-(16,None,"f",(3700371,(.42,.70,1.15)),"El Pretendiente"),
+(15,None,"a",(2721378,(.60,.5,1.0)),"El Pretendiente"),
+(16,None,"a",(3700371,(.42,.70,1.15)),"El Pretendiente"),
 (17,None,"v",(165311,1,(.5,.6),(.5,.6),1),""),
 (18,"Se","3",("harina",[("ini",0),("Flota",.16),("dispersa",.32),("ojos",.55),("azules",.70),("fin",1)]),"Harina glaciar"),
-(19,None,"v",(127129,6,(.5,.5),(.5,.5),1),""),
-(20,"subes","f",(926230,(.5,.55,1.0)),""),
-(21,None,"f",(3691645,(.5,.27,1.0)),"Dalsnibba · 1.476 m"),
+(19,None,"v",(218453,12,(.5,.5),(.5,.5),1),""),
+(21,None,"a",(3691645,(.5,.27,1.0)),"Dalsnibba · 1.476 m"),
 (22,None,"3",("skagefla",[("ini",0),("doscientos",.42),("agua",.64),("granja",.74),("fin",.84)]),""),
 (23,None,"3",("skagefla",[("ini",.84),("Y",1)]),""),
 (23,"Y","v",(10211,3,(.5,.5),(.5,.5),1.03),""),
@@ -47,7 +47,7 @@ P=[
 (26,None,"3",("ola",[("ini",.02),("cae",.14),("Geiranger",.62),("minutos",.97),("fin",1)]),"Simulación ilustrativa · ola exagerada"),
 (27,None,"3",("tafjord",[("ini",0),("ladera",.22),("ola",.42),("fin",1)]),"Tafjord, 1934 · ola exagerada"),
 (28,None,"3",("sensores",[("ini",0),("GPS",.08),("roca",.50),("fin",1)]),"Åknes · sensores ilustrativos"),
-(29,None,"f",(4933256,(.5,.55,1.0)),"Geiranger"),
+(29,None,"a",(4933256,(.5,.55,1.0)),"Geiranger"),
 (30,None,"3",("cierre",[("ini",0),("fin",1)]),""),
 (31,None,"v",(70462,2,(.5,.5),(.5,.5),1),""),
 ]
@@ -78,6 +78,10 @@ def hace(i,p,k0,k1,out):
         for k in range(n):
             t=su(k/max(1,n-1));x,y,z=[u+(v-u)*t for u,v in zip(a,b)];cw=min(w,h*W/H)/z;ch=cw*H/W;X=min(max(x*w-cw/2,0),w-cw);Y=min(max(y*h-ch/2,0),h-ch)
             o.stdin.write(im.transform((W,H),Image.Transform.EXTENT,(X,Y,X+cw,Y+ch),Image.Resampling.BICUBIC).tobytes())
+        o.stdin.close();o.wait()
+    elif p[2]=="a":
+        import anim;o=salida(tmp)
+        for q in anim.anima(p[3][0],p[3][1],W,H,n,FPS): o.stdin.write(q.tobytes())
         o.stdin.close();o.wait()
     elif p[2]=="v":
         d,t0,a,b,z,*gm=p[3];subprocess.run(["ffmpeg","-v","error","-y","-ss",str(t0),"-i",f"px/o/v{d}.mp4","-an","-vf",f"fps={FPS},scale={round(W*z/2)*2}:{round(H*z/2)*2}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H}:(iw-ow)*{a[0]}:(ih-oh)*({a[1]}+({b[1]}-{a[1]})*(n/{n})),{f'eq=gamma={gm[0]}:contrast=1.08,' if gm else ''}tpad=stop_mode=clone:stop_duration=3","-frames:v",str(n),"-c:v","libx264","-preset","veryfast","-crf","16","-pix_fmt","yuv420p",tmp],check=True)
