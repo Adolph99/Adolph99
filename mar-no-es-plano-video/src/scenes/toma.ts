@@ -2,7 +2,7 @@
 // Cada valor (cámara, altura del mar, corte…) es una pista continua cuyos puntos se colocan por PALABRA (cue), nunca en segundos fijos.
 import {Built, Paso, clamp, lerp, ramp, rnd, smooth} from '../engine';
 import {DURATION, cue, span, tras} from '../timing';
-import {altura, geoide} from '../datos';
+import {D, altura, forma, geoide} from '../datos';
 import {LOOK_MAPA, Mapa, Vec, linea, pared, tiza, vista} from '../mapa';
 import {H0, indico} from './_indico';
 import {banderaPanama, columna, hueco, placas} from './_piezas';
@@ -49,10 +49,10 @@ export const build = (): Built => {
   const cLat = sua([[na0, 3.6], [cu0 + 0.1, -88], [hue - 0.45, -88], [hue + 0.7, 4], [pie - 0.1, 4], [don + 0.4, -1.5], [s9 - 0.1, -1.5], [s9 + 1.35, -88], [i12 - 0.55, -88], [nin + 0.15, 3.6]]), cLon = sua([[t9 + 0.15, 172], [tie - 0.05, H0.lon], [i11 - 0.75, H0.lon], [i11 + 0.5, 172]]), cPan = sua([[oce, -75.8], [pac + 0.1, LC], [car + 0.1, LC], [agp - 0.35, -75.8]]);
   // continentes: de hoy a hace 120 millones de años mientras se nombra el océano; vuelven a su sitio cuando el fondo se hunde
   const plV = sua([[est - 0.1, 1], [oc9 + 0.35, 0.42], [tet - 0.1, 0], [t9 + 0.45, 0], [hu0 + 0.45, 1]]), plK = pista([[s9 + 0.9, 0], [est - 0.05, 1], [hu0 + 0.45, 1], [hu0 + 0.8, 0]]);
-  const PA = pared(scene, M, 'lat', 4, -50, 235, -34, {batK: 0.42, nx: 1280, suelo: -57.2, lz: 0.45}), PL = pared(scene, M, 'lon', H0.lon, -89, 89, -42, {batK: 0.35, nx: 800, suelo: -57.2}), PP = pared(scene, P, 'lon', LC, 4.55, 12.45, -1.5, {batK: 0.34, modo: 1, suelo: -9}); PA.u.ma.value.set(141.5, -8.5, 12); PA.u.me.value.set(79, -14.5, 13);
+  const PA = pared(scene, M, 'lat', 4, -50, 235, -34, {batK: 0.42, nx: 1280, suelo: -57.2, lz: 0.45}), PL = pared(scene, M, 'lon', H0.lon, -89, 89, -42, {batK: 0.35, nx: 800, suelo: -57.2}), PP = pared(scene, P, 'lon', LC, 4.55, 12.45, -1.5, {batK: 0.34, modo: 1, suelo: -9}); PA.u.sub.value = 1; PA.u.ma.value.set(141.5, -8.5, 12); PA.u.me.value.set(79, -14.5, 13);
   // ---------- tiza, líneas y columnas ----------
   const T = (s: string, a: number, c?: string) => tiza(scene, s, a, c), L = (n: number, r: number, c: string, k: number) => linea(scene, n, r, c, k), haz = (q: number, n: number, r: number, c: string, k: number) => Array.from({length: q}, () => L(n, r, c, k));
-  const A2: [number, number][] = [[4.8, 78.8], [-8.2, 147.2]], re = A2.map(([a, b]) => {const v = geoide(a, b), g = v < 0 ? Math.trunc(v) : Math.round(v); /* −106 m, como en el gancho */ return T(`${g > 0 ? '+' : '−'}${Math.abs(g)} m`, 9.5, '#f8f3e6');});
+  const A2: [number, number][] = [[4.8, 78.8], [-8.2, 147.2]], re = A2.map(([a, b]) => {const v = geoide(a, b, true), g = v < 0 ? Math.trunc(v) : Math.round(v); /* −106 m, como en el gancho */ return T(`${g > 0 ? '+' : '−'}${Math.abs(g)} m`, 9.5, '#f8f3e6');});
   const rp = T('PACÍFICO', 0.5), rc = T('CARIBE', 0.5), r20 = T('+20 cm', 0.34, '#ffe08a'), n5 = L(2, 0.006, '#ffffff', 1.4), ca = columna(scene, '#2f86c9', 26, 1, [6.4, 2.3, 1.15]), cb = columna(scene, '#3faeb8', 90, 7, [5.8, 1.6, 1.9]), ha6 = hueco(scene, '#2f86c9'), hb6 = hueco(scene, '#3faeb8'), mo6 = [0, 1].map(() => L(65, 0.010, '#ffffff', 1.3)), qp = T('PACÍFICO', 0.165), qc = T('CARIBE', 0.165), n6 = L(2, 0.007, '#ffffff', 1.3), fl6 = L(2, 0.014, '#ffd36b', 1.8);
   const hE = L(2, 0.05, '#ffffff', 1.5), rE = T('8.849 m', 1.15, '#f8f3e6'), bar7 = L(2, 0.13, '#ffe08a', 1.6), r7 = T('106 m', 5, '#ffe9a8'), tick = haz(5, 2, 0.08, '#ffe08a', 1.4), pl7 = haz(15, 24, 0.09, '#9ff2ff', 1.5), r8 = T('FALTA MASA', 3.9), ag = haz(11, 40, 0.09, '#bdfcff', 1.5), tir = haz(9, 24, 0.08, '#ffc46b', 1.6);
   const rT = T('TETIS', 12.5), rI = T('INDIA', 4.4), anos = [30, 60, 90, 120].map((m) => T(`HACE ${m} MILLONES\nDE AÑOS`, 5.6, '#ffe3a0'));
@@ -63,6 +63,8 @@ export const build = (): Built => {
   const cam2 = camera.clone(); let paso: (h: number) => Paso; // dónde estarán la cámara y el globo `h` segundos después: de ahí sale el desenfoque de movimiento
   return {scene, camera, look: {...LOOK_MAPA}, paso: (h) => paso(h), update: (t) => {
     const [la, lo, ld, inc, az, y, sup, sube] = cam.map((g) => g(t)), d = Math.exp(ld), e = ex(t), pp = papa(t), v1 = cLat(t), v2 = cLon(t), v3 = cPan(t), enPan = entre(t, vet, hue), r = rl(t);
+    // el cambio de forma se hace con la Tierra lisa (exageración 0), así que no se ve
+    forma.real = entre(t, nim, agp); [M, W, P].forEach((m) => (m.u.geo.value = forma.real ? D.geoTex : D.suaveTex));
     // globo
     M.set({t, ex: e, rel: r, col: col(t), cal: cal(t), niv: nivel(t), papa: ramp(pp, 0, 0.8), pk: ramp(t, ind - 0.35, ind + 0.75) * (1 - ramp(t, h2 - 0.7, h2 - 0.1))}); W.set({pk: 0});
     const salto = 0.13 * ramp(t, vei - 0.2, vei + 0.75, smooth) * (1 - ramp(t, car + 0.05, agp - 0.4)), qb = ramp(t, oce + 0.1, pac + 0.2); P.set({t, ex: e, col: col(t), papa: ramp(pp, 0, 0.8), rel: lerp(0.03, 0.05, qb), salto, pk: ramp(t, pan - 0.1, pan + 0.45) * (1 - qb)});

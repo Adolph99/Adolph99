@@ -5,8 +5,8 @@ import * as THREE from 'three';
 import {FPS} from './timing';
 
 const OBTURADOR = 0.6; // parte de cada fotograma con el obturador abierto
-const bor = !!(getInputProps() as {borrador?: boolean}).borrador;
-export const RW = bor ? 432 : 810, RH = bor ? 768 : 1440; // resolución interna del 3D (se escala a 1080×1920); menor en el borrador
+const IP = getInputProps() as {borrador?: boolean; nativo?: boolean}, bor = !!IP.borrador, nat = !!IP.nativo;
+export const RW = bor ? 432 : nat ? 1080 : 810, RH = bor ? 768 : nat ? 1920 : 1440; // resolución interna del 3D (se escala a 1080×1920); menor en el borrador
 export const SceneStart = React.createContext(0);
 export const useT = () => useCurrentFrame() / FPS + useContext(SceneStart);
 
