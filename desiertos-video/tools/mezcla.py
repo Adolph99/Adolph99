@@ -12,9 +12,9 @@ def pon(M,x,t):
 voz=np.zeros((N,2));v=L('voz.wav');pon(voz,v,0)
 m=L('musica.mp3');mus=np.zeros((N,2));A=85;X=4;d=len(m)/SR
 pon(mus,fade(m[:A*SR],.8,X),0);pon(mus,fade(m[int((d-(D-A+X))*SR):],X,1.5),A-X)
-mus*=db(-19)/rms(mus)*db(-9)
+mus*=db(-19)/rms(mus)*db(-16)
 # la música se agacha cuando hay voz
-e=np.abs(voz).max(1);k=int(.05*SR);e=e[:N//k*k].reshape(-1,k).max(1);g=np.where(e>.02,db(-3.5),db(1.5));s=[g[0]]
+e=np.abs(voz).max(1);k=int(.05*SR);e=e[:N//k*k].reshape(-1,k).max(1);g=np.where(e>.02,db(-3.5),1.);s=[g[0]]
 for q in g[1:]: s.append(s[-1]+(q-s[-1])*(.35 if q<s[-1] else .07))
 mus*=np.interp(np.arange(N)/k,np.arange(len(s)),s)[:,None]
 fx=np.zeros((N,2));C={f:L('sfx/'+f+'.ogg') for f in['golpe','trueno']}
