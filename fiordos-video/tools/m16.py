@@ -7,55 +7,47 @@ S=os.path.dirname(os.path.abspath(__file__));os.chdir(S)
 W=int(os.environ.get("ANCHO","960"));H=W*9//16;FPS=24;FR=int(os.environ.get("FR","12"));DIR=os.environ.get("DIR3D","f16")
 FRE={} if os.environ.get("PLENO") else {"hielo":6,"ola":8,"tafjord":8,"vuelo":24,"dalsnibba":12}   # escenas con mallas pesadas a menos fps
 from montaje import G as GV
-RET=[2.0,2.5,3.0]+[3.5]*40   # retraso de la voz por grupo: entra a los 2 s y respira entre las primeras frases (multiplos de 1/24)
+RET=[2.0,2.5,3.25]+[4.0]*40   # retraso de la voz por grupo: entra a los 2 s y respira entre las primeras frases (multiplos de 1/24)
 PAL=[[q[0],q[1],q[2],q[3]+RET[q[0]],q[4]+RET[q[0]]] for q in json.load(open("voz/palabras.json"))];COLA=2.6;FINV=226.05+RET[-1]
 norm=lambda s:re.sub(r"[^\wáéíóúüñå]","",s.lower())
 def tp(g,w,n=0):
     """instante en que empieza la palabra w (n-esima vez) del grupo g"""
     L=[q for q in PAL if q[0]==g and norm(q[2])==norm(w)];assert len(L)>n,(g,w);return L[n][3]
 INI=[max(0,[q for q in PAL if q[0]==g][0][3]-.12) if g else 0. for g in range(len(GV))]+[FINV+COLA]
+INI[2]-=.6   # la cascada entra en la pausa, antes de la frase
 # planos: (grupo, desde_palabra|None, tipo, datos, rotulo)
-# f: id,(x,y,z) foto casi quieta (acerca un 3 % en todo el plano)   v: id,t0,(x,y0),(x,y1),z   3: escena,[(palabra|"ini"|"fin",u)...]
+# f: id,(x,y,z) foto casi quieta (sin ningun movimiento)   v: id,t0,(x,y0),(x,y1),z   3: escena,[(palabra|"ini"|"fin",u)...]
 P=[
 (0,None,"v",(10345,1,(.5,.5),(.5,.5),1),""),
-(1,None,"v",(218453,30,(.5,.5),(.5,.5),1),""),
 (2,None,"v",(365199,2,(.5,.5),(.5,.5),1),""),
-(3,None,"3",("noruega",[("ini",0),("fin",1)]),""),
+(3,None,"3",("noruega",[("ini",20/49),("fin",1)],(20,49)),""),
 (4,None,"3",("hielo",[("ini",0),("fin",.12)]),"Última glaciación"),
 (5,None,"3",("lija",[("ini",0),("lija",.24),("Glaciación",.32),("trincheras",.74),("fin",1)]),"Esquema"),
 (6,None,"3",("hielo",[("ini",.12),("retiró",.60),("entró",.76),("fin",.92)]),"Hace unos 10.000 años"),
-(7,None,"3",("hielo",[("ini",.92),("llena",1)]),""),
-(7,"llena","v",(12020,4,(.5,.5),(.5,.5),1),""),
+(7,None,"v",(12020,4,(.5,.5),(.5,.5),1),""),
 (8,None,"3",("sogne_mapa",[("ini",0),("Sognefjord",.10),("cinco",.72),("fin",1)]),"Sognefjord · unos 205 km"),
 (9,None,"3",("sogne_corte",[("ini",0),("hondo",.13),("sube",.245),("entre",.28),("fin",.338)]),"Corte del fiordo · altura exagerada"),
 (10,None,"3",("sogne_corte",[("ini",.345),("hielo",.44),("grueso",.55),("costa",.69),("fin",.818)]),"Corte del fiordo · altura exagerada"),
 (11,None,"3",("sogne_corte",[("ini",.822),("Un",.83),("mar",.965),("fin",1)]),"Corte del fiordo · altura exagerada"),
-(12,None,"3",("vuelo",[("ini",0),("fin",1)]),"Geirangerfjord"),
+(12,None,"3",("vuelo",[("ini",0),("fin",24/126)],(0,24)),"Geirangerfjord"),
 (13,None,"f",(1760598,(.5,.40,1.0)),"Las Siete Hermanas"),
-(13,"El","f",(7229975,(.5,.72,1.0)),"Las Siete Hermanas"),
 (14,None,"3",("colgados",[("ini",0),("glaciar",.15),("pequeños",.26),("Cuando",.38),("derritió",.50),("colgados",.70),("agua",.76),("fin",1)]),"Esquema"),
 (15,None,"f",(2721378,(.60,.5,1.0)),"El Pretendiente"),
-(15,"Dice","v",(12182,8,(.5,.5),(.5,.5),1),""),
 (16,None,"f",(3700371,(.42,.70,1.15)),"El Pretendiente"),
 (17,None,"v",(165311,1,(.5,.6),(.5,.6),1),""),
-(18,None,"v",(83926,1,(.5,.5),(.5,.5),1),""),
 (18,"Se","3",("harina",[("ini",0),("Flota",.16),("dispersa",.32),("ojos",.55),("azules",.70),("fin",1)]),"Harina glaciar"),
 (19,None,"v",(127129,6,(.5,.5),(.5,.5),1),""),
-(20,None,"v",(47505,41.2,(.5,.5),(.5,.5),1),""),
-(20,"Once","f",(926230,(.5,.55,1.0)),""),
-(21,None,"f",(3691645,(.5,.5,1.0)),"Dalsnibba · 1.476 m"),
-(21,"Desde","3",("dalsnibba",[("ini",0),("fin",1)]),"Vista desde Dalsnibba"),
+(20,"subes","f",(926230,(.5,.55,1.0)),""),
+(21,None,"f",(3691645,(.5,.27,1.0)),"Dalsnibba · 1.476 m"),
 (22,None,"3",("skagefla",[("ini",0),("doscientos",.42),("agua",.64),("granja",.74),("fin",.84)]),""),
 (23,None,"3",("skagefla",[("ini",.84),("Y",1)]),""),
-(23,"Y","v",("304761e",.3,(.5,.5),(.5,.5),1),""),
-(23,"Dice","v",(10211,3,(.5,.5),(.5,.5),1.03),""),
-(24,None,"v",(185226,4,(.5,.5),(.5,.5),1,1.55),""),
+(23,"Y","v",(10211,3,(.5,.5),(.5,.5),1.03),""),
+(23,"granjero","v",(185226,4,(.5,.5),(.5,.5),1,1.55),""),
 (25,None,"3",("aknes",[("ini",0),("Åknes",.20),("grieta",.36),("ladera",.58),("fin",1)]),"Åknes · zona aproximada"),
 (26,None,"3",("ola",[("ini",.02),("cae",.14),("Geiranger",.62),("minutos",.97),("fin",1)]),"Simulación ilustrativa · ola exagerada"),
 (27,None,"3",("tafjord",[("ini",0),("ladera",.22),("ola",.42),("fin",1)]),"Tafjord, 1934 · ola exagerada"),
 (28,None,"3",("sensores",[("ini",0),("GPS",.08),("roca",.50),("fin",1)]),"Åknes · sensores ilustrativos"),
 (29,None,"f",(4933256,(.5,.55,1.0)),"Geiranger"),
-(29,"Al","v",(10345,22,(.5,.5),(.5,.5),1),""),
 (30,None,"3",("cierre",[("ini",0),("fin",1)]),""),
 (31,None,"v",(70462,2,(.5,.5),(.5,.5),1),""),
 ]
@@ -65,7 +57,7 @@ def planos():
     for i in range(len(P)): assert k[i+1]-k[i]>=18,(P[i],k[i+1]-k[i])
     return [(P[i],k[i],k[i+1]) for i in range(len(P))]
 def curva(p,k0,k1):
-    g=p[0];e,A=p[3];X=[];U=[]
+    g=p[0];A=p[3][1];X=[];U=[]
     for w,u in A:
         x=k0/FPS if w=="ini" else (k1-1)/FPS if w=="fin" else min(tp(g,w),(k1-1)/FPS)
         if X and x<=X[-1]+.05: continue
@@ -82,7 +74,7 @@ def salida(q): return subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvide
 def hace(i,p,k0,k1,out):
     n=k1-k0;su=lambda t:t*t*(3-2*t)*.5+t*.5;tmp=out+".t.mp4"
     if p[2]=="f":
-        d,a=p[3];b=(a[0],a[1],a[2]*1.03);im=Image.open(f"px/o/f{d}.jpg").convert("RGB");w,h=im.size;o=salida(tmp)
+        d,a=p[3];b=a;im=Image.open(f"px/o/f{d}.jpg").convert("RGB");w,h=im.size;o=salida(tmp)
         for k in range(n):
             t=su(k/max(1,n-1));x,y,z=[u+(v-u)*t for u,v in zip(a,b)];cw=min(w,h*W/H)/z;ch=cw*H/W;X=min(max(x*w-cw/2,0),w-cw);Y=min(max(y*h-ch/2,0),h-ch)
             o.stdin.write(im.transform((W,H),Image.Transform.EXTENT,(X,Y,X+cw,Y+ch),Image.Resampling.BICUBIC).tobytes())
@@ -92,7 +84,9 @@ def hace(i,p,k0,k1,out):
     else:
         L=[q for _,q in json.load(open(f"lst/{i:02d}_{p[3][0]}.json"))]
         if not all(os.path.exists(q) for q in L): return False
-        fr=FRE.get(p[3][0],FR);ls=out+".txt";open(ls,"w").write("".join(f"file '{q}'\n" for q in L+[L[-1]]*3));mi="" if fr==FPS else f"minterpolate=fps={FPS}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,"
+        fr=FRE.get(p[3][0],FR);T=p[3][2] if len(p[3])>2 and not os.environ.get("PLENO") else None
+        if T: L=L[T[0]:T[1]+1];fr=round((T[1]-T[0])*FPS/(n-1),4)   # solo un tramo, mas lento
+        ls=out+".txt";open(ls,"w").write("".join(f"file '{q}'\n" for q in L+[L[-1]]*3));mi="" if fr==FPS else f"minterpolate=fps={FPS}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,"
         subprocess.run(["ffmpeg","-v","error","-y","-r",str(fr),"-f","concat","-safe","0","-i",ls,"-vf",f"setpts=N/({fr}*TB),{mi}scale={W}:{H}:flags=lanczos,tpad=stop_mode=clone:stop_duration=2","-frames:v",str(n),"-r",str(FPS),"-c:v","libx264","-preset","veryfast","-crf","16","-pix_fmt","yuv420p",tmp],check=True)
     os.replace(tmp,out);return True
 def segs():
