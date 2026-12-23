@@ -36,14 +36,14 @@ PL = (-32.8655, -71.5108); EY = .030; q2 = c("P2", "Dicen"); z2 = c("P2", "con")
 #        t         lat   lon    dist  incl rumbo hondo fov alza sube
 CAM = [(0.,        90., -80.,  16.4,  60,   0,   0.,  1.,  0,  .02), (2.05, 90., -73., 15.4, 58, 0, 0., 1., 0, .02),
        (2.95, -32.5, -70.9, .50, 8, -50, 0, 1., 8, .0), (3.55, PL[0], PL[1] + .070, .0011, 0, -90, 0, 1., 74, .0), (4.55, PL[0], PL[1] + .066, .00050, 0, -90, 0, 1., 80, .0),
-       (5.3, PL[0], PL[1] + .05, .0022, 0, -90, 0, 1., 34, .0), (6.15, *PL, .0066, 0, -90, 0, 1., 0, 0.), (9.05, *PL, .0059, 0, -84, 0, 1., 0, 0.), (9.95, PL[0] + .3, -72., .30, 0, -30, 0, 1., 0, .0), (11.15, -14., -74., 7.3, 0, 0, 1., 1., 0, .0), (13.1, -8., -58., 7.1, 0, 0, 1., 1., 0, .0),
-       (q2 + .30, 8., 0., EY, 0, 180, 0, 1., 82, 0), (z2 - .1, 8., 0., EY, 0, 180, 0, 1., 83, 0), (z2 + 1.1, 8., 0., EY, 0, 180, 0, 2.5, 84, 0), (r2 - .05, 8., 0., EY, 0, 180, 0, 2.6, 84, 0), (r2 + 1., 8., 0., EY, 0, 180, 0, 1.1, 77, 0), (m2 - .75, 8., 0., EY, 0, 180, 0, 1.15, 77, 0), (m2 + .55, 8., 0., EY, 0, 180, 0, 2.7, 77, 0), (c("R2", None, fin=True) - .1, 8., 0., EY, 0, 180, 0, 2.9, 77, 0),
-       (B["p3"] + .75, 22., -8., 4.3, 74, 270, .1, 1., 0, -.05), (B["r3"] + .9, 24., -8., 4.0, 82, 270, .42, 1., 0, .0), (r3 - .1, 27., -8., 4.1, 84, 270, .38, 1., 0, .0), (r3 + 1.4, 26., -8., 2.25, 82, 270, .16, 1., 0, .0), (c("R3", None, fin=True), 31., -8., 2.15, 82, 270, .16, 1., 0, .0),
-       (B["p4"] + 1.1, 90., -130., 19.2, 42, 360, 0, 1., 0, .02), (c("P4", "centro", fin=True), 90., -138., 18.6, 42, 360, 0, 1., 0, .02), (c("P4", "muro") - .25, -84., -141., 3.5, 72, 360, 0, 1., 0, .06), (r4 + .25, -85., -143., 3.1, 73, 360, 0, 1., 0, .06), (sl - .1, 90., -140., 20.4, 20, 360, 0, 1., 0, -.05), (vu + 1., 90., -140., 19.9, 18, 360, 0, 1., 0, -.05), (B["r4"], 88., -140., 19.5, 14, 360, 0, 1., 0, -.05), (B["r4"] + 1.5, -50., -140., 7.0, 0, 360, 1, 1., 0, .02), (c("R4", None, fin=True) + .2, -48., -138., 6.6, 0, 360, 1, 1., 0, .02),
-       (c("P5", "Dos") + .25, 27.4, 31.4, .80, 60, 270, 0, 1., 0, .10), (c("P5", "sombras", fin=True), 27.4, 31.4, .66, 62, 270, 0, 1., 0, .10), (c("P5", "Con") + .75, 32., 31.4, 4.0, 82, 270, -.60, 1., 0, .0), (r5 + 2.2, 33., 33., 3.8, 80, 277, -.60, 1., 0, .0), (t3 + .2, 45., 32., 4.6, 80, 276, -.52, 1., 0, .0), (B["r5"], 47., 31.4, 4.7, 80, 270, -.50, 1., 0, .0), (B["r5"] + 1.3, 46., 31.4, 6.6, 84, 270, .35, 1., 0, .0), (p6 + .1, 46., 31.4, 6.5, 84, 270, .35, 1., 0, .0),
-       (B["p6"] + 1.35, 90., 10., 19.8, 58, 360, 0, 1., 0, -.03), (r6 - .05, 90., 4., 19.0, 60, 360, 0, 1., 0, -.03), (r6 + .85, 4., 0., .045, 0, 360, 0, 1., 84, 0), (B["r6"] - .05, 4., 0., .05, 0, 360, 0, 1.05, 84, 0),
+       (5.3, PL[0], PL[1] + .05, .0022, 0, -90, 0, 1., 34, .0), (6.15, *PL, .0066, 0, -90, 0, 1., 0, 0.), (9.35, *PL, .0059, 0, -84, 0, 1., 0, 0.), (10.05, PL[0] + .3, -72., .30, 0, -30, 0, 1., 0, .0), (11.15, -14., -74., 7.3, 0, 0, 1., 1., 0, .0), (12.7, -8., -58., 7.1, 0, 0, 1., 1., 0, .0), (13.85, 4., -8., 1.5, 0, 95, .2, 1., 40, 0),
+       (q2 + .30, 8., 0., EY, 0, 180, 0, 1., 82, 0), (z2 - .1, 8., 0., EY, 0, 180, 0, 1., 83, 0), (z2 + 1.1, 8., 0., EY, 0, 180, 0, 2.5, 84, 0), (r2 - .05, 8., 0., EY, 0, 180, 0, 2.6, 84, 0), (r2 + 1., 8., 0., EY, 0, 180, 0, 1.1, 77, 0), (m2 - .75, 8., 0., EY, 0, 180, 0, 1.15, 77, 0), (m2 + .55, 8., 0., EY, 0, 180, 0, 2.7, 77, 0), (c("R2", None, fin=True) - .05, 8., 0., EY, 0, 180, 0, 2.9, 77, 0),
+       (B["p3"] - .15, 10., -3., .75, 4, 222, 0, 1., 40, 0), (B["p3"] + .85, 22., -8., 4.4, 74, 270, .1, 1., 0, -.05), (B["r3"] + .9, 24., -8., 4.0, 82, 270, .42, 1., 0, .0), (r3 - .1, 27., -8., 4.1, 84, 270, .38, 1., 0, .0), (r3 + 1.4, 26., -8., 2.25, 82, 270, .16, 1., 0, .0), (c("R3", None, fin=True), 31., -8., 2.15, 82, 270, .16, 1., 0, .0),
+       (B["p4"] + 1.1, 90., -130., 19.2, 42, 360, 0, 1., 0, .02), (c("P4", "centro", fin=True), 90., -138., 18.6, 42, 360, 0, 1., 0, .02), (c("P4", "muro") - .25, -84., -141., 3.5, 72, 360, 0, 1., 0, .06), (r4 + .25, -85., -143., 3.1, 73, 360, 0, 1., 0, .06), (sl - .1, 90., -140., 21.6, 20, 360, 0, 1., 0, .0), (vu + 1., 90., -140., 21.2, 18, 360, 0, 1., 0, .0), (B["r4"], 88., -140., 21., 14, 360, 0, 1., 0, .0), (B["r4"] + 1.5, -50., -140., 7.0, 0, 360, 1, 1., 0, .02), (c("R4", None, fin=True) + .2, -48., -138., 6.6, 0, 360, 1, 1., 0, .02),
+       (c("P5", "Dos") + .25, 27.4, 31.4, .80, 60, 270, 0, 1., 0, .10), (c("P5", "sombras", fin=True), 27.4, 31.4, .66, 62, 270, 0, 1., 0, .10), (c("P5", "Con") + .75, 32., 31.4, 4.0, 82, 270, -.60, 1., 0, .15), (r5 + 2.2, 33., 33., 3.8, 80, 277, -.60, 1., 0, .15), (t3 + .2, 45., 32., 4.6, 80, 276, -.52, 1., 0, .15), (B["r5"], 47., 31.4, 4.7, 80, 270, -.50, 1., 0, .15), (B["r5"] + 1.3, 46., 31.4, 6.6, 84, 270, .35, 1., 0, .0), (p6 + .1, 46., 31.4, 6.5, 84, 270, .35, 1., 0, .0),
+       (B["p6"] + 1.35, 90., 10., 19.8, 58, 360, 0, 1., 0, -.03), (r6 - .3, 90., 4., 19.0, 60, 360, 0, 1., 0, -.03), (r6 + .15, 74., 2., 7., 58, 360, 0, 1., 0, .0), (r6 + .55, 48., 0., 2., 68, 360, 0, 1., 0, .0), (r6 + 1.05, 34., 0., .62, 85.5, 360, 0, 1., 0, 0), (B["r6"] - .05, 34., 0., .62, 85, 360, 0, 1., 0, 0),
        (B["r6"] + 1.5, -70., -83., 8.4, 0, 360, 1, 1., 0, .0), (an, -78., -83., 8.6, 0, 360, 1, 1., 0, .0), (un - .2, -80., -83., 8.6, 0, 360, 1, 1., 0, .0), (un + 1.6, -74., -83., 5.6, 24, 360, .85, 1., 0, .0), (r7 - .1, -72., -83., 5.3, 26, 360, .85, 1., 0, .0),
-       (B["r7"] + 1.15, 90., -84., 19.9, 0, 360, 0, 1., 0, .0), (B["fin"] - .1, 90., -84., 19.5, 0, 360, 0, 1., 0, .0), (B["fin"] + 1.05, 14., -84., 7.0, 0, 360, 1, 1., 0, .0), (B["bucle"], 16., -83., 6.9, 0, 360, 1, 1., 0, .0), (B["bucle"] + .8, 72., -82., 15.6, 16, 360, 0, 1., 0, .0)]
+       (B["r7"] + 1.15, 90., -84., 20.8, 0, 360, 0, 1., 0, .05), (B["fin"] - .1, 90., -84., 20.4, 0, 360, 0, 1., 0, .05), (B["fin"] + 1.05, 14., -84., 7.0, 0, 360, 1, 1., 0, .0), (B["bucle"], 16., -83., 6.9, 0, 360, 1, 1., 0, .0), (B["bucle"] + .8, 72., -82., 15.6, 16, 360, 0, 1., 0, .0)]
 _t = [q[0] for q in CAM]; assert _t == sorted(_t), [(a, b) for a, b in zip(_t, _t[1:]) if b < a]
 P_ = [Pista(*[(q[0], q[i]) for q in CAM], log=i in (3, 7), gira=360. if i == 5 else 0.) for i in range(1, 10)]
 # ---------- objetos ----------
@@ -92,12 +92,12 @@ class Toma:
         s.m = m; m.modelo("barco", BAR); m.modelo("avion", avion()); m.modelo("poste", cilindro()); J = json.load(open(f"{AQUI}/cache/tex/recortes.json"))
         for n in ("playa8", "playa10", "playa13", "egipto"): m.recorte(np.load(f"{AQUI}/cache/tex/{n}.npy"), *J[n])
     def camara(s, t):
-        la, lo, d, inc, ru, ho, fo, al, su = [p(t) for p in P_]; k = kk(t); mira = None; ho = ho * float(np.clip((d - 1.) / 3., 0, 1)) if ho > 0 else ho; bajo = 1 - (sm(.0009, .035, d) if t < 12 else sm(.10, 2.2, d)); al *= bajo
+        la, lo, d, inc, ru, ho, fo, al, su = [p(t) for p in P_]; k = kk(t); mira = None; ho = ho * float(np.clip((d - 1.) / 3., 0, 1)) if ho > 0 else ho; bajo = 1 - (sm(.0009, .035, d) if t < 12 else sm(.06, .7, d)); al *= bajo
         if q2 + .2 < t < B["p3"] + .3:
             w = ven(t, q2 + .3, B["p3"] + .25, .9, .4); w *= bajo; mira = (s.barco(t, 1)[0], w, -.05)
             if t > r2 - .1:
-                a, b = s.barco(t, 0)[0], s.barco(t, 1)[0]; q = sm(m2 - .85, m2 + .1, t); mira = (b * q + ((a + b) / 2) * (1 - q) if True else b, w, 0.)
-        if r6 < t < B["r6"] + .3: w = bajo * ven(t, r6 + .2, B["r6"] + .25, .8, .4); S = s.lampara(t); mira = (S, w, -11.)
+                a, b = s.barco(t, 0)[0], s.barco(t, 1)[0]; q = 1 - sm(r2 - .1, r2 + .9, t) * (1 - sm(m2 - .85, m2 + .1, t)); mira = (b * q + ((a + b) / 2) * (1 - q), w, -.05)
+        if r6 < t < B["r6"] + .3: w = ven(t, r6 + .1, B["r6"] + .25, .8, .4); S = s.lampara(t); mira = (S, w, -10.5)
         return Camara(la, lo, k, d, inc, ru, ho, fo, su, 0., al, mira)
     # --- barcos: 1 = el que se aleja, 0 = el que aún no ha cruzado
     def barco(s, t, i):
@@ -105,7 +105,7 @@ class Toma:
         if i and t > r2 - .2: lon = -.35 - .9 * sm(r2, r2 + 1, t) * (1 - sm(m2 - .8, m2 + .3, t))
         lat = 8 - math.degrees(d); P, N, T, E = marco(lat, lon * (1. if k > .5 else 1.), k); g = R(180 + (52 if i else -48)); F = math.cos(g) * T + math.sin(g) * E; return P, N, F, d
     def lampara(s, t):
-        lo = np.interp(t, [p6, B["p6"] + .5, r6, r6 + .9, B["r6"]], [125, 80, -22, -60, -176]); return punto(TROP, lo, 0., .80)
+        lo = np.interp(t, [p6, B["p6"] + .5, r6, r6 + .9, B["r6"]], [125, 75, -58, -92, -179]); return punto(TROP, lo, 0., .80)
     def pinta(s, t):
         m = s.m; k = kk(t); cam = s.camara(t); g = grueso(t) * (1 - sm(.0, .12, k)); mu = muro_(t) * (1 - sm(0., .25, k)) * (1 - .55 * ven(t, q2 - .4, B['p3'] + .4)); la, lo = cam.ancla; X = {}
         Lc = unit(-.55 * cam.r + .55 * cam.u - .70 * cam.f); L = unit(Lc * k + unit(np.array([0, 0, .62]) - .55 * cam.r - .25 * cam.f * [1, 1, 0]) * (1 - k)); noche = sm(B["r6"] + .1, B["r6"] + .9, t) * (1 - sm(B["r7"] - .2, B["r7"] + .5, t)); osc = sm(B["p6"] + .3, B["p6"] + 1.1, t) * (1 - sm(B["r6"] + .15, B["r6"] + .8, t))
@@ -116,8 +116,8 @@ class Toma:
         elif c("P5") < t < p6 + 1: ins = [(3, sm(B["p5"] + .2, B["p5"] + 1.2, t) * (1 - sm(p6, p6 + .9, t)))]
         foco, fc = (0, 0, 0, 0), (0, 0, 0); S = s.lampara(t)
         if osc > 0: foco = (*S, .55); fc = tuple(np.array([1.5, 1.22, .84]) * 1.35 * osc)
-        m.empieza(); m.fondo(cam, atm * (1 if d > .5 else .4), L, noche, 1 - suelo, suelo); barcos = q2 < t < B["p3"] + .75
-        m.tierra(cam, k, ex, mu, ins, L=L, luzE=.85 * k * (1 - noche), atm=atm * (1 if d > .5 else .4), liso=ven(t, q2 - .3, B['p3'] + .3, .6, .4), noche=noche, osc=osc * .84, foco=foco, focoC=fc, limbo=k, bruma=suelo, claro=1. + .06 * (1 - k), enfoque=.30 if barcos else None); m.canto(cam, g * 1.0, unit(L + .25 * cam.r - .25 * cam.f), mu, osc, ex)
+        m.empieza(); barcos = q2 < t < B["p3"] + .75
+        m.tierra(cam, k, ex, mu, ins, L=L, luzE=.85 * k * (1 - noche), atm=atm * (1 if d > .5 else .4), liso=ven(t, q2 - .3, B['p3'] + .3, .6, .4), noche=noche, osc=osc * (.84 - .14 * sm(r6, r6 + .8, t)), foco=foco, focoC=fc, limbo=k, bruma=suelo, claro=1. + .06 * (1 - k), enfoque=.30 if barcos else None); m.canto(cam, g * 1.0, unit(L + .25 * cam.r - .25 * cam.f), mu, osc, ex); m.fondo(cam, atm * (1 if d > .5 else .4), L, noche, 1 - suelo, suelo)
         for f in (s.e1, s.e2, s.e3, s.e4, s.e5, s.e6, s.e7): f(t, k, cam, L, noche)
         m.revela(); return m.lee()
     def giro(s, t): return -112 - 360 * sm(so - .1, c("R6", "ocultarse", fin=True) + .1, t) - 14 * (t - so)
@@ -129,11 +129,11 @@ class Toma:
     # 1. la playa y el horizonte
     def e1(s, t, k, cam, L, noche):
         if not 4 < t < 13.6: return
-        m = s.m; pe = c("R1", "pie"); ho = c("R1", "horizonte"); fuera = 1 - sm(9.05, 9.6, t); a = sm(pe, pe + .35, t); P = punto(*PL, k)
+        m = s.m; pe = c("R1", "pie"); ho = c("R1", "horizonte"); fuera = 1 - sm(9.4, 9.8, t); a = sm(pe, pe + .35, t); P = punto(*PL, k)
         if a * fuera > 0:
             f = sm(ho - .15, ho + 1.0, t); r = 4.654 / 6371 * f; _, N, T, E = marco(*PL, k); w = np.linspace(0, 2 * np.pi, 181); C = P + r * (np.cos(w)[:, None] * T + np.sin(w)[:, None] * E)
             m.linea(cam, C, (1, 1, 1), 5, .95 * f * fuera, brillo=.2, prof=False); m.disco(cam, P, 15 * a, AMB, a * fuera); x, y, _ = cam.px(P); m.rotulo(x + 74, y + 4, "TÚ", 58, a=a * fuera)
-            b = sm(c("R1", "menos"), c("R1", "menos") + .4, t) * fuera; Q = P + r * (math.cos(R(-60)) * T + math.sin(R(-60)) * E); Q2 = P + r * .06 * (math.cos(R(-60)) * T + math.sin(R(-60)) * E); m.linea(cam, np.array([Q2, Q]), AMB, 4, b, raya=r / 13, prof=False); x, y, _ = cam.px(P * .42 + Q * .58); m.rotulo(x - 18, y - 74, "5 km", 74, a=b)
+            b = sm(ho + .45, ho + .85, t) * fuera; Q = P + r * (math.cos(R(-60)) * T + math.sin(R(-60)) * E); Q2 = P + r * .06 * (math.cos(R(-60)) * T + math.sin(R(-60)) * E); m.linea(cam, np.array([Q2, Q]), AMB, 4, b, raya=r / 13, prof=False); x, y, _ = cam.px(P * .42 + Q * .58); m.rotulo(x - 18, y - 74, "5 km", 74, a=b)
         q = c("R1", "mide"); b = ven(t, q - .1, 13.35, .3, .3); 
         if b > 0:
             f = sm(q - .1, q + 1.15, t); p0 = dirs(*PL); e = unit(np.cross([0, 0, 1.], p0)); n_ = np.cross(p0, e); tg = e * .92 + n_ * .39; tg = unit(tg - (tg @ p0) * p0); w = np.linspace(0, 2 * np.pi, 241); C = np.array([0, 0, -1.]) + 1.012 * (np.cos(w)[:, None] * p0 + np.sin(w)[:, None] * tg); m.linea(cam, C, AMB, 7, b * k, hasta=f, brillo=.35); m.disco(cam, P, 10, (1, 1, 1), b * k); m.rotulo(540, 372, f"{num(40000 * f)} km", 96, a=b * k, sub="una vuelta entera")
@@ -197,10 +197,10 @@ class Toma:
         if not p6 < t < B["r7"] + .7: return
         m = s.m; a = ven(t, B["p6"] + .35, B["r6"] + .3, .5, .35)
         if a > 0:
-            P = s.lampara(t); d = np.linalg.norm(P - cam.ojo); m.disco(cam, P, float(np.clip(260 * 1.5 / d, 46, 430)) if cam.dist < 5 else 170, SOLC, a, 0, prof=False)
+            P = s.lampara(t); d = np.linalg.norm(P - cam.ojo); m.disco(cam, P, float(np.clip(330 * (2. / d) ** 3.2, 46, 460)) if cam.dist < 5 else 170, SOLC, a, 0, prof=False)
             w = np.linspace(-180, 180, 200); b = a * (1 - sm(r6 - .1, r6 + .4, t)); m.linea(cam, punto(np.full(200, TROP), w, 0., .80), SOLC, 3, .45 * b, raya=.09)
         if noche > 0:
             b = noche * sm(B["r6"] + .8, B["r6"] + 1.3, t); g = s.giro(t); r = 1.42; C0 = np.array([0, 0, -1.]); f = lambda x: C0 + r * np.stack([math.cos(R(-23.4)) * np.cos(np.radians(x)), math.cos(R(-23.4)) * np.sin(np.radians(x)), np.full_like(np.asarray(x, float), math.sin(R(-23.4)))], -1)
             m.linea(cam, f(np.linspace(0, 360, 240)), SOLC, 3, .40 * b, raya=.05); m.disco(cam, f(np.float64(g)), 150, SOLC, b, 0, prof=False)
-            s.pin(cam, punto(-79.77, -83.32, k, .012), "Union Glacier", b * sm(an - .2, an + .15, t), 0, -56, AMB, 54); m.rotulo(540, 330, "Diciembre de 2024", 78, a=ven(t, c("R6", "diciembre"), so - .15)); fo = c("R6", "ocultarse", fin=True); x = sm(so - .1, fo + .1, t); m.rotulo(540, 330, f"{int(round(24 * x)):02d} h", 104, a=ven(t, so - .02, B["r7"] - .1), sub="con el Sol a la vista")
+            s.pin(cam, punto(-79.77, -83.32, k, .012), "Union Glacier", b * sm(an - .2, an + .15, t), 0, -56, AMB, 54); m.rotulo(540, 270, "Diciembre de 2024", 78, a=ven(t, c("R6", "diciembre"), so - .15)); fo = c("R6", "ocultarse", fin=True); x = sm(so - .1, fo + .1, t); m.rotulo(540, 280, f"{int(round(24 * x)):02d} h", 104, a=ven(t, so - .02, B["r7"] - .1), sub="con el Sol a la vista")
     def e7(s, t, k, cam, L, noche): pass

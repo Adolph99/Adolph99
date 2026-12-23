@@ -24,10 +24,10 @@ class Camara:
         P, N, T, E = marco(lat, lon, k); i, g = R(incl), R(rumbo); F = math.cos(g) * T + math.sin(g) * E; s.k = k; s.ancla = (lat, lon); s.dist = dist
         s.obj = P - N * hondo; s.off = dist * (N * math.cos(i) - F * math.sin(i)); s.ojo = s.obj + s.off; s.f = -unit(s.off); s.u = F * math.cos(i) + N * math.sin(i); s.r = np.cross(s.f, s.u); s.N = N
         if mira is not None and mira[1] > 0:                    # apunta a un punto del mundo (mezclado con el cabeceo)
-            v = unit(np.asarray(mira[0]) - s.ojo); el = math.asin(np.clip(v @ N, -1, 1)); el = R(alza - 90) * (1 - mira[1]) + (el + R(mira[2])) * mira[1]; hv = v - (v @ N) * N; hv = unit(hv); az = math.atan2(hv @ E, hv @ T); g2 = math.atan2(math.sin(az - g), math.cos(az - g)) * mira[1] + g; F2 = math.cos(g2) * T + math.sin(g2) * E; f2 = math.cos(el) * F2 + math.sin(el) * N; s.f = unit(f2); s.r = np.cross(F2, N); s.u = np.cross(s.r, s.f)
+            v = unit(np.asarray(mira[0]) - s.ojo); el = math.asin(np.clip(v @ N, -1, 1)); el = R(alza + incl - 90) * (1 - mira[1]) + (el + R(mira[2])) * mira[1]; hv = v - (v @ N) * N; hv = unit(hv); az = math.atan2(hv @ E, hv @ T); g2 = math.atan2(math.sin(az - g), math.cos(az - g)) * mira[1] + g; F2 = math.cos(g2) * T + math.sin(g2) * E; f2 = math.cos(el) * F2 + math.sin(el) * N; s.f = unit(f2); s.r = np.cross(F2, N); s.u = np.cross(s.r, s.f)
         elif alza: ca, sa = math.cos(R(alza)), math.sin(R(alza)); s.f, s.u = s.f * ca + s.u * sa, s.u * ca - s.f * sa
         s.t = math.tan(FOV / 2) / fov; s.a = 1 / aspecto; s.sube, s.lado = sube, lado
-        alt = np.linalg.norm(s.ojo - np.array([0, 0, -1.])) - 1 if k > .5 else s.ojo[2]; near = max(min(dist * .2, max(alt, 1e-6) * .5), 1e-6); far = dist + 14
+        alt = float(s.off @ N); near = max(min(dist * .2, max(alt, 1e-6) * .5), 1e-6); far = dist + 14
         V = np.eye(4); V[0, :3], V[1, :3], V[2, :3] = s.r, s.u, -s.f; Q = np.zeros((4, 4)); Q[0, 0] = 1 / (s.t * s.a); Q[1, 1] = 1 / s.t; Q[2, 2] = -(far + near) / (far - near); Q[2, 3] = -2 * far * near / (far - near); Q[3, 2] = -1; Q[1, 2] = -sube; Q[0, 2] = -lado
         s.VP = Q @ V                                           # se aplica a posiciones relativas al ojo
     def clip(s, P): q = np.asarray(P, float) - s.ojo; return np.concatenate([q, np.ones(q.shape[:-1] + (1,))], -1) @ s.VP.T
@@ -42,7 +42,7 @@ uniform sampler2D fil,col,alto; uniform int nc; uniform mat4 vp; uniform vec3 oj
 """ + RUIDO + """
 // fil: (r-r0, z-z0, sen, cos) (theta, v0, v1, v2) (r) ; col: (cos-cos0, sen-sen0, lon, dlon)
 float alt(vec2 u){return textureLod(alto,u,1.).r;}
-float wall(float a,float th,float la){float z=smoothstep(2.50,2.62,th); float c=smoothstep(30.,700.,a); float g=fb(vec3(cos(la)*17.,sin(la)*17.,th*13.)); return z*c*muro*(.085+.060*smoothstep(200.,3600.,a)+.085*(g-.42));}
+float wall(float a,float th,float la){if(muro<=0.||th<2.5) return 0.; float z=smoothstep(2.50,2.62,th); float c=smoothstep(30.,700.,a); float g=fb(vec3(cos(la)*17.,sin(la)*17.,th*13.)); return z*c*muro*(.085+.060*smoothstep(200.,3600.,a)+.085*(g-.42));}
 float rel(vec2 u,float th,float la){float a=alt(u); return max(a,0.)/6371000.*exa+wall(a,th,la);}
 void main(){int c=gl_VertexID%nc,f=gl_VertexID/nc; vec4 A=texelFetch(fil,ivec2(f,0),0),B=texelFetch(fil,ivec2(f,1),0),D=texelFetch(fil,ivec2(f,2),0),C=texelFetch(col,ivec2(c,0),0),G=texelFetch(col,ivec2(c,1),0);
  float th=B.x,la=C.z; vec2 u=vec2(la/6.2831853+.5,th/3.14159265); float h=rel(u,th,la); hg=h; hm=wall(alt(u),th,la);
@@ -73,7 +73,7 @@ void main(){vec3 c=texture(mundo,ll).rgb; float lat=90.-ll.y*180.; vec3 cn=textu
 RV = """#version 330
 in vec3 p; in vec3 nn; in float a; uniform mat4 vp; uniform vec3 ojo; uniform sampler2D alto; uniform float muro,exa; out vec3 q,n,w; out float v;
 """ + RUIDO + """
-void main(){vec3 P=p; if(a<.0001){float la=atan(p.y,p.x),A=textureLod(alto,vec2(la/6.2831853+.5,1.),1.).r,g=fb(vec3(cos(la)*17.,sin(la)*17.,3.14159265*13.)); P.z=max(A,0.)/6371000.*exa+smoothstep(30.,700.,A)*muro*(.085+.060*smoothstep(200.,3600.,A)+.085*(g-.42)); P.xy*=1.001;} w=P; q=P-ojo; n=nn; v=a; gl_Position=vp*vec4(q,1.);}"""
+void main(){vec3 P=p; if(a<.0001){float la=atan(p.y,p.x),A=textureLod(alto,vec2(la/6.2831853+.5,1.),1.).r,g=fb(vec3(cos(la)*17.,sin(la)*17.,3.14159265*13.)); P.z+=max(A,0.)/6371000.*exa+smoothstep(30.,700.,A)*muro*(.085+.060*smoothstep(200.,3600.,A)+.085*(g-.42)); P.xy*=1.001;} w=P; q=P-ojo; n=nn; v=a; gl_Position=vp*vec4(q,1.);}"""
 RF = """#version 330
 in vec3 q,n,w; in float v; out vec4 o; uniform vec3 L; uniform float osc;
 """ + RUIDO + """
@@ -144,10 +144,12 @@ class Motor:
         i = np.arange(m - 1)[:, None] * (n + 1) + np.arange(n)[None]; I = np.stack([i, i + n + 1, i + 1, i + 1, i + n + 1, i + n + 2], -1).astype("u4").ravel(); s.dr = D; s.br = s.c.buffer(D.astype("f4").tobytes(), dynamic=True); s.vr = s.c.vertex_array(s.pr, [(s.br, "3f 3f 1f", "p", "nn", "a")], s.c.buffer(I.tobytes()))
     def canto(s, cam, grosor, L, muro, osc=0., exa=11.):
         if grosor < 1e-3: return
-        D = s.dr.copy(); D[..., 2] = D[..., 2] * grosor; s.h.use(2)
-        s.br.write(D.astype("f4").tobytes()); s.set(s.pr, ojo=cam.ojo, L=L, osc=osc, alto=2, muro=muro, exa=exa); s.pr["vp"].write(cam.VP.T.astype("f4").tobytes()); s.c.enable(moderngl.DEPTH_TEST); s.vr.render()
+        D = s.dr.copy(); D[..., 2] = D[..., 2] * grosor
+        if cam.k > 1e-6:                                        # la roca se dobla con el mapa
+            th = np.minimum(np.hypot(D[..., 0], D[..., 1]), math.pi); a = np.arctan2(D[..., 1], D[..., 0]); r, z, sn, cs = curva(th, cam.k); h = D[..., 2].copy(); r = r + h * sn; D[..., 0], D[..., 1], D[..., 2] = r * np.cos(a), r * np.sin(a), z + h * cs
+        s.h.use(2); s.br.write(D.astype("f4").tobytes()); s.set(s.pr, ojo=cam.ojo, L=L, osc=osc, alto=2, muro=muro, exa=exa); s.pr["vp"].write(cam.VP.T.astype("f4").tobytes()); s.c.enable(moderngl.DEPTH_TEST); s.vr.render()
     def fondo(s, cam, atm, L, noche=0., cielo=1., dia=0.):
-        s.set(s.pf, r=cam.r, up=cam.u, f=cam.f, cen=np.array([0, 0, -1.]) - cam.ojo, tt=(cam.t * cam.a, cam.t), des=(cam.lado, cam.sube), atm=atm, L=L, noche=noche, cielo=cielo, dia=dia, NL=cam.N); s.c.disable(moderngl.DEPTH_TEST); s.vf.render(moderngl.TRIANGLES, 3)
+        s.set(s.pf, r=cam.r, up=cam.u, f=cam.f, cen=np.array([0, 0, -1.]) - cam.ojo, tt=(cam.t * cam.a, cam.t), des=(cam.lado, cam.sube), atm=atm, L=L, noche=noche, cielo=cielo, dia=dia, NL=cam.N); s.c.enable(moderngl.DEPTH_TEST); s.ms.depth_mask = False; s.vf.render(moderngl.TRIANGLES, 3); s.ms.depth_mask = True
     # ---------- objetos ----------
     def modelo(s, n, D): b = s.c.buffer(np.asarray(D, "f4").tobytes()); s.mod[n] = s.c.vertex_array(s.po, [(b, "3f 3f 3f", "p", "nn", "cc")])
     def objeto(s, cam, n, P, X, Y, Z, esc, L, a=1., bri=1.):
