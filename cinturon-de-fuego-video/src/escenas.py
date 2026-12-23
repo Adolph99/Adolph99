@@ -86,7 +86,7 @@ def sucesos(t, V):
     a = [pop(t, W(q) - .06) * (1 - L(28.3, 29.0, t)) * .042 for q in ("chile", "alaska", "japón", "indonesia")]; ny = pop(t, W("nueva") - .05) * (1 - L(57.6, 58.4, t)) * .0075; U.update(lift=tuple(a), liftny=ny)
     cono = .0105 * (v_(t, 12.6, 22.6, .6, .4) if t < 25 else v_(t, 30.6, 37.6, .3, .5)); U["cono"] = cono
     fr = L(21.55, 24.9, t) if t < 40 else 0; U.update(frente=-1. if t < W("sueltan") else (.17 * L(W("sueltan"), W("sueltan") + .22, t) + .89 * (.5 * fr + .5 * clamp((t - 21.55) / 3.3)) if t < 31.6 else 0), falla0=v_(t, 12.9, 20.8, .8, .3) * .8, fallaW=float(np.interp(D, [.15, .4, 1., 2.4], [.05, .10, .28, .55])), temblor=.006 * clamp(D / 1.2, .10, 1) * v_(t, W("sueltan"), 26.5, .15, 1.5))
-    if t >= 28.2: U["frente"] = 1.06 if t < 31.4 else 0; U["fallaW"] *= 1 - .35 * L(28.2, 29.2, t)
+    if t >= 28.2: U["frente"] = 1.06 if t < 31.75 else 0; U["fallaW"] *= (1 - .35 * L(28.2, 29.2, t)) * (1 - .985 * L(30.95, 31.75, t))
     hm = max(ex * 6500, 0) + max(*a, ny) * 1.2 + U["temblor"] + .0004; U.update(hmax=max(hm, cono * 1.2), NM=int(np.interp(D, [.1, .5, 1.5], [90, 64, 34])) + (18 if max(a) > .002 else 0))
     # luz
     # (derecha, arriba, hacia la cámara)
@@ -111,7 +111,8 @@ def sucesos(t, V):
     if 43.4 < t < 51.3: U["sul"] = li(0, 175, clamp((t - 43.5) / 3.6) ** 1.35); U["sulO"] = 1.0 * (1 - .72 * L(46.9, 47.9, t)) * (1 - L(49.2, 51.2, t))
     if 53.6 < t < 58.2: U["sul"] = li(4, 150, clamp((t - 53.8) / 2.)); U["sulO"] = .45 * L(53.7, 54.6, t) * (1 - .7 * L(55.6, 56.4, t)) * (1 - L(57.4, 58.1, t))
     # corte
-    ab = L(12.7, 15.0, t) * (1 - L(20.75, 22.15, t)) if t < 25 else (L(30.7, 32.3, t) * (1 - L(36.1, 37.7, t))); U["cd"] = -1. if ab <= .0005 else -.42 * (1 - ab) ** 1.6
+    # se abre cuando la cámara ya mira al norte y el plano queda bajo el borde del cuadro: la pared entra desde abajo, sin huecos
+    ab = L(13.6, 15.0, t) * (1 - L(20.75, 22.15, t)) if t < 25 else (L(31.25, 32.35, t) * (1 - L(36.1, 37.7, t))); U["cd"] = -1. if ab <= .0005 else -(.31 if t < 18 or 25 < t < 34 else .42) * (1 - ab) ** 1.6
     U.update(calor=.8, traba=(v_(t, 15.9, 21.6, 1.4, .5) * li(.45, 1.5, L(16.6, 19.4, t)) + 2.2 * golpe(t, W("sueltan"), .9)) if t < 25 else .25, magma=.55 * v_(t, 14.6, 22.8, .8, .5) if t < 25 else v_(t, 30.8, 38, .4, .4), sube=0. if t < 25 else (.10 * L(33.9, 34.35, t) + .30 * L(W("sube"), W("sube") + .45, t) + .42 * L(W("sube", 1), W("sube", 1) + .5, t) + .18 * L(W("revientan") - .15, W("revientan"), t)), burb=v_(t, 32.0, 38, .8, .5) * li(.45, 1., L(32.3, 34.8, t)), agita=(1.6 * v_(t, W("sacudida"), 33.7, .2, .4) + .8 * v_(t, 33.7, 36.4, .3, .4)) if t > 25 else 2. * golpe(t, W("sueltan"), 1.4))
     if t > 53: U["des"] = 0.
     U["des"] = .30 * v_(t, 51.0, 56.0, .7, 1.0); U["expo"] = 1.08 * (1 + .28 * golpe(t, W("sueltan"), .5) + .35 * golpe(t, W("revientan"), .5) + .15 * golpe(t, W("erupción") + .05, .5)); U["det"] = "andes" if 12.6 < t < 22.6 or 30.7 < t < 37.9 else "tambora" if 50.6 < t < 54.6 else "ny" if 55.4 < t < 58.4 else None; U["sat"] = 1.02
