@@ -236,12 +236,13 @@ def tronco(c):
     forma(c, [(-270, 20, 1), (-150, -40), (0, -50), (150, -40), (270, 20, 1), (284, 170), (230, 360), (150, 440), (0, 460), (-150, 440), (-230, 360), (-284, 170)], H1, 12, sombras=[([(-270, 10), (-150, 14), (150, 14), (270, 10), (270, -70), (-270, -70)], (255, 196, 206, .75)), ([(90, 20), (300, 10), (280, 470), (40, 480), (150, 300)], S1), ([(-150, 30), (150, 30), (100, 110), (-100, 110)], S2)], rayas=[([(150, 150), (260, 130), (220, 350), (160, 350)], dict(ang=64, sep=18, w=6))])
     trazo(c, [(0, 170), (-4, 330), (4, 440)], 8, ini=.2, fin=0.); trazo(c, [(-240, 230), (-180, 312), (-50, 318)], 9, ini=.1, fin=.1); trazo(c, [(240, 230), (180, 312), (50, 318)], 9, ini=.1, fin=.1); estrella(c, 122, 200, 46, (244, 244, 250)); grieta(c, [(210, 60), (184, 104), (204, 134)], 6)
     enredadera(c, [(-262, -6), (-230, 50), (-200, 140), (-220, 230), (-150, 330), (-170, 440), (-100, 540), (-120, 620)], 26, hojas=((.24, 20, 70), (.46, 150, 74), (.68, 10, 70)), flor=((.36, 32), (.8, 34)))
+from tiempos import CUERPO4
 PULSO = .6
 def paso(t):
-    """zancada de golem: la planta cae justo en cada pulso, el cuerpo se hunde con el golpe, y luego sube despacio y cae de golpe"""
-    b = t / PULSO; n = math.floor(b + 1e-6); u = max(0., b - n); L = 1 if n % 2 == 0 else -1; x = max(0., min(1., (u - .28) / .50)); sube = x * x * (3 - 2 * x) * (1 if u < .80 else 1 - ((u - .80) / .20) ** 2); m = math.sin(math.pi * u); a = max(0., min(1., (u - .14) / .86))
-    return dict(y=-sube + .62 * math.exp(-u * 8.5) * (1 - math.exp(-u * 50)) * 1.5, lado=L, pie=math.sin(math.pi * a ** .8) ** .9 if a > 0 else 0., peso=-L * m, u=u, n=n)
-def golem_pie(c, t, cab=0., k=1., A=62):
+    """la zancada del reel: el cuerpo sube de golpe a mitad de pulso y se queda abajo cuando suena; el pie cae justo antes"""
+    b = t / PULSO; n = math.floor(b + 1e-6); u = max(0., b - n); L = 1 if n % 2 == 0 else -1; a = max(0., min(1., (u - .22) / .70))
+    return dict(y=(CUERPO4(t) - .553) / .02, lado=L, pie=math.sin(math.pi * a), peso=-L * math.sin(math.pi * u), u=u, n=n)
+def golem_pie(c, t, cab=0., k=1., A=44):
     q, r = paso(t), paso(t - .045); dy, L = q["y"] * A, q["lado"]; ox, gi = q["peso"] * 20, q["peso"] * 2.6
     for s in (-L, L):      # primero la pierna de apoyo y encima la que avanza
         al = q["pie"] if s == L else 0.

@@ -1,6 +1,7 @@
-"""«Golems»: los cinco planos del edit, con los tiempos contados en pulsos de la música."""
+"""«Golems»: los cinco planos del edit, movidos con las curvas medidas en el reel (tiempos.py)."""
 from personajes import *
-W, H = 1080, 1920; P = .6; B = lambda n: n * P; CORTES = [0, 7, 12, 16, 19, 24.3]; DUR = 14.55
+from tiempos import *
+W, H = 1080, 1920; P = .6; B = lambda n: n * P
 def lis(a, b, t): x = max(0., min(1., (t - a) / (b - a))); return x * x * (3 - 2 * x)
 def sal(a, b, t): x = max(0., min(1., (t - a) / (b - a))); return 1 - (1 - x) ** 4           # entra rápido y se posa
 def reb(a, d, t): x = (t - a) / d; return 0. if x <= 0 else 1 - math.exp(-5.5 * x) * math.cos(8.5 * x)
@@ -101,76 +102,92 @@ def escombros(c, t, n=26, col=(120, 70, 190)):
         else: pinta(c, [(X - k * .7, Y), (X, Y - k * .7), (X + k * .7, Y), (X, Y + k * .7)], col, a=.8)
 
 # ---------- planos ----------
-def plano(t): return max(0, min(4, sum(t >= B(q) - 1e-6 for q in CORTES[:-1]) - 1))
-def dibuja(c, t):
-    """devuelve los ajustes de acabado: destello, barrido (dx, dy), oscuridad"""
-    i = plano(t); u = t - B(CORTES[i]); fx = dict(flash=0., barrido=(0., 0.), col=(255, 250, 226), tono=None); g = lambda a, k=9.: imp(B(a), k, t); tem = lambda q, f=0: q * math.sin(t * 61 + f)
+def plano(t): return max(0, sum(t >= q - 1e-6 for q in CORTES) - 1)
+def dibuja(c, i, t):
     if i == 0:
-        ab = lis(B(1.7), B(4.4), t); z = li(1.62, 1.0, ab) + .02 * g(1) + .03 * (g(2.5) + g(4) + g(4.5) + g(5.5)) + .03 * lis(B(5.5), B(7), t); cx, cy = li(590, 540, ab), li(1170, 960, ab); sh = tem(5 * (g(2.5) + g(4) + g(4.5) + g(5.5) + g(1)))
-        pon_fondo(c, "aldea", -30 * u + 40 + sh * .5, li(-150, 0, ab), 1.0 + .22 * (z - 1)); rayos(c, 40, 60, 62, 7, (255, 190, 200), .20, t)
-        with cam(c, cx + sh, cy + tem(4 * g(1), 2), z):
-            s = lambda b: sal(B(b) - .16, B(b) + .30, t)
-            with en(c, li(-420, 236, s(4.5)) + 12 * math.sin(t * 2.1), 300 + 24 * math.sin(t * 3.1), 0, .95): volador(c, t, "es", (170, 44, 40))
-            with en(c, 640, li(2700, 560, s(4)) + 9 * abs(math.sin(math.pi * t / P)), 0, .98): hachero(c, t)
-            with en(c, li(1500, 915, s(5.5)) + 10 * math.sin(t * 2.6), 262 + 22 * math.sin(t * 3.6 + 1), 0, .85): volador(c, t, "it", (44, 120, 74), 2)
-            with en(c, li(1500, 960, s(3)), 800 + 9 * abs(math.sin(math.pi * t / P)), 0, 1.0): frances(c, t)
-            with en(c, li(-500, 440, s(2.5)), 800 + 8 * abs(math.sin(math.pi * t / P)), 0, 1.02): ballestero(c, t)
-            with en(c, li(-900, 425, sal(B(1.9), B(3), t)), 1510 + 10 * abs(math.sin(math.pi * t / P)), 0, .84): toro(c)
-            e = sal(.06, .72, t); p = 1 + .035 * reb(B(1), .5, t); gr = .72 + .28 * math.sin(t * 23) * (.4 + .6 * g(1, 2)); ojo_ = 1 - lis(B(6) - .06, B(6), t) * (1 - lis(B(6) + .12, B(6) + .2, t)); ojo_ = min(ojo_, li(.0, 1, lis(.55, .8, t)))
-            with en(c, li(1900, li(905, 835, ab), e), 1110 + 7 * math.sin(t * 5), 0, .76 * p): jefe(c, t, dict(grito=gr, brazo=li(16, 2, reb(B(.6), .45, t)) + 1.6 * math.sin(t * 7), ojo=ojo_, cab=-6 + 2 * math.sin(t * 9), hy=3 * math.sin(t * 23)))
-        escombros(c, t); motas(c, t, 55, (255, 220, 230)); rotulo(c, "EUROPA", 1560, 150, lis(B(4.4), B(4.5), t) * (1 - lis(B(6.6), B(6.8), t)), t, B(4.5))
-        fx["tono"] = ((90, 40, 120), .10); k = lis(B(6.62), B(7), t); fx["barrido"] = (k * 330, k * 60); fx["dx"] = -k ** 2 * 520; fx["flash"] = .35 * k ** 3 + .8 * imp(0, 14, t) * 0; fx["negro"] = 1 - lis(0, .12, t)
+        k = ALEJA(t); z = 1.19 - .19 * k; dx = JEFE_X(t) * W * .78; tr = TROPA_X(t) * W * 1.12; hx, hy = li(925, 845, k), li(880, 1110, k) + DERIVA1(t) * W; bo = lambda f, a=4: a * math.sin(t * 2 * math.pi / 1.2 + f)
+        pon_fondo(c, "aldea", -95 + 90 * min(t, 1.1) / 1.1 + 170 * lis(1., 2.43, t), li(-215, 130, k) + DERIVA1(t) * W * .3, li(1.10, 1.0, k)); rayos(c, 40, 60, 62, 7, (255, 190, 200), .24 * k, t)
+        with cam(c, 835 - (hx - 540) / z, 1110 - (hy - 960) / z, z):
+            if t > 2.3:
+                with en(c, VUELA_X(t) * W, 300 + 20 * math.sin(t * 5.2), 0, .95): volador(c, t, "es", (170, 44, 40))
+            with en(c, 640 + tr, 560 + bo(1), 0, .98): hachero(c, t)
+            with en(c, 915 + tr * .3 + dx + bo(2, 9), 262 + 14 * math.sin(t * 4.4 + 1), 0, .85): volador(c, t, "it", (44, 120, 74), 2)
+            with en(c, 960 + tr * .4 + dx, 800 + bo(.5), 0, 1.0): frances(c, t)
+            with en(c, 440 + tr, 800 + bo(0), 0, 1.02): ballestero(c, t)
+            with en(c, 425 + tr, 1510 + bo(0), 0, .84): toro(c)
+            with en(c, 835 + dx, 1110, 0, .76): jefe(c, t, dict(grito=.80 + .20 * math.sin(t * 15), brazo=2 + JEFE_GIRO(t) * .9 - 1.2 * lis(2.8, 3.6, t), ojo=OJOS1(t), cab=-6 + 1.2 * math.sin(t * 3), hy=2 * math.sin(t * 15)))
+        if t > 1.5: escombros(c, t, int(26 * lis(1.5, 2.8, t)))
+        motas(c, t, 55, (255, 220, 230))
     elif i == 1:
-        s = sal(B(8.9), B(9.5), t); ab = lis(B(9.1), B(9.45), t); ri = lis(B(9.5), B(9.9), t); z = li(1.12, 1.0, sal(0, .6, u)) + .10 * u / B(5) + .05 * g(9.5) + .55 * lis(B(11.55), B(12), t) ** 2; sh = tem(4 * g(9.5))
-        pon_fondo(c, "amarillo", 20 - 22 * u, 0, 1.02 + .05 * u); pinta(c, elipse(540, 760, 420, 420), (255, 255, 226), a=.80, blur=50); pinta(c, elipse(540, 760, 350, 350), (255, 255, 240), a=.75, blur=5); rayos(c, 1120, 120, 128, 8, (255, 255, 200), .22, t); lineas(c, .55 * g(9.5, 5), (255, 250, 200), t, 600)
-        with cam(c, 540 + sh, 960, z):
-            with en(c, 540, 905 + 9 * math.sin(t * 2.6), .8 * math.sin(t * 1.7), 1.08): latino(c, t, s, ab, ri)
-            k = imp(B(9.5), 4.5, t)
-            for x in (424, 655):
-                if k > .02 and s > .5:
-                    for a in (0, 90): trazo(c, [(x - 210 * k * math.cos(math.radians(a)), 905 - 210 * k * math.sin(math.radians(a))), (x, 905), (x + 210 * k * math.cos(math.radians(a)), 905 + 210 * k * math.sin(math.radians(a)))], 20 * k, (255, 255, 240), ini=0, fin=0)
-        motas(c, t, 60, (255, 255, 220), 3); rotulo(c, "AMÉRICA LATINA", 1560, 142, lis(B(9.45), B(9.52), t) * (1 - lis(B(11.6), B(11.8), t)), t, B(9.5)); k = 1 - lis(0, .30, u); fx["barrido"] = (k * 300, 0); fx["dx"] = k ** 2 * 480; fx["flash"] = .55 * k + lis(B(11.55), B(11.95), t) ** 2
+        z = ZOOM2(t); s = lis(5.18, 5.72, t); ab = lis(5.32, 5.7, t); ri = lis(5.2, 5.34, t)
+        pon_fondo(c, "amarillo", 22 - 8 * (t - 4.1), 0, 1.0 + .5 * (z - .94)); rayos(c, 1120, 120, 128, 8, (255, 255, 200), .22, t)
+        with cam(c, 540 - (X2(t) - .517) * W, 1000, z, GIRO2(t)):
+            pinta(c, elipse(540, 800, 400, 400), (255, 255, 226), a=.80, blur=50); pinta(c, elipse(540, 800, 345, 345), (255, 255, 240), a=.75, blur=5)
+            with en(c, 540, 950, 0, 1.08): latino(c, t, s, ab, ri)
+        motas(c, t, 60, (255, 255, 220), 3)
     elif i == 2:
-        # primer golem; mira de reojo y la cámara pasa al segundo, que ladea la cabeza
-        D = 1420; pa = lis(8.30, 8.66, t); q, r = paso(t), paso(t - .045); pi = imp(q["n"] * P, 9, t); av = sum(sal(B(n) - .02, B(n) + .22, t) for n in (13, 14, 15)); cab = 27 * reb(8.72, .30, t) - 22 * reb(9.30, .26, t); z = 1.06 - .08 * sal(0, .8, u) + .035 * av + .035 * pi; sh = tem(9 * g(12, 7) + 6 * pi); vel = (lis(8.30, 8.66, t + .01) - lis(8.30, 8.66, t - .01)) / .02 * D
-        pon_fondo(c, "naranja", 60 - 150 * pa + sh, -60 - 10 * q["y"], 1.08); rayos(c, 540, 1500, -90, 9, (255, 220, 120), .20, t); lineas(c, .8 * g(12, 3.2), (90, 20, 20), t, 620); lineas(c, .32 * pi, (120, 30, 20), t, 680)
-        with cam(c, 540 + D * pa + sh, 960 + tem(6 * pi, 1), z):
+        # el primer golem mira de reojo, la cámara corre al segundo y este ladea la cabeza
+        D = 1300; pa = PANEO3(t); cu = (CUERPO3(t) - .80) * W; ca = (CABEZA3(t) - .435) * W; ba = math.sin((t - 7.93) * math.pi / .6)
+        pon_fondo(c, "naranja", 60 - 150 * pa, -60, 1.10); rayos(c, 540, 1500, -90, 9, (255, 220, 120), .20, t)
+        with cam(c, 540 + D * pa, 960, 1.02):
             for m in (1, 0):
                 if (m == 0 and pa > .97) or (m == 1 and pa < .01): continue
-                gi = q["peso"] * 2.4
-                with en(c, 540 + D * m + q["peso"] * 26, 1160 + 78 * q["y"], gi, 1.06):
-                    busto(c)
-                    with en(c, 0, 30 + 60 * (r["y"] - q["y"]), (cab if m else 0) - gi * .7):
-                        mi = (.12, 0) if m else (.9 * lis(7.95, 8.1, t), 0)
-                        with en(c, 0, -250): cabeza_golem(c, 318, t, mi, min(1, lis(.12, .4, u))); [pinta(c, elipse(x, 36, 210, 13), (255, 60, 40), a=.55 * (g(12.7, 3) + .4 * pi), blur=12, modo=SUMA) for x in (-125, 125)]
-        motas(c, t, 60, (255, 226, 150), 5); fx["barrido"] = (abs(vel) * z / 48 * .9, 0); rotulo_ = lis(B(12.4), B(12.5), t); fx["rot"] = ("ESTADOS UNIDOS", rotulo_, B(12.5)); fx["flash"] = imp(B(12), 4.2, t) + .07 * pi
+                with en(c, 540 + D * m + 9 * ba, 1160 + cu, .7 * ba, 1.06): busto(c)
+                with en(c, 540 + D * m + 12 * ba, 925 + ca, (GIRO3(t) if m else 0) - .6 * ba, 1.06): cabeza_golem(c, 318, t, (MIRA_B(t) if m else MIRA_A(t), 0), 1)
+        motas(c, t, 60, (255, 226, 150), 5)
     elif i == 3:
-        q = paso(t); pi = imp(q["n"] * P, 9, t); cab = 19 * reb(B(17.5), .32, t); av = sum(sal(B(n) - .03, B(n) + .24, t) for n in (17, 18)); z = 1.0 + .055 * av + .03 * pi; sh = tem(8 * pi)
-        pon_fondo(c, "naranja", 20 - 20 * u + sh, -370, 1.24 + .012 * av); pinta(c, elipse(540, 1130, 130, 520), (255, 240, 150), a=.75, blur=60); rayos(c, 540, 1420, -90, 10, (255, 230, 130), .24, t)
-        with cam(c, 540 + sh, 1010 + tem(7 * pi, 1), z):
+        q = paso(t); z = ZOOM4(t)
+        pon_fondo(c, "naranja", 10, -370, 1.24 * (1 + .5 * (z - 1))); pinta(c, elipse(540, 1130, 130, 520), (255, 240, 150), a=.75, blur=60); rayos(c, 540, 1420, -90, 10, (255, 230, 130), .24, t)
+        with cam(c, 540, 1010, z):
             S = .59; suelo = 596 + 1420 * S
-            for x, f in ((262, 0), (818, .3)): pinta(c, elipse(x, suelo + 4, 200, 24), (40, 10, 20), a=.5, blur=9)
-            for x, f in ((262, 0), (818, .3)):
-                with en(c, x, 596, 0, S): golem_pie(c, t, cab if f else 0, 1)
-                polvo(c, x - q["lado"] * 78, suelo, (t - q["n"] * P) / .44, .82, q["n"] * 3 + int(f * 10))      # la planta que acaba de caer es la contraria a la que ahora se levanta
-        motas(c, t, 60, (255, 226, 150), 5); rotulo(c, "ESTADOS UNIDOS", 1560, 142, 1, t, -9); k = lis(B(18.45), B(19), t); fx["barrido"] = (k * 360, 0); fx["dx"] = -k ** 2 * 420; fx["flash"] = .55 * g(16, 9) + .08 * pi + k ** 1.5
+            for x in (262, 818): pinta(c, elipse(x, suelo + 4, 200, 24), (40, 10, 20), a=.5, blur=9)
+            for x in (262, 818):
+                with en(c, x, 596, 0, S): golem_pie(c, t, GIRO4(t) if x > 500 else 0, 1)
+                polvo(c, x - q["lado"] * 78, suelo, (t - q["n"] * P + .04) / .40, .66, q["n"] * 3 + x)
+        motas(c, t, 60, (255, 226, 150), 5)
     else:
-        # el héroe, un acercamiento al segundo golem y los dos juntos; el cuerpo sigue marcando el paso
-        q, r = paso(t), paso(t - .05); pi = imp(q["n"] * P, 9, t); e = sal(0, .55, u); pa = lis(B(20), B(22.4), t); ce = lis(12.62, 13.0, t) * (1 - lis(13.42, 13.82, t)); X = lambda s: li(li(565, 712, lis(B(20), B(22.4), s)), 1015, lis(12.62, 13.0, s) * (1 - lis(13.42, 13.82, s))); vel = (X(t + .01) - X(t - .01)) / .02
-        z = li(1.30, 1.14, e) - .15 * pa + .34 * ce + .04 * pi + .012 * u; sh = tem(7 * pi)
-        pon_fondo(c, "rosa", -40 * pa - 60 * ce - 10 * u + sh, 30 - 14 * u, 1.12); rayos(c, 1180, 200, 135, 9, (255, 246, 180), .30, t); lineas(c, .5 * g(20, 4) + .5 * g(24, 3) + .3 * pi, (255, 250, 226), t, 660)
-        with cam(c, X(t) + sh, li(860, 930, pa) - 40 * ce + tem(5 * pi, 1), z, -2.0 + 2.6 * pa):
-            with en(c, li(1600, 1072, sal(B(20.2), B(21.4), t)) - q["peso"] * 9, 830 + 26 * q["y"], 3 - q["peso"] * 1.0, .74): dorado(c, t, -5 + 9 * reb(13.2, .34, t) + 14 * (r["y"] - q["y"]), lis(12.7, 12.95, t))
-            with en(c, 600 + li(90, 0, e) + q["peso"] * 12, 830 + 34 * q["y"], -4 + q["peso"] * 1.4, .80): heroe(c, t, li(4, 21, reb(B(19.7), .5, t)) + 5.5 * q["y"], li(8, -4, reb(B(20), .5, t)) - q["peso"] * 1.2, 1)
-        motas(c, t, 80, (255, 250, 210), 8); rotulo(c, "ESTADOS UNIDOS", 1560, 142, 1, t, -9); k = 1 - lis(0, .34, u); fx["barrido"] = (k * 380 + abs(vel) * z / 48 * .8, 0); fx["dx"] = k ** 2 * 520; fx["flash"] = .95 * (1 - lis(0, .42, u)) + .05 * pi + .22 * g(24, 9)
-    return fx
-def cuadro(t, esc=1., ruido_=[None]):
-    w, h = int(W * esc), int(H * esc); s = skia.Surface(w, h); c = s.getCanvas(); c.scale(esc, esc); fx = dibuja(c, t); a = np.array(s.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType))[..., :3].astype(np.float32); bx, by = fx["barrido"][0] * esc, fx["barrido"][1] * esc
-    if fx.get("dx"): a = cv2.warpAffine(a, np.float32([[1, 0, fx["dx"] * esc], [0, 1, 0]]), (w, h), borderMode=cv2.BORDER_REFLECT)
-    if abs(bx) > 3: n = int(abs(bx)) | 1; a = cv2.blur(a, (n, max(1, int(by) | 1)), borderType=cv2.BORDER_REFLECT)
-    q = cv2.resize(a, (w // 4, h // 4), interpolation=cv2.INTER_AREA); q = np.clip(q - 176, 0, 255); br = cv2.GaussianBlur(q, (0, 0), 7 * esc) * .30 + cv2.GaussianBlur(q, (0, 0), 30 * esc) * .42; a = a + cv2.resize(br, (w, h), interpolation=cv2.INTER_LINEAR)
-    if fx.get("rot"):
-        s2 = skia.Surface(w, h); c2 = s2.getCanvas(); c2.clear(0); c2.scale(esc, esc); rotulo(c2, fx["rot"][0], 1560, 142, fx["rot"][1], t, fx["rot"][2]); L = np.array(s2.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)).astype(np.float32); al = L[..., 3:] / 255; a = a * (1 - al) + L[..., :3] * al
-    if fx["tono"]: a = a * (1 - fx["tono"][1]) + np.array(fx["tono"][0], np.float32) * fx["tono"][1]
-    y, x = np.ogrid[:h, :w]; v = np.clip(((x / w - .5) ** 2 * .9 + (y / h - .5) ** 2 * 1.05 - .16) / .42, 0, 1)[..., None]; a = a * (1 - .42 * v); f = min(1., fx["flash"]); a = a + (np.array(fx["col"], np.float32) - a) * f; a = a * (1 - fx.get("negro", 0.))
-    r = np.random.default_rng(int(t * 24)); a = a + cv2.resize(r.normal(0, 3.2, (h // 2, w // 2)).astype(np.float32), (w, h))[..., None]; return np.clip(a, 0, 255).astype(np.uint8)
+        # todo el grupo es rígido, como en el reel: solo se mueve la cámara
+        x, y, s = HEROE(t); z = s / .78; X, Y = x * W + 46, y * W + 404; q = math.sin(t * math.pi / .6)
+        pon_fondo(c, "rosa", max(-190, min(190, (X - 400) * .30)), 30 + (z - 1) * 60, 1.12 + .22 * (z - 1)); rayos(c, 1180, 200, 135, 9, (255, 246, 180), .30, t)
+        c.save(); c.translate(X, Y); c.scale(z, z); c.translate(-430, -580)
+        with cam(c, 712, 930, 1.0, .6):
+            with en(c, 1072, 830 + 3 * q, 3, .74): dorado(c, t, 2 + 1.0 * q, 1)
+            with en(c, 600, 830 + 4 * q, -4, .80): heroe(c, t, 21 + 1.5 * q, -4 + .8 * q, 1)
+        c.restore(); motas(c, t, 80, (255, 250, 210), 8)
+def nombre(t): return ("EUROPA", 150, 2.47, 3.97) if t < 4.1 else ("AMÉRICA LATINA", 142, 6.05, 7.39) if t < 7.39 else ("ESTADOS UNIDOS", 142, 0, 99)
+def firma(a, t, esc):
+    """el rótulo va por encima del borroso y del destello, como en el reel; entra en mosaico, de izquierda a derecha"""
+    s, tam, t0, t1 = nombre(t); k = min(1., (t - t0) / .46)
+    if k <= 0 or t > t1 + .1: return a
+    h, w = a.shape[:2]; y0, y1 = int(1400 * esc), int(1720 * esc); S = skia.Surface(w, y1 - y0); c = S.getCanvas(); c.clear(0); c.scale(esc, esc); c.translate(0, -1400); rotulo(c, s, 1560, tam, 1 - lis(t1, t1 + .1, t) if t1 < 99 and s == "EUROPA" else 1, t, -9)
+    L = np.array(S.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType, alphaType=skia.kPremul_AlphaType)).astype(np.float32)
+    if k < 1:
+        b = max(1, int(56 * esc * (1 - k) ** 1.3))
+        if b > 1: L = cv2.resize(cv2.resize(L, (max(1, w // b), max(1, L.shape[0] // b)), interpolation=cv2.INTER_AREA), (w, L.shape[0]), interpolation=cv2.INTER_NEAREST)
+        d = int(30 * esc * (1 - k)); L = np.dstack([np.roll(L[..., 0], -d, 1), L[..., 1], np.roll(L[..., 2], d, 1), np.maximum(np.roll(L[..., 3], -d, 1), np.roll(L[..., 3], d, 1))]); x = np.linspace(0, 1, w); L *= np.clip((min(1.2, k * 1.7) - x) / .08, 0, 1)[None, :, None]
+    a[y0:y1] = a[y0:y1] * (1 - L[..., 3:] / 255) + L[..., :3]; return a
+def capa_(i, t, esc):
+    w, h = int(W * esc), int(H * esc); s = skia.Surface(w, h); c = s.getCanvas(); c.scale(esc, esc); dibuja(c, i, t); return np.array(s.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType))[..., :3].astype(np.float32)
+def lente(a, k):
+    """encoge el centro y estira los bordes, con estela radial"""
+    h, w = a.shape[:2]; y, x = np.mgrid[:h, :w].astype(np.float32); cx, cy = w * .5, h * .47; dx, dy = x - cx, y - cy; R = np.hypot(dx, dy) / (w * .6); o = 0
+    for q in (.72, .86, 1.): f = (1 + k * q) / (1 + k * q * R); o = o + cv2.remap(a, cx + dx * f, cy + dy * f, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    return o / 3
+def cuadro(t, esc=1.):
+    w, h = int(W * esc), int(H * esc); m = MEZCLA(t)
+    if m < 1: a = capa_(0, t, esc); a = a if m <= 0 else a * (1 - m) + capa_(1, t, esc) * m
+    else: a = capa_(max(1, plano(t)), t, esc)
+    if (k := LENTE(t)) > .01 and t < 7.4: a = lente(a, k)
+    if (b := BORROSO(t)) * w > 2:
+        n = int(b * w) | 1
+        for _ in range(2): a = cv2.blur(a, (max(3, int(n * .7) | 1), 1), borderType=cv2.BORDER_REFLECT)
+    q = cv2.resize(a, (w // 4, h // 4), interpolation=cv2.INTER_AREA); q1 = np.clip(q - 176, 0, 255); br = cv2.GaussianBlur(q1, (0, 0), 7 * esc) * .30 + cv2.GaussianBlur(q1, (0, 0), 30 * esc) * .42; g = BRILLO(t)
+    if g > .01: br = br + cv2.GaussianBlur(np.clip(q - 90, 0, 255), (0, 0), 34 * esc) * 2.6 * g
+    a = a + cv2.resize(br, (w, h), interpolation=cv2.INTER_LINEAR); y, x = np.ogrid[:h, :w]; e = LUZ(t)
+    if t < 4.1: a = a * .90 + np.array((90, 40, 120), np.float32) * .10
+    v = np.clip(((x / w - .5) ** 2 * .9 + (y / h - .5) ** 2 * 1.05 - .16) / .42, 0, 1)[..., None]; a = a * (1 - .42 * v * (1 - min(1, 2.5 * e)))
+    if e > .005:
+        a = a * (1 + 6 * e) + 255 * e ** 4
+        if 11.1 < t < 11.5: a = a + 330 * lis(11.12, 11.24, t) * np.exp(-((x / w - .76) ** 2 / .05 + (y / h - .42) ** 2 / .05))[..., None]
+    if 9.58 < t < 9.95: a = a + (np.array((255, 236, 214), np.float32) - a) * .24 * (1 - lis(9.59, 9.93, t))
+    a = np.minimum(a, 255); a = a * lis(-.02, .42, t); a = firma(a, t, esc); r = np.random.default_rng(int(t * 24)); a = a + cv2.resize(r.normal(0, 3.2, (h // 2, w // 2)).astype(np.float32), (w, h))[..., None]; return np.clip(a, 0, 255).astype(np.uint8)

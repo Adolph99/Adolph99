@@ -3,7 +3,8 @@
 Edit vertical de 15 s con la misma puesta en escena que el reel «Golems aura farming» (instagram.com/reel/DgnpOsbRa9u), redibujada desde cero: personajes de manga con cabeza esférica. Los atacantes son Europa, el aldeano es América Latina y los golems son Estados Unidos.
 
 - `src/tinta.py`: tinta de grosor variable, tramas rayadas y cabezas esféricas con banderas.
-- `src/personajes.py`: los personajes. `src/escenas.py`: fondos, cámara y los cinco planos, contados en pulsos (100 por minuto; golpe en el pulso 12 = 7,20 s, como en el reel).
+- `src/personajes.py`: los personajes. `src/escenas.py`: fondos, cámara, los cinco planos y el acabado.
+- `src/tiempos.py`: curvas de movimiento, cortes, destellos y barridos, medidos cuadro a cuadro en el reel; los planos se mueven con ellas.
 - `tools/musica.py`: música original sintetizada, al mismo ritmo y con el golpe en el mismo sitio que el audio del reel, como alternativa. La versión que eligió el usuario lleva el audio del fragmento que mandó (AUDIO=…): «MONTAGEM GALACTO LOCONA (Slowed)», de WXRTNAX y DJ HuTao. Ese archivo no se guarda aquí porque la canción no es nuestra.
 - `tools/globo.py`: el globo de América Latina (`public/globo_latam.png`), con Natural Earth 1:50 m.
 
