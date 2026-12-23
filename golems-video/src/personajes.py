@@ -60,9 +60,19 @@ def grieta(c, pts, w=6): trazo(c, [(*p, 1) for p in pts], w, ini=.9, fin=0.)
 from tiempos import CUERPO4
 PULSO = .6
 def paso(t):
-    """la zancada del reel: el cuerpo sube de golpe a mitad de pulso y se queda abajo cuando suena; el pie cae justo antes"""
-    b = t / PULSO; n = math.floor(b + 1e-6); u = max(0., b - n); L = 1 if n % 2 == 0 else -1; a = max(0., min(1., (u - .22) / .70))
-    return dict(y=(CUERPO4(t) - .553) / .02, lado=L, pie=math.sin(math.pi * a), peso=-L * math.sin(math.pi * u), u=u, n=n)
+    """la zancada: el pie sube, aguanta arriba y se estampa en el cuadro exacto en que suena el bajo (u = 0)"""
+    b = t / PULSO; n = math.floor(b + 1e-6); u = max(0., b - n); L = 1 if n % 2 == 0 else -1; a = max(0., min(1., (u - .16) / .36)); a = a * a * (3 - 2 * a) - max(0., (u - .80) / .20) ** 2
+    return dict(y=(CUERPO4(t) - .553) / .02, lado=L, pie=a, peso=-L * math.sin(math.pi * u), u=u, n=n)
+def golpe(t, f=1.):
+    """sacudida de cada pisada: máxima en el cuadro del bajo y se apaga antes del siguiente. x, y, giro, zoom, e"""
+    b = t / PULSO; n = math.floor(b + 1e-6); s = max(0., b - n) * PULSO; e = f * math.exp(-6.2 * s); l = 1 if n % 2 == 0 else -1
+    return dict(x=l * 15 * e * math.sin(47 * s + .6), y=36 * e * math.cos(52 * s), giro=l * .62 * e * math.cos(39 * s), zoom=.034 * f * math.exp(-10 * s), e=e, s=s, n=n)
+def gravilla(c, g, sem=0, n=22, y0=-60):
+    """arenilla y cascotes que se desprenden de arriba con el temblor"""
+    r = np.random.default_rng(g["n"] * 7 + sem)
+    for i in range(n):
+        x, v, k, w = r.uniform(-20, 1100), r.uniform(500, 1300), r.uniform(.25, 1) ** 2, r.uniform(-8, 8); s = g["s"]; y = y0 + r.uniform(0, 500) + v * s + 1300 * s * s; R = 5 + 17 * k; a = min(1, s * 14) * max(0, 1 - s / .56)
+        D = [(x + R * math.cos(j * 1.2566 + w * s + i) * (1 + .25 * math.sin(j * 5 + i)), y + R * math.sin(j * 1.2566 + w * s + i)) for j in range(5)]; pinta(c, [(X + (X - x) * 4.5 / R, Y + (Y - y) * 4.5 / R) for X, Y in D], TINTA, a=a); pinta(c, D, (140, 128, 120), a=a)
 def piedras(c, x, y, u, sem=0, n=9, s=1.):
     """guijarros que saltan del suelo con la pisada"""
     if not 0 <= u < 1: return

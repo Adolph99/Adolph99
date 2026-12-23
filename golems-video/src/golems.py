@@ -59,10 +59,10 @@ def golem(c, t, q, dy, dc, cab=0., cn=False, mira=0.):
     u, L = q["u"], q["lado"]; al = q["pie"]; ox, gi = q["peso"] * 7, q["peso"] * 1.1
     for s in (-L, L):
         a = al if s == L else 0.
-        with en(c, 5 + s * 66 + ox * .6, 258 + dy, -s * 1.6 * a): c.save(); c.scale(1 + .06 * a, (440 - dy - 46 * a) / 440); pierna_g(c, s, cn); c.restore()
+        with en(c, 5 + s * 66 + ox * .6, 258 + dy, -s * 1.6 * a): c.save(); c.scale(1 + .11 * a, (440 - dy - 84 * a) / 440); pierna_g(c, s, cn); c.restore()
     with en(c, ox, dy, gi):
         for s in (-1, 1):
-            z = -L * s * math.sin(math.pi * u)
+            z = -L * s * math.sin(math.pi * u) + s * .9 * math.exp(-8 * u * PULSO) * math.cos(30 * u * PULSO)
             with en(c, s * 134 - 2, 4 - 3 * z, -s * (1.0 + 2.2 * z), 1 + .025 * z): brazo_g(c, s, cn)
         torso_g(c, cn)
         with en(c, 0, dc - dy - 64, cab - gi * .6): cara_golem(c, 72, t, "cn" if cn else "us", mira, w=.05)

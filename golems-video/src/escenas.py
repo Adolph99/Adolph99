@@ -50,30 +50,38 @@ def dibuja(c, i, t):
         latino(c, t, s, ab, ri); c.restore(); motas(c, t, 50, (255, 255, 220), 3)
     elif i == 2:
         # el primer golem mira de reojo, la cámara corre al segundo y este ladea la cabeza
-        D = 1300; pa = PANEO3(t); cu = (CUERPO3(t) - .80) * W; ca = (CABEZA3(t) - .435) * W; ba = math.sin((t - 7.93) * math.pi / .6)
-        pon(c, "naranja", 60 + 240 * pa, 130, 1.10)
+        D = 1300; pa = PANEO3(t); cu = (CUERPO3(t) - .80) * W; ca = (CABEZA3(t) - .435) * W; ba = math.sin((t - 7.93) * math.pi / .6); g = golpe(t, .85 if t > 7.79 else 0.)
+        pon(c, "naranja", 80 + 240 * pa - g["x"] * .4, 150 - g["y"] * .4, 1.12 + g["zoom"])
+        c.save(); c.translate(540 + g["x"], 960 + g["y"]); c.rotate(g["giro"]); c.scale(1.012 + g["zoom"], 1.012 + g["zoom"]); c.translate(-540, -960)
         for m in (1, 0):
             if (m == 0 and pa > .97) or (m == 1 and pa < .01): continue
             x = 540 + D * m - D * pa
             with en(c, x + 6 * ba, 1190 + cu, .5 * ba): busto(c, m == 1)
             with en(c, x + 8 * ba, 944 + ca, (GIRO3(t) if m else 0) - .5 * ba): cara_golem(c, 268, t, "cn" if m else "us", MIRA_B(t) if m else MIRA_A(t))
+        c.restore(); g["e"] and gravilla(c, g, 3, 16)
         motas(c, t, 40, (255, 226, 150), 5)
     elif i == 3:
         # los dos de frente, un paso por pulso: el cuerpo sube, el pie cae con el golpe y la cámara tiembla
-        q = paso(t); pi = imp(q["n"] * P, 7, t); av = sum(sal(B(n) - .10, B(n) + .26, t) for n in (17, 18)); z = ZOOM4(t) * (1 + .045 * av + .012 * (t - 9.59)); sx, sy = 7 * pi * math.sin(t * 58), 11 * pi * math.cos(t * 49); kb = 1 + .35 * (z - 1)
-        pon(c, "naranja", 210 + 300 * (kb - 1), 60 + 300 * (kb - 1), 1.05 * kb); S, oy = 1.5, 600; suelo = oy + 698 * S
-        c.save(); c.translate(540 + sx, 960 + sy); c.scale(z, z); c.translate(-540, -960)
-        c.drawImageRect(fondo("bosque"), skia.Rect(210, 0, 1290, 1300), skia.Rect(-120, 860, 1200, 860 + 1588), skia.SamplingOptions(skia.FilterMode.kLinear))
+        q = paso(t); g = golpe(t); av = sum(sal(B(n) - .10, B(n) + .26, t) for n in (17, 18)); z = ZOOM4(t) * (1 + .045 * av + .012 * (t - 9.59) + g["zoom"]); kb = 1 + .35 * (z - 1)
+        pon(c, "naranja", 210 + 300 * (kb - 1) - g["x"] * .4, 60 + 300 * (kb - 1) - g["y"] * .4, 1.05 * kb); S, oy = 1.5, 600; suelo = oy + 698 * S
+        c.save(); c.translate(540 + g["x"], 960 + g["y"]); c.rotate(g["giro"]); c.scale(z, z); c.translate(-540, -960)
+        c.drawImageRect(fondo("bosque"), skia.Rect(210, 0, 1290, 1300), skia.Rect(-120, 860 - 34 * g["e"] * math.sin(24 * g["s"]), 1200, 860 + 1588), skia.SamplingOptions(skia.FilterMode.kLinear))
         pinta(c, elipse(555, 1180, 150, 620), (255, 226, 96), a=.75, blur=60); pinta(c, camino([(520, 640), (590, 640), (612, 1680), (498, 1680)]), (255, 250, 190), a=.85, blur=30); pinta(c, elipse(555, 1690, 520, 60), (255, 214, 110), a=.5, blur=40)
-        L = q["lado"]; gol = ((238, False), (862, True)); dy = (CUERPO4(t) - .553) * 720 * 1.35
+        L = q["lado"]; gol = ((238, False), (862, True)); dy = (CUERPO4(t) - .553) * 720 * 1.35 + 15 * math.exp(-9 * g["s"]) * math.cos(24 * g["s"])
         for x, cn in gol:
             px = x + 5 - L * 66 * S
             pinta(c, elipse(x, suelo + 4, 210, 24), (40, 14, 16), a=.6, blur=10)
-            for k in range(7): a_ = math.pi * (k + .5) / 3.5 + .3 * math.sin(k * 7 + q["n"]); l = (110 + 50 * math.sin(k * 3 + q["n"])) * min(1, q["u"] * 9 + .15); trazo(c, [(px, suelo + 6, 1), (px + l * .5 * math.cos(a_), suelo + 6 + l * .16 * math.sin(a_) + 5, 1), (px + l * math.cos(a_), suelo + 6 + l * .30 * math.sin(a_), 1)], 9, (44, 14, 26), max(0, 1 - q["u"] * .8), ini=1, fin=0.)
+            # anillo de choque a ras de suelo y grietas; las de los pasos anteriores se quedan
+            o = min(1, g["s"] / .34); R_ = 70 + 420 * (1 - (1 - o) ** 2)
+            for w_, k_, a in ((30, (90, 36, 30), .55), (16, (255, 236, 176), .95)): o < 1 and c.drawOval(skia.Rect(px - R_, suelo + 8 - R_ * .17, px + R_, suelo + 8 + R_ * .17), skia.Paint(Color=rgb(k_, a * (1 - o)), AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=w_ * (1 - .7 * o)))
+            for m_ in range(16, q["n"]):
+                lx = x + 5 + (1 if m_ % 2 else -1) * -66 * S
+                for k in range(9): a_ = 2 * math.pi * (k + .5) / 9 + .3 * math.sin(k * 7 + m_); l = 150 + 60 * math.sin(k * 3 + m_); trazo(c, [(lx, suelo + 6, 1), (lx + l * .5 * math.cos(a_), suelo + 11 + l * .16 * math.sin(a_), 1), (lx + l * math.cos(a_), suelo + 6 + l * .30 * math.sin(a_), 1)], 8, (44, 14, 26), .7, ini=1, fin=0.)
+            for k in range(11): a_ = 2 * math.pi * (k + .5) / 11 + .3 * math.sin(k * 7 + q["n"]); l = (190 + 80 * math.sin(k * 3 + q["n"])) * min(1, q["u"] * 7 + .35); trazo(c, [(px, suelo + 6, 1), (px + l * .5 * math.cos(a_), suelo + 6 + l * .16 * math.sin(a_) + 5, 1), (px + l * math.cos(a_), suelo + 6 + l * .30 * math.sin(a_), 1)], 12, (44, 14, 26), ini=1, fin=0.)
         for x, cn in gol:
             with en(c, x, oy, 0, S): golem(c, t, q, dy, dy * 1.25, GIRO4(t) if cn else 0, cn, -.2 if cn else MIRA_A(t - 1.95) * .8 + .1)
-            polvo(c, x + 5 - L * 66 * S, suelo + 4, (t - q["n"] * P + .04) / .46, .8, q["n"] * 3 + int(cn)); piedras(c, x - L * 66 * S, suelo, (t - q["n"] * P + .02) / .55 * .98, q["n"] * 5 + int(cn), 6, .55)
-        c.restore(); motas(c, t, 70, (255, 214, 120), 5)
+            polvo(c, x + 5 - L * 66 * S, suelo + 4, (t - q["n"] * P + .035) / .54, 1.2, q["n"] * 3 + int(cn)); piedras(c, x - L * 66 * S, suelo, (t - q["n"] * P + .03) / .60, q["n"] * 5 + int(cn), 13, .85)
+        c.restore(); gravilla(c, g, 5, 14); motas(c, t, 70, (255, 214, 120), 5)
     else:
         # todo el grupo es rígido, como en el reel: solo se mueve la cámara, y al final chocan las espaldas
         x, y, s = HEROE(t); z = s / .78 * K; X, Y = x * W, 430 + y * W; q = math.sin(t * math.pi / .6); ch = imp(13.68, 6, t); sep = 70 * (1 - lis(13.40, 13.68, t)) * lis(12.9, 13.2, t); X += 11 * ch * math.sin(t * 60); Y += 11 * ch * math.cos(t * 47); kb = 1.0 + .3 * (z / K - 1)
@@ -99,6 +107,8 @@ def cuadro(t, esc=1.):
     if (b := BORROSO(t)) * w > 2:
         n = int(b * w) | 1
         for _ in range(2): a = cv2.blur(a, (max(3, int(n * .7) | 1), 1), borderType=cv2.BORDER_REFLECT)
+    if 7.79 < t < 11.1:
+        g = golpe(t); k = math.exp(-26 * g["s"]); n = int(.016 * h * k) | 1; n > 2 and (a := cv2.blur(a, (1, n), borderType=cv2.BORDER_REFLECT)) is None; a = a * (1 + .13 * math.exp(-13 * g["s"]))
     q = cv2.resize(a, (w // 4, h // 4), interpolation=cv2.INTER_AREA); q1 = np.clip(q - 176, 0, 255); br = cv2.GaussianBlur(q1, (0, 0), 7 * esc) * .30 + cv2.GaussianBlur(q1, (0, 0), 30 * esc) * .42; g = BRILLO(t)
     if g > .01: br = br + cv2.GaussianBlur(np.clip(q - 90, 0, 255), (0, 0), 34 * esc) * 2.6 * g
     a = a + cv2.resize(br, (w, h), interpolation=cv2.INTER_LINEAR); y, x = np.ogrid[:h, :w]; e = LUZ(t)
