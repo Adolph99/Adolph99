@@ -16,6 +16,12 @@ Fotos y vídeos de Pixabay (Pixabay Content License):
 - vídeo 185226 — OsloMetX — https://pixabay.com/videos/id-185226/
 - vídeo 127129 — Joschade — https://pixabay.com/videos/id-127129/
 - vídeo 297131 — u_xt0yuw3mrs — https://pixabay.com/videos/id-297131/
+- vídeo 10345 — Pauline_17 — https://pixabay.com/videos/id-10345/
+- vídeo 12182 — Pauline_17 — https://pixabay.com/videos/id-12182/
+- vídeo 218453 — u_6dlk0ya3vy — https://pixabay.com/videos/id-218453/
+- vídeo 47505 — AndyFaeth — https://pixabay.com/videos/id-47505/
+- vídeo 70462 — juwelfahim48 — https://pixabay.com/videos/id-70462/
+- vídeo 83926 — xat-ch — https://pixabay.com/videos/id-83926/
 - foto 8108961 — Zachtleven — https://pixabay.com/photos/mountains-valley-river-cruise-town-8108961/
 - foto 6963913 — ELG21 — https://pixabay.com/photos/mountains-nature-lake-travel-6963913/
 - foto 3700371 — ELG21 — https://pixabay.com/photos/waterfall-fjords-norway-landscape-3700371/
