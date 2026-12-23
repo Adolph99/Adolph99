@@ -1,7 +1,7 @@
-"""Música original estilo phonk/funk a 99,384 pulsos por minuto, con el golpe en el pulso 12. Todo sintetizado aquí."""
+"""Música original estilo phonk/funk a 100 pulsos por minuto, con el golpe en el pulso 12. Todo sintetizado aquí."""
 import numpy as np, wave, sys
 from scipy.signal import butter, sosfilt, fftconvolve
-SR = 48000; P = 60 / 99.384; FIN = 24.6; N = int((FIN * P + 1.2) * SR); rng = np.random.default_rng(7)
+SR = 48000; P = .6; FIN = 24.25; N = int((FIN * P + 1.2) * SR); rng = np.random.default_rng(7)
 def f_(x, c, k, o=2): return sosfilt(butter(o, c, k, fs=SR, output="sos"), x)
 def pista(): return np.zeros((N, 2))
 def pon(d, x, b, g=1., pan=0.):
