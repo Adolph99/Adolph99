@@ -49,7 +49,7 @@ P=[
 (22,None,"3",("skagefla",[("ini",0),("doscientos",.42),("agua",.64),("granja",.74),("fin",.84)]),""),
 (23,None,"3",("skagefla",[("ini",.84),("Y",1)]),""),
 (23,"Y","f",(2721391,(.45,.5,1.0),(.55,.5,1.15)),""),
-(23,"Dice","v",(10211,3,(.5,.5),(.5,.5),1),""),
+(23,"Dice","v",(10211,3,(.5,.5),(.5,.5),1.03),""),
 (24,None,"f",(926230,(.6,.45,1.2),(.5,.5,1.0)),""),
 (25,None,"3",("aknes",[("ini",0),("Åknes",.20),("grieta",.36),("ladera",.58),("fin",1)]),"Åknes · zona aproximada"),
 (26,None,"3",("ola",[("ini",.02),("cae",.14),("Geiranger",.62),("minutos",.97),("fin",1)]),"Simulación ilustrativa · ola exagerada"),
@@ -89,7 +89,7 @@ def hace(i,p,k0,k1,out):
             o.stdin.write(im.transform((W,H),Image.Transform.EXTENT,(X,Y,X+cw,Y+ch),Image.Resampling.BICUBIC).tobytes())
         o.stdin.close();o.wait()
     elif p[2]=="v":
-        d,t0,a,b,z=p[3];subprocess.run(["ffmpeg","-v","error","-y","-ss",str(t0),"-i",f"px/o/v{d}.mp4","-an","-vf",f"fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H}:(iw-ow)*{a[0]}:(ih-oh)*({a[1]}+({b[1]}-{a[1]})*(n/{n})),tpad=stop_mode=clone:stop_duration=3","-frames:v",str(n),"-c:v","libx264","-preset","veryfast","-crf","16","-pix_fmt","yuv420p",tmp],check=True)
+        d,t0,a,b,z=p[3];subprocess.run(["ffmpeg","-v","error","-y","-ss",str(t0),"-i",f"px/o/v{d}.mp4","-an","-vf",f"fps={FPS},scale={round(W*z/2)*2}:{round(H*z/2)*2}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H}:(iw-ow)*{a[0]}:(ih-oh)*({a[1]}+({b[1]}-{a[1]})*(n/{n})),tpad=stop_mode=clone:stop_duration=3","-frames:v",str(n),"-c:v","libx264","-preset","veryfast","-crf","16","-pix_fmt","yuv420p",tmp],check=True)
     else:
         L=[q for _,q in json.load(open(f"lst/{i:02d}_{p[3][0]}.json"))]
         if not all(os.path.exists(q) for q in L): return False

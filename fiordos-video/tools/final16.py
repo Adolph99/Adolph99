@@ -65,6 +65,7 @@ def plano(j):
             if k in v: etiqueta(g,tx,*v[k],dx,dy,su(min((k-a+1)/8,(z-k+1)/8 if z<n-1 else 1)),F)
         ba=Image.frombytes("RGB",(W,H),b)
         if im.getbbox(): im=im.resize((W,H),Image.Resampling.BOX) if SS>1 else im;ba.paste(im,(0,0),im)
+        if p[0]==11: z=1+.07*k/(n-1);cw,ch=W/z,H/z;X,Y=(W-cw)*.62,(H-ch)*.55;ba=ba.transform((W,H),Image.Transform.EXTENT,(X,Y,X+cw,Y+ch),Image.Resampling.BICUBIC)   # el corte termina casi quieto: acercamiento lento
         o.stdin.write(ba.tobytes())
     o.stdin.close();o.wait();R.wait();os.replace(out+".t.mp4",out);return out
 def ts(x): x=round(x*100);return f"{x//360000}:{x//6000%60:02d}:{x//100%60:02d}.{x%100:02d}"
