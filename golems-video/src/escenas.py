@@ -50,7 +50,7 @@ def dibuja(c, i, t):
         latino(c, t, s, ab, ri); c.restore(); motas(c, t, 50, (255, 255, 220), 3)
     elif i == 2:
         # el primer golem mira de reojo, la cámara corre al segundo y este ladea la cabeza
-        D = 1300; pa = PANEO3(t); cu = (CUERPO3(t) - .80) * W; ca = (CABEZA3(t) - .435) * W; ba = math.sin((t - 7.93) * math.pi / .6); g = golpe(t, .85 if t > 7.79 else 0.)
+        D = 1300; pa = PANEO3(t); cu = (CUERPO3(t) - .80) * W; ca = (CABEZA3(t) - .435) * W; ba = math.sin((t - 7.93) * math.pi / .6); g = golpe(t, 1.15 if t > 7.79 else 0.); hu = 34 * (t > 7.79) * math.exp(-8 * g["s"]) * math.cos(22 * g["s"]); cu += hu; ca += hu * 1.3
         pon(c, "naranja", 80 + 240 * pa - g["x"] * .4, 150 - g["y"] * .4, 1.12 + g["zoom"])
         c.save(); c.translate(540 + g["x"], 960 + g["y"]); c.rotate(g["giro"]); c.scale(1.012 + g["zoom"], 1.012 + g["zoom"]); c.translate(-540, -960)
         for m in (1, 0):
