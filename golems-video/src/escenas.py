@@ -62,12 +62,12 @@ def dibuja(c, i, t):
         motas(c, t, 40, (255, 226, 150), 5)
     elif i == 3:
         # los dos de frente, un paso por pulso: el cuerpo sube, el pie cae con el golpe y la cámara tiembla
-        q = paso(t); g = golpe(t); av = sum(sal(B(n) - .10, B(n) + .26, t) for n in (17, 18)); z = ZOOM4(t) * (1 + .018 * av + .012 * (t - 9.59) + g["zoom"]); kb = 1 + .35 * (z - 1)
-        pon(c, "naranja", 210 + 300 * (kb - 1) - g["x"] * .4, 60 + 300 * (kb - 1) - g["y"] * .4, 1.05 * kb); S, oy = 1.16, 790; suelo = oy + 698 * S
+        q = paso(t); g = golpe(t); av = sum(sal(B(n) - .10, B(n) + .26, t) for n in (17, 18)); z = (1 + .4 * (ZOOM4(t) - 1)) * (1 + .018 * av + .012 * (t - 9.59) + g["zoom"]); kb = 1 + .35 * (z - 1)
+        pon(c, "naranja", 210 + 300 * (kb - 1) - g["x"] * .4, 60 + 300 * (kb - 1) - g["y"] * .4, 1.05 * kb); S, oy = 1.05, 850; suelo = oy + 698 * S
         c.save(); c.translate(540 + g["x"], 960 + g["y"]); c.rotate(g["giro"]); c.scale(z, z); c.translate(-540, -960)
         c.drawImageRect(fondo("bosque"), skia.Rect(210, 0, 1290, 1300), skia.Rect(-120, 860 - 34 * g["e"] * math.sin(24 * g["s"]), 1200, 860 + 1588), skia.SamplingOptions(skia.FilterMode.kLinear))
         pinta(c, elipse(540, 1180, 150, 620), (255, 226, 96), a=.75, blur=60); pinta(c, camino([(508, 760), (572, 760), (596, 1660), (484, 1660)]), (255, 250, 190), a=.85, blur=30); pinta(c, elipse(555, 1690, 520, 60), (255, 214, 110), a=.5, blur=40)
-        L = q["lado"]; gol = ((286, False), (794, True)); dy = (CUERPO4(t) - .553) * 720 * 1.35 + 15 * math.exp(-9 * g["s"]) * math.cos(24 * g["s"])
+        L = q["lado"]; gol = ((289, False), (786, True)); dy = (CUERPO4(t) - .553) * 720 * 1.35 + 15 * math.exp(-9 * g["s"]) * math.cos(24 * g["s"])
         for x, cn in gol:
             px = x + 5 - L * 66 * S
             pinta(c, elipse(x, suelo + 4, 180, 22), (40, 14, 16), a=.6, blur=10)
