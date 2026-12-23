@@ -74,7 +74,7 @@ def pinta(f, t):
     f.agua("Océano Atlántico", -23, -21, .060, vis(t, 9.4, 12.1), wref=75)
     mov = ss(t, 57.6, 60.9)     # de 1493 a 1494
     if 41 < t < 63.5:
-        M.append((li(L93, L94, mov), -.01, bajar(41.5, 44.6), 1 - L(62.4, 63.4, t) if t > 63.4 else 1., ORO, 6.5))
+        M.append((li(L93, L94, mov), -.01, bajar(41.5, 44.6), 1., ORO, 6.5))
         if t > 57.6: M.append((L93, -.01, 1.01, L(57.7, 58.6, t) * (1 - L(61.8, 63.2, t)) * .8, BLANCO, -3.4))
     a = 1. if 63.5 <= t < 66 else 1 - L(107.2, 108.6, t) if t >= 66 else 0.
     if a > 0:
@@ -125,10 +125,10 @@ def pinta(f, t):
     k = v_(t, 65.7, 69.4, .7, 1.); pon("BR_E", k * .5, 0, VERDE_, edge=0)
     # Cabral
     a = vis(t, 67.8, 76.6, .7); u = L(68.2, 73.0, t); ruta("cab", CAB, (.55, 1., .55), a, 0, u); a > .01 and nao(f, CAB, u, .088, a); ruta("ind", IND, HUESO, vis(t, 69.9, 73.4, .5) * .75, 0, L(70, 71.6, t), w=4.5)
-    f.cifra("1500", 540, 330, 150, vis(t, 67.8, 72.6, .5), BLANCO, BOL)
+    f.cifra("1500", 700, 330, 150, vis(t, 67.8, 72.6, .5), BLANCO, BOL)
     f.pais("A la India", -8, -30.5, .046, vis(t, 70.5, 72.8, .4), 0, 96, col=HUESO, track=.03)
     # la punta que cae de su lado, y se queda como semilla del avance
-    ek = v_(t, 74.0, 97.2, .8, 1.2); up = .020 * pop(t, 74.6, .8) * (1 - L(80.6, 82, t)); es = L(91.4, 93.0, t); fin = L(96.6, 98.2, t)
+    ek = v_(t, 74.0, 98.7, .8, 1.2); up = .020 * pop(t, 74.6, .8) * (1 - L(80.6, 82, t)); es = L(91.4, 93.0, t); fin = L(96.6, 98.2, t)
     lf = .020 * es * (1 - fin); pon("BR_E", max(k * .5, ek * .95), max(up, lf), VERDE_, ecol=AMARILLO, edge=ek * (1 - .75 * L(83.4, 85, t) + .75 * es) * .95, w=4) if ek > .004 else None
     # 370 leguas desde Cabo Verde
     a = vis(t, 78.0, 81.2, .6); f.linea("leg", [(-25.2, 17), (L94, 17)], BLANCO, a, w=5, dash=None, fin=max(.01, L(78.1, 79.4, t))); f.pais("370 leguas", -36, 20.3, .062, vis(t, 78.7, 81.2, .5), 0, 61, track=.04); f.spr(e.img("punto", punto), -25.2, 17, 30, a, 1); f.pais("Cabo Verde", -22.5, 12.9, .040, a, 0, 61, track=.03)
