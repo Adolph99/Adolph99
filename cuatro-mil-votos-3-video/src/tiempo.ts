@@ -1,5 +1,5 @@
 import datos from './palabras.json';
-export const FPS = 30;
+export const FPS = 60;
 export type Pal = {w: string; t: number; e: number; fin: boolean; punto: boolean};
 export const PAL = datos.palabras as Pal[];
 export const DUR_VOZ = datos.dur;

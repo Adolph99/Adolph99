@@ -3,6 +3,7 @@ import React, {createContext, useContext, useMemo} from 'react';
 import {azar} from './tiempo';
 export type Ilum = {k: string; d: 1 | -1; c: string; o?: number; s?: string; f?: number}; // clave, lado de la luz (1 derecha), color y fuerza del contorno, color y fuerza de la sombra
 export const LC = createContext<Ilum>({k: 'x', d: 1, c: '#ffe2b4'});
+const EnSombra = createContext(false); // dentro de la silueta proyectada no hace falta volumen
 /** Filtro de volumen: sombra propia + contorno de luz + sombra arrojada sobre lo que hay detrás. */
 const Vol: React.FC<{id: string; q: number; L: Ilum; s: number; prop: [number, number, number, number]; borde: [number, number, number]; cae: [number, number, number, number]}> = ({id, q, L, s, prop, borde, cae}) => <filter id={id} x="-25%" y="-20%" width="150%" height="145%" colorInterpolationFilters="sRGB">
   <feGaussianBlur in="SourceAlpha" stdDeviation={prop[0] * q} result="b" /><feOffset in="b" dx={prop[1] * q * s} dy={-prop[2] * q} result="o" /><feComposite in="SourceAlpha" in2="o" operator="out" result="m" /><feFlood floodColor={L.s ?? '#161b44'} floodOpacity={prop[3] * (L.f ?? 1)} /><feComposite in2="m" operator="in" result="som" />
@@ -22,10 +23,10 @@ export const Defs: React.FC<{L: Ilum}> = ({L}) => <defs>
   <linearGradient id={`R${L.k}`} x1={L.d > 0 ? 0.9 : 0.1} y1="0" x2={L.d > 0 ? 0.25 : 0.75} y2="1"><stop offset="0" stopColor={L.c} stopOpacity=".5" /><stop offset=".3" stopColor={L.c} stopOpacity=".08" /><stop offset=".55" stopColor="#0c1030" stopOpacity=".06" /><stop offset="1" stopColor="#0c1030" stopOpacity=".5" /></linearGradient>
 </defs>;
 /** Volumen para objetos (se aplica por fuera de giros, para que la luz no gire con ellos). */
-export const Obj: React.FC<React.PropsWithChildren<{d?: 1 | -1}>> = ({children, d}) => { const L = useContext(LC); return <g filter={`url(#O${d ?? L.d}${L.k})`}>{children}</g>; };
-export const Cab: React.FC<React.PropsWithChildren<{v?: boolean}>> = ({children, v}) => { const L = useContext(LC); return <g filter={`url(#C${v ? -L.d : L.d}${L.k})`}>{children}</g>; };
+export const Obj: React.FC<React.PropsWithChildren<{d?: 1 | -1}>> = ({children, d}) => { const L = useContext(LC), som = useContext(EnSombra); return som ? <>{children}</> : <g filter={`url(#O${d ?? L.d}${L.k})`}>{children}</g>; };
+export const Cab: React.FC<React.PropsWithChildren<{v?: boolean}>> = ({children, v}) => { const L = useContext(LC), som = useContext(EnSombra); return som ? <>{children}</> : <g filter={`url(#C${v ? -L.d : L.d}${L.k})`}>{children}</g>; };
 export const Cuerpo: React.FC<React.PropsWithChildren<{v?: boolean; suelo: boolean; largo?: number}>> = ({children, v, suelo, largo = 0.24}) => { const L = useContext(LC), s = v ? -L.d : L.d; return <>
-  {suelo && <><ellipse cx={-14 * s} cy="2" rx="128" ry="30" fill={`url(#S${L.k})`} /><g transform={`matrix(1 0 ${(0.62 * s).toFixed(2)} ${-largo} 0 -4)`} opacity=".36" filter={`url(#N${L.k})`}>{children}</g></>}
+  {suelo && <><ellipse cx={-14 * s} cy="2" rx="128" ry="30" fill={`url(#S${L.k})`} /><g transform={`matrix(1 0 ${(0.62 * s).toFixed(2)} ${-largo} 0 -4)`} opacity=".36" filter={`url(#N${L.k})`}><EnSombra.Provider value={true}>{children}</EnSombra.Provider></g></>}
   <g filter={`url(#P${s}${L.k})`}>{children}</g></>; };
 /** Fondo desenfocado de los primeros planos. */
 export const Lejos: React.FC<React.PropsWithChildren> = ({children}) => { const L = useContext(LC); return <g filter={`url(#D${L.k})`}>{children}</g>; };

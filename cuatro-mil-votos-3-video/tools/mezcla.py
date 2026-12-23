@@ -17,9 +17,9 @@ musica = np.zeros((N, 2))
 def mu(f, off, a, b, g, fi, fo):
     x = load("musica/" + f); x = x / np.sqrt((x ** 2).mean()) * db(-20 + g); x = x[int(off * SR):int((off + b - a) * SR)].copy(); n = len(x); t = np.arange(n) / SR
     x *= np.sqrt(np.clip(t / fi, 0, 1) * np.clip((n / SR - t) / fo, 0, 1))[:, None]; i = int(a * SR); musica[i:i + n] += x[:N - i]
-# «emotional piano»: 32 compases de 2,4 s (76,8 s). Entra el piano solo y, en un cambio de frase (múltiplo de 9,6 s), pasa a la versión con cuerdas
-CAMBIO = 57.6; ENTRA = max(0, 9.6 * int((76.8 - (FIN - CAMBIO)) // 9.6))
-mu("piano_cc0.ogg", 0, 0, CAMBIO + 1.4, 0, .3, 2.4); mu("piano_cuerdas_cc0.ogg", ENTRA, CAMBIO, FIN, .5, 1.2, 1.1)
+# tema de la serie (el mismo de las partes 1 y 2), entero desde su comienzo: su final cae con el de la voz
+mu("tema.mp3", 0, 0, FIN, 0, .3, 1.1)
+baja = np.interp(np.arange(N) / SR, *zip((0, 5), (8, 3), (14, 0), (A("Pero de noche solo"), 0), (A("Fui sola hasta"), -3.5), (A("Era Bruno"), -3.5), (A("Al día siguiente"), 0), (A("Puse las manos"), 0), (FIN, 1.5)))[:, None]; musica *= 10 ** (baja / 20)
 E = []
 def fx(t, f, g, **o): E.append((t, f, g, o))
 def fondo(a, b, f, g, ini=.4, fin=.6, **o): fx(a, f, g, dur=b - a, ini=ini, fin=fin, **o)

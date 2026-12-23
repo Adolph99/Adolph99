@@ -31,19 +31,22 @@ const TIT: {a: string; b?: string; t: number; d: number; y: number; e?: number}[
 const Titulos: React.FC<{T: number}> = ({T}) => <>{TIT.map((q, i) => { const x = T - q.t; if (x < 0 || x > q.d) return null; const o = R(x, 0, 0.35) * (1 - R(x, q.d - 0.35, 0.35)), L = (s: string, c: string, k: number) => <div style={{color: c, transform: `translateY(${(1 - R(x, k, 0.5)) * 26}px)`, opacity: R(x, k, 0.4)}}>{s}</div>; return <div key={i} style={{position: 'absolute', left: 60, right: 60, top: q.y, transform: 'translateY(-50%)', opacity: o, textAlign: 'center', fontFamily: 'CormorantV', fontWeight: 700, fontSize: 132, lineHeight: 0.98, letterSpacing: 3, textTransform: 'uppercase', fontVariantNumeric: 'lining-nums', textShadow: '0 5px 10px rgba(12,14,32,.75), 0 0 46px rgba(12,14,32,.55)'}}>{L(q.a, q.b ? '#edf1f8' : '#eeb047', 0)}{q.b && L(q.b, '#eeb047', 0.14)}</div>; })}</>;
 
 const Plano: React.FC<React.PropsWithChildren<{L: Ilum}>> = ({L, children}) => <LC.Provider value={L}><svg viewBox="0 0 1080 1920" width={1080} height={1920}><Defs L={L} />{children}</svg></LC.Provider>;
-export const Parte3: React.FC<{voz?: boolean}> = ({voz = false}) => {
+export const Parte3: React.FC<{voz?: boolean; base?: boolean}> = ({voz = false, base = false}) => {
   const T = useCurrentFrame() / FPS, s = [...ESCENAS].reverse().find((q) => T >= q.t0) ?? ESCENAS[0], t1 = s.t1 > 1e3 ? FIN : s.t1, ne = 1 - R(T, FIN - 1.05, 1.0);
   const i = ESCENAS.indexOf(s), p = ESCENAS[i - 1], q = s.q?.(), ant = p && T < s.t0 + FU ? {C: p.C, luz: p.luz, T, t0: p.t0, t1: p.t1, desde: s.t0} : q && T >= q && T < q + FU ? {C: s.C, luz: {...s.luz, k: s.luz.k + 'q'}, T: q - 0.002, t0: s.t0, t1, desde: q} : null;
   return <AbsoluteFill style={{backgroundColor: '#0c0f20'}}>
     <AbsoluteFill><Plano L={s.luz}><s.C T={T} t0={s.t0} t1={t1} /><Motas t={T} /></Plano></AbsoluteFill>
     {/* fundido corto con el plano anterior */}
     {ant && <AbsoluteFill style={{opacity: 1 - R(T, ant.desde, FU)}}><Plano L={ant.luz}><ant.C T={ant.T} t0={ant.t0} t1={ant.t1} /></Plano></AbsoluteFill>}
+    {/* papel, grano y viñeta; con `base` se omiten y los pone tools/acabado.c, mucho más rápido */}
+    {!base && <>
     <Img src={staticFile('acuarela.png')} style={{position: 'absolute', width: 1080, height: 1920, mixBlendMode: 'soft-light', opacity: 0.95}} />
     <AbsoluteFill style={{backgroundImage: `url(${staticFile('grano.png')})`, backgroundPosition: `${(Math.floor(T * 10) * 137) % 540}px ${(Math.floor(T * 10) * 211) % 540}px`, mixBlendMode: 'overlay', opacity: 0.28}} />
     <AbsoluteFill style={{background: 'radial-gradient(ellipse 78% 66% at 50% 50%, rgba(14,18,42,0) 45%, rgba(14,18,42,.42) 100%)'}} />
+    </>}
     <Titulos T={T} /><Subs T={T} />
     <div style={{position: 'absolute', top: 232, width: '100%', textAlign: 'center', fontFamily: 'CormorantV', fontWeight: 700, fontSize: 37, letterSpacing: 8, color: '#eef1f8', textShadow: '0 2px 6px rgba(12,14,32,.8)', opacity: 1 - R(T, 2.5, 0.5), textTransform: 'uppercase', fontVariantNumeric: 'lining-nums'}}>Cuatro mil votos · Parte 3</div>
     <AbsoluteFill style={{backgroundColor: '#05060d', opacity: 1 - ne}} />{voz && <Audio src={staticFile('voz.wav')} />}
   </AbsoluteFill>;
 };
-registerRoot(() => <Composition id="Parte3" component={Parte3 as never} width={1080} height={1920} fps={FPS} durationInFrames={TOTAL} defaultProps={{voz: false}} />);
+registerRoot(() => <Composition id="Parte3" component={Parte3 as never} width={1080} height={1920} fps={FPS} durationInFrames={TOTAL} defaultProps={{voz: false, base: false}} />);

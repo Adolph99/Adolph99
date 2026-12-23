@@ -2,3 +2,4 @@ node_modules/
 out/
 public/mezcla.wav
 __pycache__/
+public/musica/tema.mp3
