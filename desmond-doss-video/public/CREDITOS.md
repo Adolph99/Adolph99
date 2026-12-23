@@ -1,0 +1,5 @@
+# Sonido descargado (todo CC0, de opengameart.org — página: https://opengameart.org/content/<nombre>)
+- Música: `hero-suite-a`, `a-legend-will-rise-orchestral`, `chasing-memories`, `fall-of-nightmares-epic-orchestral`, `the-sad-battle`, `final-stand`.
+- Efectos nuevos: `flare-ignition`, `applause-in-a-large-hall-or-church`, `rain-gutter-loop`, `group-giggling`, `do-you-remember-laughter`, `fabric-rustling`, `crowd-shoutingspeaking-ambience`, `52-cc0-drums-and-synths`.
+- Efectos: `low-rumbling`, `beach-ocean-waves`, `solo-seagull-sound-effects`, `park-ambiences`, `100-cc0-sfx`, `ticking-clock`, `heartbeat-sounds`, `75-cc0-breaking-falling-hit-sfx`, `magic-words-healing-sound-effect`, `bell-dingschimes`, `camera`, `wind1`, `100-cc0-sfx-2`, `various-paper-sound-effects`, `crickets-ambient-noise-loopable`, `random-sfx`.
+- Guerra, a partir de grabaciones reales (se montan con `tools/armas.py`): `the-free-firearm-sound-library` (Arisaka, M1917, AK-47, PPSh y Carl Gustav M45 grabados en campo), `tiny-naval-battle-sounds-set` (explosiones de vídeos militares de EE. UU.), `25-cc0-bang-firework-sfx` (petardos y cañonazos), `gun-reload-sound-effects`.
