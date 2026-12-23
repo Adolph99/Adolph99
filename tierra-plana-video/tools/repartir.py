@@ -36,11 +36,13 @@ for q in "PR":
             c = W[j][1]; h = SR // 100; z = x[int((c - .55) * SR):int((c + .25) * SR)]; n = len(z) // h
             e = np.convolve((z[:n * h].reshape(n, h) ** 2).mean(1), np.ones(20) / 20, "valid"); lim.append(c - .55 + (e.argmin() + 10) / 100)
         a, b = bordes(x, *lim); D[f"{q}{i + 1}"] = (x[int(a * SR):int(b * SR)].copy(), a, b, W[A:B])
+GUION = json.load(open("guion.json"))
 orden = [f"{q}{i}" for i in range(1, 7) for q in "PR"] + ["R7"]
 out, t, J = [], 0., []
 for k in orden:
     s, a, b, W = D[k]; g = np.zeros(int(PAUSA.get(k, 0) * SR)); out.append(g); t += len(g) / SR
     f = int(.008 * SR); s[:f] *= np.linspace(0, 1, f); s[-f * 2:] *= np.linspace(1, 0, f * 2); out.append(s); fin = t + len(s) / SR
+    G = GUION[k].split(); assert len(G) == len(W), (k, G, [w[0] for w in W]); W = [[g, *w[1:]] for g, w in zip(G, W)]  # texto del guion, tiempos de la voz
     ws = [[w, round(max(t, t + u - a), 3)] for w, u, _ in W]
     J.append({"id": k, "voz": ARCH[k[0]], "inicio": round(t, 3), "fin": round(fin, 3), "palabras": [[w, u, ws[i + 1][1] if i + 1 < len(ws) else round(fin, 3)] for i, (w, u) in enumerate(ws)]})
     print(f"{k}  {t:7.2f} → {fin:7.2f}   origen {a:6.2f}–{b:6.2f}   «{W[0][0]} … {W[-1][0]}»"); t = fin

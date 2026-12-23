@@ -1,0 +1,311 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: S,Barlow Condensed SemiBold,110,&H00F8FBFD,&H00F2F8FC,&H00140E0A,&H60000000,0,0,0,0,100,100,1.4,0,1,6,4,5,40,40,40,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.32,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&H3FB4FF&}La{\1c&HF8FBFD&} Tierra es plana.
+Dialogue: 0,0:00:00.32,0:00:00.72,S,,0,0,0,,{\pos(540,1500)}La {\1c&H3FB4FF&}Tierra{\1c&HF8FBFD&} es plana.
+Dialogue: 0,0:00:00.72,0:00:00.88,S,,0,0,0,,{\pos(540,1500)}La Tierra {\1c&H3FB4FF&}es{\1c&HF8FBFD&} plana.
+Dialogue: 0,0:00:00.88,0:00:01.44,S,,0,0,0,,{\pos(540,1500)}La Tierra es {\1c&H3FB4FF&}plana.{\1c&HF8FBFD&}
+Dialogue: 0,0:00:01.44,0:00:01.60,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&H3FB4FF&}Y{\1c&HF8FBFD&} te lo demuestro:
+Dialogue: 0,0:00:01.60,0:00:01.68,S,,0,0,0,,{\pos(540,1500)}Y {\1c&H3FB4FF&}te{\1c&HF8FBFD&} lo demuestro:
+Dialogue: 0,0:00:01.68,0:00:01.84,S,,0,0,0,,{\pos(540,1500)}Y te {\1c&H3FB4FF&}lo{\1c&HF8FBFD&} demuestro:
+Dialogue: 0,0:00:01.84,0:00:02.48,S,,0,0,0,,{\pos(540,1500)}Y te lo {\1c&H3FB4FF&}demuestro:{\1c&HF8FBFD&}
+Dialogue: 0,0:00:02.48,0:00:02.80,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&H3FB4FF&}mira{\1c&HF8FBFD&} el horizonte.
+Dialogue: 0,0:00:02.80,0:00:02.96,S,,0,0,0,,{\pos(540,1500)}mira {\1c&H3FB4FF&}el{\1c&HF8FBFD&} horizonte.
+Dialogue: 0,0:00:02.96,0:00:03.36,S,,0,0,0,,{\pos(540,1500)}mira el {\1c&H3FB4FF&}horizonte.{\1c&HF8FBFD&}
+Dialogue: 0,0:00:03.36,0:00:03.92,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&H3FB4FF&}¿Ves{\1c&HF8FBFD&} alguna curva?
+Dialogue: 0,0:00:03.92,0:00:04.24,S,,0,0,0,,{\pos(540,1500)}¿Ves {\1c&H3FB4FF&}alguna{\1c&HF8FBFD&} curva?
+Dialogue: 0,0:00:04.24,0:00:04.71,S,,0,0,0,,{\pos(540,1500)}¿Ves alguna {\1c&H3FB4FF&}curva?{\1c&HF8FBFD&}
+Dialogue: 0,0:00:04.71,0:00:04.84,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&HFFD27A&}No{\1c&HF8FBFD&} la ves porque
+Dialogue: 0,0:00:04.84,0:00:05.08,S,,0,0,0,,{\pos(540,1500)}No {\1c&HFFD27A&}la{\1c&HF8FBFD&} ves porque
+Dialogue: 0,0:00:05.08,0:00:05.32,S,,0,0,0,,{\pos(540,1500)}No la {\1c&HFFD27A&}ves{\1c&HF8FBFD&} porque
+Dialogue: 0,0:00:05.32,0:00:05.56,S,,0,0,0,,{\pos(540,1500)}No la ves {\1c&HFFD27A&}porque{\1c&HF8FBFD&}
+Dialogue: 0,0:00:05.56,0:00:05.88,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&HFFD27A&}eres{\1c&HF8FBFD&} diminuto.
+Dialogue: 0,0:00:05.88,0:00:06.68,S,,0,0,0,,{\pos(540,1500)}eres {\1c&HFFD27A&}diminuto.{\1c&HF8FBFD&}
+Dialogue: 0,0:00:06.68,0:00:06.84,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&HFFD27A&}De{\1c&HF8FBFD&} pie en la playa,
+Dialogue: 0,0:00:06.84,0:00:07.16,S,,0,0,0,,{\pos(540,1500)}De {\1c&HFFD27A&}pie{\1c&HF8FBFD&} en la playa,
+Dialogue: 0,0:00:07.16,0:00:07.24,S,,0,0,0,,{\pos(540,1500)}De pie {\1c&HFFD27A&}en{\1c&HF8FBFD&} la playa,
+Dialogue: 0,0:00:07.24,0:00:07.32,S,,0,0,0,,{\pos(540,1500)}De pie en {\1c&HFFD27A&}la{\1c&HF8FBFD&} playa,
+Dialogue: 0,0:00:07.32,0:00:07.64,S,,0,0,0,,{\pos(540,1500)}De pie en la {\1c&HFFD27A&}playa,{\1c&HF8FBFD&}
+Dialogue: 0,0:00:07.64,0:00:07.80,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&HFFD27A&}tu{\1c&HF8FBFD&} horizonte está
+Dialogue: 0,0:00:07.80,0:00:08.28,S,,0,0,0,,{\pos(540,1500)}tu {\1c&HFFD27A&}horizonte{\1c&HF8FBFD&} está
+Dialogue: 0,0:00:08.28,0:00:08.44,S,,0,0,0,,{\pos(540,1500)}tu horizonte {\1c&HFFD27A&}está{\1c&HF8FBFD&}
+Dialogue: 0,0:00:08.44,0:00:08.60,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&HFFD27A&}a{\1c&HF8FBFD&} menos de 5 kilómetros,
+Dialogue: 0,0:00:08.60,0:00:08.76,S,,0,0,0,,{\pos(540,1500)}a {\1c&HFFD27A&}menos{\1c&HF8FBFD&} de 5 kilómetros,
+Dialogue: 0,0:00:08.76,0:00:08.92,S,,0,0,0,,{\pos(540,1500)}a menos {\1c&HFFD27A&}de{\1c&HF8FBFD&} 5 kilómetros,
+Dialogue: 0,0:00:08.92,0:00:09.24,S,,0,0,0,,{\pos(540,1500)}a menos de {\1c&HFFD27A&}5{\1c&HF8FBFD&} kilómetros,
+Dialogue: 0,0:00:09.24,0:00:09.88,S,,0,0,0,,{\pos(540,1500)}a menos de 5 {\1c&HFFD27A&}kilómetros,{\1c&HF8FBFD&}
+Dialogue: 0,0:00:09.88,0:00:10.04,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&HFFD27A&}en{\1c&HF8FBFD&} un planeta que mide
+Dialogue: 0,0:00:10.04,0:00:10.20,S,,0,0,0,,{\pos(540,1500)}en {\1c&HFFD27A&}un{\1c&HF8FBFD&} planeta que mide
+Dialogue: 0,0:00:10.20,0:00:10.52,S,,0,0,0,,{\pos(540,1500)}en un {\1c&HFFD27A&}planeta{\1c&HF8FBFD&} que mide
+Dialogue: 0,0:00:10.52,0:00:10.68,S,,0,0,0,,{\pos(540,1500)}en un planeta {\1c&HFFD27A&}que{\1c&HF8FBFD&} mide
+Dialogue: 0,0:00:10.68,0:00:11.08,S,,0,0,0,,{\pos(540,1500)}en un planeta que {\1c&HFFD27A&}mide{\1c&HF8FBFD&}
+Dialogue: 0,0:00:11.08,0:00:11.96,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&HFFD27A&}40.000{\1c&HF8FBFD&} de vuelta.
+Dialogue: 0,0:00:11.96,0:00:12.12,S,,0,0,0,,{\pos(540,1500)}40.000 {\1c&HFFD27A&}de{\1c&HF8FBFD&} vuelta.
+Dialogue: 0,0:00:12.12,0:00:12.73,S,,0,0,0,,{\pos(540,1500)}40.000 de {\1c&HFFD27A&}vuelta.{\1c&HF8FBFD&}
+Dialogue: 0,0:00:12.95,0:00:13.43,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&H3FB4FF&}Bueno,{\1c&HF8FBFD&} pero es plana.
+Dialogue: 0,0:00:13.43,0:00:13.59,S,,0,0,0,,{\pos(540,1500)}Bueno, {\1c&H3FB4FF&}pero{\1c&HF8FBFD&} es plana.
+Dialogue: 0,0:00:13.59,0:00:13.75,S,,0,0,0,,{\pos(540,1500)}Bueno, pero {\1c&H3FB4FF&}es{\1c&HF8FBFD&} plana.
+Dialogue: 0,0:00:13.75,0:00:14.31,S,,0,0,0,,{\pos(540,1500)}Bueno, pero es {\1c&H3FB4FF&}plana.{\1c&HF8FBFD&}
+Dialogue: 0,0:00:14.31,0:00:14.71,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&H3FB4FF&}Dicen{\1c&HF8FBFD&} que los barcos
+Dialogue: 0,0:00:14.71,0:00:14.87,S,,0,0,0,,{\pos(540,1500)}Dicen {\1c&H3FB4FF&}que{\1c&HF8FBFD&} los barcos
+Dialogue: 0,0:00:14.87,0:00:14.95,S,,0,0,0,,{\pos(540,1500)}Dicen que {\1c&H3FB4FF&}los{\1c&HF8FBFD&} barcos
+Dialogue: 0,0:00:14.95,0:00:15.35,S,,0,0,0,,{\pos(540,1500)}Dicen que los {\1c&H3FB4FF&}barcos{\1c&HF8FBFD&}
+Dialogue: 0,0:00:15.35,0:00:15.51,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&H3FB4FF&}se{\1c&HF8FBFD&} hunden tras
+Dialogue: 0,0:00:15.51,0:00:15.99,S,,0,0,0,,{\pos(540,1500)}se {\1c&H3FB4FF&}hunden{\1c&HF8FBFD&} tras
+Dialogue: 0,0:00:15.99,0:00:16.15,S,,0,0,0,,{\pos(540,1500)}se hunden {\1c&H3FB4FF&}tras{\1c&HF8FBFD&}
+Dialogue: 0,0:00:16.15,0:00:16.31,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&H3FB4FF&}el{\1c&HF8FBFD&} horizonte,
+Dialogue: 0,0:00:16.31,0:00:16.95,S,,0,0,0,,{\pos(540,1500)}el {\1c&H3FB4FF&}horizonte,{\1c&HF8FBFD&}
+Dialogue: 0,0:00:16.95,0:00:17.11,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&H3FB4FF&}y{\1c&HF8FBFD&} con un buen zoom
+Dialogue: 0,0:00:17.11,0:00:17.27,S,,0,0,0,,{\pos(540,1500)}y {\1c&H3FB4FF&}con{\1c&HF8FBFD&} un buen zoom
+Dialogue: 0,0:00:17.27,0:00:17.43,S,,0,0,0,,{\pos(540,1500)}y con {\1c&H3FB4FF&}un{\1c&HF8FBFD&} buen zoom
+Dialogue: 0,0:00:17.43,0:00:17.75,S,,0,0,0,,{\pos(540,1500)}y con un {\1c&H3FB4FF&}buen{\1c&HF8FBFD&} zoom
+Dialogue: 0,0:00:17.75,0:00:18.07,S,,0,0,0,,{\pos(540,1500)}y con un buen {\1c&H3FB4FF&}zoom{\1c&HF8FBFD&}
+Dialogue: 0,0:00:18.07,0:00:18.47,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&H3FB4FF&}vuelven{\1c&HF8FBFD&} a aparecer.
+Dialogue: 0,0:00:18.47,0:00:18.55,S,,0,0,0,,{\pos(540,1500)}vuelven {\1c&H3FB4FF&}a{\1c&HF8FBFD&} aparecer.
+Dialogue: 0,0:00:18.55,0:00:19.16,S,,0,0,0,,{\pos(540,1500)}vuelven a {\1c&H3FB4FF&}aparecer.{\1c&HF8FBFD&}
+Dialogue: 0,0:00:19.16,0:00:19.50,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&HFFD27A&}Vuelven{\1c&HF8FBFD&} los que aún
+Dialogue: 0,0:00:19.50,0:00:19.66,S,,0,0,0,,{\pos(540,1500)}Vuelven {\1c&HFFD27A&}los{\1c&HF8FBFD&} que aún
+Dialogue: 0,0:00:19.66,0:00:19.74,S,,0,0,0,,{\pos(540,1500)}Vuelven los {\1c&HFFD27A&}que{\1c&HF8FBFD&} aún
+Dialogue: 0,0:00:19.74,0:00:19.98,S,,0,0,0,,{\pos(540,1500)}Vuelven los que {\1c&HFFD27A&}aún{\1c&HF8FBFD&}
+Dialogue: 0,0:00:19.98,0:00:20.06,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&HFFD27A&}no{\1c&HF8FBFD&} lo habían cruzado.
+Dialogue: 0,0:00:20.06,0:00:20.22,S,,0,0,0,,{\pos(540,1500)}no {\1c&HFFD27A&}lo{\1c&HF8FBFD&} habían cruzado.
+Dialogue: 0,0:00:20.22,0:00:20.46,S,,0,0,0,,{\pos(540,1500)}no lo {\1c&HFFD27A&}habían{\1c&HF8FBFD&} cruzado.
+Dialogue: 0,0:00:20.46,0:00:21.10,S,,0,0,0,,{\pos(540,1500)}no lo habían {\1c&HFFD27A&}cruzado.{\1c&HF8FBFD&}
+Dialogue: 0,0:00:21.10,0:00:21.26,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&HFFD27A&}A{\1c&HF8FBFD&} los demás,
+Dialogue: 0,0:00:21.26,0:00:21.42,S,,0,0,0,,{\pos(540,1500)}A {\1c&HFFD27A&}los{\1c&HF8FBFD&} demás,
+Dialogue: 0,0:00:21.42,0:00:21.74,S,,0,0,0,,{\pos(540,1500)}A los {\1c&HFFD27A&}demás,{\1c&HF8FBFD&}
+Dialogue: 0,0:00:21.74,0:00:21.90,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&HFFD27A&}el{\1c&HF8FBFD&} zoom te los muestra
+Dialogue: 0,0:00:21.90,0:00:22.22,S,,0,0,0,,{\pos(540,1500)}el {\1c&HFFD27A&}zoom{\1c&HF8FBFD&} te los muestra
+Dialogue: 0,0:00:22.22,0:00:22.38,S,,0,0,0,,{\pos(540,1500)}el zoom {\1c&HFFD27A&}te{\1c&HF8FBFD&} los muestra
+Dialogue: 0,0:00:22.38,0:00:22.54,S,,0,0,0,,{\pos(540,1500)}el zoom te {\1c&HFFD27A&}los{\1c&HF8FBFD&} muestra
+Dialogue: 0,0:00:22.54,0:00:22.94,S,,0,0,0,,{\pos(540,1500)}el zoom te los {\1c&HFFD27A&}muestra{\1c&HF8FBFD&}
+Dialogue: 0,0:00:22.94,0:00:23.18,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&HFFD27A&}más{\1c&HF8FBFD&} grandes…
+Dialogue: 0,0:00:23.18,0:00:23.74,S,,0,0,0,,{\pos(540,1500)}más {\1c&HFFD27A&}grandes…{\1c&HF8FBFD&}
+Dialogue: 0,0:00:23.74,0:00:24.06,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&HFFD27A&}y{\1c&HF8FBFD&} sin casco.
+Dialogue: 0,0:00:24.06,0:00:24.30,S,,0,0,0,,{\pos(540,1500)}y {\1c&HFFD27A&}sin{\1c&HF8FBFD&} casco.
+Dialogue: 0,0:00:24.30,0:00:24.98,S,,0,0,0,,{\pos(540,1500)}y sin {\1c&HFFD27A&}casco.{\1c&HF8FBFD&}
+Dialogue: 0,0:00:25.07,0:00:25.46,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&H3FB4FF&}Está{\1c&HF8FBFD&} bien,
+Dialogue: 0,0:00:25.46,0:00:25.79,S,,0,0,0,,{\pos(540,1500)}Está {\1c&H3FB4FF&}bien,{\1c&HF8FBFD&}
+Dialogue: 0,0:00:25.79,0:00:26.02,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&H3FB4FF&}pero{\1c&HF8FBFD&} es plana.
+Dialogue: 0,0:00:26.02,0:00:26.27,S,,0,0,0,,{\pos(540,1500)}pero {\1c&H3FB4FF&}es{\1c&HF8FBFD&} plana.
+Dialogue: 0,0:00:26.27,0:00:26.91,S,,0,0,0,,{\pos(540,1500)}pero es {\1c&H3FB4FF&}plana.{\1c&HF8FBFD&}
+Dialogue: 0,0:00:26.91,0:00:27.07,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&H3FB4FF&}Si{\1c&HF8FBFD&} fuera redonda,
+Dialogue: 0,0:00:27.07,0:00:27.39,S,,0,0,0,,{\pos(540,1500)}Si {\1c&H3FB4FF&}fuera{\1c&HF8FBFD&} redonda,
+Dialogue: 0,0:00:27.39,0:00:27.86,S,,0,0,0,,{\pos(540,1500)}Si fuera {\1c&H3FB4FF&}redonda,{\1c&HF8FBFD&}
+Dialogue: 0,0:00:27.86,0:00:28.02,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&H3FB4FF&}los{\1c&HF8FBFD&} aviones tendrían
+Dialogue: 0,0:00:28.02,0:00:28.43,S,,0,0,0,,{\pos(540,1500)}los {\1c&H3FB4FF&}aviones{\1c&HF8FBFD&} tendrían
+Dialogue: 0,0:00:28.43,0:00:28.82,S,,0,0,0,,{\pos(540,1500)}los aviones {\1c&H3FB4FF&}tendrían{\1c&HF8FBFD&}
+Dialogue: 0,0:00:28.82,0:00:28.91,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&H3FB4FF&}que{\1c&HF8FBFD&} ir bajando
+Dialogue: 0,0:00:28.91,0:00:29.07,S,,0,0,0,,{\pos(540,1500)}que {\1c&H3FB4FF&}ir{\1c&HF8FBFD&} bajando
+Dialogue: 0,0:00:29.07,0:00:29.55,S,,0,0,0,,{\pos(540,1500)}que ir {\1c&H3FB4FF&}bajando{\1c&HF8FBFD&}
+Dialogue: 0,0:00:29.55,0:00:29.62,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&H3FB4FF&}la{\1c&HF8FBFD&} nariz para no salir
+Dialogue: 0,0:00:29.62,0:00:30.02,S,,0,0,0,,{\pos(540,1500)}la {\1c&H3FB4FF&}nariz{\1c&HF8FBFD&} para no salir
+Dialogue: 0,0:00:30.02,0:00:30.18,S,,0,0,0,,{\pos(540,1500)}la nariz {\1c&H3FB4FF&}para{\1c&HF8FBFD&} no salir
+Dialogue: 0,0:00:30.18,0:00:30.34,S,,0,0,0,,{\pos(540,1500)}la nariz para {\1c&H3FB4FF&}no{\1c&HF8FBFD&} salir
+Dialogue: 0,0:00:30.34,0:00:30.66,S,,0,0,0,,{\pos(540,1500)}la nariz para no {\1c&H3FB4FF&}salir{\1c&HF8FBFD&}
+Dialogue: 0,0:00:30.66,0:00:30.91,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&H3FB4FF&}al{\1c&HF8FBFD&} espacio.
+Dialogue: 0,0:00:30.91,0:00:31.38,S,,0,0,0,,{\pos(540,1500)}al {\1c&H3FB4FF&}espacio.{\1c&HF8FBFD&}
+Dialogue: 0,0:00:31.38,0:00:31.43,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&HFFD27A&}Y{\1c&HF8FBFD&} la bajan:
+Dialogue: 0,0:00:31.43,0:00:31.59,S,,0,0,0,,{\pos(540,1500)}Y {\1c&HFFD27A&}la{\1c&HF8FBFD&} bajan:
+Dialogue: 0,0:00:31.59,0:00:32.23,S,,0,0,0,,{\pos(540,1500)}Y la {\1c&HFFD27A&}bajan:{\1c&HF8FBFD&}
+Dialogue: 0,0:00:32.23,0:00:32.55,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&HFFD27A&}un{\1c&HF8FBFD&} grado cada 7 minutos.
+Dialogue: 0,0:00:32.55,0:00:32.87,S,,0,0,0,,{\pos(540,1500)}un {\1c&HFFD27A&}grado{\1c&HF8FBFD&} cada 7 minutos.
+Dialogue: 0,0:00:32.87,0:00:33.11,S,,0,0,0,,{\pos(540,1500)}un grado {\1c&HFFD27A&}cada{\1c&HF8FBFD&} 7 minutos.
+Dialogue: 0,0:00:33.11,0:00:33.43,S,,0,0,0,,{\pos(540,1500)}un grado cada {\1c&HFFD27A&}7{\1c&HF8FBFD&} minutos.
+Dialogue: 0,0:00:33.43,0:00:33.99,S,,0,0,0,,{\pos(540,1500)}un grado cada 7 {\1c&HFFD27A&}minutos.{\1c&HF8FBFD&}
+Dialogue: 0,0:00:33.99,0:00:34.07,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&HFFD27A&}Por{\1c&HF8FBFD&} eso ni te enteras.
+Dialogue: 0,0:00:34.07,0:00:34.39,S,,0,0,0,,{\pos(540,1500)}Por {\1c&HFFD27A&}eso{\1c&HF8FBFD&} ni te enteras.
+Dialogue: 0,0:00:34.39,0:00:34.55,S,,0,0,0,,{\pos(540,1500)}Por eso {\1c&HFFD27A&}ni{\1c&HF8FBFD&} te enteras.
+Dialogue: 0,0:00:34.55,0:00:34.71,S,,0,0,0,,{\pos(540,1500)}Por eso ni {\1c&HFFD27A&}te{\1c&HF8FBFD&} enteras.
+Dialogue: 0,0:00:34.71,0:00:35.44,S,,0,0,0,,{\pos(540,1500)}Por eso ni te {\1c&HFFD27A&}enteras.{\1c&HF8FBFD&}
+Dialogue: 0,0:00:35.52,0:00:35.76,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&H3FB4FF&}Pues{\1c&HF8FBFD&} es plana,
+Dialogue: 0,0:00:35.76,0:00:35.91,S,,0,0,0,,{\pos(540,1500)}Pues {\1c&H3FB4FF&}es{\1c&HF8FBFD&} plana,
+Dialogue: 0,0:00:35.91,0:00:36.31,S,,0,0,0,,{\pos(540,1500)}Pues es {\1c&H3FB4FF&}plana,{\1c&HF8FBFD&}
+Dialogue: 0,0:00:36.31,0:00:36.48,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&H3FB4FF&}y{\1c&HF8FBFD&} hasta tiene mapa:
+Dialogue: 0,0:00:36.48,0:00:36.72,S,,0,0,0,,{\pos(540,1500)}y {\1c&H3FB4FF&}hasta{\1c&HF8FBFD&} tiene mapa:
+Dialogue: 0,0:00:36.72,0:00:37.03,S,,0,0,0,,{\pos(540,1500)}y hasta {\1c&H3FB4FF&}tiene{\1c&HF8FBFD&} mapa:
+Dialogue: 0,0:00:37.03,0:00:37.52,S,,0,0,0,,{\pos(540,1500)}y hasta tiene {\1c&H3FB4FF&}mapa:{\1c&HF8FBFD&}
+Dialogue: 0,0:00:37.52,0:00:37.76,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&H3FB4FF&}el{\1c&HF8FBFD&} Polo Norte
+Dialogue: 0,0:00:37.76,0:00:38.08,S,,0,0,0,,{\pos(540,1500)}el {\1c&H3FB4FF&}Polo{\1c&HF8FBFD&} Norte
+Dialogue: 0,0:00:38.08,0:00:38.40,S,,0,0,0,,{\pos(540,1500)}el Polo {\1c&H3FB4FF&}Norte{\1c&HF8FBFD&}
+Dialogue: 0,0:00:38.40,0:00:38.48,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&H3FB4FF&}en{\1c&HF8FBFD&} el centro y la
+Dialogue: 0,0:00:38.48,0:00:38.55,S,,0,0,0,,{\pos(540,1500)}en {\1c&H3FB4FF&}el{\1c&HF8FBFD&} centro y la
+Dialogue: 0,0:00:38.55,0:00:38.88,S,,0,0,0,,{\pos(540,1500)}en el {\1c&H3FB4FF&}centro{\1c&HF8FBFD&} y la
+Dialogue: 0,0:00:38.88,0:00:39.03,S,,0,0,0,,{\pos(540,1500)}en el centro {\1c&H3FB4FF&}y{\1c&HF8FBFD&} la
+Dialogue: 0,0:00:39.03,0:00:39.12,S,,0,0,0,,{\pos(540,1500)}en el centro y {\1c&H3FB4FF&}la{\1c&HF8FBFD&}
+Dialogue: 0,0:00:39.12,0:00:39.76,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&H3FB4FF&}Antártida{\1c&HF8FBFD&} alrededor,
+Dialogue: 0,0:00:39.76,0:00:40.40,S,,0,0,0,,{\pos(540,1500)}Antártida {\1c&H3FB4FF&}alrededor,{\1c&HF8FBFD&}
+Dialogue: 0,0:00:40.40,0:00:40.63,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&H3FB4FF&}como{\1c&HF8FBFD&} un muro de hielo.
+Dialogue: 0,0:00:40.63,0:00:40.80,S,,0,0,0,,{\pos(540,1500)}como {\1c&H3FB4FF&}un{\1c&HF8FBFD&} muro de hielo.
+Dialogue: 0,0:00:40.80,0:00:41.12,S,,0,0,0,,{\pos(540,1500)}como un {\1c&H3FB4FF&}muro{\1c&HF8FBFD&} de hielo.
+Dialogue: 0,0:00:41.12,0:00:41.20,S,,0,0,0,,{\pos(540,1500)}como un muro {\1c&H3FB4FF&}de{\1c&HF8FBFD&} hielo.
+Dialogue: 0,0:00:41.20,0:00:41.65,S,,0,0,0,,{\pos(540,1500)}como un muro de {\1c&H3FB4FF&}hielo.{\1c&HF8FBFD&}
+Dialogue: 0,0:00:41.65,0:00:42.12,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&HFFD27A&}Perfecto,{\1c&HF8FBFD&}
+Dialogue: 0,0:00:42.12,0:00:42.60,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&HFFD27A&}usemos{\1c&HF8FBFD&} ese mapa.
+Dialogue: 0,0:00:42.60,0:00:42.77,S,,0,0,0,,{\pos(540,1500)}usemos {\1c&HFFD27A&}ese{\1c&HF8FBFD&} mapa.
+Dialogue: 0,0:00:42.77,0:00:43.16,S,,0,0,0,,{\pos(540,1500)}usemos ese {\1c&HFFD27A&}mapa.{\1c&HF8FBFD&}
+Dialogue: 0,0:00:43.16,0:00:43.33,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&HFFD27A&}De{\1c&HF8FBFD&} Santiago
+Dialogue: 0,0:00:43.33,0:00:43.80,S,,0,0,0,,{\pos(540,1500)}De {\1c&HFFD27A&}Santiago{\1c&HF8FBFD&}
+Dialogue: 0,0:00:43.80,0:00:43.88,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&HFFD27A&}de{\1c&HF8FBFD&} Chile a Sídney:
+Dialogue: 0,0:00:43.88,0:00:44.20,S,,0,0,0,,{\pos(540,1500)}de {\1c&HFFD27A&}Chile{\1c&HF8FBFD&} a Sídney:
+Dialogue: 0,0:00:44.20,0:00:44.28,S,,0,0,0,,{\pos(540,1500)}de Chile {\1c&HFFD27A&}a{\1c&HF8FBFD&} Sídney:
+Dialogue: 0,0:00:44.28,0:00:44.84,S,,0,0,0,,{\pos(540,1500)}de Chile a {\1c&HFFD27A&}Sídney:{\1c&HF8FBFD&}
+Dialogue: 0,0:00:44.84,0:00:45.01,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&HFFD27A&}más{\1c&HF8FBFD&} de 25.000
+Dialogue: 0,0:00:45.01,0:00:45.16,S,,0,0,0,,{\pos(540,1500)}más {\1c&HFFD27A&}de{\1c&HF8FBFD&} 25.000
+Dialogue: 0,0:00:45.16,0:00:46.05,S,,0,0,0,,{\pos(540,1500)}más de {\1c&HFFD27A&}25.000{\1c&HF8FBFD&}
+Dialogue: 0,0:00:46.05,0:00:46.84,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&HFFD27A&}kilómetros.{\1c&HF8FBFD&}
+Dialogue: 0,0:00:46.84,0:00:47.01,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&HFFD27A&}Pero{\1c&HF8FBFD&} el vuelo directo
+Dialogue: 0,0:00:47.01,0:00:47.16,S,,0,0,0,,{\pos(540,1500)}Pero {\1c&HFFD27A&}el{\1c&HF8FBFD&} vuelo directo
+Dialogue: 0,0:00:47.16,0:00:47.48,S,,0,0,0,,{\pos(540,1500)}Pero el {\1c&HFFD27A&}vuelo{\1c&HF8FBFD&} directo
+Dialogue: 0,0:00:47.48,0:00:47.80,S,,0,0,0,,{\pos(540,1500)}Pero el vuelo {\1c&HFFD27A&}directo{\1c&HF8FBFD&}
+Dialogue: 0,0:00:47.80,0:00:48.20,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&HFFD27A&}tarda{\1c&HF8FBFD&} menos de 15 horas.
+Dialogue: 0,0:00:48.20,0:00:48.37,S,,0,0,0,,{\pos(540,1500)}tarda {\1c&HFFD27A&}menos{\1c&HF8FBFD&} de 15 horas.
+Dialogue: 0,0:00:48.37,0:00:48.52,S,,0,0,0,,{\pos(540,1500)}tarda menos {\1c&HFFD27A&}de{\1c&HF8FBFD&} 15 horas.
+Dialogue: 0,0:00:48.52,0:00:48.92,S,,0,0,0,,{\pos(540,1500)}tarda menos de {\1c&HFFD27A&}15{\1c&HF8FBFD&} horas.
+Dialogue: 0,0:00:48.92,0:00:49.48,S,,0,0,0,,{\pos(540,1500)}tarda menos de 15 {\1c&HFFD27A&}horas.{\1c&HF8FBFD&}
+Dialogue: 0,0:00:49.48,0:00:49.88,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&HFFD27A&}Tendría{\1c&HF8FBFD&} que ir casi
+Dialogue: 0,0:00:49.88,0:00:50.05,S,,0,0,0,,{\pos(540,1500)}Tendría {\1c&HFFD27A&}que{\1c&HF8FBFD&} ir casi
+Dialogue: 0,0:00:50.05,0:00:50.20,S,,0,0,0,,{\pos(540,1500)}Tendría que {\1c&HFFD27A&}ir{\1c&HF8FBFD&} casi
+Dialogue: 0,0:00:50.20,0:00:50.45,S,,0,0,0,,{\pos(540,1500)}Tendría que ir {\1c&HFFD27A&}casi{\1c&HF8FBFD&}
+Dialogue: 0,0:00:50.45,0:00:50.60,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&HFFD27A&}al{\1c&HF8FBFD&} doble de velocidad
+Dialogue: 0,0:00:50.60,0:00:50.92,S,,0,0,0,,{\pos(540,1500)}al {\1c&HFFD27A&}doble{\1c&HF8FBFD&} de velocidad
+Dialogue: 0,0:00:50.92,0:00:51.09,S,,0,0,0,,{\pos(540,1500)}al doble {\1c&HFFD27A&}de{\1c&HF8FBFD&} velocidad
+Dialogue: 0,0:00:51.09,0:00:51.41,S,,0,0,0,,{\pos(540,1500)}al doble de {\1c&HFFD27A&}velocidad{\1c&HF8FBFD&}
+Dialogue: 0,0:00:51.41,0:00:51.56,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&HFFD27A&}que{\1c&HF8FBFD&} un avión comercial.
+Dialogue: 0,0:00:51.56,0:00:51.73,S,,0,0,0,,{\pos(540,1500)}que {\1c&HFFD27A&}un{\1c&HF8FBFD&} avión comercial.
+Dialogue: 0,0:00:51.73,0:00:52.05,S,,0,0,0,,{\pos(540,1500)}que un {\1c&HFFD27A&}avión{\1c&HF8FBFD&} comercial.
+Dialogue: 0,0:00:52.05,0:00:52.77,S,,0,0,0,,{\pos(540,1500)}que un avión {\1c&HFFD27A&}comercial.{\1c&HF8FBFD&}
+Dialogue: 0,0:00:52.77,0:00:52.92,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&HFFD27A&}En{\1c&HF8FBFD&} el globo son 11.000.
+Dialogue: 0,0:00:52.92,0:00:53.01,S,,0,0,0,,{\pos(540,1500)}En {\1c&HFFD27A&}el{\1c&HF8FBFD&} globo son 11.000.
+Dialogue: 0,0:00:53.01,0:00:53.48,S,,0,0,0,,{\pos(540,1500)}En el {\1c&HFFD27A&}globo{\1c&HF8FBFD&} son 11.000.
+Dialogue: 0,0:00:53.48,0:00:53.73,S,,0,0,0,,{\pos(540,1500)}En el globo {\1c&HFFD27A&}son{\1c&HF8FBFD&} 11.000.
+Dialogue: 0,0:00:53.73,0:00:54.45,S,,0,0,0,,{\pos(540,1500)}En el globo son {\1c&HFFD27A&}11.000.{\1c&HF8FBFD&}
+Dialogue: 0,0:00:54.45,0:00:54.60,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&HFFD27A&}Y{\1c&HF8FBFD&} ahí sí cuadra.
+Dialogue: 0,0:00:54.60,0:00:54.84,S,,0,0,0,,{\pos(540,1500)}Y {\1c&HFFD27A&}ahí{\1c&HF8FBFD&} sí cuadra.
+Dialogue: 0,0:00:54.84,0:00:55.09,S,,0,0,0,,{\pos(540,1500)}Y ahí {\1c&HFFD27A&}sí{\1c&HF8FBFD&} cuadra.
+Dialogue: 0,0:00:55.09,0:00:55.64,S,,0,0,0,,{\pos(540,1500)}Y ahí sí {\1c&HFFD27A&}cuadra.{\1c&HF8FBFD&}
+Dialogue: 0,0:00:55.75,0:00:56.17,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&H3FB4FF&}Ya,{\1c&HF8FBFD&} pero es plana.
+Dialogue: 0,0:00:56.17,0:00:56.34,S,,0,0,0,,{\pos(540,1500)}Ya, {\1c&H3FB4FF&}pero{\1c&HF8FBFD&} es plana.
+Dialogue: 0,0:00:56.34,0:00:56.58,S,,0,0,0,,{\pos(540,1500)}Ya, pero {\1c&H3FB4FF&}es{\1c&HF8FBFD&} plana.
+Dialogue: 0,0:00:56.58,0:00:57.13,S,,0,0,0,,{\pos(540,1500)}Ya, pero es {\1c&H3FB4FF&}plana.{\1c&HF8FBFD&}
+Dialogue: 0,0:00:57.13,0:00:57.45,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&H3FB4FF&}Dos{\1c&HF8FBFD&} ciudades
+Dialogue: 0,0:00:57.45,0:00:57.77,S,,0,0,0,,{\pos(540,1500)}Dos {\1c&H3FB4FF&}ciudades{\1c&HF8FBFD&}
+Dialogue: 0,0:00:57.77,0:00:58.02,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&H3FB4FF&}con{\1c&HF8FBFD&} sombras distintas
+Dialogue: 0,0:00:58.02,0:00:58.41,S,,0,0,0,,{\pos(540,1500)}con {\1c&H3FB4FF&}sombras{\1c&HF8FBFD&} distintas
+Dialogue: 0,0:00:58.41,0:00:58.90,S,,0,0,0,,{\pos(540,1500)}con sombras {\1c&H3FB4FF&}distintas{\1c&HF8FBFD&}
+Dialogue: 0,0:00:58.90,0:00:59.05,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&H3FB4FF&}no{\1c&HF8FBFD&} prueban nada:
+Dialogue: 0,0:00:59.05,0:00:59.53,S,,0,0,0,,{\pos(540,1500)}no {\1c&H3FB4FF&}prueban{\1c&HF8FBFD&} nada:
+Dialogue: 0,0:00:59.53,0:00:59.85,S,,0,0,0,,{\pos(540,1500)}no prueban {\1c&H3FB4FF&}nada:{\1c&HF8FBFD&}
+Dialogue: 0,0:00:59.85,0:01:00.09,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&H3FB4FF&}con{\1c&HF8FBFD&} un Sol cercano
+Dialogue: 0,0:01:00.09,0:01:00.26,S,,0,0,0,,{\pos(540,1500)}con {\1c&H3FB4FF&}un{\1c&HF8FBFD&} Sol cercano
+Dialogue: 0,0:01:00.26,0:01:00.49,S,,0,0,0,,{\pos(540,1500)}con un {\1c&H3FB4FF&}Sol{\1c&HF8FBFD&} cercano
+Dialogue: 0,0:01:00.49,0:01:00.90,S,,0,0,0,,{\pos(540,1500)}con un Sol {\1c&H3FB4FF&}cercano{\1c&HF8FBFD&}
+Dialogue: 0,0:01:00.90,0:01:01.38,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&H3FB4FF&}pasaría{\1c&HF8FBFD&} lo mismo.
+Dialogue: 0,0:01:01.38,0:01:01.62,S,,0,0,0,,{\pos(540,1500)}pasaría {\1c&H3FB4FF&}lo{\1c&HF8FBFD&} mismo.
+Dialogue: 0,0:01:01.62,0:01:01.95,S,,0,0,0,,{\pos(540,1500)}pasaría lo {\1c&H3FB4FF&}mismo.{\1c&HF8FBFD&}
+Dialogue: 0,0:01:02.05,0:01:02.17,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&HFFD27A&}Es{\1c&HF8FBFD&} verdad.
+Dialogue: 0,0:01:02.17,0:01:02.81,S,,0,0,0,,{\pos(540,1500)}Es {\1c&HFFD27A&}verdad.{\1c&HF8FBFD&}
+Dialogue: 0,0:01:02.81,0:01:02.97,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&HFFD27A&}Con{\1c&HF8FBFD&} dos ciudades, sí.
+Dialogue: 0,0:01:02.97,0:01:03.21,S,,0,0,0,,{\pos(540,1500)}Con {\1c&HFFD27A&}dos{\1c&HF8FBFD&} ciudades, sí.
+Dialogue: 0,0:01:03.21,0:01:03.77,S,,0,0,0,,{\pos(540,1500)}Con dos {\1c&HFFD27A&}ciudades,{\1c&HF8FBFD&} sí.
+Dialogue: 0,0:01:03.77,0:01:04.09,S,,0,0,0,,{\pos(540,1500)}Con dos ciudades, {\1c&HFFD27A&}sí.{\1c&HF8FBFD&}
+Dialogue: 0,0:01:04.09,0:01:04.41,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&HFFD27A&}Ahora{\1c&HF8FBFD&} agrega
+Dialogue: 0,0:01:04.41,0:01:04.97,S,,0,0,0,,{\pos(540,1500)}Ahora {\1c&HFFD27A&}agrega{\1c&HF8FBFD&}
+Dialogue: 0,0:01:04.97,0:01:05.13,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&HFFD27A&}una{\1c&HF8FBFD&} tercera,
+Dialogue: 0,0:01:05.13,0:01:05.61,S,,0,0,0,,{\pos(540,1500)}una {\1c&HFFD27A&}tercera,{\1c&HF8FBFD&}
+Dialogue: 0,0:01:05.61,0:01:05.77,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&HFFD27A&}y{\1c&HF8FBFD&} una cuarta.
+Dialogue: 0,0:01:05.77,0:01:06.01,S,,0,0,0,,{\pos(540,1500)}y {\1c&HFFD27A&}una{\1c&HF8FBFD&} cuarta.
+Dialogue: 0,0:01:06.01,0:01:06.57,S,,0,0,0,,{\pos(540,1500)}y una {\1c&HFFD27A&}cuarta.{\1c&HF8FBFD&}
+Dialogue: 0,0:01:06.57,0:01:06.73,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&HFFD27A&}Las{\1c&HF8FBFD&} cuentas solo
+Dialogue: 0,0:01:06.73,0:01:07.13,S,,0,0,0,,{\pos(540,1500)}Las {\1c&HFFD27A&}cuentas{\1c&HF8FBFD&} solo
+Dialogue: 0,0:01:07.13,0:01:07.45,S,,0,0,0,,{\pos(540,1500)}Las cuentas {\1c&HFFD27A&}solo{\1c&HF8FBFD&}
+Dialogue: 0,0:01:07.45,0:01:07.77,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&HFFD27A&}salen{\1c&HF8FBFD&} en una esfera.
+Dialogue: 0,0:01:07.77,0:01:07.93,S,,0,0,0,,{\pos(540,1500)}salen {\1c&HFFD27A&}en{\1c&HF8FBFD&} una esfera.
+Dialogue: 0,0:01:07.93,0:01:08.09,S,,0,0,0,,{\pos(540,1500)}salen en {\1c&HFFD27A&}una{\1c&HF8FBFD&} esfera.
+Dialogue: 0,0:01:08.09,0:01:08.64,S,,0,0,0,,{\pos(540,1500)}salen en una {\1c&HFFD27A&}esfera.{\1c&HF8FBFD&}
+Dialogue: 0,0:01:08.75,0:01:09.23,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&H3FB4FF&}Entonces{\1c&HF8FBFD&} es plana,
+Dialogue: 0,0:01:09.23,0:01:09.39,S,,0,0,0,,{\pos(540,1500)}Entonces {\1c&H3FB4FF&}es{\1c&HF8FBFD&} plana,
+Dialogue: 0,0:01:09.39,0:01:09.79,S,,0,0,0,,{\pos(540,1500)}Entonces es {\1c&H3FB4FF&}plana,{\1c&HF8FBFD&}
+Dialogue: 0,0:01:09.79,0:01:09.95,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&H3FB4FF&}y{\1c&HF8FBFD&} el Sol da vueltas
+Dialogue: 0,0:01:09.95,0:01:10.03,S,,0,0,0,,{\pos(540,1500)}y {\1c&H3FB4FF&}el{\1c&HF8FBFD&} Sol da vueltas
+Dialogue: 0,0:01:10.03,0:01:10.27,S,,0,0,0,,{\pos(540,1500)}y el {\1c&H3FB4FF&}Sol{\1c&HF8FBFD&} da vueltas
+Dialogue: 0,0:01:10.27,0:01:10.43,S,,0,0,0,,{\pos(540,1500)}y el Sol {\1c&H3FB4FF&}da{\1c&HF8FBFD&} vueltas
+Dialogue: 0,0:01:10.43,0:01:10.83,S,,0,0,0,,{\pos(540,1500)}y el Sol da {\1c&H3FB4FF&}vueltas{\1c&HF8FBFD&}
+Dialogue: 0,0:01:10.83,0:01:10.99,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&H3FB4FF&}por{\1c&HF8FBFD&} encima,
+Dialogue: 0,0:01:10.99,0:01:11.39,S,,0,0,0,,{\pos(540,1500)}por {\1c&H3FB4FF&}encima,{\1c&HF8FBFD&}
+Dialogue: 0,0:01:11.39,0:01:11.55,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&H3FB4FF&}como{\1c&HF8FBFD&} una lámpara.
+Dialogue: 0,0:01:11.55,0:01:11.71,S,,0,0,0,,{\pos(540,1500)}como {\1c&H3FB4FF&}una{\1c&HF8FBFD&} lámpara.
+Dialogue: 0,0:01:11.71,0:01:12.30,S,,0,0,0,,{\pos(540,1500)}como una {\1c&H3FB4FF&}lámpara.{\1c&HF8FBFD&}
+Dialogue: 0,0:01:12.30,0:01:12.81,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&HFFD27A&}Entonces{\1c&HF8FBFD&} nunca
+Dialogue: 0,0:01:12.81,0:01:13.13,S,,0,0,0,,{\pos(540,1500)}Entonces {\1c&HFFD27A&}nunca{\1c&HF8FBFD&}
+Dialogue: 0,0:01:13.13,0:01:13.29,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&HFFD27A&}lo{\1c&HF8FBFD&} verías ponerse:
+Dialogue: 0,0:01:13.29,0:01:13.77,S,,0,0,0,,{\pos(540,1500)}lo {\1c&HFFD27A&}verías{\1c&HF8FBFD&} ponerse:
+Dialogue: 0,0:01:13.77,0:01:14.25,S,,0,0,0,,{\pos(540,1500)}lo verías {\1c&HFFD27A&}ponerse:{\1c&HF8FBFD&}
+Dialogue: 0,0:01:14.25,0:01:14.57,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&HFFD27A&}solo{\1c&HF8FBFD&} hacerse pequeño.
+Dialogue: 0,0:01:14.57,0:01:14.97,S,,0,0,0,,{\pos(540,1500)}solo {\1c&HFFD27A&}hacerse{\1c&HF8FBFD&} pequeño.
+Dialogue: 0,0:01:14.97,0:01:15.61,S,,0,0,0,,{\pos(540,1500)}solo hacerse {\1c&HFFD27A&}pequeño.{\1c&HF8FBFD&}
+Dialogue: 0,0:01:15.61,0:01:15.77,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&HFFD27A&}En{\1c&HF8FBFD&} diciembre de 2024
+Dialogue: 0,0:01:15.77,0:01:16.17,S,,0,0,0,,{\pos(540,1500)}En {\1c&HFFD27A&}diciembre{\1c&HF8FBFD&} de 2024
+Dialogue: 0,0:01:16.17,0:01:16.33,S,,0,0,0,,{\pos(540,1500)}En diciembre {\1c&HFFD27A&}de{\1c&HF8FBFD&} 2024
+Dialogue: 0,0:01:16.33,0:01:17.13,S,,0,0,0,,{\pos(540,1500)}En diciembre de {\1c&HFFD27A&}2024{\1c&HF8FBFD&}
+Dialogue: 0,0:01:17.13,0:01:17.53,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&HFFD27A&}llevaron{\1c&HF8FBFD&} terraplanistas
+Dialogue: 0,0:01:17.53,0:01:18.33,S,,0,0,0,,{\pos(540,1500)}llevaron {\1c&HFFD27A&}terraplanistas{\1c&HF8FBFD&}
+Dialogue: 0,0:01:18.33,0:01:18.41,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&HFFD27A&}a{\1c&HF8FBFD&} la Antártida.
+Dialogue: 0,0:01:18.41,0:01:18.49,S,,0,0,0,,{\pos(540,1500)}a {\1c&HFFD27A&}la{\1c&HF8FBFD&} Antártida.
+Dialogue: 0,0:01:18.49,0:01:19.21,S,,0,0,0,,{\pos(540,1500)}a la {\1c&HFFD27A&}Antártida.{\1c&HF8FBFD&}
+Dialogue: 0,0:01:19.21,0:01:19.37,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&HFFD27A&}El{\1c&HF8FBFD&} Sol dio la vuelta
+Dialogue: 0,0:01:19.37,0:01:19.61,S,,0,0,0,,{\pos(540,1500)}El {\1c&HFFD27A&}Sol{\1c&HF8FBFD&} dio la vuelta
+Dialogue: 0,0:01:19.61,0:01:19.93,S,,0,0,0,,{\pos(540,1500)}El Sol {\1c&HFFD27A&}dio{\1c&HF8FBFD&} la vuelta
+Dialogue: 0,0:01:19.93,0:01:20.01,S,,0,0,0,,{\pos(540,1500)}El Sol dio {\1c&HFFD27A&}la{\1c&HF8FBFD&} vuelta
+Dialogue: 0,0:01:20.01,0:01:20.25,S,,0,0,0,,{\pos(540,1500)}El Sol dio la {\1c&HFFD27A&}vuelta{\1c&HF8FBFD&}
+Dialogue: 0,0:01:20.25,0:01:20.57,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&HFFD27A&}entera{\1c&HF8FBFD&} al cielo
+Dialogue: 0,0:01:20.57,0:01:20.73,S,,0,0,0,,{\pos(540,1500)}entera {\1c&HFFD27A&}al{\1c&HF8FBFD&} cielo
+Dialogue: 0,0:01:20.73,0:01:20.97,S,,0,0,0,,{\pos(540,1500)}entera al {\1c&HFFD27A&}cielo{\1c&HF8FBFD&}
+Dialogue: 0,0:01:20.97,0:01:21.21,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&HFFD27A&}sin{\1c&HF8FBFD&} ocultarse.
+Dialogue: 0,0:01:21.21,0:01:21.85,S,,0,0,0,,{\pos(540,1500)}sin {\1c&HFFD27A&}ocultarse.{\1c&HF8FBFD&}
+Dialogue: 0,0:01:21.85,0:01:22.01,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&HFFD27A&}Y{\1c&HF8FBFD&} uno de ellos lo
+Dialogue: 0,0:01:22.01,0:01:22.17,S,,0,0,0,,{\pos(540,1500)}Y {\1c&HFFD27A&}uno{\1c&HF8FBFD&} de ellos lo
+Dialogue: 0,0:01:22.17,0:01:22.25,S,,0,0,0,,{\pos(540,1500)}Y uno {\1c&HFFD27A&}de{\1c&HF8FBFD&} ellos lo
+Dialogue: 0,0:01:22.25,0:01:22.49,S,,0,0,0,,{\pos(540,1500)}Y uno de {\1c&HFFD27A&}ellos{\1c&HF8FBFD&} lo
+Dialogue: 0,0:01:22.49,0:01:22.65,S,,0,0,0,,{\pos(540,1500)}Y uno de ellos {\1c&HFFD27A&}lo{\1c&HF8FBFD&}
+Dialogue: 0,0:01:22.65,0:01:23.05,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&HFFD27A&}admitió{\1c&HF8FBFD&} en directo:
+Dialogue: 0,0:01:23.05,0:01:23.13,S,,0,0,0,,{\pos(540,1500)}admitió {\1c&HFFD27A&}en{\1c&HF8FBFD&} directo:
+Dialogue: 0,0:01:23.13,0:01:23.61,S,,0,0,0,,{\pos(540,1500)}admitió en {\1c&HFFD27A&}directo:{\1c&HF8FBFD&}
+Dialogue: 0,0:01:23.61,0:01:23.85,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&HFFD27A&}se{\1c&HF8FBFD&} había equivocado.
+Dialogue: 0,0:01:23.85,0:01:24.09,S,,0,0,0,,{\pos(540,1500)}se {\1c&HFFD27A&}había{\1c&HF8FBFD&} equivocado.
+Dialogue: 0,0:01:24.09,0:01:24.95,S,,0,0,0,,{\pos(540,1500)}se había {\1c&HFFD27A&}equivocado.{\1c&HF8FBFD&}
+Dialogue: 0,0:01:25.25,0:01:25.38,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&HFFD27A&}Así{\1c&HF8FBFD&} que la Tierra
+Dialogue: 0,0:01:25.38,0:01:25.53,S,,0,0,0,,{\pos(540,1500)}Así {\1c&HFFD27A&}que{\1c&HF8FBFD&} la Tierra
+Dialogue: 0,0:01:25.53,0:01:25.69,S,,0,0,0,,{\pos(540,1500)}Así que {\1c&HFFD27A&}la{\1c&HF8FBFD&} Tierra
+Dialogue: 0,0:01:25.69,0:01:25.94,S,,0,0,0,,{\pos(540,1500)}Así que la {\1c&HFFD27A&}Tierra{\1c&HF8FBFD&}
+Dialogue: 0,0:01:25.94,0:01:26.09,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&HFFD27A&}es{\1c&HF8FBFD&} plana…
+Dialogue: 0,0:01:26.09,0:01:26.58,S,,0,0,0,,{\pos(540,1500)}es {\1c&HFFD27A&}plana…{\1c&HF8FBFD&}
+Dialogue: 0,0:01:26.58,0:01:26.73,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&HFFD27A&}en{\1c&HF8FBFD&} tu pantalla
+Dialogue: 0,0:01:26.73,0:01:26.89,S,,0,0,0,,{\pos(540,1500)}en {\1c&HFFD27A&}tu{\1c&HF8FBFD&} pantalla
+Dialogue: 0,0:01:26.89,0:01:27.38,S,,0,0,0,,{\pos(540,1500)}en tu {\1c&HFFD27A&}pantalla{\1c&HF8FBFD&}
+Dialogue: 0,0:01:27.38,0:01:27.53,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&HFFD27A&}y{\1c&HF8FBFD&} en los mapas.
+Dialogue: 0,0:01:27.53,0:01:27.61,S,,0,0,0,,{\pos(540,1500)}y {\1c&HFFD27A&}en{\1c&HF8FBFD&} los mapas.
+Dialogue: 0,0:01:27.61,0:01:27.78,S,,0,0,0,,{\pos(540,1500)}y en {\1c&HFFD27A&}los{\1c&HF8FBFD&} mapas.
+Dialogue: 0,0:01:27.78,0:01:28.42,S,,0,0,0,,{\pos(540,1500)}y en los {\1c&HFFD27A&}mapas.{\1c&HF8FBFD&}
+Dialogue: 0,0:01:28.42,0:01:28.66,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&HFFD27A&}El{\1c&HF8FBFD&} planeta es redondo.
+Dialogue: 0,0:01:28.66,0:01:29.14,S,,0,0,0,,{\pos(540,1500)}El {\1c&HFFD27A&}planeta{\1c&HF8FBFD&} es redondo.
+Dialogue: 0,0:01:29.14,0:01:29.38,S,,0,0,0,,{\pos(540,1500)}El planeta {\1c&HFFD27A&}es{\1c&HF8FBFD&} redondo.
+Dialogue: 0,0:01:29.38,0:01:30.02,S,,0,0,0,,{\pos(540,1500)}El planeta es {\1c&HFFD27A&}redondo.{\1c&HF8FBFD&}
+Dialogue: 0,0:01:30.02,0:01:30.17,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&HFFD27A&}Y{\1c&HF8FBFD&} aun así, alguien
+Dialogue: 0,0:01:30.17,0:01:30.50,S,,0,0,0,,{\pos(540,1500)}Y {\1c&HFFD27A&}aun{\1c&HF8FBFD&} así, alguien
+Dialogue: 0,0:01:30.50,0:01:30.97,S,,0,0,0,,{\pos(540,1500)}Y aun {\1c&HFFD27A&}así,{\1c&HF8FBFD&} alguien
+Dialogue: 0,0:01:30.97,0:01:31.38,S,,0,0,0,,{\pos(540,1500)}Y aun así, {\1c&HFFD27A&}alguien{\1c&HF8FBFD&}
+Dialogue: 0,0:01:31.38,0:01:31.45,S,,0,0,0,,{\pos(540,1500)\fad(60,0)}{\1c&HFFD27A&}va{\1c&HF8FBFD&} a comentar que…
+Dialogue: 0,0:01:31.45,0:01:31.53,S,,0,0,0,,{\pos(540,1500)}va {\1c&HFFD27A&}a{\1c&HF8FBFD&} comentar que…
+Dialogue: 0,0:01:31.53,0:01:31.94,S,,0,0,0,,{\pos(540,1500)}va a {\1c&HFFD27A&}comentar{\1c&HF8FBFD&} que…
+Dialogue: 0,0:01:31.94,0:01:32.48,S,,0,0,0,,{\pos(540,1500)}va a comentar {\1c&HFFD27A&}que…{\1c&HF8FBFD&}
