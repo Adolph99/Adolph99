@@ -9,20 +9,20 @@ def L(a, b, t): return float(liso(a, b, t))
 
 # cámara: (t, lon, lat, ancho°, inclinación°, rumbo°[, "l" = deriva uniforme])
 CAM = Cam([
- (0, 18, 7, 282, 0, 0), (12.8, 18, 6.5, 276, 0, 0, "l"), (25.3, 18, 5, 268, 4, 0, "l"),
- (28.7, 13, 3, 112, 40, 0), (34.8, 12, 3, 104, 50, 7, "l"), (42.8, 11, 3, 100, 53, 12, "l"),
- (45.7, 18, 2, 282, 3, 0), (48.0, 18, 2, 278, 3, 0, "l"),
- (51.2, 9, 7, 86, 55, 33), (63.6, 12, 9, 86, 58, 39, "l"),
- (68.4, 12, 19, 74, 59, 14), (81.4, 13, 23, 64, 60, 3, "l"), (88.0, 14, 22, 66, 53, -4, "l"),
- (90.6, 18, 3, 280, 24, 0), (91.9, 18, 3, 277, 22, 0, "l"),
- (95.1, -69.5, -22, 48, 30, 0), (100.0, -69.5, -22.6, 42, 39, 0, "l"), (103.7, -69.5, -22.8, 40, 45, 2, "l"),
- (106.0, -65.5, -17.0, 42, 50, -8), (111.8, -65.6, -18.0, 37, 55, -15, "l"),
- (114.2, -74.5, -26, 50, 32, 0), (117.3, -74.5, -25, 46, 33, -2, "l"), (120.7, -72.0, -22.6, 29, 46, -10), (123.4, -72.0, -22.6, 28, 47, -13, "l"), (125.3, -70.5, -23, 45, 30, 0), (125.9, -70.5, -22.9, 44.6, 30, 0, "l"),
- (127.7, -70.4, -18.9, 19, 42, -6), (133.7, -70.45, -18.8, 16.5, 47, -14, "l"),
- (136.5, 97, 36, 104, 14, 0), (139.8, 97, 34, 98, 24, 0, "l"), (143.7, 95, 31, 86, 40, 3, "l"),
- (146.1, 12, 20, 88, 24, 0), (147.7, 11, 19, 86, 28, 0, "l"),
- (151.6, -24, 11, 98, 36, 0), (154.7, -50, 1, 78, 38, 0), (157.6, -26, 8, 130, 18, 0), (160.7, -24, 8, 125, 20, 0, "l"),
- (163.4, 18, 4, 278, 8, 0), (164.5, 18, 4, 275, 9, 0, "l"), (167.2, 14, 15, 140, 50, 0), (169.4, 14, 17, 126, 55, 0, "l")])
+ (0, 18, 7, 282, 0, 0), (12.8, 18, 6.5, 276, 0, 0, "l"), (24.8, 18, 5, 268, 4, 0, "l"),
+ (29.2, 13, 3, 111, 41, 1), (34.8, 12, 3, 104, 50, 7, "l"), (42.3, 11, 3, 100, 53, 12, "l"),
+ (46.2, 18, 2, 282, 3, 0), (47.6, 18, 2, 279, 3, 0, "l"),
+ (52.0, 9, 7, 86, 55, 33), (62.9, 12, 9, 86, 58, 39, "l"),
+ (68.8, 12, 19, 74, 59, 14), (81.4, 13, 23, 64, 60, 3, "l"), (87.2, 14, 22, 66, 54, -3, "l"),
+ (91.0, 18, 3, 280, 23, 0), (91.5, 18, 3, 279, 22, 0, "l"),
+ (95.7, -69.5, -22, 47, 31, 0), (100.0, -69.5, -22.6, 42, 39, 0, "l"), (103.2, -69.5, -22.8, 40, 45, 2, "l"),
+ (106.7, -65.5, -17.0, 42, 50, -8), (111.2, -65.6, -18.0, 37, 55, -15, "l"),
+ (114.7, -74.5, -26, 50, 32, 0), (117.0, -74.5, -25.2, 47, 33, -2, "l"), (120.9, -72.0, -22.6, 29, 46, -10), (123.2, -72.0, -22.6, 28, 47, -13, "l"),
+ (127.8, -70.4, -18.9, 19, 42, -6), (132.6, -70.45, -18.8, 16.5, 47, -13, "l"),
+ (136.9, 97, 35, 102, 18, 0), (139.8, 97, 34, 98, 24, 0, "l"), (143.1, 95, 31, 87, 39, 3, "l"),
+ (147.2, 12, 20, 88, 26, 0), (148.0, 11, 19.6, 87, 28, 0, "l"),
+ (153.9, -48, 2, 82, 36, 0), (155.6, -50, 1, 78, 38, 0, "l"), (159.4, -26, 8, 130, 18, 0), (160.4, -25, 8, 128, 19, 0, "l"),
+ (163.9, 18, 4, 278, 8, 0), (164.4, 18, 4, 276, 9, 0, "l"), (168.2, 14, 16, 134, 52, 0), (169.4, 14, 17, 128, 55, 0, "l")])
 CORTES = [0, 26.9, 44.2, 49.5, 66, 89.3, 93.5, 104.9, 113, 119, 126.6, 135, 145, 149.8, 156, 162, 169.1]
 
 # ---------- mapas de aire ----------
@@ -135,16 +135,19 @@ def aire(f, t):
 OTROS = "HOR IRA TUR TAK PCO GRA PAT MON".split(); TODOS = "SAH ARA GOB SON ATA KAL AUS".split() + OTROS
 def pinta(f, t):
     e = f.e; W_ = f.v.w * 360; mundo = float(np.clip((W_ - 90) / 120, 0, 1)); f.borders = 0.; f.dim, f.desat = 1. - .05 * mundo, .04 * mundo; f.fade = L(-.25, .3, t) * (1 - L(168.1, 168.95, t)); Z = {}
-    def pon(q, k, lift=0., col=ARENA, edge=None, w=3.):
+    def pon(q, k, lift=0., col=ARENA, edge=None, w=3., luz=0.):
         """varias capas pueden pedir la misma zona: manda la más alta"""
         for c in q.split() if isinstance(q, str) else q:
-            n = dict(k=k, lift=lift, col=col, edge=k if edge is None else edge, wpx=w, on=min(1., k)); o = Z.get(c); Z[c] = n if o is None else dict(n if k >= o["k"] else o, k=max(k, o["k"]), lift=max(lift, o["lift"]), edge=max(n["edge"], o["edge"]), on=max(n["on"], o["on"]))
-    # gancho: se levantan todos; después, uno a uno
-    ini = 1 - L(26.3, 28.6, t); ate = v_(t, 5.1, 12.9, .4, .8)
+            n = dict(k=k, lift=lift, col=col, edge=k if edge is None else edge, wpx=w, on=min(1., k), luz=luz); o = Z.get(c); Z[c] = n if o is None else dict(n if k >= o["k"] else o, k=max(k, o["k"]), lift=max(lift, o["lift"]), edge=max(n["edge"], o["edge"]), on=max(n["on"], o["on"]), luz=max(luz, o["luz"]))
+    # gancho: mapa a media luz; los desiertos se van encendiendo tenues y cada uno brilla más al nombrarlo. Después vuelve la luz de día
+    ini = 1 - L(26.3, 28.6, t); dia = L(13.0, 16.4, t); f.noche = 1 - dia
     if ini > 0:
-        for i, c in enumerate(["SON", "GRA", "ATA", "PCO", "PAT", "MON", "SAH", "KAL", "HOR", "ARA", "IRA", "TUR", "TAK", "GOB", "AUS"]):
-            a = .05 + .075 * i; pon(c, out(t, a - .25, .5) * ini * (1 - .55 * ate) * .9, .006 * pop(t, a - .25, .6) * ini * (1 - .7 * ate), w=1.7)
-        for c, a in (("SAH", 5.38), ("ARA", 6.43), ("SON", 7.4), ("KAL", 10.15), ("ATA", 10.85), ("AUS", 11.79)): q = 1 - L(12.6, 13.6, t); pon(c, out(t, a - .08, .4) * q, .013 * pop(t, a - .08, .55) * q, AMBAR, w=2.4)
+        NOM = dict(SAH=5.5, ARA=6.3, SON=7.2, KAL=10.15, ATA=10.87, AUS=11.56); baja = 1 - .30 * L(4.6, 5.5, t) * (1 - L(12.7, 13.6, t))
+        for i, q in enumerate(("SON GRA", "ATA PCO", "PAT MON", "SAH", "KAL HOR", "ARA IRA", "TUR TAK GOB", "AUS")):
+            a = .05 + .27 * i; e_ = L(a - .35, a + 1.15, t)
+            for c in q.split():
+                n = NOM.get(c, 99); d = L(n - .15, n + .45, t); luz = .46 * e_ * baja; luz += (1.0 - .18 * L(n + .6, n + 1.8, t) - luz) * d
+                pon(c, e_ * ini * .9, (.0035 * e_ + .0065 * d * (1 - dia) + .0025 * dia) * ini, edge=ini * .9 * max(dia, .16 * e_ + .30 * d), w=1.7, luz=luz * (1 - dia))
     k = v_(t, 86.1, 94.4, .9, 1.4); pon("SAH", k, .022 * pop(t, 86.1, .8) * (1 - L(88.6, 90.2, t) * .75) * (1 - L(93, 94.4, t)), AMBAR, w=2.8)
     k = v_(t, 88.6, 94.4, 1, 1.4); pon([c for c in TODOS if c != "SAH"], k * .9, .007 * k, w=1.7)
     k = v_(t, 94.4, 135.2, .8, .8); pon("ATA", k, .022 * pop(t, 95.2, .8) * (1 - .55 * L(112.4, 114, t)) * k, AMBAR, w=2.8); pon("PCO PAT MON", k * .28, 0, w=2, edge=k * .3)
@@ -157,7 +160,7 @@ def pinta(f, t):
     f.groups = [g for g in f_agrupa({"z" + c: q for c, q in Z.items() if q["k"] > .004})]
     fin = L(161, 163.2, t); f.capa = [max(v_(t, 17.6, 26, .7, 1), v_(t, 88.8, 93.6, .8, 1), v_(t, 137.4, 143.4, .5, 1) * .8, fin * .8), max(v_(t, 18.2, 26, .7, 1), v_(t, 90.3, 93.6, .7, 1), v_(t, 100.5, 104.2, .6, .6) * .55, fin * .8), v_(t, 27.6, 38, 1.6, 3) * (.85 + .15 * math.sin(t * 2.2)), v_(t, 113.2, 125.6, 1.2, 1.2)]
     aire(f, t)
-    R = lambda n, lo, la, s, a, b, wref=None, lift=.0, **o: f.pais(n, lo, la, s, vis(t, a, b, .35), lift, wref, **o)
+    R = lambda n, lo, la, s, a, b, wref=None, lift=.0, **o: f.pais(n, lo, la, s, vis(t, a, b, .6), lift, wref, **o)
     B = "barlow-condensed-latin-700-normal"
     for n, lo, la, a in (("SÁHARA", 6, 42.5, 5.4), ("ARABIA", 62, 11.5, 6.45), ("SONORA", -98, 40.5, 7.4), ("KALAHARI", 21, -41, 10.15), ("ATACAMA", -79, -40, 10.85), ("AUSTRALIA", 129, -44, 11.8)): R(n, lo, la, .040, a, 16.6)
     R("30° NORTE", -62, 39.5, .036, 19.2, 25); R("30° SUR", -20, -40.5, .036, 19.5, 25); R("ECUADOR", 14, 0, .060, 28.2, 31.8, 112)
@@ -165,11 +168,11 @@ def pinta(f, t):
     f.spr(e.text("MÁS DE 10 KM DE ALTURA", px=130, track=.06), 6, 4, 58, vis(t, 52, 56.6), 1, lift=H * 1.42 / W_)
     R("SÁHARA", 12, 23.5, .090, 86.5, 89.4, 66, .026)
     f.spr(e.text("ATACAMA", px=150, track=.08), -71.6, -23.3, 92, vis(t, 95.5, 99.9), 1, pivot=(1, .5))
-    for n, a, b in (("1. EL AIRE QUE BAJA", 100.3, 103.9), ("2. LOS ANDES", 104.05, 111.9), ("3. EL MAR FRÍO", 112.2, 121.6)): f.cifra(n, 90, 330, 104, vis(t, a, b, .4), BLANCO, B, track=.02, pivot=(0, .5))
+    for n, a, b in (("1. EL AIRE QUE BAJA", 100.3, 103.9), ("2. LOS ANDES", 104.05, 111.9), ("3. EL MAR FRÍO", 112.2, 121.6)): f.cifra(n, 90, 330, 104, vis(t, a, b, .6), BLANCO, B, track=.02, pivot=(0, .5))
     f.spr(e.text("AMAZONÍA", px=130, track=.08), -57, 3.5, 60, vis(t, 105.2, 111.9), 1); f.spr(e.text("ATACAMA", px=130, track=.08), -71.8, -22.5, 58, vis(t, 107.4, 111.9), 1, pivot=(1, .5))
     f.agua("Corriente de Humboldt", -79.8, -31, .052, vis(t, 114.4, 119.2), rot=math.radians(-78), wref=48); f.agua("Océano Pacífico", -83, -17, .046, vis(t, 96.4, 104.6), wref=44)
-    a = vis(t, 126.6, 134.0); q = pop(t, 126.6, .5); f.spr(e.img("punto", punto), -70.31, -18.48, 46 * max(q, 0), a, 1); f.spr(e.text("ARICA", px=150, track=.08), -70.75, -18.48, 88, a, 1, pivot=(1, .5))
-    f.cifra("+14 AÑOS SIN LLUVIA", 540, 330, 128, vis(t, 127.6, 133.8, .4), BLANCO, B); f.cifra("Octubre de 1903 a enero de 1918", 540, 432, 56, vis(t, 128.0, 133.8, .4), (.86, .90, .94), "barlow-condensed-latin-500-normal")
+    a = vis(t, 126.6, 133.6); q = pop(t, 126.6, .5); f.spr(e.img("punto", punto), -70.31, -18.48, 46 * max(q, 0), a, 1); f.spr(e.text("ARICA", px=150, track=.08), -70.75, -18.48, 88, a, 1, pivot=(1, .5))
+    f.cifra("+14 AÑOS SIN LLUVIA", 540, 330, 128, vis(t, 127.6, 133.5, .6), BLANCO, B); f.cifra("Octubre de 1903 a enero de 1918", 540, 432, 56, vis(t, 128.0, 133.5, .6), (.86, .90, .94), "barlow-condensed-latin-500-normal")
     R("GOBI", 104, 50.5, .085, 135, 144.0, 98); R("HIMALAYA", 87, 33, .046, 141.5, 144.0, 88)
     R("SÁHARA", 10, 23.5, .080, 145, 149.6, 86, .017); R("AMAZONÍA", -62, -4.2, .044, 154.6, 160.9, 100); R("SÁHARA", 8, 39, .056, 157.2, 160.9, 126)
 from engine import _agrupa as f_agrupa

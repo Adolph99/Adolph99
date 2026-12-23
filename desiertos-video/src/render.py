@@ -7,7 +7,7 @@ def toma(t): return max(0, min(len(CORTES) - 2, sum(t >= c for c in CORTES) - 1)
 def cuadro(E, t, u=[None]):
     i = toma(t)
     if u[0] != i: E.load(CAM, CORTES[i], CORTES[i + 1]); u[0] = i
-    v = CAM.at(t); f = Frame(E, v); pinta(f, t); return E.frame(v, f, t)
+    v = CAM.at(t); f = Frame(E, v); pinta(f, t); return E.frame(v, f, t, CAM.at(t + .55 / 30))
 if __name__ == "__main__":
     m, a = sys.argv[1], sys.argv[2:]; E = motor()
     if m == "hoja":

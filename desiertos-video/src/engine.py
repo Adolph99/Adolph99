@@ -10,7 +10,7 @@ def out(t, a, d=.55): x = clamp((t - a) / (d * 1.2)); x = x * x * (3 - 2 * x); r
 def pop(t, a, d=.6):
     """subida con un rebote mínimo y arranque suave"""
     x = clamp((t - a) / (d * 1.45)); return 0. if x <= 0 else 1 - math.exp(-6.2 * x) * (math.cos(4.2 * x) + 6.2 / 4.2 * math.sin(4.2 * x)) * (1 - x) ** .5
-def vis(t, a, b, d=.35): return out(t, a, d) * (1 - ss(t, b - d, b))
+def vis(t, a, b, d=.6): return out(t, a, d) * (1 - ss(t, b - d, b))
 
 # ---------- cámara ----------
 def vuelo(a, b, u, rho=1.25):
@@ -21,12 +21,18 @@ def vuelo(a, b, u, rho=1.25):
     f = w0 / r2 * (math.cosh(r0) * math.tanh(q) - math.sinh(r0)) / d; return a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, w0 * math.cosh(r0) / math.cosh(q)
 class Cam:
     """un solo recorrido para todo el vídeo; el promedio de ±VENT s quita cualquier tirón al cambiar de tramo"""
-    VENT = .42
+    VENT = .60
     def __init__(s, keys): s.k = [(k[0], (float(geo.mx(k[1])), float(geo.my(k[2])), k[3] / 360, math.radians(k[4]), math.radians(k[5])), k[6] if len(k) > 6 else "v") for k in keys]; s.memo = {}
     def crudo(s, t):
         k = s.k; i = max(0, min(len(k) - 2, sum(t >= q[0] for q in k) - 1)); (t0, a, _), (t1, b, e) = k[i], k[i + 1]; u = clamp((t - t0) / (t1 - t0))
         if e != "l": u = u * u * (3 - 2 * u)
+        if e != "l":     # la deriva de antes y la de después siguen vivas durante el viaje: ni se para ni arranca de golpe
+            if i > 0 and k[i][2] == "l": a = s.deriva(k[i - 1], k[i], t, 1)
+            if i + 2 < len(k) and k[i + 2][2] == "l": b = s.deriva(k[i + 1], k[i + 2], t, 0)
         x, y, w = vuelo(a, b, u); alto = clamp(math.log(max(1., w / max(a[2], b[2]))) / 1.2); return x, y, w, (a[3] + (b[3] - a[3]) * u) * (1 - .6 * alto), a[4] + (b[4] - a[4]) * u
+    def deriva(s, p, q, t, fin):
+        (t0, a, _), (t1, b, _) = p, q; d = t - (t1 if fin else t0); d = 3 * math.tanh(d / 3) / (t1 - t0); o = b if fin else a; g = [y - x for x, y in zip(a, b)]
+        return (o[0] + g[0] * d, o[1] + g[1] * d, o[2] * (b[2] / a[2]) ** d, o[3] + g[3] * d, o[4] + g[4] * d)
     def at(s, t):
         n = 14; g = [(math.cos(math.pi * j / (n + 1) / 1.0 * .5) ** 2, s.crudo(t + s.VENT * j / n)) for j in range(-n, n + 1)]; G = sum(q[0] for q in g)
         w = math.exp(sum(h * math.log(c[2]) for h, c in g) / G); I = sum(h / c[2] for h, c in g); x, y = (sum(h * c[i] / c[2] for h, c in g) / I for i in (0, 1)); p, b = (sum(h * c[i] for h, c in g) / G for i in (3, 4)); return View(x, y, w, p, b)
@@ -36,6 +42,7 @@ class View:
         V = np.eye(4); V[0, :3], V[1, :3], V[2, :3] = r, up, z; V[:3, 3] = -V[:3, :3] @ eye; n, q = .05, 30; c = 1 / math.tan(FOV / 2)
         P = np.array([[c * ASP, 0, 0, 0], [0, c, 0, 0], [0, 0, -(q + n) / (q - n), -2 * q * n / (q - n)], [0, 0, -1, 0]]); s.vp = P @ V; s.eye = eye; s.hom = np.linalg.inv(s.vp[np.ix_([0, 1, 3], [0, 1, 3])])
         lat = float(geo.inv(0, y)[1]); s.kz = geo.exag(w) / (40075016 * math.cos(math.radians(lat))) / w; s.zc = math.log2(W * ESC / (256 * w)) + .45
+    def hacia(s, o): j = [0, 1, 3]; return o.vp[np.ix_(j, j)] @ np.array([[s.w / o.w, 0, (s.x - o.x) / o.w], [0, s.w / o.w, (o.y - s.y) / o.w], [0, 0, 1]]) @ s.hom
     def foot(s, m=1.12):
         q = np.array([[a * m, b * m, 1] for a in (-1, 0, 1) for b in (-1, 1)]) @ s.hom.T; q = q[:, :2] / q[:, 2:]; return q[:, 0].min(), q[:, 1].min(), q[:, 0].max(), q[:, 1].max()   # unidades de cuadro, y norte
     def merc(s, m=1.12): a, b, c, d = s.foot(m); return s.x + a * s.w, s.y - d * s.w, s.x + c * s.w, s.y - b * s.w
@@ -62,7 +69,7 @@ float alt(vec2 p){vec2 a=p*vec2(uA.z,-uA.w)+uA.xy,b=p*vec2(uB.z,-uB.w)+uB.xy,c=p
 TER_V = COMMON + "in vec2 g; uniform mat3 hom; uniform float lift,sesgo; out vec2 p; out float z; void main(){vec3 q=hom*vec3(g,1.); p=q.xy/q.z; z=alt(p); gl_Position=vp*vec4(p,z+lift,1.); gl_Position.z-=sesgo*gl_Position.w;}"
 TER_F = """
 #version 330
-in vec2 p; in float z; out vec4 o; uniform sampler2D hB; uniform float kz,h0; uniform sampler2D cA,cB,cC,m0,m1,m2; uniform vec4 uA,uB,uC,mk; uniform float wA,dim,desat,nite; uniform int G,ng; uniform vec4 tint[12]; uniform float lifts[12], glow[12]; uniform vec3 eye; uniform float haze; uniform vec4 gq,capa;
+in vec2 p; in float z; out vec4 o; uniform sampler2D hB; uniform float kz,h0; uniform sampler2D cA,cB,cC,m0,m1,m2; uniform vec4 uA,uB,uC,mk; uniform float wA,dim,desat,nite; uniform int G,ng; uniform vec4 tint[12]; uniform float lifts[12], glow[12], luz[12], noche; uniform vec3 eye; uniform float haze; uniform vec4 gq,capa;
 float banda(float la,float c,float w){float q=(la-c)/w; return exp(-q*q);}   // sin borde: luz en el centro que se deshace hacia afuera
 float ins(vec2 u){vec2 d=min(u,1.-u); return smoothstep(0.,.03,min(d.x,d.y));}
 float mval(int g,vec2 u,float l){vec4 a=g<4?textureLod(m0,u,l):g<8?textureLod(m1,u,l):textureLod(m2,u,l); return a[g&3];}
@@ -70,13 +77,14 @@ void main(){
  vec2 u=p*mk.zw+mk.xy; if(G>=0&&mval(G,u,0.)<.5) discard;
  vec2 a=p*vec2(uA.z,-uA.w)+uA.xy,b=p*vec2(uB.z,-uB.w)+uB.xy,c=p*vec2(uC.z,-uC.w)+uC.xy; float ib=ins(b); vec4 t=vec4(0.); if(ib<1.) t=texture(cC,c); t=mix(t,texture(cB,b),ib); t=mix(t,texture(cA,a),ins(a)*wA);
  float any=0.;
- vec3 k=t.rgb; {vec3 g=textureLod(cC,c,3.2).rgb; if(ib>=1.) g=mix(textureLod(cB,b,4.2).rgb,textureLod(cA,a,5.2).rgb,ins(a)*wA); float ar=smoothstep(.36,.62,k.r)*smoothstep(1.08,1.25,k.r/max(k.b,.01)); k=max(k+(k-g)*(.35+.30*ar),0.); k=mix(k,vec3(dot(k,vec3(.3,.55,.15))),.14*ar)*(1.-.17*ar);} float s=t.a*2.; float sh=1.; vec3 ad=vec3(0.); vec3 tn=vec3(1.); float tk=0.,bajo=0.;
- for(int i=0;i<ng;i++){ if(G>=0&&i!=G) continue; float m=G>=0?1.:mval(i,u,0.); float b3=mval(i,u,3.5),b5=mval(i,u,5.); any=max(any,m*tint[i].a);
+ vec3 k=t.rgb; {vec3 g=textureLod(cC,c,3.2).rgb; if(ib>=1.) g=mix(textureLod(cB,b,4.2).rgb,textureLod(cA,a,5.2).rgb,ins(a)*wA); float ar=smoothstep(.36,.62,k.r)*smoothstep(1.08,1.25,k.r/max(k.b,.01)); k=max(k+(k-g)*(.35+.30*ar),0.); k=mix(k,vec3(dot(k,vec3(.3,.55,.15))),.14*ar)*(1.-.17*ar);} float s=t.a*2.; float sh=1.; vec3 ad=vec3(0.); vec3 tn=vec3(1.); float tk=0.,bajo=0.,lz=0.,lf=0.;
+ for(int i=0;i<ng;i++){ if(G>=0&&i!=G) continue; float m=G>=0?1.:mval(i,u,0.); float b3=mval(i,u,3.5),b5=mval(i,u,5.); any=max(any,m*tint[i].a); if(luz[i]>0.){lz=max(lz,luz[i]*smoothstep(.0,.9,m*.45+b3*.6)*(.62+.38*b5)); lf+=luz[i]*(b3*.20+b5*.40+mval(i,u,6.)*.40+mval(i,u,7.)*.35);}
   tn=mix(tn,tint[i].rgb,m); tk=max(tk,m*glow[i]*.62); ad+=tint[i].rgb*glow[i]*(m*pow(1.-b3,1.4)*.16+(1.-m)*(b5*.13+b3*.05));
   if(G<0&&lifts[i]>0.){float q=0.; for(int j=1;j<7;j++){float e=float(j)/6.; q=max(q,mval(i,u-vec2(.86,-.42)*lifts[i]*mk.zw*1.75*e,.8+2.6*e)*(1.-.35*e));} sh*=(1.-.80*q*(1.-m)*min(1.,lifts[i]*60.))*(1.-.75*max(b5,b3)*(1.-m)*min(1.,lifts[i]*70.)); bajo=max(bajo,smoothstep(.08,.5,mval(i,u,1.2))*min(1.,lifts[i]*120.));} }
  {float som=0.; vec2 D=normalize(vec2(-.72,.69)); for(int j=1;j<8;j++){float e=.0016*pow(float(j),1.55); vec2 pp=p+D*e,uu=pp*vec2(uB.z,-uB.w)+uB.xy; som=max(som,smoothstep(0.,.35,((texture(hB,uu).r-h0)*kz-z-e*.62)/e));} sh*=1.-.58*som*smoothstep(62.,57.,abs(degrees(atan(sinh(3.14159265*(1.-2.*(gq.y-p.y*gq.z)))))));}
  if(tn.r>tn.b) tk*=1.-.8*smoothstep(.05,.13,t.b-1.3*t.r); float l=dot(k,vec3(.3,.55,.15)); float off=1.-any; k=mix(k,vec3(l),desat*off); k*=mix(1.,dim,off); k=mix(k,k*(.60+tn*.40)*1.02,min(1.,tk*1.15)); float lu=s*sh; k*=lu*mix(vec3(.84,.97,1.18),vec3(1.06,1.01,.92),smoothstep(.30,1.15,lu));   // sombra fría, luz cálida
  if(G>=0) k*=1.+.08*min(1.,lifts[G]*50.); k+=ad*(.55+.45*s)*.8; k*=1.-.93*bajo;
+ if(noche>0.){float q=clamp(max(lz,(1.-exp(-2.2*lf))*.50),0.,1.1); vec3 osc=k*vec3(.36,.41,.50),ilu=k*vec3(1.30,1.08,.68)+vec3(.085,.052,.010)*q; k=mix(k,mix(osc,ilu,q),noche);}   // mapa a media luz: solo alumbran los desiertos
  float la=degrees(atan(sinh(3.14159265*(1.-2.*(gq.y-p.y*gq.z))))),lo=(gq.x+p.x*gq.z)*360.-180.; float agua=smoothstep(.0,.06,t.b-1.15*t.r);
  float bd=capa.x*banda(la,28.,7.5)+capa.y*banda(la,-28.,7.5); float lb=1.-.80*smoothstep(.12,.50,dot(k,vec3(.3,.55,.15))); k=k*(1.+.40*bd*lb)+vec3(.27,.140,.032)*bd*lb;
  k=k*(1.+capa.z*exp(-la*la/70.)*.35)+vec3(.46,.15,.025)*capa.z*exp(-la*la/55.)*.62;
@@ -87,8 +95,8 @@ void main(){
 WALL_V = COMMON + "in vec3 q; uniform vec3 org; uniform float lift; out float s; out vec2 p; out vec3 P; out vec2 gd; void main(){p=(q.xy+org.xy)*org.z*vec2(1.,-1.); s=q.z; gd=q.xy*360.; P=vec3(p,alt(p)+lift*(q.z*1.03-.03)); gl_Position=vp*vec4(P,1.);}"
 WALL_F = """
 #version 330
-in float s; in vec2 p,gd; in vec3 P; out vec4 o; uniform vec4 col; uniform float glow,lift,haze; uniform vec3 eye;
-void main(){vec2 e=normalize(abs(dFdx(p))+abs(dFdy(p))+1e-9); vec3 k=mix(vec3(.050,.040,.032),vec3(.30,.225,.155),pow(s,1.3))*(.66+.34*e.x); k+=col.rgb*glow*.10*pow(s,8.);
+uniform float noche; in float s; in vec2 p,gd; in vec3 P; out vec4 o; uniform vec4 col; uniform float glow,lift,haze; uniform vec3 eye;
+void main(){vec2 e=normalize(abs(dFdx(p))+abs(dFdy(p))+1e-9); vec3 k=mix(vec3(.050,.040,.032),vec3(.30,.225,.155),pow(s,1.3))*(.66+.34*e.x); k+=col.rgb*glow*.10*pow(s,8.); k*=1.-.6*noche;
  float d=length(P-eye)-length(eye); k=mix(k,vec3(.17,.27,.39),1.-exp(-max(d,0.)*haze*(1.+.9*max(d,0.)))); o=vec4(k,1.);}
 """
 LINE_V = COMMON + """in vec4 q; in vec2 d; uniform vec3 org; uniform float lift,wpx; uniform vec2 res; out vec2 e; out float dd; out float len; out vec2 pp; uniform float cap;
@@ -119,8 +127,8 @@ TAP_V = "#version 330\nin vec3 pos; in vec2 uv; uniform mat4 vp; out vec2 u; voi
 TAP_F = "#version 330\nin vec2 u; out vec4 o; uniform float a; void main(){vec2 d=u*2.-1.; float q=dot(d*d,vec2(1.)); o=vec4(1.,.80,.50,a*.34*exp(-2.6*q)*smoothstep(1.,.55,max(abs(d.x),abs(d.y))));}"
 POST_F = """
 #version 330
-in vec2 u; out vec4 o; uniform sampler2D tx; uniform float t,fade,vig; float h(vec2 p){p=fract(p*vec2(.1031,.1030)+t*.137); p+=dot(p,p.yx+33.33); return fract((p.x+p.y)*p.x*43.7);}
-void main(){vec3 k=texture(tx,u).rgb; vec3 b=max(textureLod(tx,u,4.).rgb-.42,0.)*.10+max(textureLod(tx,u,6.).rgb-.36,0.)*.16; k+=b; k=pow(k,vec3(.90))*1.20; k=mix(k,k*k*(3.-2.*min(k,1.)),.34); vec3 x=max(k-.72,0.); k=min(k,.72)+.28*(1.-exp(-x/.28)); float l=dot(k,vec3(.3,.55,.15)); k=mix(vec3(l),k,1.04); k*=mix(vec3(.93,.99,1.07),vec3(1.05,1.,.94),smoothstep(.05,.6,l));
+in vec2 u; out vec4 o; uniform sampler2D tx; uniform mat3 mov; uniform float mueve; uniform float t,fade,vig; float h(vec2 p){p=fract(p*vec2(.1031,.1030)+t*.137); p+=dot(p,p.yx+33.33); return fract((p.x+p.y)*p.x*43.7);}
+void main(){vec3 k=texture(tx,u).rgb; if(mueve>0.){vec3 q=mov*vec3(u*2.-1.,1.); vec2 d=(q.xy/q.z*.5+.5-u); vec2 px=d*vec2(textureSize(tx,0)); if(dot(px,px)>.36){float j=h(gl_FragCoord.xy)-.5; k=vec3(0.); for(int i=0;i<13;i++) k+=texture(tx,u+d*((float(i)+j)/12.-.5)).rgb; k/=13.;}} vec3 b=max(textureLod(tx,u,4.).rgb-.42,0.)*.10+max(textureLod(tx,u,6.).rgb-.36,0.)*.16; k+=b; k=pow(k,vec3(.90))*1.20; k=mix(k,k*k*(3.-2.*min(k,1.)),.34); vec3 x=max(k-.72,0.); k=min(k,.72)+.28*(1.-exp(-x/.28)); float l=dot(k,vec3(.3,.55,.15)); k=mix(vec3(l),k,1.04); k*=mix(vec3(.93,.99,1.07),vec3(1.05,1.,.94),smoothstep(.05,.6,l));
  vec2 q=(u-.5)*vec2(1.,1.15); k*=1.-vig*smoothstep(.28,.80,length(q)); k+=(h(gl_FragCoord.xy)-.5)*.018; o=vec4(k*fade,1.);}
 """
 
@@ -207,7 +215,8 @@ class Engine:
         if key not in s.txt: im = make(); s.txt[key] = s.tex(np.asarray(im.convert("RGBA"), np.float32) / 255, im.size)
         return s.txt[key]
     # ---------- fotograma ----------
-    def frame(s, v, fr, t):
+    def frame(s, v, fr, t, v2=None):
+        """v2 = cámara al cerrar el obturador: el mapa deja el rastro real de su movimiento"""
         c = s.c; z = v.zc; L = {l["z"]: l for l in s.lev}; f0 = math.floor(z); far = s.lev[0]; B = L.get(f0) or (far if f0 < far["z"] else s.lev[-1]); A = L.get(f0 + 1) or B; wa = z - f0
         def u(l): b = l["b"]; return ((v.x - b[0]) / (b[2] - b[0]), (v.y - b[1]) / (b[3] - b[1]), v.w / (b[2] - b[0]), v.w / (b[3] - b[1]))
         for i, (l, n) in enumerate(((A, "A"), (B, "B"), (far, "C"))): l["c"].use(i); l["h"].use(3 + i)
@@ -227,10 +236,10 @@ class Engine:
         for i in range(max(1, -(-len(gs) // 4))):
             s.mm_blit(i); s.mt[i].build_mipmaps(); s.mt[i].use((6, 7, 9)[i])
         c.blend_func = moderngl.SRC_ALPHA, moderngl.ONE_MINUS_SRC_ALPHA; s.fm.use(); s.fm.clear(.02, .05, .08, 1, depth=1); c.enable(moderngl.DEPTH_TEST); c.disable(moderngl.BLEND); pad = lambda q, d: q + [d] * (12 - len(q))
-        s.set(s.pt, cA=0, cB=1, cC=2, m0=6, m1=7, m2=9, mk=mk, sesgo=0., dim=fr.dim, desat=fr.desat, hom=v.hom, ng=len(gs), tint=pad([(*g["col"], g["on"]) for g in gs], (0, 0, 0, 0)), lifts=pad([g["lift"] for g in gs], 0.), glow=pad([g["k"] for g in gs], 0.), eye=tuple(v.eye), haze=.075 * math.sin(v.p) ** 1.5, gq=(v.x, v.y, v.w, 0.), capa=tuple(fr.capa), G=-1, lift=0.); s.vt.render()
+        s.set(s.pt, cA=0, cB=1, cC=2, m0=6, m1=7, m2=9, mk=mk, sesgo=0., dim=fr.dim, desat=fr.desat, hom=v.hom, ng=len(gs), tint=pad([(*g["col"], g["on"]) for g in gs], (0, 0, 0, 0)), lifts=pad([g["lift"] for g in gs], 0.), glow=pad([g["k"] for g in gs], 0.), luz=pad([g.get("luz", 0.) for g in gs], 0.), noche=fr.noche, eye=tuple(v.eye), haze=.075 * math.sin(v.p) ** 1.5, gq=(v.x, v.y, v.w, 0.), capa=tuple(fr.capa), G=-1, lift=0.); s.vt.render()
         for i, g in enumerate(gs):
             if g["lift"] <= 1e-4: continue
-            s.set(s.pw, org=org, lift=g["lift"], col=(*g["col"], 1), glow=g["k"], eye=tuple(v.eye), haze=.075 * math.sin(v.p) ** 1.5)
+            s.set(s.pw, noche=fr.noche, org=org, lift=g["lift"], col=(*g["col"], 1), glow=g["k"], eye=tuple(v.eye), haze=.075 * math.sin(v.p) ** 1.5)
             for n in g["who"]:
                 a = s.tris(n, simple)
                 if hit(a[2]): a[1].render()
@@ -256,7 +265,7 @@ class Engine:
             (tx, wh, ex) = q["tex"]; tx.use(8); hgt = q["size"] / ex; sz = (hgt * wh[0] / wh[1], hgt); md = q["mode"]
             if md: sz = (sz[0] * k, sz[1] * k)
             anc = ((q["x"] - v.x) / v.w, -(q["y"] - v.y) / v.w) if md < 2 else (q["x"] * k, (H - q["y"]) * k); s.set(s.ps, tx=8, anc=anc, siz=sz, pivot=q["pivot"], lift=q["lift"], rot=q["rot"], mode=md, res=s.res, right=right, col=(*q["col"], q["a"]), wipe=(q["wipe"], 0)); s.vq.render(moderngl.TRIANGLE_STRIP, vertices=4)
-        s.fm.depth_mask = True; c.copy_framebuffer(s.fr, s.fm); s.rt.build_mipmaps(); s.rt.use(0); s.fo.use(); c.disable(moderngl.BLEND); s.set(s.pp, tx=0, t=(t * 7.13) % 5, fade=fr.fade, vig=.32); s.vpst.render(moderngl.TRIANGLES, vertices=3)
+        s.fm.depth_mask = True; c.copy_framebuffer(s.fr, s.fm); s.rt.build_mipmaps(); s.rt.use(0); s.fo.use(); c.disable(moderngl.BLEND); s.set(s.pp, tx=0, t=(t * 7.13) % 5, fade=fr.fade, vig=.32, mueve=0. if v2 is None else 1.); v2 is not None and s.set(s.pp, mov=v.hacia(v2)); s.vpst.render(moderngl.TRIANGLES, vertices=3)
         return np.frombuffer(s.fo.read(components=3, alignment=1), np.uint8).reshape(s.sal[1], s.sal[0], 3)[::-1]
     def pos(s, v, lon, lat, z, h0):
         """lon/lat y altura en grados -> unidades de cuadro"""
@@ -299,7 +308,7 @@ class Engine:
 
 class Frame:
     """lo que una escena pide dibujar en un instante"""
-    def __init__(s, e, v): s.e, s.v, s.groups, s.lines, s.sprites = e, v, [], [], []; s.dim, s.desat, s.borders, s.fade = .72, .25, .30, 1.; s.capa, s.aire = [0., 0., 0., 0.], []
+    def __init__(s, e, v): s.e, s.v, s.groups, s.lines, s.sprites = e, v, [], [], []; s.dim, s.desat, s.borders, s.fade, s.noche = .72, .25, .30, 1., 0.; s.capa, s.aire = [0., 0., 0., 0.], []
     def grupo(s, who, k=1., lift=0., col=AMBAR, edge=None, w=3.4, on=None): s.groups.append(dict(who=who.split() if isinstance(who, str) else who, k=k, lift=lift, col=col, edge=k if edge is None else edge, wpx=w, on=min(1, k * 1.0) if on is None else on))
     def linea(s, key, pts, col=BLANCO, a=1., w=6, dash=.026, duty=.58, ini=0., fin=1., lift=0., ph=0., halo=1):
         """pts en lon/lat; ini..fin = tramo visible"""
@@ -316,7 +325,7 @@ class Frame:
 
 def _agrupa(d):
     r = {}
-    for c, g in d.items(): r.setdefault(tuple(np.round([g["k"], g["lift"] * 20, g["edge"], g["wpx"] / 4, g["on"], *g["col"]], 2)), []).append(c)
+    for c, g in d.items(): r.setdefault(tuple(np.round([g["k"], g["lift"] * 20, g["edge"], g["wpx"] / 4, g["on"], g.get("luz", 0.), *g["col"]], 2)), []).append(c)
     return [dict(d[c[0]], who=c) for c in r.values()]
 def _porpais(q):
     """estado de cada país; si una toma lo nombra dos veces (p. ej. un latido del contorno) se suman"""
