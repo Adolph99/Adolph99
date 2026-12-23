@@ -80,7 +80,7 @@ export const build = (): Built => {
       const q: Pose = {...stand(t, i + 2), face, view: 'tres', turn: 0.6, helmet: true, hip: [0, 0.82], lean: 0.2 + bob * 0.07 + (i === 2 ? ramp(t, 31.6, 32.3) * 0.12 : 0), head: 0.2 + noise1(t * 1.6, i) * 0.12, hF: [0.4, 1.12 + bob * 0.015], hB: [0.02, 1.32], mood: 'serio', look: [0.8, -0.8], front: rifle};
       st.set(q, t);
       g.position.set(x + noise1(t * 0.8, i) * 0.3, -0.3 - (1 - up) * 3.6 + bob * 0.08 - (i % 2) * 0.12, 0.14 + (i % 2) * 0.06); g.lookAt(camera.position); g.updateMatrixWorld();
-      const a = 31.38 + [0.02, 0.0, 0.22, 0.1][i], on = (Math.floor((t - a) / 0.22) + i) % 3 !== 0;
+      const a = 31.38 + [0.02, 0.0, 0.22, 0.1][i], on = i % 3 === 0 && (Math.floor((t - a) / 0.22) + i / 3) % 3 !== 2;
       m.set(on ? burst(t, a, 33) : 0, t + i, 3.4); m.g.position.copy(g.localToWorld(new THREE.Vector3(face * 0.84 * FS, (0.93 - 0.72) * FS, 0.15)));
     });
     tr.update(t, (i) => [foes[i % 4].x + foes[i % 4].face * 3.4, 0.5, 0.8], (i) => [foes[i % 4].x * 0.3 + (rnd(i, 3) - 0.5) * 12, -14 - rnd(i, 4) * 6, 14 + rnd(i, 5) * 8], {rate: 12, speed: 75, len: 1.8, w: 0.05, on: t > 31.45});
