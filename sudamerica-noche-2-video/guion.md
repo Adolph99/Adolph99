@@ -1,6 +1,6 @@
 # ¿Qué podemos aprender de Sudamérica de noche? · Parte 2
 
-Guion para @ge0mad_. Continúa el reel DhK_-hjNLyI. Un solo mapa nocturno de Sudamérica; la cámara va pasando de un lugar a otro.
+Guion para @ge0mad_. Continúa el reel DhK_-hjNLyI. La voz grabada empieza en «Mira justo aquí»; la frase anterior quedó fuera. Un solo mapa nocturno de Sudamérica; la cámara va pasando de un lugar a otro.
 
 Recorrido: Bolivia → Lima → Ecuador → Colombia → Guayana Francesa → Uruguay → Atacama.
 
