@@ -62,15 +62,15 @@ def dibuja(c, i, t):
         motas(c, t, 40, (255, 226, 150), 5)
     elif i == 3:
         # los dos de frente, un paso por pulso: el cuerpo sube, el pie cae con el golpe y la cámara tiembla
-        q = paso(t); g = golpe(t); av = sum(sal(B(n) - .10, B(n) + .26, t) for n in (17, 18)); z = ZOOM4(t) * (1 + .045 * av + .012 * (t - 9.59) + g["zoom"]); kb = 1 + .35 * (z - 1)
-        pon(c, "naranja", 210 + 300 * (kb - 1) - g["x"] * .4, 60 + 300 * (kb - 1) - g["y"] * .4, 1.05 * kb); S, oy = 1.5, 600; suelo = oy + 698 * S
+        q = paso(t); g = golpe(t); av = sum(sal(B(n) - .10, B(n) + .26, t) for n in (17, 18)); z = ZOOM4(t) * (1 + .018 * av + .012 * (t - 9.59) + g["zoom"]); kb = 1 + .35 * (z - 1)
+        pon(c, "naranja", 210 + 300 * (kb - 1) - g["x"] * .4, 60 + 300 * (kb - 1) - g["y"] * .4, 1.05 * kb); S, oy = 1.16, 790; suelo = oy + 698 * S
         c.save(); c.translate(540 + g["x"], 960 + g["y"]); c.rotate(g["giro"]); c.scale(z, z); c.translate(-540, -960)
         c.drawImageRect(fondo("bosque"), skia.Rect(210, 0, 1290, 1300), skia.Rect(-120, 860 - 34 * g["e"] * math.sin(24 * g["s"]), 1200, 860 + 1588), skia.SamplingOptions(skia.FilterMode.kLinear))
-        pinta(c, elipse(555, 1180, 150, 620), (255, 226, 96), a=.75, blur=60); pinta(c, camino([(520, 640), (590, 640), (612, 1680), (498, 1680)]), (255, 250, 190), a=.85, blur=30); pinta(c, elipse(555, 1690, 520, 60), (255, 214, 110), a=.5, blur=40)
-        L = q["lado"]; gol = ((238, False), (862, True)); dy = (CUERPO4(t) - .553) * 720 * 1.35 + 15 * math.exp(-9 * g["s"]) * math.cos(24 * g["s"])
+        pinta(c, elipse(540, 1180, 150, 620), (255, 226, 96), a=.75, blur=60); pinta(c, camino([(508, 760), (572, 760), (596, 1660), (484, 1660)]), (255, 250, 190), a=.85, blur=30); pinta(c, elipse(555, 1690, 520, 60), (255, 214, 110), a=.5, blur=40)
+        L = q["lado"]; gol = ((286, False), (794, True)); dy = (CUERPO4(t) - .553) * 720 * 1.35 + 15 * math.exp(-9 * g["s"]) * math.cos(24 * g["s"])
         for x, cn in gol:
             px = x + 5 - L * 66 * S
-            pinta(c, elipse(x, suelo + 4, 210, 24), (40, 14, 16), a=.6, blur=10)
+            pinta(c, elipse(x, suelo + 4, 180, 22), (40, 14, 16), a=.6, blur=10)
             # anillo de choque a ras de suelo y grietas; las de los pasos anteriores se quedan
             o = min(1, g["s"] / .34); R_ = 70 + 420 * (1 - (1 - o) ** 2)
             for w_, k_, a in ((30, (90, 36, 30), .55), (16, (255, 236, 176), .95)): o < 1 and c.drawOval(skia.Rect(px - R_, suelo + 8 - R_ * .17, px + R_, suelo + 8 + R_ * .17), skia.Paint(Color=rgb(k_, a * (1 - o)), AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=w_ * (1 - .7 * o)))
@@ -88,7 +88,7 @@ def dibuja(c, i, t):
         pon(c, "rosa", max(0, min(360, 180 - (X - 354) * .22)), 210 + (kb - 1) * 420, 1.10 * kb); rayos(c, 1180, 260, 135, 10, (255, 246, 180), .34, t); lineas(c, .5 * ch, (255, 250, 226), t, 620)
         c.save(); c.translate(X, Y); c.scale(z, z); c.translate(-326, -208)
         pinta(c, elipse(1010, 420, 420, 620), (255, 244, 170), a=.42, blur=90)
-        with en(c, sep, .25 * sep): companero(c, t, q)
+        with en(c, sep - 24, .25 * sep): companero(c, t, q)
         with en(c, -4 * ch, 0): heroe(c, t, q)
         if 0 <= (u := (t - 13.68) / .5) < 1: piedras(c, 560, 700, u, 3, 12, .6)
         c.restore(); motas(c, t, 80, (255, 250, 210), 8)
