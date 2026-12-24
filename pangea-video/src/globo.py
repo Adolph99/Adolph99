@@ -19,6 +19,11 @@ vec3 mundo(vec3 p){
  for(int i=0;i<N;i++){q[i]=p*R[i]; float v=textureLod(dist,vec3(ll(q[i]),float(i)),0.).r; d[i]=v; if(v>d1){d2=d1;b=a;d1=v;a=i;}else if(v>d2){d2=v;b=i;}}
  int A=min(a,b),B=max(a,b); float par=(B>=12||(A<=1&&(B==9||B==10)))?0.:1.;     // solo se suelda lo que de verdad estuvo unido
  float un=unido*par, sello=max(75.*smoothstep(-150.,-25.,d2)*seco*(1.-.6*rift),(400.+160.*w0)*smoothstep(-460.,-170.,d2)*un);
+ // cuánto se separan los dos campos de distancia: si van casi paralelos no hay una línea clara y la dorsal se apaga
+ vec3 t1=normalize(cross(p,abs(p.z)<.9?vec3(0,0,1):vec3(1,0,0))),t2=cross(p,t1); vec2 gr; for(int j=0;j<2;j++){vec3 r=normalize(p+(j==0?t1:t2)*.0125),l=normalize(p-(j==0?t1:t2)*.0125);
+  gr[j]=(textureLod(dist,vec3(ll(r*R[a]),float(a)),0.).r-textureLod(dist,vec3(ll(r*R[b]),float(b)),0.).r)-(textureLod(dist,vec3(ll(l*R[a]),float(a)),0.).r-textureLod(dist,vec3(ll(l*R[b]),float(b)),0.).r);}
+ float gs=length(gr)/(.025*6371.),nit=smoothstep(.35,1.05,gs),kg=1.75/clamp(gs,.5,2.);
+ if(min(a,b)==0&&max(a,b)==3) nit*=smoothstep(60.,420.,d2-d[2]);     // entre África e India está Madagascar: ahí no hay dorsal propia
  // continentes: se mezclan los que se solapan, con la tierra firme por delante de la plataforma
  vec3 s=vec3(0.),sf=vec3(0.); float W=0.,la=0.; vec2 e=vec2(0.);
  for(int i=0;i<N;i++) if(d[i]+sello>-60.&&d[i]>d1-1100.){
@@ -39,14 +44,14 @@ vec3 mundo(vec3 p){
   float viejo=1.-hoy; float cerca=smoothstep(2600.,900.,-d1);
   ca=mix(ca,gen,viejo*max(1.-.72*cerca,ta)); cb=mix(cb,gen,viejo*max(1.-.72*cerca,tb)); vec3 oc=mix(cb,ca,mz);
   vec3 v=cross(om[a]-om[b],p); vec3 n=cen[b]-cen[a]; n-=p*dot(n,p); n=normalize(n+1e-5); float ab_=dot(-v,n); float div=smoothstep(.0012,.006,ab_), con=smoothstep(.0012,.006,-ab_);
-  float an=-d1; float ancho=mix(26.,150.,smoothstep(40.,900.,an)); float cr=exp(-pow(max(sep,0.)/ancho,1.25)); float br=.75+.5*fb(p*38.);
+  float an=-d1; float ancho=mix(26.,150.,smoothstep(40.,900.,an)); float sn=max(sep,0.)*kg; float cr=nit*exp(-pow(sn/ancho,1.25)); float br=.75+.5*fb(p*38.);
   oc+=viejo*div*cr*mix(vec3(.030,.090,.150),vec3(.012,.042,.078),smoothstep(100.,1600.,an))*br*smoothstep(4200.,2200.,an);
-  float fuego=viejo*rift*div*exp(-pow(max(sep,0.)/mix(16.,34.,smoothstep(0.,300.,an)),1.5))*smoothstep(1150.,60.,an); oc+=vec3(1.25,.36,.045)*fuego*br;
+  float fuego=nit*viejo*rift*div*exp(-pow(sn/mix(16.,34.,smoothstep(0.,300.,an)),1.5))*smoothstep(1150.,60.,an); oc+=vec3(1.25,.36,.045)*fuego*br;
   oc*=1.-.45*viejo*con*exp(-pow(max(sep,0.)/70.,2.))*smoothstep(900.,100.,an);
   oc+=viejo*vec3(.010,.040,.066)*smoothstep(-260.,-10.,d1);            // talud
   col=mix(oc,col,ct);}
  // al romperse, la grieta arde también sobre la tierra
- {vec3 v=cross(om[a]-om[b],p); vec3 n=cen[b]-cen[a]; n-=p*dot(n,p); n=normalize(n+1e-5); float div=smoothstep(.0012,.005,dot(-v,n)); float g=exp(-pow(abs(d1-d2+60.*w0)/20.,1.4))*smoothstep(-160.,-20.,d2)*smoothstep(160.,20.,d1); col+=vec3(1.35,.40,.05)*g*div*rift*(1.-hoy); col=mix(col,col*vec3(1.35,.95,.7),div*rift*(1.-hoy)*exp(-abs(d1-d2)/130.)*smoothstep(-200.,0.,d2)*.6);}
+ {vec3 v=cross(om[a]-om[b],p); vec3 n=cen[b]-cen[a]; n-=p*dot(n,p); n=normalize(n+1e-5); float div=smoothstep(.0012,.005,dot(-v,n)); float g=exp(-pow(abs(d1-d2+60.*w0)/20.,1.4))*smoothstep(-160.,-20.,d2)*smoothstep(160.,20.,d1); col+=vec3(1.35,.40,.05)*g*nit*div*rift*(1.-hoy); col=mix(col,col*vec3(1.35,.95,.7),div*rift*(1.-hoy)*exp(-abs(d1-d2)/130.)*smoothstep(-200.,0.,d2)*.6);}
  return col;}
 float estrella(vec2 p,float k){vec2 i=floor(p),f=fract(p)-.5; float r=h1(vec3(i,k)); vec2 c=(vec2(h1(vec3(i,k+1.)),h1(vec3(i,k+2.)))-.5)*.7; return step(.986,r)*smoothstep(.10,.0,length(f-c))*(.25+.75*h1(vec3(i,k+4.)));}
 void main(){
