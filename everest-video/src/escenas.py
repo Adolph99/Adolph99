@@ -128,8 +128,8 @@ def pinta(f, t):
         f.linea("arunb", ARUN, (.16, .55, .95), a * .55 * L(112.7, 113.6, t), w=9, dash=None, halo=0, fin=L(112.7, 114.4, t)); f.linea("arunb2", ARUN, (.66, .92, 1.), a * L(112.7, 113.6, t), w=4, dash=.028, duty=.60, ph=t * .05, halo=0, fin=L(112.7, 114.4, t))
         titulo(f, t, 114.4, 117.4, "¿LA EROSIÓN?", None, s=110)
     # ---------- corte: empuje contra peso ----------
-    if 117.9 < t < 143:
-        ab = L(118.3, 121.4, t) * (1 - L(139.0, 141.4, t)); x = 86.93 + 46 * (1 - ab) ** 2; v.kz *= 1 + 1.0 * ab
+    if 118.3 < t < 141.4:
+        ab = L(118.3, 121.4, t) * (1 - L(139.0, 141.4, t)); x = 86.93 + 110 * (1 - ab) ** 2.4; v.kz *= 1 + 1.0 * ab
         em = .25 * L(121, 123, t) + .75 * v_(t, 124.0, 134.0, .9, 2.) + .35 * L(133, 135, t); pe = v_(t, 120.9, 124.4, .8, 1.) + v_(t, 126.2, 139.6, .9, 1.) * (.75 + .25 * L(128, 129.4, t))
         f.corte = dict(lon=x, lat=28, a=1., kd=v.kz * .66, empuje=em, peso=min(1, pe), brillo=v_(t, 131, 134.5, .8, 1.)); sube = L(126.2, 129.4, t) * (1 - L(131.4, 134.6, t)); bulto(86.9, 28.3, 1.15, 3400 * sube, BRASA, .35 * sube)
         titulo(f, t, 118.0, 121.3, "ESTUDIO DE 2020", "revista Nature", s=100); titulo(f, t, 121.5, 124.0, "SU PROPIO PESO", None, s=124, col=CIELO); tope(f, "EMPUJE", 86.93, 24.3, -31000, vis(t, 124.5, 138.4, .5), 66, ORO, BOL); tope(f, "PESO", 86.93, 30.5, -19000, vis(t, 127.4, 138.4, .5), 66, CIELO, BOL)
@@ -142,7 +142,7 @@ def pinta(f, t):
     if a > .003:
         z = grados(v, 6200); aa = a * L(143.8, 145.0, t)
         for s in (-1, 1): f.aire.extend(corriente(t, 10, lambda i, u, s=s: (87.4 + s * (3.4 + 9.6 * u), li(29.6, 35.6, fila(i, 10)) + (.5 * np.sin(u * 3)) * (1 if s > 0 else .4), z + 0 * u), lambda u, i: (*BRASA, liso(0, .10, u) * (1 - liso(.80, 1, u))), .24, .42, 11., aa, sombra=.40, hilo=.22))
-        f.pais("TÍBET", 87.5, 32.6, .100, vis(t, 141.3, 152.8, .5), .02, 34); f.pais("más de 4.000 m", 87.5, 30.7, .052, vis(t, 142.2, 145.6, .5), .02, 34, track=.03); f.pais("2 cm al año", 87.5, 30.7, .058, vis(t, 146.1, 152.6, .5), .02, 34, col=(1., .72, .5), track=.03); q = v_(t, 149.6, 153.4, 1., 1.1); bulto(87.5, 32.5, 6.5, -500 * q, BRASA, .45 * q)
+        f.pais("TÍBET", 87.5, 33.9, .100, vis(t, 141.3, 152.8, .5), .02, 34); tope(f, "más de 4.000 m", 87.5, 31.0, 5000, vis(t, 142.2, 145.6, .5), 60, BLANCO, pill=1); tope(f, "2 cm al año", 87.5, 31.0, 5000, vis(t, 146.1, 152.6, .5), 60, (1., .74, .5), pill=1); q = v_(t, 149.6, 153.4, 1., 1.1); bulto(87.5, 32.5, 6.5, -500 * q, BRASA, .45 * q)
     # ---------- la gravedad ----------
     titulo(f, t, 155.0, 158.0, "LA GRAVEDAD", None, y=300, s=130)
     # ---------- cierre ----------
@@ -159,7 +159,7 @@ def pinta_m(f, t):
     titulo(f, t, 161.7, 164.2, "MARTE", None, s=170, y=245); tope(f, "MONTE OLIMPO", *OL, A(top), vis(t, 163.7, 169.0, .6), 88, BLANCO, BOL, dy=-105)
     base = 0; lon = OL[0] + 6.1; a = vis(t, 165.5, 170.0, .6)     # comparación a la misma escala, junto al volcán
     def par(a, h1, h2, l1, l2, c1, c2, g1=1., g2=1.):
-        for x, h, l, c, g in ((OL[0] - 6.4, h1, l1, c1, g1), (OL[0] + 5.2, h2, l2, c2, g2)): poste(f, x, OL[1] - 3.4, A(base), A(base + h * g), c, a * (g > .01), 17.); tope(f, l, x, OL[1] - 3.4, A(base + h * g), a * min(1, g * 1.5), 80, c, BOL, dy=-46)
+        for x, h, l, c, g in ((OL[0] - 5.5, h1, l1, c1, g1), (OL[0] + 5.2, h2, l2, c2, g2)): poste(f, x, OL[1] - 3.4, A(base), A(base + h * g), c, a * (g > .01), 17.); tope(f, l, x, OL[1] - 3.4, A(base + h * g), a * min(1, g * 1.5), 80, c, BOL, dy=-46)
     if a > .003: par(a, 21200, 8849, "+21 km", "8,85 km", BLANCO, CIELO, L(165.6, 166.9, t), L(167.9, 168.8, t)); tope(f, "EVEREST", OL[0] + 5.2, OL[1] - 3.4, A(base), vis(t, 167.9, 170.0, .5), 60, CIELO, BOL, dy=44)
     titulo(f, t, 170.5, 177.8, "38 %", "de la gravedad de la Tierra", s=200, col=ORO, y=290)
     q = v_(t, 173.2, 178.0, .8, .8); r = .90 + .10 * L(174.2, 177.0, t); 
