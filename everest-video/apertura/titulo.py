@@ -26,6 +26,15 @@ def luz(n, c):
     m, t = mat(n); e = nodo(t, "ShaderNodeEmission", {"Color": (*c, 1), "Strength": 0.}, name="e"); tr = nodo(t, "ShaderNodeBsdfTransparent"); v = nodo(t, "ShaderNodeValue", name="ver", label="ver"); nodo(t, "ShaderNodeOutputMaterial", {0: nodo(t, "ShaderNodeMixShader", {0: v.outputs[0], 1: tr.outputs[0], 2: e.outputs[0]}).outputs[0]}); return m
 def rotulo(texto, m, ancho, grosor, bisel, engorde):
     c = bpy.data.curves.new(texto, "FONT"); c.body = texto; c.font = FUENTE; c.align_x, c.align_y = "CENTER", "BOTTOM_BASELINE"; c.size = 1.; c.space_character = 1.10; c.resolution_u = 12; c.extrude = grosor; c.bevel_depth = bisel; c.bevel_resolution = 5; c.offset = engorde; c.materials.append(m); return une(bpy.data.objects.new(texto, c))
+def nucleo(texto, m, grosor, menos):
+    """la misma letra adelgazada con shapely: esquinas limpias, sin las puntas que deja el «offset» negativo de Blender"""
+    import shapely
+    o = rotulo(texto, m, 1, 0., 0., 0.); g = bpy.context.evaluated_depsgraph_get(); me = o.evaluated_get(g).to_mesh(); V = [(v.co.x, v.co.y) for v in me.vertices]; P = shapely.union_all([shapely.Polygon([V[i] for i in f.vertices]).buffer(1e-5) for f in me.polygons]); o.evaluated_get(g).to_mesh_clear(); bpy.data.objects.remove(o)
+    P = P.buffer(-menos - .008, quad_segs=8).buffer(.008, quad_segs=8); c = bpy.data.curves.new("nucleo", "CURVE"); c.dimensions = "2D"; c.fill_mode = "BOTH"; c.extrude = grosor
+    for q in getattr(P, "geoms", [P]):
+        for a in (q.exterior, *q.interiors):
+            a = np.array(a.coords)[:-1]; k = c.splines.new("POLY"); k.points.add(len(a) - 1); k.points.foreach_set("co", np.c_[a, np.zeros(len(a)), np.ones(len(a))].ravel()); k.use_cyclic_u = True
+    c.materials.append(m); return une(bpy.data.objects.new("nucleo", c))
 def barra(n, m, lados, r, bis):
     """prisma de alto 1 con bisel y subdivisión; el radio se fija aquí y la altura se anima"""
     a = [(r * math.cos(2 * math.pi * k / lados), r * math.sin(2 * math.pi * k / lados)) for k in range(lados)]; V = [(x, y, z) for z in (0, 1) for x, y in a]; F = [tuple(range(lados))[::-1], tuple(range(lados, 2 * lados))] + [(k, (k + 1) % lados, lados + (k + 1) % lados, lados + k) for k in range(lados)]
@@ -33,14 +42,14 @@ def barra(n, m, lados, r, bis):
 # ---------- copos: posición como función del tiempo, así cada cuadro se calcula suelto ----------
 class Copos:
     def __init__(s, n=260):
-        s.q = np.random.default_rng(3).random((n, 6)); m, t = mat("copo"); nodo(t, "ShaderNodeOutputMaterial", {0: nodo(t, "ShaderNodeEmission", {"Color": (.93, .96, 1, 1), "Strength": .75}).outputs[0]}); s.pc = bpy.data.pointclouds.new("copos"); s.pc.resize(n); s.pc.materials.append(m); s.ob = une(bpy.data.objects.new("copos", s.pc)); "radius" in s.pc.attributes or s.pc.attributes.new("radius", "FLOAT", "POINT")
+        s.q = np.random.default_rng(3).random((n, 6)); m, t = mat("copo"); nodo(t, "ShaderNodeOutputMaterial", {0: nodo(t, "ShaderNodeEmission", {"Color": (.93, .96, 1, 1), "Strength": 1.1}).outputs[0]}); s.pc = bpy.data.pointclouds.new("copos"); s.pc.resize(n); s.pc.materials.append(m); s.ob = une(bpy.data.objects.new("copos", s.pc)); "radius" in s.pc.attributes or s.pc.attributes.new("radius", "FLOAT", "POINT")
     def pon(s, t, M, eye, D):
         q = s.q; h = q[:, 2] * .70 + .14; a = np.stack([((q[:, 0] + .040 * t * (.6 + q[:, 3])) % 1 - .5) * 1.25, ((q[:, 1] - .020 * t * (.5 + q[:, 4])) % 1 - .5) * 2.1], -1) * math.tan(FOV / 2) * 1.1; d = h * D
         P = np.stack([a[:, 0] * d, a[:, 1] * d, -d], -1) @ np.array(M.to_3x3()).T + np.array(eye); R = (.0005 + .0010 * q[:, 5]) * (.4 + h) * S(.0, .8, t) * (1 - S(4.3, 5.2, t)) + 1e-7
         s.pc.attributes["position"].data.foreach_set("vector", P.astype(np.float32).ravel()); s.pc.attributes["radius"].data.foreach_set("value", R.astype(np.float32)); s.pc.update_tag()
 # ---------- escena (unidades: anchos de cuadro) ----------
 FUENTE = bpy.data.fonts.load(os.path.join(AQUI, "..", "public", "fonts", "barlow-condensed-latin-700-normal.ttf")); V = vidrio(); N1, N2 = luz("nucleo", (1., .84, .58)), luz("hilo", (1., .70, .32)); cp = Copos()
-let = rotulo("EVEREST", V, 1, .080, .030, .010); alma = rotulo("EVEREST", N1, 1, .006, .004, -.032); let.name, alma.name = "letras", "alma"
+let = rotulo("EVEREST", V, 1, .080, .030, .010); alma = nucleo("EVEREST", N1, .006, .026); let.name, alma.name = "letras", "alma"
 mv, mh = barra("mastil", V, 6, .0060, 0), barra("hilo", N2, 12, .0019, 0); b = mv.modifiers.new("bisel", "BEVEL"); b.width = .0014; b.segments = 3; mv.modifiers.new("sub", "SUBSURF").render_levels = 2
 # telón: el propio mapa, visible solo a través del vidrio
 me = bpy.data.meshes.new("telon"); me.from_pydata([(-9, -9, 0), (9, -9, 0), (9, 9, 0), (-9, 9, 0)], [], [(0, 1, 2, 3)]); tel = une(bpy.data.objects.new("telon", me)); mt, tt = mat("telon"); IMG = nodo(tt, "ShaderNodeTexImage", {0: nodo(tt, "ShaderNodeTexCoord").outputs["Window"]}, extension="MIRROR", interpolation="Cubic"); nodo(tt, "ShaderNodeOutputMaterial", {0: nodo(tt, "ShaderNodeEmission", {0: IMG.outputs[0], 1: 1.}).outputs[0]}); me.materials.append(mt); tel.visible_camera = tel.visible_diffuse = tel.visible_shadow = False
@@ -66,7 +75,7 @@ def monta(base, n):
     camd.dof.focus_distance = (cima - ojo).dot(-z); camd.dof.aperture_fstop = max(.02, camd.lens / 1000 / (.030 * (1 - S(4.2, 5.2, t)) + 1e-5)); cp.pon(t, M, ojo, D); return t
 def compone(base, n, exr):
     f = cv2.imread(f"{base}/{n:04d}.png").astype(np.float32) / 255; im = bpy.data.images.load(exr, check_existing=False); h, w = f.shape[:2]; x = np.empty(w * h * 4, np.float32); im.pixels.foreach_get(x); bpy.data.images.remove(im); x = np.nan_to_num(x.reshape(h, w, 4)[::-1]); al = np.clip(x[..., 3:], 0, 1); x = np.clip(x[..., 2::-1], 0, 12); k = w / 540
-    lin = f ** 2.2; b = np.maximum(x - .62 * al, 0); g = lambda r: cv2.GaussianBlur(b, (0, 0), r * k); glow = g(1.5) * .22 + g(5) * .20 + g(14) * .16 + g(34) * .10; so = cv2.GaussianBlur(np.roll(al[..., 0], (int(9 * k), int(7 * k)), (0, 1)), (0, 0), 7 * k)[..., None]      # resplandor y sombra suave del vidrio
+    lin = f ** 2.2; b = np.maximum(x - .62 * al, 0); g = lambda r: cv2.GaussianBlur(b, (0, 0), r * k); glow = g(1.5) * .22 + g(5) * .20 + g(14) * .16 + g(34) * .10; so = cv2.GaussianBlur(np.roll(np.clip((al[..., 0] - .8) * 5, 0, 1), (int(9 * k), int(7 * k)), (0, 1)), (0, 0), 7 * k)[..., None]      # resplandor y sombra suave del vidrio
     y = lin * (1 - .30 * so * (1 - al)) * (1 - al) + x / (1 + np.maximum(x - .8, 0) * .55); y = y + glow * (1 - np.clip(y, 0, 1)); y = np.clip(y, 0, 1) ** (1 / 2.2); return (y * 255 + np.random.default_rng(n).random(y.shape) - .0).clip(0, 255).astype(np.uint8)
 if __name__ == "__main__":
     base, out, r0, paso = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]); os.makedirs(out, exist_ok=True)
