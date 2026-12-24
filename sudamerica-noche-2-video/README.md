@@ -19,3 +19,9 @@ python3 src/render.py hoja hoja.jpg 12 48 109     # fotogramas sueltos (segundo 
 ESC=.5 FPS=30 CRF=25 tools/render_todo.sh out/ligera.mp4
 ESC=1 FPS=60 CRF=18 tools/render_todo.sh out/final.mp4
 ```
+
+Copia para publicar con menos peso (67 MB en vez de 157, sin diferencia visible), desde los tramos ya renderizados:
+
+```
+ffmpeg -f concat -safe 0 -i out/tramos_1_60/concat -i out/final.mp4 -map 0:v -map 1:a -c:v libx264 -preset veryslow -crf 22 -pix_fmt yuv420p -c:a copy -movflags +faststart out/final_ligero.mp4
+```
