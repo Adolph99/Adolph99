@@ -1,0 +1,6 @@
+- Relieve y fondo marino: GEBCO Compilation Group (2024) GEBCO 2024 Grid, doi:10.5285/1c44ce99-0a0d-5f4f-e063-7086abc0ea0f
+- Color de la tierra: Blue Marble Next Generation, NASA Earth Observatory / GIBS (dominio público)
+- Costas y lagos: Natural Earth (dominio público)
+- Música: «The Hope», CC0, https://opengameart.org/content/the-hope
+- Golpe grave: el mismo CC0 de `granjero-omaha-video/public/CREDITOS.md`
+- Tipografía: Barlow Condensed (OFL)

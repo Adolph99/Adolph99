@@ -1,0 +1,7 @@
+#!/bin/bash
+# ligera: tools/render_todo.sh out/mar_vacio_ligera.mp4   |   final: ESC=1 FPS=60 CRF=17 tools/render_todo.sh out/mar_vacio.mp4
+cd "$(dirname "$0")/.."; export ESC=${ESC:-.5} FPS=${FPS:-30} SUB=${SUB:-4} LP_NUM_THREADS=1; T=out/tramos_${ESC}_$FPS; mkdir -p $T; N=$((40*FPS)); K=${K:-16}; python3 tools/mezcla.py
+for i in $(seq 0 $((K-1))); do printf '%s/%02d.mp4 %d %d\n' $T $i $((N*i/K)) $((N*(i+1)/K)); done > $T/lista
+xargs -P 4 -L 1 sh -c '[ -f $0.ok ] || { python3 src/render.py tramo $0 $1 $2 && touch $0.ok; }' < $T/lista
+awk -v d="$PWD" '{print "file \x27" d "/" $1 "\x27"}' $T/lista > $T/concat
+ffmpeg -v error -y -f concat -safe 0 -i $T/concat -i public/mezcla.wav -c:v libx264 -preset slow -crf ${CRF:-23} -pix_fmt yuv420p -c:a aac -b:a 160k -t 40 -movflags +faststart $1
