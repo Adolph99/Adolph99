@@ -138,6 +138,8 @@ Solo hacen falta **dos dibujos buenos**. La tinta y las tramas parten de `golems
 
 ### Ideas
 1. **La cucaracha y la chancla.** Clip: una chancla cae y la cucaracha escapa. Dibujo 1: guerrera parando con los brazos una chancla del tamaño de un edificio. Dibujo 2: silueta negra con ojos blancos, y la persona dibujada como un monigote subida a una silla.
-2. **La hormiga y la miga.** Dibujo: coloso cargando una montaña.
+2. **La hormiga y la miga.** Dibujo: coloso cargando una montaña. Clip libre localizado: Mixkit 44911 («busy ant colony carrying food into an ant nest», 24 s).
 3. **El gato y la aspiradora.** Dibujo: samurái ante una máquina de guerra.
 4. **La paloma que no se aparta.** Dibujo: jefe de barrio entre gente que lo rodea.
+
+Clips: en Mixkit no aparecieron cucarachas en su página de insectos ni gatos peleando; para la 1 y la 3 hay que grabarlos o buscarlos en otra parte.
