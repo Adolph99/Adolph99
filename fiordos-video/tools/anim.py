@@ -7,7 +7,8 @@ R={1760598:dict(cas=[(.36,.03),(.66,.02),(.72,.38),(.62,.68),(.40,.845),(.02,.80
    2721378:dict(cas=[(.63,.10),(.69,.10),(.75,.42),(.775,.855),(.55,.855),(.64,.48)],lago=.86,base=26),
    3700371:dict(cas=[(.325,.445),(.375,.445),(.44,.60),(.60,.858),(.31,.86),(.38,.62)],lago=.862,base=26)}
 _=lambda L,w,h:[(x/w,y/h) for x,y in L]
-R[4933256]=dict(cielo=_([(-20,-20),(-20,50),(75,80),(180,140),(210,128),(290,164),(380,188),(450,158),(540,118),(670,118),(752,172),(825,96),(864,42),(884,-20)],1000,666),agua=_([(357,346),(425,338),(407,302),(470,309),(560,326),(598,346),(588,392),(520,406),(372,410),(330,395),(362,378)],1000,666),lago=9,base=26)
+R[4933256]=dict(cielo=_([(-20,-20),(-20,50),(75,80),(180,140),(210,128),(290,164),(380,188),(450,158),(540,118),(670,118),(752,172),(825,96),(864,42),(884,-20)],1000,666),agua=_([(357,346),(425,338),(407,302),(470,309),(560,326),(598,346),(588,392),(520,406),(372,410),(330,395),(362,378)],1000,666),lago=9,base=26,
+   fijo=[[(964,452),(1004,452),(1006,504),(964,504)],[(974,526),(1032,526),(1034,612),(974,612)],[(1026,588),(1140,578),(1140,612),(1026,612)]])   # barcos y muelle no ondulan (px de 1920x1080)
 R[3691645]=dict(cielo=_([(-20,-20),(-20,120),(60,115),(150,101),(240,120),(270,105),(365,78),(470,73),(530,88),(600,68),(690,70),(690,-20)],666,1000),agua=_([(20,268),(110,281),(153,301),(148,322),(80,308),(20,284)],666,1000),lago=9,base=26)
 def recorte(im,x,y,z,W,H):
     w,h=im.size;cw=min(w,h*W/H)/z;ch=cw*H/W;X=min(max(x*w-cw/2,0),w-cw);Y=min(max(y*h-ch/2,0),h-ch);return X,Y,cw,ch
@@ -23,18 +24,19 @@ def anima(d,a,W,H,n,FPS=24):
     gx,gy=cv2.Sobel(L,5,1,0,ksize=5),cv2.Sobel(L,5,0,1,ksize=5);q=m+1e-4;Jx,Jy,Jz=[G(k*q,11) for k in (gx*gx,gy*gy,gx*gy)]
     th=.5*np.arctan2(2*Jz,Jx-Jy)+np.pi/2;vx,vy=np.cos(th),np.sin(th);s=np.where(vy<0,-1,1);vx,vy=vx*s,np.maximum(vy*s,.55);vx=G(vx*q,14)/G(q,14);vy=G(vy*q,14)/G(q,14)
     N=np.hypot(vx,vy);vx/=N;vy/=N
-    # textura solo de agua (rellena la roca con el agua vecina para no arrastrar piedra)
-    mm=m[...,None];A=I*mm;p=m.copy()
-    for sg in (2,5,14): k=G(m,sg);B=G(I*mm,sg)/(k[...,None]+1e-3);q=(1-p)*np.clip(k*6,0,1);A=A+B*q[...,None];p=p+q
-    A=A+I*(1-p)[...,None]
+    # la forma y la luz de la cascada las pone la foto, quieta; encima solo bajan vetas suaves tomadas del centro del agua (sin borde de roca)
+    mm=m[...,None];nu=cv2.erode(m,np.ones((int(3*e)*2+1,)*2,np.uint8));w3=G(nu**2,1.5)*m;wl=(m**2)*(L/255)**4+1e-9
+    Lp=np.clip(G(I*wl[...,None],6)/G(wl,6)[...,None],0,255);A=np.clip(I-Lp,-16,20)*w3[...,None]
     ci=ag=None
     if "cielo" in r:
         ci=np.zeros((H,W),np.float32);cv2.fillPoly(ci,[P(r["cielo"])],1.);C=I*ci[...,None];p=ci.copy()
         for sg in (3,9,30): k=G(ci,sg);B=G(I*ci[...,None],sg)/(k[...,None]+1e-3);q=(1-p)*np.clip(k*6,0,1);C=C+B*q[...,None];p=p+q   # el cielo se prolonga detras del monte
         C=C+I*(1-p)[...,None];ci=G(ci,2.2)
-    if "agua" in r: ag=np.zeros((H,W),np.float32);cv2.fillPoly(ag,[P(r["agua"])],1.);ag=G(ag,2)
+    if "agua" in r: ag=np.zeros((H,W),np.float32);cv2.fillPoly(ag,[P(r["agua"])],1.);ag=G(ag,2);fj=np.zeros((H,W),np.float32);[cv2.fillPoly(fj,[np.array([[x*W/1920,y*H/1080] for x,y in q],np.int32)],1.) for q in r.get("fijo",())];ag=ag*(1-np.clip(G(fj,1.5)*1.3,0,1))
     yy,xx=np.mgrid[0:H,0:W].astype(np.float32);vel=62*e;T=.9
-    ruido=G(np.random.default_rng(3).normal(0,1,(H,W)).astype(np.float32),1.4);ruido/=ruido.std()
+    ruido=G(np.random.default_rng(3).normal(0,1,(H,W)).astype(np.float32),1.1)
+    ruido=sum(cv2.remap(ruido,(xx+vx*q*e).astype(np.float32),(yy+vy*q*e).astype(np.float32),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT) for q in np.arange(-12,13,1.5));ruido/=ruido.std()   # vetas alargadas en la direccion de caida
+    amp=(9+9*np.clip((L-190)/50,0,1))*G(m,1)
     nie=None
     if "nie" in r: nie=np.zeros((H,W),np.float32);cv2.fillPoly(nie,[P(r["nie"])],1.);nie=G(nie,26)*np.clip((loc-120)/60,0,1)
     yl=(r["lago"]*h-Y)/ch*H;la=np.clip((yy-yl)/(6*e),0,1)
@@ -51,7 +53,7 @@ def anima(d,a,W,H,n,FPS=24):
         if yl<H:
             dx=(np.sin(yy/(5*e)+t*2.3)+np.sin(yy/(2.7*e)-t*3.1+xx/(60*e)))*1.1*e;dy=np.sin(xx/(23*e)+yy/(4*e)+t*2.6)*.7*e
             O=np.where(la[...,None]>0,cv2.remap(I,(xx+dx*la).astype(np.float32),(yy+dy*la).astype(np.float32),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT),O)
-        c=dos(A,vx*vel,vy*vel,t,T)+(dos(ruido,vx*vel,vy*vel,t,T)*7)[...,None]
+        c=I*.6+Lp*.4+dos(A,vx*vel,vy*vel,t,T)*.8+((dos(ruido,vx*vel,vy*vel,t,T)-.45)*amp)[...,None]*np.float32([1.1,1,.9])
         yield np.clip(O*(1-mm)+c*mm,0,255).astype(np.uint8)
 if __name__=="__main__":
     import subprocess
