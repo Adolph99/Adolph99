@@ -25,3 +25,11 @@ Copia para publicar con menos peso (67 MB en vez de 157, sin diferencia visible)
 ```
 ffmpeg -f concat -safe 0 -i out/tramos_1_60/concat -i out/final.mp4 -map 0:v -map 1:a -c:v libx264 -preset veryslow -crf 22 -pix_fmt yuv420p -c:a copy -movflags +faststart out/final_ligero.mp4
 ```
+
+## Versión con acercamientos
+
+`src/escenas_cerca.py`: la misma pieza, pero la cámara se acerca a cada ciudad (La Paz y El Alto, Lima, Medellín, Rivera…). Terreno más oscuro. En la versión sin acercamientos, el rótulo «EL ALTO» cae sobre la luz de Cochabamba y confunde.
+
+```
+VISTA=cerca OSC=.3 RAMPA=1.6 ESC=1 FPS=60 CRF=21 PRE=veryslow tools/render_todo.sh out/final_cerca.mp4
+```

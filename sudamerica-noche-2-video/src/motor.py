@@ -3,7 +3,7 @@ import os, sys, math, json, functools; sys.path.insert(0, os.path.dirname(os.pat
 import numpy as np, cv2, geo; from PIL import Image, ImageDraw, ImageFont, ImageFilter
 from capas import D, R8, PARCHES
 ESC = float(os.environ.get("ESC", .5)); FPS = int(os.environ.get("FPS", 30)); W, H = int(round(1080 * ESC)), int(round(1920 * ESC)); RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-ORO, BLANCO, CIAN, ROJO, NARANJA = (1., .79, .25), (1., 1., 1.), (.38, .86, 1.), (1., .30, .22), (1., .55, .18); ANCLA = .425; OSC = float(os.environ.get("OSC", .50))      # OSC: cuánto queda del terreno oscuro (1 = como en la primera versión)
+ORO, BLANCO, CIAN, ROJO, NARANJA = (1., .79, .25), (1., 1., 1.), (.38, .86, 1.), (1., .30, .22), (1., .55, .18); ANCLA = .425; OSC = float(os.environ.get("OSC", .50)); RAMPA = float(os.environ.get("RAMPA", .55))      # RAMPA: brillo a partir del cual ya no oscurece; OSC: cuánto queda del terreno oscuro (1 = como en la primera versión)
 clamp = lambda x, a=0., b=1.: max(a, min(b, x))
 def ss(t, a, b): x = clamp((t - a) / (b - a) if b != a else float(t >= a)); return x * x * x * (x * (6 * x - 15) + 10)
 def vis(t, a, b, d=.5): return ss(t, a, a + d) * (1 - ss(t, b - d, b))
@@ -187,7 +187,7 @@ def compone(f, n=0):
                 if hay: dd = dd * (1 - al) + pd.pinta(v) * al
     y0, y1 = v.ll(-75, 15.6)[0][1], v.ll(-75, 12.6)[0][1]
     if y1 > 0: r = np.clip((np.arange(H, dtype=np.float32) - y0) / (y1 - y0), 0, 1); m = m * (r * r * (3 - 2 * r))[:, None, None]
-    o = np.clip(m[..., :3], 0, 255) / 255; o = o * o; o = o * (OSC + (1 - OSC) * np.clip(o.max(2, keepdims=True) / .55, 0, 1)); L = np.clip(m[..., 3], 0, 255) / 255; L = L * L * f.gana
+    o = np.clip(m[..., :3], 0, 255) / 255; o = o * o; o = o * (OSC + (1 - OSC) * np.clip(o.max(2, keepdims=True) / RAMPA, 0, 1)); L = np.clip(m[..., 3], 0, 255) / 255; L = L * L * f.gana
     if f.luz is not None: L = L * f.luz; o = o * (.72 + .28 * f.luz[..., None])
     if hay: k = f.dia[..., None]; d = np.clip(dd, 0, 255) / 255; o = o * (1 - k) + d * k; L = L * (1 - .93 * f.dia)
     n_ = 4; l = cv2.resize(L, (W // n_, H // n_), interpolation=cv2.INTER_AREA); e = ESC / n_; b = G(l, 5 * e) * .75 + G(l, 15 * e) * .62 + G(l, 46 * e) * .50; b = cv2.resize(b, (W, H), interpolation=cv2.INTER_LINEAR)
