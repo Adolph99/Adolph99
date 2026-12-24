@@ -3,6 +3,8 @@ import React, {createContext, useContext} from 'react';
 // Trazo a mano: polilíneas con esquinas redondeadas y un temblor mínimo que cambia cada pocos fotogramas.
 export type P = [number, number];
 export const Boil = createContext(0);
+/** Deformación que se aplica después del temblor (para doblar los pulgares). */
+export const Doblez = createContext<(p: P) => P>((p) => p);
 
 const hash = (x: number, y: number, s: number) => {
   const n = Math.sin(x * 12.9898 + y * 78.233 + s * 37.719) * 43758.5453;
@@ -11,8 +13,8 @@ const hash = (x: number, y: number, s: number) => {
 const AMP = 0.9;
 const jit = ([x, y]: P, s: number): P => [x + hash(x, y, s) * AMP, y + hash(y, x, s + 9) * AMP];
 
-export const d = (pts: P[], s: number, close = false, r = 9) => {
-  const q = pts.map((p) => jit(p, s));
+export const d = (pts: P[], s: number, close = false, r = 9, dob: (p: P) => P = (p) => p) => {
+  const q = pts.map((p) => dob(jit(p, s)));
   const n = q.length;
   const f = (p: P) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`;
   const toward = (a: P, b: P, k: number): P => {
@@ -32,10 +34,10 @@ export const d = (pts: P[], s: number, close = false, r = 9) => {
 
 export const INK = '#0d0909';
 export const Fill: React.FC<{p: P[]; c: string; r?: number; op?: number}> = ({p, c, r, op}) => (
-  <path d={d(p, useContext(Boil), true, r)} fill={c} opacity={op} />
+  <path d={d(p, useContext(Boil), true, r, useContext(Doblez))} fill={c} opacity={op} />
 );
 export const Line: React.FC<{p: P[]; w?: number; r?: number; close?: boolean; c?: string; op?: number}> = ({p, w = 4.4, r, close, c = INK, op}) => (
-  <path d={d(p, useContext(Boil), close, r)} fill="none" stroke={c} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" opacity={op} />
+  <path d={d(p, useContext(Boil), close, r, useContext(Doblez))} fill="none" stroke={c} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" opacity={op} />
 );
 export const Shape: React.FC<{p: P[]; c: string; w?: number; r?: number}> = ({p, c, w, r}) => (
   <><Fill p={p} c={c} r={r} /><Line p={p} close w={w} r={r} /></>

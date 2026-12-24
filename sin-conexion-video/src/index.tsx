@@ -1,9 +1,9 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Composition, interpolate, registerRoot, staticFile, useCurrentFrame, continueRender, delayRender} from 'remotion';
 import fuente from '@fontsource/patrick-hand/files/patrick-hand-latin-400-normal.woff2';
-import {Boil} from './ink';
+import {Boil, P} from './ink';
 import {Lado} from './Lado';
-import {ManosAtras, ManosDelante, ManosGiradas, ManosVacias, Mensaje, Movil} from './Manos';
+import {centroTecla, REPOSO, ManosAtras, ManosDelante, ManosGiradas, ManosVacias, Mensaje, Movil} from './Manos';
 import {Despertar} from './Despertar';
 
 export const FPS = 30, DUR = 926;
@@ -24,10 +24,26 @@ const Capa: React.FC<{op: number; blur?: number; esc: number; dx: number; dy: nu
     </AbsoluteFill>
   );
 
-const CHAT1: Mensaje[] = [{en: -9, mia: true, w: 170}, {en: -9, w: 224}, {en: -9, mia: true, w: 172}, {en: -9, w: 152, h: 28}, {en: -9, w: 78, h: 28}, {en: -9, mia: true, w: 176}, {en: -9, mia: true, w: 134, h: 28}, {en: 0, w: 230}, {en: 5.35, mia: true, w: 168}];
+const CHAT1: Mensaje[] = [{en: -9, mia: true, w: 170}, {en: -9, w: 224}, {en: -9, mia: true, w: 172}, {en: -9, w: 152, h: 28}, {en: -9, w: 78, h: 28}, {en: -9, mia: true, w: 176}, {en: -9, mia: true, w: 134, h: 28}, {en: 0, w: 230}, {en: 5.45, mia: true, w: 168}];
 const CHAT2: Mensaje[] = [...CHAT1.slice(2).map((m) => ({...m, en: -9})), {en: -9, w: 120, h: 28}, {en: -9, w: 196}];
-// teclas que pulsa: [segundo, tecla, pulgar]
-const TECLAS: [number, string, number][] = [[4.28, 'y', 1], [4.44, 'a', 0], [4.62, ' ', 1], [4.78, 'v', 0], [4.94, 'o', 1], [5.1, 'y', 1], [10.72, 't', 0], [10.88, 'e', 0], [11.04, ' ', 1], [11.2, 'q', 0], [11.36, 'u', 1], [11.5, 'i', 1]];
+// teclas que pulsa («modelo» y enviar; después «duermo»): [segundo, tecla, pulgar]
+const TECLAS: [number, string, 0 | 1][] = [[4.3, 'm', 1], [4.47, 'o', 1], [4.6, 'd', 0], [4.8, 'e', 0], [4.93, 'l', 1], [5.12, 'o', 1], [5.42, '>', 1],
+  [10.72, 'd', 0], [10.83, 'u', 1], [10.97, 'e', 0], [11.17, 'r', 0], [11.24, 'm', 1], [11.44, 'o', 1]];
+/** Dónde está la yema de cada pulgar: viaja a la tecla, la toca, se levanta un poco y sigue. */
+const yema = (t: number, k: 0 | 1): P => {
+  const claves: [number, P][] = [[-1, REPOSO[k]]];
+  for (const [s, c, p] of TECLAS) {
+    if (p !== k) continue;
+    const [x, y] = centroTecla(c), toca: P = [x + (k ? 7 : -7), y - 2], alto: P = [toca[0] + (k ? 9 : -9), toca[1] - 15];
+    const ult = claves[claves.length - 1];
+    if (s - ult[0] > 0.6) { claves.push([Math.max(ult[0] + 0.05, ult[0] + 0.25), REPOSO[k]], [s - 0.3, REPOSO[k]]); }
+    claves.push([s - 0.05, alto], [s, toca], [s + 0.05, toca], [s + 0.09, alto]);
+  }
+  claves.push([claves[claves.length - 1][0] + 0.28, REPOSO[k]]);
+  let i = 1; while (i < claves.length - 1 && t > claves[i][0]) i++;
+  const e = suave(t, claves[i - 1][0], Math.max(claves[i][0], claves[i - 1][0] + 0.001));
+  return [0, 1].map((j) => claves[i - 1][1][j] + (claves[i][1][j] - claves[i - 1][1][j]) * e) as P;
+};
 
 const Escena: React.FC = () => {
   const f = useCurrentFrame(), t = f / FPS;
@@ -45,13 +61,12 @@ const Escena: React.FC = () => {
   // manos con móvil
   const movil = (t >= 3.95 && t < 6.6 ? 1 - lin(t, [6, 6.45], [0, 1]) : 0) + (t >= 10.4 && t < 15.4 ? 1 : 0);
   const soloMovil = 1 - suave(t, 14.7, 15.25);
-  const pul = [0, 0]; let tecla = '', n = 0;
-  for (const [s, c, p] of TECLAS) {
-    pul[p] = Math.max(pul[p], lin(t, [s - 0.09, s, s + 0.03, s + 0.13], [0, 1, 1, 0]));
-    if (t >= s && t < s + 0.1) tecla = c;
-    if (t >= s && (t < 6.6) === (s < 6.6)) n++;
+  let tecla = '', n = 0;
+  for (const [s, c] of TECLAS) {
+    if (t >= s - 0.01 && t < s + 0.08) tecla = c;
+    if (t >= s && (t < 6.6) === (s < 6.6) && c !== '>') n++;
   }
-  const enviado = t > 5.35 && t < 7;
+  const enviado = t > 5.44 && t < 7;
   const llamada = suave(t, 11.7, 11.95);
   const blurM = lin(t, [13.7, 14.7, 15.4, 16, 17.3], [0, 5.5, 8, 6.5, 0]);
 
@@ -89,13 +104,13 @@ const Escena: React.FC = () => {
               <Capa op={movil * soloMovil} blur={blurM} esc={eM} dx={dxM + tiembla} dy={dyM}>
                 <ManosAtras />
                 <Movil hora="21:10" t={t} mensajes={t < 7 ? CHAT1 : CHAT2} scroll={0} llamada={llamada} tecla={tecla} escribe={enviado ? 0 : n / 6} />
-                <ManosDelante a={pul[0] * 9} b={pul[1] * -9} />
+                <ManosDelante a={yema(t, 0)} b={yema(t, 1)} />
               </Capa>
             )}
             <AbsoluteFill style={{background: 'radial-gradient(ellipse 88% 66% at 50% 46%, rgba(0,0,0,0) 38%, rgba(0,0,0,.42) 72%, rgba(0,0,0,.9) 118%)'}} />
           </>
         ) : (
-          <Capa op={1} blur={blurD} esc={1.03 + (t - 21) * 0.004} dx={-540 * (0.03 + (t - 21) * 0.004)} dy={-780 * (0.03 + (t - 21) * 0.004)}>
+          <Capa op={1} blur={blurD} esc={1 + (t - 20.7) * 0.002} dx={-540 * (t - 20.7) * 0.002} dy={-780 * (t - 20.7) * 0.002}>
             <Despertar pared={pared} vib={enVib ? f : 0} resp={Math.sin((t - 21) * 1.7)} boca={suave(t, 25.9, 26.3) * 5} brillo={enVib ? 1 : 0.2} />
           </Capa>
         )}

@@ -1,5 +1,5 @@
 import React from 'react';
-import {Fill, Line, Marks, P, Shape} from './ink';
+import {Doblez, Fill, Line, Marks, P, Shape} from './ink';
 import {PIEL} from './colores';
 
 const F = 'Patrick Hand';
@@ -15,21 +15,46 @@ const VETAS_DER: P[][] = [[[838, 540], [862, 528]], [[894, 594], [912, 584]], [[
 const PULGAR_IZQ: P[] = [[194, 612], [240, 580], [276, 534], [314, 487], [384, 461], [420, 437], [438, 450], [437, 488], [424, 522], [394, 545], [356, 569], [316, 650]];
 const PULGAR_DER: P[] = [[992, 690], [942, 622], [852, 572], [786, 532], [692, 539], [642, 524], [627, 546], [642, 572], [688, 611], [760, 626], [830, 692], [836, 762]];
 
-const PulgarIzq: React.FC<{a?: number}> = ({a = 0}) => (
-  <g style={{transformOrigin: '240px 610px', transform: `rotate(${a}deg)`}}>
+// El pulgar se dobla desde la base hasta que la yema llega al punto pedido.
+export const REPOSO: [P, P] = [[430, 446], [630, 546]];
+const BASE: [P, P] = [[236, 612], [896, 640]];
+const doblar = (k: 0 | 1, punta: P) => {
+  const [bx, by] = BASE[k], [rx, ry] = REPOSO[k];
+  const L = Math.hypot(rx - bx, ry - by);
+  let giro = Math.atan2(punta[1] - by, punta[0] - bx) - Math.atan2(ry - by, rx - bx);
+  giro = Math.atan2(Math.sin(giro), Math.cos(giro));
+  const largo = Math.hypot(punta[0] - bx, punta[1] - by) / L;
+  return ([x, y]: P): P => {
+    const dx = x - bx, dy = y - by;
+    // avance a lo largo del pulgar: 0 en la base, 1 en la yema
+    const u = Math.min(1, Math.max(0, (dx * (rx - bx) + dy * (ry - by)) / (L * L)));
+    const w = Math.min(1, u / 0.62), s = w * w * (3 - 2 * w);
+    const c = Math.cos(giro * s), n = Math.sin(giro * s), e = 1 + (largo - 1) * s;
+    return [bx + (dx * c - dy * n) * e, by + (dx * n + dy * c) * e];
+  };
+};
+/** Centro de cada tecla, para que la yema caiga justo encima. */
+export const centroTecla = (c: string): P => {
+  if (c === '>') return [676, 543];
+  const j = FILAS.findIndex((f) => f.includes(c)), i = FILAS[j].indexOf(c);
+  return [[368, 368, 422][j] + i * 37.2 + 16.5, 606 + j * 54 + 22];
+};
+
+const PulgarIzq: React.FC<{a?: P}> = ({a = REPOSO[0]}) => (
+  <Doblez.Provider value={doblar(0, a)}><g>
     <Fill c={PIEL} p={[...PULGAR_IZQ, [240, 700]]} />
     <Line p={PULGAR_IZQ.slice(0, 12)} />
     <Marks l={[[[402, 483], [436, 464]], [[376, 474], [392, 483]], [[352, 526], [355, 542]], [[316, 500], [325, 504]]]} />
-  </g>
+  </g></Doblez.Provider>
 );
-const PulgarDer: React.FC<{a?: number}> = ({a = 0}) => (
-  <g style={{transformOrigin: '890px 640px', transform: `rotate(${a}deg)`}}>
+const PulgarDer: React.FC<{a?: P}> = ({a = REPOSO[1]}) => (
+  <Doblez.Provider value={doblar(1, a)}><g>
     <Fill c={PIEL} p={[...PULGAR_DER, [900, 760]]} />
     <Line p={PULGAR_DER} />
     <Line p={[[635, 542], [660, 557], [682, 560], [692, 540]]} w={3.8} />
-  </g>
+  </g></Doblez.Provider>
 );
-const PalmaIzq = () => <Marks l={[[[312, 656], [318, 742], [304, 850], [284, 918]], [[286, 662], [294, 672]], [[388, 904], [386, 922]], ...VETAS_IZQ]} />;
+const PalmaIzq = () => <Marks l={[[[312, 656], [318, 742], [304, 850], [284, 918]], [[388, 904], [386, 922]], ...VETAS_IZQ]} />;
 const PalmaDer = () => <Marks l={[[[836, 762], [858, 850], [886, 910]], ...VETAS_DER]} />;
 
 export const ManosAtras = () => (
@@ -43,7 +68,7 @@ export const ManosAtras = () => (
   </g>
 );
 
-export const ManosDelante: React.FC<{a: number; b: number}> = ({a, b}) => (<g><PulgarIzq a={a} /><PulgarDer a={b} /></g>);
+export const ManosDelante: React.FC<{a: P; b: P}> = ({a, b}) => (<g><PulgarIzq a={a} /><PulgarDer a={b} /></g>);
 
 // Las mismas manos cuando el móvil ya no está
 export const ManosVacias = () => {
@@ -131,7 +156,8 @@ export const Movil: React.FC<{hora: string; mensajes: Mensaje[]; t: number; llam
       <Fill c="#0a0a0b" r={2} p={[[364, 520], [742, 520], [743, 562], [363, 562]]} />
       <Fill c="#2a2a2d" r={14} p={[[402, 526], [640, 527], [640, 556], [402, 557]]} />
       <rect x="414" y="538" width={Math.max(0, escribe) * 150} height="7" rx="3" fill="#9b9ba3" />
-      <Line c="#4e93f5" w={3} r={3} close p={[[612, 534], [625, 534], [625, 549], [612, 549]]} />
+      <Line c="#4e93f5" w={3} r={3} close p={[[590, 534], [603, 534], [603, 549], [590, 549]]} />
+      <circle cx="676" cy="541" r="17" fill={tecla === '>' ? '#9cc4ff' : '#2f6fd0'} /><path d="M669 533 L686 541 L669 549 L673 541 Z" fill="#fff" />
       <Fill c="#212123" r={30} p={[[362, 562], [743, 562], [744, 864], [358, 864]]} />
       {FILAS.map((f, j) => f.split('').map((c, i) => {
         const paso = 37.2, x0 = [368, 368, 422][j], x = x0 + i * paso, yy = 606 + j * 54, on = c === tecla;
