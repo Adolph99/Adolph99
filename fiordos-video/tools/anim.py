@@ -26,7 +26,7 @@ def anima(d,a,W,H,n,FPS=24):
     N=np.hypot(vx,vy);vx/=N;vy/=N
     # la forma y la luz de la cascada las pone la foto, quieta; encima solo bajan vetas suaves tomadas del centro del agua (sin borde de roca)
     mm=m[...,None];nu=cv2.erode(m,np.ones((int(3*e)*2+1,)*2,np.uint8));w3=G(nu**2,1.5)*m;wl=(m**2)*(L/255)**4+1e-9
-    Lp=np.clip(G(I*wl[...,None],6)/G(wl,6)[...,None],0,255);A=np.clip(I-Lp,-16,20)*w3[...,None]
+    Lp=np.clip(G(I*wl[...,None],6)/G(wl,6)[...,None],0,255);A=np.clip(I-Lp,-34,34)*w3[...,None]
     ci=ag=None
     if "cielo" in r:
         ci=np.zeros((H,W),np.float32);cv2.fillPoly(ci,[P(r["cielo"])],1.);C=I*ci[...,None];p=ci.copy()
@@ -36,7 +36,7 @@ def anima(d,a,W,H,n,FPS=24):
     yy,xx=np.mgrid[0:H,0:W].astype(np.float32);vel=62*e;T=.9
     ruido=G(np.random.default_rng(3).normal(0,1,(H,W)).astype(np.float32),1.1)
     ruido=sum(cv2.remap(ruido,(xx+vx*q*e).astype(np.float32),(yy+vy*q*e).astype(np.float32),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT) for q in np.arange(-12,13,1.5));ruido/=ruido.std()   # vetas alargadas en la direccion de caida
-    amp=(9+9*np.clip((L-190)/50,0,1))*G(m,1)
+    amp=(20+18*np.clip((L-190)/50,0,1))*G(m,1)
     nie=None
     if "nie" in r: nie=np.zeros((H,W),np.float32);cv2.fillPoly(nie,[P(r["nie"])],1.);nie=G(nie,26)*np.clip((loc-120)/60,0,1)
     yl=(r["lago"]*h-Y)/ch*H;la=np.clip((yy-yl)/(6*e),0,1)
@@ -53,7 +53,7 @@ def anima(d,a,W,H,n,FPS=24):
         if yl<H:
             dx=(np.sin(yy/(5*e)+t*2.3)+np.sin(yy/(2.7*e)-t*3.1+xx/(60*e)))*1.1*e;dy=np.sin(xx/(23*e)+yy/(4*e)+t*2.6)*.7*e
             O=np.where(la[...,None]>0,cv2.remap(I,(xx+dx*la).astype(np.float32),(yy+dy*la).astype(np.float32),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT),O)
-        c=I*.6+Lp*.4+dos(A,vx*vel,vy*vel,t,T)*.8+((dos(ruido,vx*vel,vy*vel,t,T)-.45)*amp)[...,None]*np.float32([1.1,1,.9])
+        c=I*.6+Lp*.4+dos(A,vx*vel,vy*vel,t,T)*1.3+((dos(ruido,vx*vel,vy*vel,t,T)-.35)*amp)[...,None]*np.float32([1.1,1,.9])
         yield np.clip(O*(1-mm)+c*mm,0,255).astype(np.uint8)
 if __name__=="__main__":
     import subprocess
