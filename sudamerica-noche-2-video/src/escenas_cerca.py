@@ -58,7 +58,7 @@ def pinta(f, t):
         if t > 54.6 and t < 58.4: k = .02 + 2.6 * ss(t, 56.0, 58.2); m = f.onda(-77.04, -12.05, k, .10 + k * .5); f.luz = m + (1 - m) * (1 - ss(t, 54.6, 55.2) + ss(t, 57.8, 58.4))
         f.sprite(sprite_txt("DESIERTO", 46, (1., .86, .62)), *(v.ll(-76.75, -12.38)[0]), vis(t, 54.6, 56.6, .4))
     # Ecuador
-    if 58 < t < 88:
+    if 58 < t < 90:
         a = vis(t, 60.9, 72.2, .6); f.trazo(ANDES_E, a * .75, 3.4, ORO, ss(t, 60.9, 62.8), brillo=1.5); f.sprite(sprite_txt("ANDES", 34, ORO), *(v.ll(-77.75, -1.9)[0]), vis(t, 62.2, 66.2))
         f.rotulo("QUITO", -78.49, -.2, 96, 62, vis(t, 63.1, 72.3), "capital", tam=40); f.rotulo("GUAYAQUIL", -79.9, -2.17, 0, 128, vis(t, 68.0, 72.5), "la más poblada", tam=40, punto=False); f.aro(-79.9, -2.17, 74, vis(t, 66.6, 72.4), pulso=66.7)
         a = vis(t, 64.3, 67., .7)
