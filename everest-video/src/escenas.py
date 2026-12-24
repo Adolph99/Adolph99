@@ -82,7 +82,7 @@ def pinta(f, t):
         lo, la = capas.lleva(79, 21.5, u); f.pais("INDIA", lo, la, .085, vis(t, 22.7, 31.0, .5), .004, 72); f.pais("ASIA", 90, 35.5, .105, vis(t, 21.0, 30.4, .5), .004, 72)
         ma = 80 if t < 27.2 else 80 - 30 * float(np.clip((t - 27.2) / 4.2, 0, 1)); q = vis(t, 20.2, 33.2, .6); f.velo(285, 1300, 330, q * .7 * L(28.9, 30.4, t)); f.cifra(f"HACE {int(round(ma))} MILLONES DE AÑOS", 540, 285, 92, q, BLANCO, BOL)
         a = vis(t, 23.9, 27.4, .5); p = capas.lleva(83, 28, u); f.linea("dist%.3f" % u, [(p[0], p[1] + 1.4), (82.6, 26.2)], ORO, a, w=6, fin=max(.01, L(24.0, 25.5, t))); f.pais("6.400 km", 86.6, 0.5, .062, vis(t, 24.6, 27.4, .5), .004, 72, col=ORO, track=.03)
-        f.pais("9 m por siglo", capas.lleva(84, 12, u)[0] + 21, capas.lleva(84, 12, u)[1] + 5, .052, vis(t, 27.8, 30.6, .45), .004, 72, col=ORO, track=.03)
+        p = capas.lleva(80, 9, u); tope(f, "9 m por siglo", p[0], p[1], 0, vis(t, 27.8, 30.8, .45), 66, ORO, dy=92, pill=1)
     f.pais("HIMALAYA", 84.8, 31.2, .085, vis(t, 34.6, 36.9, .5), .01, 13)
     # ---------- la cima fue fondo del mar ----------
     f.mar0 = .72 * v_(t, 42.0, 47.0, 1.3, 1.1); mastil(f, "ROCA CALIZA", vis(t, 39.3, 42.0, .5), 96); mastil(f, "+450 MILLONES DE AÑOS", vis(t, 43.9, 47.0, .55), 88, CIELO)
@@ -91,7 +91,7 @@ def pinta(f, t):
     if a > 0:
         cam = lambda i, u: (li(70.5, 91.5, fila(i, 26)) + (u * li(2.2, 1.0, fila(i, 26))), li(6, li(31.4, 26.9, np.clip((fila(i, 26) - .05) * 1.5, 0, 1)), u), .25 + .5 * u)
         f.aire.extend(corriente(t, 26, cam, lambda u, i: (*ORO, liso(0, .10, u) * (1 - liso(.93, 1, u)) * .95), .20, .32, 9., a, sombra=.35, hilo=.14))
-        f.pais("INDIA", 79, 20.8, .085, vis(t, 48.9, 55.6, .5), .004, 34); f.pais("4 cm al año", 79, 17.3, .062, vis(t, 51.2, 55.6, .5), .004, 34, col=ORO, track=.03)
+        f.pais("INDIA", 79, 20.8, .085, vis(t, 48.9, 55.6, .5), .004, 34); tope(f, "4 cm al año", 79, 16.6, 0, vis(t, 51.2, 55.6, .5), 66, ORO, pill=1)
         h = v_(t, 52.9, 56.0, .8, .9); [bulto(x, y, 3.4, 0, BRASA, .62 * h * L(52.6 + i * .3, 53.7 + i * .3, t)) for i, (x, y) in enumerate(((78.0, 31.8), (84.4, 28.9), (91.2, 28.2)))]; f.linea("arco2", ARCO, (1., .80, .55), h * .9, w=5, dash=None, halo=0, fin=L(52.7, 54.0, t)); f.pais("la mitad", 86.5, 31.2, .062, vis(t, 53.3, 55.7, .5), .02, 34, col=(1., .72, .5), track=.03)
     # ---------- el río Arun ----------
     a = v_(t, 57.6, 79.8, .6, 1.6)
@@ -118,7 +118,7 @@ def pinta(f, t):
         for i in range(5):
             s = 95.9 + i * .55; q = (t - s) / 2.6
             if 0 < q < 1: c = np.linspace(0, 2 * np.pi, 90)[None]; r = 2.3 * q ** .8; o = np.ones_like(c); f.aire.append(("estelas", [84.73 + r * np.cos(c), 28.23 + r * .88 * np.sin(c), o * grados(v, 6500)], np.stack([o, o * .62, o * .36, o * (1 - q) ** 1.4 * .85], -1), 5., o, False))
-        baja = L(98.6, 101.0, t) * (1 - L(108.8, 111.6, t)); bulto(85.55, 28.30, .62, -1900 * baja, CIELO, .85 * baja); mastil(f, "−60 cm", vis(t, 100.4, 104.0, .5), 118, CIELO, 85.5, 28.25, 6300, .09)
+        baja = L(98.6, 101.0, t) * (1 - L(108.8, 111.6, t)); bulto(85.55, 28.30, .62, -1900 * baja, CIELO, .85 * baja); mastil(f, "−60 cm", vis(t, 100.0, 102.1, .4), 118, CIELO, 85.5, 28.25, 6300, .09)
         mastil(f, "EVEREST", vis(t, 102.9, 110.6, .5), 76, alto=.06); mastil(f, "apenas unos centímetros", vis(t, 104.3, 107.4, .5), 58, HUESO, alto=.06, font=MED, dy=-72)
         sb = v_(t, 107.9, 110.8, .9, .9); bulto(*EV, .35, 700 * sb, ORO, .5 * sb)
     # ---------- hielo y ríos ----------
