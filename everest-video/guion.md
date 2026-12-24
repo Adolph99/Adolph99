@@ -28,4 +28,4 @@ Consultadas en resúmenes de búsqueda; no se leyeron los artículos completos.
 - **4–5 cm al año** (43–52 mm según la zona) y **unos 2 cm absorbidos en el Himalaya** (19 ± 2,5 mm en Nepal): estudios de GPS de 1997–2006, https://authors.library.caltech.edu/20863 y https://www.geologie.ens.fr/~vigny/articles/abs-16.html
 - **Terremoto de 2015, −0,6 m en el alto Himalaya**: Elliott y otros, *Nature Geoscience*, 2016. https://ora.ox.ac.uk/objects/uuid:0500ac7f-b265-47e3-9386-50b04bc74aca · El Everest no fue lo que se hundió: se movió 3 cm al suroeste. https://usgs.gov/programs/earthquake-hazards/science/m78-nepal-earthquake-2015-a-small-push-mt-everest
 - **Empuje contra peso**: Dielforder y otros, *Nature* 582, 2020. https://www.sciencedaily.com/releases/2020/06/200611094140.htm
-- **Tíbet, 21,6 ± 2,5 mm al año de estiramiento**: medidas de GPS entre 79° E y 93° E. El peso es una de las causas propuestas, no la única; por eso el guion no la da como única.
+- **Tíbet, 21,6 ± 2,5 mm al año de estiramiento**: medidas de GPS entre 79° E y 93° E. El peso es una de las causas propuestas, no la única; por eso el guion dice «una de las explicaciones».
