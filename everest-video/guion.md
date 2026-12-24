@@ -1,6 +1,6 @@
 # ¿El Everest sigue creciendo?
 
-Guion documental para @ge0mad_. Vertical, unos 3 minutos. Un solo mapa realista (motor de `mapa-realista/`, rama `claude/sleepy-archimedes-l5lifq`); la cámara viaja sin cortes. Texto de la voz: `guion_tts.txt`.
+Guion documental para @ge0mad_. Vertical, entre 3:15 y 3:45. Un solo mapa realista (motor de `mapa-realista/`, rama `claude/sleepy-archimedes-l5lifq`); la cámara viaja sin cortes. Texto de la voz: `guion_tts.txt`.
 
 | Momento | En el mapa |
 |---|---|
