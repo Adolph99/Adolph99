@@ -1,6 +1,6 @@
 # ¿El Everest sigue creciendo?
 
-Guion documental para @ge0mad_. Vertical, unos 2:30–2:45. Un solo mapa realista (motor de `mapa-realista/`, rama `claude/sleepy-archimedes-l5lifq`); la cámara viaja sin cortes. Texto de la voz: `guion_tts.txt`.
+Guion documental para @ge0mad_. Vertical, unos 3 minutos. Un solo mapa realista (motor de `mapa-realista/`, rama `claude/sleepy-archimedes-l5lifq`); la cámara viaja sin cortes. Texto de la voz: `guion_tts.txt`.
 
 | Momento | En el mapa |
 |---|---|
@@ -15,7 +15,8 @@ Guion documental para @ge0mad_. Vertical, unos 2:30–2:45. Un solo mapa realist
 | 9. Desgaste | Glaciares y ríos se dibujan sobre las laderas. |
 | 10. Su propio peso | Corte de la corteza bajo la cordillera: empuje contra peso. |
 | 11. Tíbet | La meseta se estira de oeste a este. |
-| 12. Cierre | Regreso al Everest y alejamiento lento. |
+| 12. Marte | El mapa pasa a Marte, también desde arriba y con relieve real; acercamiento al monte Olimpo y silueta del Everest a la misma escala. |
+| 13. Cierre | Regreso al Everest y alejamiento lento. |
 
 ## Datos y fuentes
 Consultadas en resúmenes de búsqueda; no se leyeron los artículos completos.
@@ -29,3 +30,6 @@ Consultadas en resúmenes de búsqueda; no se leyeron los artículos completos.
 - **Terremoto de 2015, −0,6 m en el alto Himalaya**: Elliott y otros, *Nature Geoscience*, 2016. https://ora.ox.ac.uk/objects/uuid:0500ac7f-b265-47e3-9386-50b04bc74aca · El Everest no fue lo que se hundió: se movió 3 cm al suroeste. https://usgs.gov/programs/earthquake-hazards/science/m78-nepal-earthquake-2015-a-small-push-mt-everest
 - **Empuje contra peso**: Dielforder y otros, *Nature* 582, 2020. https://www.sciencedaily.com/releases/2020/06/200611094140.htm
 - **Tíbet, 21,6 ± 2,5 mm al año de estiramiento**: medidas de GPS entre 79° E y 93° E. El peso es una de las causas propuestas, no la única; por eso el guion dice «una de las explicaciones».
+- **Monte Olimpo, unos 22 km**: las fuentes dan de 22 a 26 km según desde dónde se mida; se usa la cifra más prudente. 22 ÷ 8,85 ≈ 2,5. https://science.howstuffworks.com/tallest-mountain-in-solar-system.htm · https://starchild.gsfc.nasa.gov/docs/StarChild/solar_system_level2/olympus_mons.html
+- **«De todos los planetas»**: en el asteroide Vesta hay un pico de altura parecida (19–25 km), por eso no se dice «del sistema solar» a secas. https://en.wikipedia.org/wiki/Rheasilvia
+- **Por qué es tan alto**: poca gravedad y ausencia de placas en movimiento, las dos cosas. La gravedad de Marte (38 % de la terrestre) es dato general, sin fuente consultada aquí.
