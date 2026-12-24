@@ -1,34 +1,6 @@
 // Retrato de la chica del reel, dibujado con código. node chica.js [salida.png] [escala]
-const VX=56,VY=-150,VW=1392,VH=1740,OW=1080,OH=1350,INK='#101317',MX=757;
-let seed=11;const R=()=>{seed=(seed*16807)%2147483647;return seed/2147483647},rr=(a,b)=>a+(b-a)*R();
-const f=v=>v.toFixed(1),mir=P=>P.map(([x,y])=>[2*MX-x,y]);
-function spline(P,n=16){const o=[],g=i=>P[Math.max(0,Math.min(P.length-1,i))];for(let i=0;i<P.length-1;i++)for(let k=0;k<n;k++){const t=k/n,a=g(i-1),b=g(i),c=g(i+1),d=g(i+2);
-  o.push([0,1].map(j=>.5*(2*b[j]+(c[j]-a[j])*t+(2*a[j]-5*b[j]+4*c[j]-d[j])*t*t+(3*b[j]-a[j]-3*c[j]+d[j])*t*t*t)))}o.push(P[P.length-1]);return o}
-const poly=(p,z=true)=>'M'+p.map(q=>f(q[0])+' '+f(q[1])).join('L')+(z?'Z':'');
-const nrm=(S,i)=>{const a=S[Math.max(0,i-2)],b=S[Math.min(S.length-1,i+2)],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;return[-dy/l,dx/l]};
-const wl=(w,t)=>{const x=Math.min(.99999,Math.max(0,t))*(w.length-1),i=Math.floor(x),g=j=>w[Math.max(0,Math.min(w.length-1,j))],u=x-i,a=g(i-1),b=g(i),c=g(i+1),d=g(i+2);return Math.max(0,.5*(2*b+(c-a)*u+(2*a-5*b+4*c-d)*u*u+(3*b-a-3*c+d)*u*u*u))};
-const at=(S,w,t,u)=>{const n=S.length-1,q=Math.max(0,Math.min(n-1e-6,t*n)),i=Math.floor(q),k=q-i,[ax,ay]=nrm(S,i),[bx,by]=nrm(S,i+1),W=wl(w,q/n),L=(a,b)=>a+(b-a)*k;return[L(S[i][0],S[i+1][0])+L(ax,bx)*u*W,L(S[i][1],S[i+1][1])+L(ay,by)*u*W]};
-const edge=(S,w,u,a=0,b=1,k=70)=>Array.from({length:k+1},(_,i)=>at(S,w,a+(b-a)*i/k,u));
-// tinta de grosor variable sobre puntos ya suavizados
-function inkS(S,w,c=INK,x=''){const n=S.length-1,A=[],B=[];S.forEach((p,i)=>{const[nx,ny]=nrm(S,i),h=wl(w,i/n)/2;A.push([p[0]+nx*h,p[1]+ny*h]);B.push([p[0]-nx*h,p[1]-ny*h])});return`<path d="${poly(A.concat(B.reverse()))}" fill="${c}" ${x}/>`}
-const ink=(P,w=3.4,c,x)=>inkS(spline(P),Array.isArray(w)?w:[.5,w,w*.9,.4],c,x);
-const shp=(P,fill,x='')=>`<path d="${poly(spline(P))}" fill="${fill}" ${x}/>`;
-let id=0;const clip=(d,body)=>{const c='c'+(++id);return`<clipPath id="${c}"><path d="${d}"/></clipPath><g clip-path="url(#${c})">${body}</g>`};
-// reflejo en picos, como en la animación
-function shine(S,w,tc,h,n,o={}){const a=o.a??-.43,b=o.b??.4,th=o.th??.16,T=[],B=[];
-  for(let i=0;i<n;i++){const u=a+(b-a)*(i+.5+rr(-.22,.22))/n,m=Math.sin(Math.PI*(i+.8)/(n+.6));T.push([u,-h*(.45+.55*m)*rr(.55,1.1)])}
-  const nb=n+(o.nb??0);for(let i=nb-1;i>=0;i--){const u=a+(b-a)*(i+.5+rr(-.2,.2))/nb+.03,m=Math.sin(Math.PI*(i+.8)/(nb+.6));B.push([u,h*(.45+.7*m)*rr(.5,1.15)])}
-  const E0=[a-.04,rr(-.2,.3)*h],E1=[b+.05,rr(-.3,.2)*h],pt=([u,dt])=>at(S,w,tc+dt+(o.sk||0)*u,u),v=(p,q,sg)=>pt([(p[0]+q[0])/2,sg*h*th]);
-  let d='M'+pt(E0).map(f).join(' '),c=E0;for(const p of T){d+='Q'+v(c,p,-1).map(f).join(' ')+' '+pt(p).map(f).join(' ');c=p}d+='Q'+v(c,E1,-1).map(f).join(' ')+' '+pt(E1).map(f).join(' ');c=E1;
-  for(const p of B){d+='Q'+v(c,p,1).map(f).join(' ')+' '+pt(p).map(f).join(' ');c=p}d+='Q'+v(c,E0,1).map(f).join(' ')+' '+pt(E0).map(f).join(' ')+'Z';
-  return`<path d="${d}" fill="${o.c||'url(#luz)'}" filter="url(#b14)" opacity=".42"/><path d="${d}" fill="${o.c||'url(#luz)'}" opacity="${o.o??.92}"/>`}
-function hair(P,w,o={}){const S=spline(P,20),L=edge(S,w,-.5),Q=edge(S,w,.5),d=poly(L.concat([...Q].reverse()));let b=`<path d="${d}" fill="url(#${o.g||'pelo'})"/>`,g='';
-  for(const[u,a,z,ww]of o.dark||[])g+=inkS(edge(S,w,u,a,z),[0,ww*.35,ww*.85,ww,ww*.8,ww*.35,0],'#191f22','opacity=".62"');
-  for(const[u,a,z,ww]of o.lite||[])g+=inkS(edge(S,w,u,a,z),[0,ww,ww*.8,0],'#6d8289','opacity=".34"');
-  for(const s of o.sh||[])g+=shine(S,w,...s);
-  for(const[u,a,z]of o.ln||[])g+=inkS(edge(S,w,u,a,z),[.3,2.8,2.6,.3]);
-  b+=clip(d,g);const e=o.e||[0,1];
-  if(o.edge!==0){b+=inkS(edge(S,w,-.5,e[0],1),[.4,3.6,3.8,3.4,1.6])+inkS(edge(S,w,.5,e[0],1),[.4,3.6,3.8,3.4,1.6])}return b}
+const VX=56,VY=-150,VW=1392,VH=1740,OW=1080,OH=1350;const{INK,MX}=require('./trazos');
+const{setSeed,rr,f,mir,spline,poly,edge,inkS,ink,shp,clip,hair,G,bl}=require('./trazos');
 // ============ FONDO ============
 let bg=`<rect x="${VX}" y="${VY}" width="${VW}" height="${VH}" fill="#4a4341"/><g filter="url(#b14)"><rect x="-100" y="-300" width="1800" height="345" fill="#e6d3cf"/><rect x="-100" y="42" width="1800" height="26" fill="#8d7c79"/><rect x="-100" y="68" width="1800" height="190" fill="#3e3634"/><rect x="-100" y="250" width="1800" height="30" fill="#211d1d"/><rect x="-100" y="280" width="1800" height="380" fill="#3a3535"/><rect x="-100" y="640" width="1800" height="1100" fill="#6d6766"/>`;
 for(let x=-40;x<1600;x+=62)bg+=`<rect x="${x}" y="280" width="4" height="360" fill="#262222" opacity=".7"/>`;bg+='</g>';
@@ -123,12 +95,10 @@ const lado=(M,v)=>{let s='';const j=v?14:0;
  // rizo fino sobre la mejilla
  s+=hair(M([[404,640],[398,770],[452,850],[548,905],[618,965],[640,1062]]),[0,30,22,24,30,0],{e:[.05,1],ln:[]});
  return s};
-side+=lado(p=>p,0);seed=77;side+=lado(P=>mir(P).map(([x,y])=>[x+13*Math.sin(y/150)+(y>700?6:0),y+(y>300?22*Math.sin(y/400):0)]),1);
+side+=lado(p=>p,0);setSeed(77);side+=lado(P=>mir(P).map(([x,y])=>[x+13*Math.sin(y/150)+(y>700?6:0),y+(y>300?22*Math.sin(y/400):0)]),1);
 const fino=[[[470,60],[440,330],[446,620],[432,900],[392,1000]],[[1046,120],[1068,420],[1078,700],[1110,850],[1190,890]],[[250,40],[160,260],[96,430]],[[1262,40],[1390,260],[1480,430]],[[660,300],[700,470],[716,560],[772,640]],[[826,300],[832,470],[872,580],[900,640]]];
 fino.forEach((p,i)=>side+=ink(p,i<4?2.6:3,i==2||i==3?'#d9cfcd':'#23292c'));
 // ============ COMPOSICIÓN ============
-const G=(i,y0,y1,st)=>`<linearGradient id="${i}" gradientUnits="userSpaceOnUse" x1="0" y1="${y0}" x2="0" y2="${y1}">${st.map(([o,c,a=1])=>`<stop offset="${o}" stop-color="${c}" stop-opacity="${a}"/>`).join('')}</linearGradient>`;
-const bl=(i,d)=>`<filter id="${i}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${d}"/></filter>`;
 const full=`x="${VX}" y="${VY}" width="${VW}" height="${VH}"`;
 const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${VX} ${VY} ${VW} ${VH}" width="${OW}" height="${OH}"><defs>
 ${G('pelo',-200,1500,[[0,'#5b5150'],[.16,'#443f3f'],[.36,'#36383a'],[.56,'#2b363a'],[.76,'#213c46'],[1,'#214552']])}${G('atras',-200,1500,[[0,'#3a3535'],[.45,'#1b2225'],[1,'#122a32']])}
