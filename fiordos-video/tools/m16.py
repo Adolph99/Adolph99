@@ -88,6 +88,7 @@ def hace(i,p,k0,k1,out):
     else:
         L=[q for _,q in json.load(open(f"{LST}/{i:02d}_{p[3][0]}.json"))]
         if not all(os.path.exists(q) for q in L): return False
+        L=[r if os.path.exists(r) else q for q in L for r in [q.replace("/f1080/","/f1080l/")]]   # version con el agua limpia (lagos.py)
         fr=FRE.get(p[3][0],FR);T=p[3][2] if len(p[3])>2 and not os.environ.get("PLENO") else None
         if T: L=L[T[0]:T[1]+1];fr=round((T[1]-T[0])*FPS/(n-1),4)   # solo un tramo, mas lento
         ls=out+".txt";open(ls,"w").write("".join(f"file '{q}'\n" for q in L+[L[-1]]*3));mi="" if fr==FPS else f"minterpolate=fps={FPS}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,"
