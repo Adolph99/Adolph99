@@ -15,7 +15,7 @@ def parte(f):
         for a in range(max(0, b - 5), b):
             if a in best and (L(a, b) <= MAX or b - a == 1):
                 fin = W[f[b - 1]][0]; seg = (W[f[b - 1] + 1][1] if f[b - 1] + 1 < len(W) else FIN) - W[f[a]][1]
-                x = (MAX - L(a, b)) ** 2 / 60 + 2.2 + (16 if b < n and fin.lower() in FLOJAS else 0) - (5 if fin[-1] == "," else 0) + (3 if b - a == 1 and n > 1 else 0) + 45 * max(0, .8 - seg) + 1.5 * sum(W[j][0][-1] == "," for j in f[a:b - 1]); c.append((best[a][0] + x, a))
+                x = (MAX - L(a, b)) ** 2 / 60 + 2.2 + (16 if b < n and fin.lower() in FLOJAS else 0) - (5 if fin[-1] == "," else 0) + (10 if b - a == 1 and n > 1 else 0) + 45 * max(0, .8 - seg) + 1.5 * sum(W[j][0][-1] == "," for j in f[a:b - 1]); c.append((best[a][0] + x, a))
         best[b] = min(c)
     r = []; b = n
     while b: a = best[b][1]; r.append(f[a:b]); b = a
