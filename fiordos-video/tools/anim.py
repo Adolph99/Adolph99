@@ -9,7 +9,7 @@ R={1760598:dict(cas=[(.36,.03),(.66,.02),(.72,.38),(.62,.68),(.40,.845),(.02,.80
 _=lambda L,w,h:[(x/w,y/h) for x,y in L]
 R[4933256]=dict(cielo=_([(-20,-20),(-20,50),(75,80),(180,140),(210,128),(290,164),(380,188),(450,158),(540,118),(670,118),(752,172),(825,96),(864,42),(884,-20)],1000,666),agua=_([(357,346),(425,338),(407,302),(470,309),(560,326),(598,346),(588,392),(520,406),(372,410),(330,395),(362,378)],1000,666),lago=9,base=26,
    fijo=[[(964,452),(1004,452),(1006,504),(964,504)],[(974,526),(1032,526),(1034,612),(974,612)],[(1026,588),(1140,578),(1140,612),(1026,612)]])   # barcos y muelle no ondulan (px de 1920x1080)
-R[3691645]=dict(cielo=_([(-20,-20),(-20,120),(60,115),(150,101),(240,120),(270,105),(365,78),(470,73),(530,88),(600,68),(690,70),(690,-20)],666,1000),agua=_([(20,268),(110,281),(153,301),(148,322),(80,308),(20,284)],666,1000),lago=9,base=26)
+R[3691645]=dict(cielo=_([(-20,-20),(-20,120),(60,115),(150,101),(240,120),(270,105),(365,78),(470,73),(530,88),(600,68),(690,70),(690,-20)],666,1000),agua=_([(20,268),(110,281),(153,301),(148,322),(80,308),(20,284)],666,1000),lago=9,base=26,sombra=.26,cresta=[(0,98),(70,92),(130,72),(235,62),(300,92),(385,84),(450,74),(525,80),(560,48),(640,34),(700,42),(765,58),(830,30),(960,26)])
 def recorte(im,x,y,z,W,H):
     w,h=im.size;cw=min(w,h*W/H)/z;ch=cw*H/W;X=min(max(x*w-cw/2,0),w-cw);Y=min(max(y*h-ch/2,0),h-ch);return X,Y,cw,ch
 def anima(d,a,W,H,n,FPS=24):
@@ -44,8 +44,14 @@ def anima(d,a,W,H,n,FPS=24):
         o=0
         for k in (0,.5): f=(t/T+k)%1;b=1-abs(2*f-1);D=(f-.5)*T;o=o+b*cv2.remap(Q,(xx-fx*D).astype(np.float32),(yy-fy*D).astype(np.float32),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
         return o
+    so=None
+    if "sombra" in r:   # sombras de nubes que cruzan el valle
+        q=W//8;zz=np.random.default_rng(5).normal(0,1,(H//8,q*3)).astype(np.float32);zz=cv2.GaussianBlur(zz,(0,0),q*.075)+.35*cv2.GaussianBlur(zz,(0,0),q*.03)*.4;zz=(zz-zz.mean())/zz.std();zz=np.clip(zz*.9+.45,0,1);zz=zz*zz*(3-2*zz);so=cv2.resize(zz,(W*3,H),interpolation=cv2.INTER_CUBIC)
+        yc=np.interp(np.arange(W)/W*960,*zip(*r["cresta"]))*e;tie=np.clip((yy-yc[None]+4*e)/(34*e),0,1)   # nada en el cielo
     for j in range(n):
         t=j/FPS;O=I
+        if so is not None:
+            s=cv2.warpAffine(so,np.float32([[1,0,-(W*1.6-52*e*t)],[0,1,0]]),(W,H),flags=cv2.INTER_LINEAR);s=(s*r["sombra"]*tie)[...,None];O=O*(1-s*np.float32([1,.93,.82]))
         if nie is not None: O=O*(1-nie[...,None])+dos(I,np.full_like(xx,7*e),np.full_like(xx,-1.5*e),t,7.)*nie[...,None]
         if ci is not None: O=O*(1-ci[...,None])+dos(C,np.full_like(xx,6*e),np.full_like(xx,-.4*e),t,8.)*ci[...,None]
         if ag is not None:
