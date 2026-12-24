@@ -51,7 +51,7 @@ def raya(f, lon, lat, m, largo, col, a, w=4.):
 def mastil(f, st, a, size=72, col=BLANCO, lon=EV[0], lat=EV[1], m=8849, alto=.105, font=BOL, dy=0.):
     """rótulo sobre un mástil fino clavado en la cima, para que no pise la nieve"""
     h = m + alto * min(1, a * 1.4) / f.v.kz; poste(f, lon, lat, m, h, col, a * .9, 3.4); tope(f, st, lon, lat, h, a, size, col, font, dy=-size * .62 + dy)
-def titulo(f, t, a, b, grande, chico=None, y=300, s=120, col=BLANCO): q = vis(t, a, b, .55); f.velo(y + (s * .40 if chico else 0), 1080, s * (3.6 if chico else 2.4), q * (.75 if not f.e.exo else .25)); f.cifra(grande, 540, y, s, q, col, BOL); chico and f.cifra(chico, 540, y + s * .82, max(54, s * .5), vis(t, a + .25, b, .55), HUESO, MED)
+def titulo(f, t, a, b, grande, chico=None, y=300, s=120, col=BLANCO): q = vis(t, a, b, .55); f.velo(y + (s * .40 if chico else 0), 1300, s * (4.6 if chico else 3.4), q * (.75 if not f.e.exo else .25)); f.cifra(grande, 540, y, s, q, col, BOL); chico and f.cifra(chico, 540, y + s * .82, max(54, s * .5), vis(t, a + .25, b, .55), HUESO, MED)
 
 def pinta(f, t):
     e = f.e; f.borders = 0.; f.dim, f.desat = 1., 0.; f.fade = 1 - L(207.0, 207.9, t); G = {}; v = f.v; f.bultos = []
@@ -75,7 +75,7 @@ def pinta(f, t):
         lo, la = capas.lleva(79, 21.5, u); f.pais("INDIA", lo, la, .085, vis(t, 22.7, 31.0, .5), .004, 72); f.pais("ASIA", 90, 35.5, .105, vis(t, 21.0, 30.4, .5), .004, 72)
         ma = 80 if t < 27.2 else 80 - 30 * float(np.clip((t - 27.2) / 4.2, 0, 1)); q = vis(t, 20.2, 33.2, .6); f.cifra(f"HACE {int(round(ma))} MILLONES DE AÑOS", 540, 285, 92, q, BLANCO, BOL)
         a = vis(t, 23.9, 27.4, .5); p = capas.lleva(83, 28, u); f.linea("dist%.3f" % u, [(p[0], p[1] + 1.4), (82.6, 26.2)], ORO, a, w=6, fin=max(.01, L(24.0, 25.5, t))); f.pais("6.400 km", 86.6, 0.5, .062, vis(t, 24.6, 27.4, .5), .004, 72, col=ORO, track=.03)
-        f.pais("9 m por siglo", capas.lleva(84, 12, u)[0] + 9, capas.lleva(84, 12, u)[1], .052, vis(t, 27.8, 30.6, .45), .004, 72, col=ORO, track=.03)
+        f.pais("9 m por siglo", capas.lleva(84, 12, u)[0] + 21, capas.lleva(84, 12, u)[1] + 5, .052, vis(t, 27.8, 30.6, .45), .004, 72, col=ORO, track=.03)
     f.pais("HIMALAYA", 84.8, 31.2, .085, vis(t, 34.6, 36.9, .5), .01, 13)
     # ---------- la cima fue fondo del mar ----------
     f.mar0 = .72 * v_(t, 42.0, 47.0, 1.3, 1.1); mastil(f, "ROCA CALIZA", vis(t, 39.3, 42.0, .5), 96); mastil(f, "+450 MILLONES DE AÑOS", vis(t, 43.9, 47.0, .55), 88, CIELO)
@@ -87,7 +87,7 @@ def pinta(f, t):
         f.pais("INDIA", 79, 20.8, .085, vis(t, 48.9, 55.6, .5), .004, 34); f.pais("4 cm al año", 79, 17.3, .062, vis(t, 51.2, 55.6, .5), .004, 34, col=ORO, track=.03)
         h = v_(t, 52.9, 56.0, .8, .9); [bulto(x, y, 3.4, 0, BRASA, .62 * h * L(52.6 + i * .3, 53.7 + i * .3, t)) for i, (x, y) in enumerate(((78.0, 31.8), (84.4, 28.9), (91.2, 28.2)))]; f.linea("arco2", ARCO, (1., .80, .55), h * .9, w=5, dash=None, halo=0, fin=L(52.7, 54.0, t)); f.pais("la mitad", 86.5, 31.2, .062, vis(t, 53.3, 55.7, .5), .02, 34, col=(1., .72, .5), track=.03)
     # ---------- el río Arun ----------
-    a = v_(t, 57.6, 77.0, .6, 1.3)
+    a = v_(t, 57.6, 79.8, .6, 1.6)
     if a > .003:
         mastil(f, "EVEREST", vis(t, 57.0, 72.0, .6), 66, alto=.06); bajo = L(57.8, 60.6, t); alto = L(64.0, 66.6, t); fz = L(66.6, 68.6, t); q = .35 + .65 * alto
         f.linea("arunb", ARUN[CONF:], (.16, .55, .95), a * (.55 + .25 * fz), w=9 + 5 * fz, dash=None, fin=bajo, halo=0); f.linea("arunb2", ARUN[CONF:], (.66, .92, 1.), a, w=3.2 + 1.4 * fz, dash=.075, duty=.5, ph=t * li(.030, .085, fz), fin=bajo, halo=0)
@@ -100,9 +100,9 @@ def pinta(f, t):
     a = v_(t, 79.8, 93.2, .6, .9)
     if a > .003:
         sub = L(86.3, 88.6, t); cae = L(90.0, 92.6, t); hh = li(8849, 9849, sub); y1 = 1.0
-        raya(f, *EV, 8849, .20, BLANCO, a * .85, 3.6); tope(f, "HOY", *EV, 8849, vis(t, 80.2, 92.6, .5), 50, HUESO, MED, dx=290, pivot=(0, .5)); poste(f, *EV, 8849, hh, li(1, 0, 0) * np.array(ORO), a * (1 - cae) * sub ** .3, 6.)
-        tope(f, "+1.000 m", *EV, hh, vis(t, 88.2, 92.0, .5), 60, ORO, BOL, dx=-250, pivot=(1, .5)); raya(f, *EV, hh, .20, ORO, a * sub ** .4 * (1 - .75 * cae), 4.4)
-        titulo(f, t, 80.4, 83.4, "1 MM AL AÑO", "ritmo a largo plazo"); titulo(f, t, 83.7, 86.2, "+10 CM", "en 100 años", s=150); q = vis(t, 86.6, 92.8, .6); f.cifra("CASI 10.000 M", 540, 300, 140, q * (1 - .55 * cae), ORO, BOL); f.cifra("en un millón de años, si nada lo frenara", 540, 408, 56, q * (1 - .55 * cae), HUESO, MED)
+        raya(f, *EV, 8849, .20, BLANCO, a * .85, 3.6); tope(f, "HOY", *EV, 8849, vis(t, 80.2, 92.6, .5), 58, HUESO, BOL, dx=270, dy=24, pivot=(0, .5)); poste(f, *EV, 8849, hh, li(1, 0, 0) * np.array(ORO), a * (1 - cae) * sub ** .3, 6.)
+        tope(f, "+1.000 m", *EV, hh, vis(t, 88.2, 92.0, .5), 62, ORO, BOL, dx=270, dy=-30, pivot=(0, .5)); raya(f, *EV, hh, .20, ORO, a * sub ** .4 * (1 - .75 * cae), 4.4)
+        titulo(f, t, 80.4, 83.4, "1 MM AL AÑO", "ritmo a largo plazo"); titulo(f, t, 83.6, 86.7, "+10 CM", "en 100 años", s=150); q = vis(t, 86.9, 92.8, .6); f.cifra("CASI 10.000 M", 540, 300, 140, q * (1 - .55 * cae), ORO, BOL); f.cifra("en un millón de años, si nada lo frenara", 540, 408, 56, q * (1 - .55 * cae), HUESO, MED)
     # ---------- terremoto de 2015 ----------
     a = v_(t, 93.0, 111.4, .8, 1.2)
     if a > .003:
@@ -125,7 +125,7 @@ def pinta(f, t):
         ab = L(118.3, 121.4, t) * (1 - L(139.0, 141.4, t)); x = 86.93 + 46 * (1 - ab) ** 2; v.kz *= 1 + 1.0 * ab
         em = .25 * L(121, 123, t) + .75 * v_(t, 124.0, 134.0, .9, 2.) + .35 * L(133, 135, t); pe = v_(t, 120.9, 124.4, .8, 1.) + v_(t, 126.2, 139.6, .9, 1.) * (.75 + .25 * L(128, 129.4, t))
         f.corte = dict(lon=x, lat=28, a=1., kd=v.kz * .52, empuje=em, peso=min(1, pe), brillo=v_(t, 131, 134.5, .8, 1.)); sube = L(126.2, 129.4, t) * (1 - L(131.4, 134.6, t)); bulto(86.9, 28.3, 1.15, 3400 * sube, BRASA, .35 * sube)
-        titulo(f, t, 118.0, 121.3, "ESTUDIO DE 2020", "revista Nature", s=100); titulo(f, t, 121.5, 124.0, "SU PROPIO PESO", None, s=124, col=CIELO); tope(f, "EMPUJE", 86.93, 24.3, -31000, vis(t, 124.5, 138.4, .5), 66, ORO, BOL); tope(f, "PESO", 86.93, 28.3, -46000, vis(t, 127.4, 138.4, .5), 66, CIELO, BOL)
+        titulo(f, t, 118.0, 121.3, "ESTUDIO DE 2020", "revista Nature", s=100); titulo(f, t, 121.5, 124.0, "SU PROPIO PESO", None, s=124, col=CIELO); tope(f, "EMPUJE", 86.93, 24.3, -31000, vis(t, 124.5, 138.4, .5), 66, ORO, BOL); tope(f, "PESO", 86.93, 30.5, -19000, vis(t, 127.4, 138.4, .5), 66, CIELO, BOL)
         tope(f, "INDIA", 86.93, 24.2, 200, vis(t, 121.4, 139.2, .6), 58, HUESO, BOL, dy=-48); tope(f, "TÍBET", 86.93, 31.6, 5000, vis(t, 121.6, 139.2, .6), 58, HUESO, BOL, dy=-48)
         m = vis(t, 135.6, 139.4, .6)
         if m > .003:

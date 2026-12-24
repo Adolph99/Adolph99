@@ -436,7 +436,7 @@ class Frame:
     def agua(s, st, lon, lat, size=.05, a=1., rot=0., wref=None): k = 1 if not wref else (wref / (s.v.w * 360)) ** .6; s.spr(s.e.text(st, "source-serif-4-latin-500-italic", track=.06, shadow=.3), lon, lat, size * k, a * .92, 0, (.72, .90, 1.), rot=rot)
     def velo(s, y, w, h, a=1.):
         """sombra suave detrás de un título, para que la línea no lo cruce"""
-        def mk(): X, Y = np.meshgrid(np.linspace(-1, 1, 256), np.linspace(-1, 1, 128)); q = np.clip(1 - (np.abs(X) ** 3.2 + np.abs(Y) ** 2.4), 0, 1); q = q * q * (3 - 2 * q); return Image.fromarray((np.dstack([np.full_like(q, .02), np.full_like(q, .045), np.full_like(q, .085), q * .86]) * 255).astype(np.uint8), "RGBA")
+        def mk(): X, Y = np.meshgrid(np.linspace(-1, 1, 256), np.linspace(-1, 1, 128)); q = np.exp(-(X * 1.55) ** 2 - (Y * 1.75) ** 2) * (1 - X ** 2) * (1 - Y ** 2); return Image.fromarray((np.dstack([np.full_like(q, .02), np.full_like(q, .045), np.full_like(q, .085), q * .86]) * 255).astype(np.uint8), "RGBA")
         t, wh, ex = s.e.img("velo", mk); s.spr((t, (w, h), 1), 0, 0, h, a, 2, px=(540, y))
     def cifra(s, st, x, y, size=150, a=1., col=BLANCO, font="barlow-condensed-latin-600-normal", track=0., pivot=(.5, .5)): s.spr(s.e.text(st, font, px=220 if size > 100 else 130, track=track, shadow=.5), 0, 0, size, a, 2, col, pivot, px=(x, y))
 
