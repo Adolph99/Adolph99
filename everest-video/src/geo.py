@@ -156,13 +156,13 @@ def _level(z, x0, y0, x1, y1):
     if z <= 8: sea = blue; col = grade_sea(bm, sea)
     else:
         r, ok = s2(z, x0, y0, x1, y1); ok = cv2.GaussianBlur(cv2.erode(ok, np.ones((5, 5))), (0, 0), 2.5); g, n = r[..., 1], r[..., 3]; ndwi = (g - n) / (g + n + 1); dark = np.clip((1900 - r[..., :3].max(2)) / 700, 0, 1) * np.clip((1300 - n) / 500, 0, 1); wat = np.clip((ndwi - .02) / .12, 0, 1) * ok * dark
-        v = np.clip(r[..., :3] / 10000, 0, 1); v = 255 * np.clip(v * 2.9, 0, 1.6) ** .78; v = 255 * (1 - np.exp(-v / 255 * 1.25)) / (1 - math.exp(-1.25))
+        del g, n, ndwi, dark; v = np.clip(r[..., :3] / 10000, 0, 1); del r; v = 255 * np.clip(v * 2.9, 0, 1.6) ** .78; v = 255 * (1 - np.exp(-v / 255 * 1.25)) / (1 - math.exp(-1.25))
         m = (ok > .9) & (wat < .1) & (blue < .1)
         if m.sum() > 2000:     # iguala el color al de Blue Marble (solo la media y el contraste de la zona)
             ma, mb = v[m].mean(0), f[m].mean(0); sa, sb = v[m].std(0).mean(), f[m].std(0).mean(); g_ = np.clip((mb * 1.08 + 6) / ma, .55, 1.6); v = (v - ma) * np.clip(.65 + .35 * sb / sa, .8, 1.25) * g_ + ma * (.25 + .75 * g_)
-        sb_ = cv2.GaussianBlur(np.maximum(blue, (h <= 0) * 1.), (0, 0), 3); deep = grade_sea(cv2.GaussianBlur(bm, (0, 0), 6), np.ones((H, W), np.float32)); lake = np.array([13, 44, 62], np.float32) + .35 * v
-        lowland = np.clip(1 - h / 30, 0, 1); wc = deep * lowland[..., None] + lake * (1 - lowland[..., None]); land = np.clip(v, 0, 255); inn = land * (1 - .85 * wat[..., None]) + wc * .85 * wat[..., None]
-        out = grade_sea(cv2.GaussianBlur(bm, (0, 0), 1.5), np.maximum(sb_, (1 - ok) * (h <= 2))); col = inn * ok[..., None] + out * (1 - ok[..., None]); sea = np.maximum(wat, (1 - ok) * sb_)
+        del f, m; sb_ = cv2.GaussianBlur(np.maximum(blue, (h <= 0) * 1.), (0, 0), 3); deep = grade_sea(cv2.GaussianBlur(bm, (0, 0), 6), np.ones((H, W), np.float32)); lake = np.array([13, 44, 62], np.float32) + .35 * v
+        lowland = np.clip(1 - h / 30, 0, 1); wc = deep * lowland[..., None] + lake * (1 - lowland[..., None]); del deep, lake, lowland; land = np.clip(v, 0, 255); del v; inn = land * (1 - .85 * wat[..., None]) + wc * .85 * wat[..., None]; del land, wc
+        out = grade_sea(cv2.GaussianBlur(bm, (0, 0), 1.5), np.maximum(sb_, (1 - ok) * (h <= 2))); inn *= ok[..., None]; out *= 1 - ok[..., None]; inn += out; col = inn; del out, inn; sea = np.maximum(wat, (1 - ok) * sb_)
     sh = 1 + (sh - 1) * (1 - np.clip(sea, 0, 1)); c = np.dstack([np.clip(col, 0, 255), np.clip(sh * 128, 0, 255)]).astype(np.uint8)
     hh = cv2.resize(cv2.GaussianBlur(np.maximum(h, 0) * (1 - (sea > .5) * (h < 30)), (0, 0), 1.6), (W // 2, H // 2), interpolation=cv2.INTER_AREA).astype(np.float16)
     os.makedirs(f"{CACHE}/lev", exist_ok=True); np.savez(p[:-4] + f".{os.getpid()}.npz", c=c, h=hh); os.replace(p[:-4] + f".{os.getpid()}.npz", p); return c, hh
