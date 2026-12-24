@@ -3,7 +3,7 @@ import math, numpy as np, moderngl
 import geo
 V = """
 in vec2 q; uniform float x0,fondo,ys,ye,h0k,kd; uniform vec4 gqw; out float zz,la,y; flat out vec2 esc; out vec3 P;
-void main(){float yy=mix(ys,ye,q.x); vec2 p=vec2(x0,yy); float s=alt(p); float z0=-h0k*kz; float z=mix(s,z0-fondo*1000.*kd,q.y); zz=z-z0; esc=vec2(kz,kd)*1000.; y=yy; la=degrees(atan(sinh(3.14159265*(1.-2.*(gqw.y-yy*gqw.z))))); P=vec3(p,z); gl_Position=vp*vec4(P,1.);}
+void main(){float yy=mix(ys,ye,q.x); vec2 p=vec2(x0,yy); float s=alt(p); float z0=-h0k*kz; float z=mix(s,z0-fondo*1000.*kd,q.y); zz=z-z0; esc=vec2(kz,kd)*1000.; y=yy; la=degrees(atan(sinh(3.14159265*(1.-2.*(gqw.y-yy*gqw.z))))); P=vec3(p,z); gl_Position=vp*vec4(esf(P),1.);}
 """
 F = """
 #version 330
@@ -25,12 +25,12 @@ void main(){float km=zz>0.?zz/esc.x:zz/esc.y; float x=la*111.; vec2 w=vec2(x,km)
  float dx=(la-28.3)/1.05; float fp=fract((km-abs(dx)*9.)/17.+tie*.40); float gp=ss(.0,.10,fp)*ss(.42,.26,fp)*exp(-pow(abs(dx),6.)); k+=vec3(.42,.80,1.)*gp*peso*.55*ss(-68.,-52.,km)*ss(1.,-4.,km);
  // la roca cede hacia los lados
  float dl=(la-31.5); float fc=fract((abs(dl)*111.-abs(km+22.)*1.4)/75.-tie*.30); k+=vec3(1.,.50,.30)*ss(.0,.10,fc)*ss(.42,.26,fc)*cede*.5*ss(3.2,2.4,abs(dl))*ss(9.,6.,abs(km+22.))*ss(.25,.6,abs(dl));
- float som=ss(-.5,-9.,km); k*=1.05-.30*som; k*=mix(.10,1.,ss(-215.,-70.,km)); k=mix(k,vec3(.95,.92,.86),ss(.30,.0,abs(km-(0.)))*0.); o=vec4(k*.92,1.);}
+ float som=ss(-.5,-9.,km); k*=1.05-.30*som; k*=mix(.03,1.,ss(-230.,-70.,km)); k=mix(k,vec3(.95,.92,.86),ss(.30,.0,abs(km-(0.)))*0.); o=vec4(k*.92,1.);}
 """
 N = 500
 def pinta(e, v, c, cm, co, t):
     from engine import COMMON
     if not hasattr(e, "pco"):
         e.pco = e.c.program(vertex_shader=COMMON + V, fragment_shader=F); a = np.linspace(0, 1, N); e.vco = e.c.vertex_array(e.pco, [(e.c.buffer(np.stack([np.repeat(a, 2), np.tile([0., 1.], N)], -1).astype("f4").tobytes()), "2f", "q")])
-    fb = v.foot(1.3); e.set(e.pco, hA=3, hB=4, hC=5, **cm); e.set(e.pco, x0=co[0], fondo=260., kd=c["kd"], ys=max(fb[1], -4.), ye=min(fb[3], 4.), h0k=cm["h0"], gqw=(v.x, v.y, v.w, 0.), tie=t, empuje=c.get("empuje", 0.), peso=c.get("peso", 0.), cede=c.get("cede", 0.), brillo=c.get("brillo", 0.), anc=v.w)
+    fb = v.foot(1.3); e.set(e.pco, hA=3, hB=4, hC=5, **cm); e.set(e.pco, x0=co[0], fondo=700., kd=c["kd"], ys=max(fb[1] - 1., -4.), ye=min(fb[3] + 1.5, 4.), h0k=cm["h0"], gqw=(v.x, v.y, v.w, 0.), tie=t, empuje=c.get("empuje", 0.), peso=c.get("peso", 0.), cede=c.get("cede", 0.), brillo=c.get("brillo", 0.), anc=v.w)
     e.c.disable(moderngl.BLEND); e.vco.render(moderngl.TRIANGLE_STRIP)

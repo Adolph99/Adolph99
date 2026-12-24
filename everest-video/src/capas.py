@@ -14,7 +14,7 @@ def fbm(h, w, s, seed):
     while s >= 2: q = r.random((int(h / s) + 3, int(w / s) + 3), np.float32); o += a * (cv2.resize(q, (w, h), interpolation=cv2.INTER_CUBIC) - .5); a *= .55; s /= 2
     return o
 def todo():
-    p = f"{geo.CACHE}/everest_capas6.npz"
+    p = f"{geo.CACHE}/everest_capas7.npz"
     if os.path.exists(p): d = np.load(p); return d["pc"], d["ph"], d["ic"], d["ih"], tuple(d["b"])
     z = 6; N = 256 << z; X = [int(geo.mx(REC[0]) * N) // 2 * 2, int(geo.my(REC[1]) * N) // 2 * 2, int(geo.mx(REC[2]) * N) // 2 * 2, int(geo.my(REC[3]) * N) // 2 * 2]; c, h = geo.level(z, *X); H, W = c.shape[:2]; c = c.astype(np.float32); h = cv2.resize(h.astype(np.float32), (W, H), interpolation=cv2.INTER_CUBIC); ss = lambda a, b, x: (lambda k: k * k * (3 - 2 * k))(np.clip((x - a) / (b - a), 0, 1))
     P = geo.countries(); tierra = np.zeros((H, W), np.uint8); pol = np.zeros((H, W), np.uint8); sea = np.zeros((H, W), np.uint8); px = lambda a: np.round((np.asarray(a)[:, :2] * N - X[:2]) * 16).astype(np.int32)
@@ -37,7 +37,22 @@ def todo():
     agua = ss(0, 14, do); hueco = np.maximum(ind, 1 - ss(70, 260, di)) ; hueco = np.maximum(hueco, (d < 60) * (d > -900) * 1.) * agua; hueco = cv2.GaussianBlur(hueco.astype(np.float32), (0, 0), 1.2)[..., None]
     pc = a * (1 - hueco) + mar(do) * hueco; ph = ph * (1 - hueco[..., 0]); m_ = np.minimum(np.minimum(Xx, W - 1 - Xx), np.minimum(Yy, H - 1 - Yy)) / 160
     b = (X[0] / N, X[1] / N, N / (X[2] - X[0]), N / (X[3] - X[1])); u8 = lambda v: np.clip(v, 0, 255).astype(np.uint8)
-    pc, ic = u8(pc), u8(np.dstack([c[..., :3], c[..., 3]])); np.savez(p, pc=pc, ph=np.dstack([ph, ss(0, 1, m_)]).astype(np.float16), ic=ic, ih=np.dstack([np.maximum(h, 0) * ind, alfa]).astype(np.float16), b=np.array(b)); return todo()
+    pc, ic = u8(pc), u8(np.dstack([c[..., :3], c[..., 3]])); np.savez(p, pc=pc, ph=np.dstack([ph, ss(0, 1, m_)]).astype(np.float16), ic=ic, ih=np.dstack([np.maximum(h, 0) * ind, alfa, cv2.GaussianBlur(ind.astype(np.float32), (0, 0), 1.5)]).astype(np.float16), b=np.array(b)); return todo()
+_B = None
+def paredes(u):
+    """contorno de la placa en el instante u (mercator) y su normal, para levantar las paredes de roca"""
+    global _B
+    if _B is None:
+        ih, b = todo()[3], todo()[4]; m = ih[..., 2].astype(np.float32); C, _ = cv2.findContours((cv2.GaussianBlur(m, (0, 0), 2) > .5).astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE); _B = []
+        for q in C:
+            if cv2.contourArea(q) < 900: continue
+            q = q[:, 0].astype(float); k = np.hanning(9)[1:-1]; k /= k.sum(); q = np.stack([np.convolve(np.r_[q[-3:, i], q[:, i], q[:3, i]], k, "valid") for i in (0, 1)], 1)[::2]; q = np.r_[q, q[:1]]; _B.append((q + .5) / [m.shape[1], m.shape[0]] / [b[2], b[3]] + [b[0], b[1]])
+    lo, la, g, _ = destino(u); k = math.cos(math.radians(C0[1])) / math.cos(math.radians(la)); c, s = math.cos(-g), math.sin(-g); r = []
+    for q in _B:
+        d = (q - [float(geo.mx(C0[0])), float(geo.my(C0[1]))]) * k; p = np.stack([d[:, 0] * c - d[:, 1] * s, d[:, 0] * s + d[:, 1] * c], 1) + [float(geo.mx(lo)), float(geo.my(la))]; t = np.gradient(p, axis=0); n = np.stack([t[:, 1], -t[:, 0]], 1); n /= np.linalg.norm(n, axis=1)[:, None] + 1e-12
+        if (p[:-1, 0] * p[1:, 1] - p[:-1, 1] * p[1:, 0]).sum() < 0: n = -n
+        r.append((p, n))
+    return r
 def zonas(): return {}
 if __name__ == "__main__":
-    pc, ph, ic, ih, b = todo(); print(pc.shape, ph.min(), ph.max(), b); s = lambda c: c[..., :3] * (c[..., 3:] / 128.); o = np.hstack([s(pc.astype(float)), s(ic.astype(float)) * ih[..., 1:].astype(float)]); cv2.imwrite(os.environ.get("SAL", "/tmp/capas.jpg"), cv2.resize(np.clip(o, 0, 255).astype(np.uint8)[..., ::-1], None, fx=.4, fy=.4, interpolation=cv2.INTER_AREA))
+    pc, ph, ic, ih, b = todo(); print(pc.shape, ph.min(), ph.max(), b); s = lambda c: c[..., :3] * (c[..., 3:] / 128.); o = np.hstack([s(pc.astype(float)), s(ic.astype(float)) * ih[..., 1:2].astype(float)]); cv2.imwrite(os.environ.get("SAL", "/tmp/capas.jpg"), cv2.resize(np.clip(o, 0, 255).astype(np.uint8)[..., ::-1], None, fx=.4, fy=.4, interpolation=cv2.INTER_AREA))

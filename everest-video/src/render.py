@@ -11,6 +11,12 @@ class Mundo:
         v = s.cam.at(t); f = Frame(e, v); f.h0 = e.suelo(v); s.fn(f, t); r = e.frame(v, f, t, s.cam.at(t + .55 / 30)); s.vacio = {k: getattr(e, k) for k in s.vacio}; return r
 def motor(): e = Engine(ESC); e.extra = {}; return Mundo(e, CAM, CORTES, pinta), Mundo(e, CAM_M, CORTES_M, pinta_m, marte.level)
 def cuadro(E, t):
+    """la apertura ya lleva puesto el título de vidrio (apertura/titulo.py); el resto sale directo del motor"""
+    p = f"{carpeta()}/{round(t * FPS):04d}.png"
+    if t < APERTURA and os.path.exists(p): return np.asarray(Image.open(p))
+    assert t >= APERTURA or os.environ.get("BASE"), "falta la apertura: tools/apertura.sh"; return mapa(E, t)
+def carpeta(): return os.environ.get("AP", "out/apertura_%g_%d" % (ESC, FPS))
+def mapa(E, t):
     T, M = E; a, b = MARTE; k = L(a, a + 1.1, t) * (1 - L(b - 1.1, b, t))      # fundido entre los dos mundos
     if k <= 0: return T.cuadro(t)
     if k >= 1: return M.cuadro(t)
@@ -21,6 +27,11 @@ if __name__ == "__main__":
         ims = [Image.fromarray(cuadro(E, float(q))) for q in a[1:]]; n = min(6, len(ims)); w = int(os.environ.get("ANCHO", 324)); h = w * 16 // 9; o = Image.new("RGB", (n * (w + 6), -(-len(ims) // n) * (h + 6)))
         for i, q in enumerate(ims): o.paste(q.resize((w, h), Image.LANCZOS), (i % n * (w + 6), i // n * (h + 6)))
         o.save(a[0], quality=92)
+    elif m == "base":      # el mapa de la apertura, sin título, y la cámara de cada cuadro
+        os.environ["BASE"] = "1"; d = a[0]; os.makedirs(d, exist_ok=True); r, k = (int(q) for q in a[1:3])
+        for n in range(r, math.ceil(APERTURA * FPS), k):
+            if os.path.exists(f"{d}/{n:04d}.npz"): continue
+            t = n / FPS; Image.fromarray(mapa(E, t)).save(f"{d}/{n:04d}.png"); v = CAM.at(t); q = v.esf([[(float(geo.mx(EV[0])) - v.x) / v.w, -(float(geo.my(EV[1])) - v.y) / v.w, (8849 - E[0].e.suelo(v)) * v.kz]])[0]; np.savez(f"{d}/{n:04d}.npz", ojo=v.eye, r=v.vp, p=v.p, b=v.b, cima=q)
     else:
         p, f0, f1 = a[0], int(a[1]), int(a[2]); w, h = E[0].e.sal; t0 = time.time()
         ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "12", "-pix_fmt", "yuv420p", "-threads", "1", p], stdin=subprocess.PIPE)

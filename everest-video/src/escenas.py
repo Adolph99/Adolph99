@@ -2,29 +2,36 @@
 import math, os, json, numpy as np
 import geo, capas
 from engine import *
-from engine import _agrupa
+from engine import _agrupa, H as H_
+APERTURA = 5.4      # hasta aquí el cuadro lleva encima el título de vidrio (apertura/titulo.py, Blender)
 DUR = 208.0; EV = (86.925, 27.988)
 v_ = lambda t, a, b, e=.6, s=.6: float(liso(a, a + e, t) * (1 - liso(b - s, b, t)))
 L = lambda a, b, t: float(liso(a, b, t)); li = lambda a, b, k: a + (b - a) * k
 Dr = "l"
+def H(w, y=.07):
+    """inclinación exacta que deja el horizonte de la Tierra a la altura «y» del cuadro (0 = arriba, 1 = abajo)"""
+    R = 1 / (math.radians(w) * math.cos(math.radians(25))); a, b = 0., 85.
+    for _ in range(40):
+        p = (a + b) / 2; q = math.radians(p); X, Y = DIST * math.sin(q), R + DIST * math.cos(q); k = math.asin(R / math.hypot(X, Y)) - (q - math.atan2(X, Y)); a, b = (p, b) if .5 - math.tan(min(k, 1.4)) / (2 * math.tan(FOV / 2)) < y else (a, p)
+    return p
 # cámara: (t, lon, lat, ancho°, inclinación°, rumbo°[, "l" = deriva uniforme])
 CAM = Cam([
- (-.6, 86.93, 27.965, .74, 58, -16), (4.2, 86.93, 27.965, .90, 57, -9, Dr), (6.6, 86.9, 27.9, 2.5, 48, -3), (9.0, 86.9, 27.9, 2.4, 49, -1, Dr), (10.8, 86.93, 27.97, 1.35, 54, 6), (17.6, 86.93, 27.97, 1.2, 56, 13, Dr),
- (20.9, 78, 6, 74, 0, 0), (28.9, 78, 7, 71, 0, 0, Dr), (31.6, 81, 23, 42, 12, 0), (34.0, 83, 27, 32, 26, 0), (35.6, 85.5, 28.2, 13, 44, 0), (37.2, 86.6, 28.1, 6, 50, 3),
- (39.2, 86.93, 27.97, 1.05, 57, 10), (46.4, 86.93, 27.975, .92, 58, 24, Dr),
- (49.2, 83, 22.5, 36, 22, 0), (54.6, 83.5, 24, 32, 28, 0, Dr),
- (57.8, 87.2, 27.72, 2.6, 40, 0), (61.0, 87.2, 27.72, 2.45, 42, 3, Dr), (63.6, 87.2, 27.85, 3.3, 32, 2), (68.0, 87.2, 27.8, 3.0, 36, -2, Dr), (70.4, 87.02, 27.85, 1.9, 50, -6), (76.0, 86.98, 27.87, 1.7, 52, -12, Dr),
- (79.4, 86.925, 28.03, 1.10, 58, -22), (92.2, 86.925, 28.03, 1.02, 59, -2, Dr),
- (95.0, 85.7, 27.95, 4.6, 34, 0), (101.6, 85.75, 28.0, 4.2, 38, 3, Dr), (103.6, 86.7, 27.95, 2.3, 47, 6), (106.4, 86.75, 27.95, 2.2, 48, 8, Dr), (108.6, 86.3, 28.05, 3.4, 44, 2), (110.6, 86.3, 28.05, 3.3, 45, 0, Dr),
- (112.6, 86.95, 27.9, 1.5, 52, -10), (117.0, 87.0, 27.88, 1.35, 53, -20, Dr),
- (121.0, 86.9, 28.7, 13.5, 57, -90), (138.6, 86.9, 28.6, 12.6, 58, -90, Dr),
- (142.0, 87.5, 32, 34, 24, 0), (151.6, 87.5, 32, 32, 27, 0, Dr), (155.4, 84, 24, 72, 0, 0), (161.0, 84, 22, 84, 0, 0, Dr),
- (194.2, 86.93, 27.97, 1.5, 54, -16), (199.3, 86.93, 27.97, 1.35, 55, -8, Dr), (201.6, 86.0, 27.7, 5.5, 46, 0), (208.5, 85, 26.5, 17, 38, 0, Dr)])
-CORTES = [0, 5.4, 9.9, 18.0, 19.1, 20.1, 29.8, 34.4, 36.3, 38.2, 46.9, 48.0, 55.4, 56.6, 62.2, 69.2, 77.8, 92.8, 93.6, 102.4, 107.4, 111.5, 117.8, 119.0, 139.6, 140.9, 152.6, 162.2, 192.8, 200.2, 202.6, 208.5]
+ (-.6, 86.93, 27.93, .74, H(.74, .09), -24), (4.9, 86.93, 27.91, 1.0, H(1.0, .08), -12, Dr), (7.0, 86.9, 27.85, 2.7, H(2.7, .06), -3), (9.0, 86.9, 27.85, 2.6, H(2.6, .05), -1, Dr), (10.8, 86.93, 27.97, 1.35, 58, 6), (17.6, 86.93, 27.97, 1.2, 60, 13, Dr),
+ (20.9, 74, 3, 102, 0, 0), (28.9, 81, 5, 98, 0, 0, Dr), (31.6, 81, 20, 50, H(50, .12), 0), (34.0, 83, 27, 32, H(32, .09), 0), (35.6, 85.5, 28.2, 13, H(13, .06), 0), (37.2, 86.6, 28.1, 6, H(6, .04), 3),
+ (39.2, 86.93, 27.97, 1.05, 60, 10), (46.4, 86.93, 27.975, .92, 61, 24, Dr),
+ (49.2, 83, 22.5, 37, H(37, .09), 0), (54.6, 83.5, 24, 33, H(33, .08), 0, Dr),
+ (57.8, 87.2, 27.72, 2.6, 46, 0), (61.0, 87.2, 27.72, 2.45, 48, 3, Dr), (63.6, 87.2, 27.8, 3.0, H(3.0, .08), 2), (68.0, 87.2, 27.75, 2.8, H(2.8, .08), -2, Dr), (70.4, 87.02, 27.85, 1.9, 55, -6), (76.0, 86.98, 27.87, 1.7, 57, -12, Dr),
+ (79.4, 86.925, 28.03, 1.10, H(1.1, .08), -22), (92.2, 86.925, 28.03, 1.02, H(1.02, .08), -2, Dr),
+ (95.0, 85.7, 27.95, 4.6, H(4.6, .07), 0), (101.6, 85.75, 28.0, 4.2, H(4.2, .07), 3, Dr), (103.6, 86.7, 27.95, 2.3, 53, 6), (106.4, 86.75, 27.95, 2.2, 54, 8, Dr), (108.6, 86.3, 28.05, 3.4, H(3.4, .05), 2), (110.6, 86.3, 28.05, 3.3, H(3.3, .05), 0, Dr),
+ (112.6, 86.95, 27.9, 1.5, H(1.5, .08), -10), (117.0, 87.0, 27.88, 1.35, H(1.35, .08), -20, Dr),
+ (121.0, 86.9, 28.7, 11.5, 38, -90), (138.6, 86.9, 28.6, 10.8, 39, -90, Dr),
+ (142.0, 87.5, 31, 36, H(36, .08), 0), (151.6, 87.5, 31, 34, H(34, .08), 0, Dr), (155.4, 86, 14, 102, 0, 0), (161.0, 76, 12, 104, 0, 0, Dr),
+ (194.2, 86.93, 27.97, 1.5, H(1.5, .10), -16), (199.3, 86.93, 27.97, 1.35, H(1.35, .10), -8, Dr), (201.6, 86.0, 27.7, 5.5, H(5.5, .07), 0), (204.4, 84, 24, 40, H(40, .11), 0), (208.5, 80, 18, 118, 0, 0)])
+CORTES = [0, 5.4, 9.9, 18.0, 19.1, 20.1, 29.8, 33.2, 34.6, 36.3, 38.2, 46.9, 48.0, 55.4, 56.6, 62.2, 69.2, 77.8, 92.8, 93.6, 102.4, 107.4, 111.5, 117.8, 118.6, 119.4, 139.6, 140.5, 152.6, 154.2, 162.2, 192.8, 200.2, 201.2, 202.6, 204.2, 208.5]
 MARTE = (160.7, 193.95)      # tramo en que se ve Marte (con sus dos fundidos)
 OL = (-133.8, 18.4)
-CAM_M = Cam([(159.5, -112, 6, 92, 0, 0), (162.6, -114, 7, 82, 0, 0, Dr), (165.4, -133.6, 17.2, 17.5, 50, 0), (178.4, -133.6, 17.3, 16, 53, 14, Dr), (180.0, -133.6, 18.2, 17.2, 54, 16), (185.8, -133.6, 18.2, 16.6, 55, 20, Dr), (188.4, -128, 12, 36, 34, 0), (193.0, -129, 12.5, 31, 38, 3, Dr), (195, -129, 12.5, 30, 38, 4, Dr)])
-CORTES_M = [160.2, 163.7, 166.5, 186.6, 194.4]
+CAM_M = Cam([(159.5, -106, 12, 104, 0, 0), (161.6, -114, 14, 100, 0, 0, Dr), (165.4, -133.6, 17.2, 17.5, H(17.5, .07), 0), (178.4, -133.6, 17.3, 16, H(16, .07), 14, Dr), (180.0, -133.6, 17.8, 17.2, H(17.2, .07), 16), (185.8, -133.6, 17.8, 16.6, H(16.6, .07), 20, Dr), (188.4, -126, 12, 52, H(52, .25), 0), (193.0, -128, 12.5, 46, H(46, .24), 3, Dr), (195, -128, 12.5, 45, H(45, .24), 4, Dr)])
+CORTES_M = [160.2, 162.2, 163.7, 166.5, 186.6, 194.4]
 
 BOL, MED = "barlow-condensed-latin-700-normal", "barlow-condensed-latin-500-normal"
 ORO, HUESO, CIELO, BRASA = (1., .74, .24), (.95, .91, .82), (.50, .86, 1.), (1., .45, .22)
@@ -41,16 +48,16 @@ def poste(f, lon, lat, m0, m1, col, a, w=5., n=2):
     """línea vertical a escala con el relieve, de m0 a m1 metros"""
     if a <= .003 or m1 <= m0: return
     z = np.linspace(m0, m1, 24)[None]; k = np.ones_like(z); f.aire.append(("estelas", [lon * k, lat * k, grados(f.v, 1) * z], np.stack([col[0] * k, col[1] * k, col[2] * k, a * k], -1), w, k, False))
-def tope(f, st, lon, lat, m, a, size=70, col=BLANCO, font=BOL, dy=0., dx=0., pivot=(.5, .5), suelo=0.):
+def tope(f, st, lon, lat, m, a, size=70, col=BLANCO, font=BOL, dy=0., dx=0., pivot=(.5, .5), suelo=0., pill=None):
     """rótulo en pantalla clavado a una altura del mapa"""
     if a <= .003: return
-    P = f.v.vp @ np.array([(float(geo.mx(lon)) - f.v.x) / f.v.w, -(float(geo.my(lat)) - f.v.y) / f.v.w, (m - f.h0) * f.v.kz, 1.]); x, y = (P[0] / P[3] * .5 + .5) * W, (1 - (P[1] / P[3] * .5 + .5)) * H; f.cifra(st, x + dx, y + dy, size, a, col, font, pivot=pivot)
+    v = f.v; q = v.esf([[(float(geo.mx(lon)) - v.x) / v.w, -(float(geo.my(lat)) - v.y) / v.w, (m - f.h0) * v.kz]])[0]; P = v.vp @ np.r_[q, 1.]; x, y = (P[0] / P[3] * .5 + .5) * W, (1 - (P[1] / P[3] * .5 + .5)) * H_; f.cifra(st, x + dx, y + dy, size, a, col, font, pivot=pivot, pill=pill)
 def raya(f, lon, lat, m, largo, col, a, w=4.):
     if a <= .003: return
     b = f.v.b; k = np.linspace(-1, 1, 12)[None]; g = largo * f.v.w * 360; f.aire.append(("estelas", [lon + k * g * math.cos(b), lat - k * g * math.sin(b) * math.cos(math.radians(lat)), np.full_like(k, grados(f.v, m))], np.stack([np.full_like(k, c) for c in (*col, a)], -1), w, np.ones_like(k), False))
 def mastil(f, st, a, size=72, col=BLANCO, lon=EV[0], lat=EV[1], m=8849, alto=.105, font=BOL, dy=0.):
     """rótulo sobre un mástil fino clavado en la cima, para que no pise la nieve"""
-    h = m + alto * min(1, a * 1.4) / f.v.kz; poste(f, lon, lat, m, h, col, a * .9, 3.4); tope(f, st, lon, lat, h, a, size, col, font, dy=-size * .62 + dy)
+    h = m + alto * min(1, a * 1.4) / f.v.kz; poste(f, lon, lat, m, h, col, a * .9, 3.4); tope(f, st, lon, lat, h, a, size * .84, col, font, dy=-size * .60 + dy, pill=1)
 def titulo(f, t, a, b, grande, chico=None, y=300, s=120, col=BLANCO): q = vis(t, a, b, .55); f.velo(y + (s * .40 if chico else 0), 1300, s * (4.6 if chico else 3.4), q * (.75 if not f.e.exo else .25)); f.cifra(grande, 540, y, s, q, col, BOL); chico and f.cifra(chico, 540, y + s * .82, max(54, s * .5), vis(t, a + .25, b, .55), HUESO, MED)
 
 def pinta(f, t):
@@ -59,10 +66,10 @@ def pinta(f, t):
         if k > .004 or (edge or 0) > .004: G[who] = dict(k=k, lift=lift, col=col, ecol=ecol or col, edge=k if edge is None else edge, wpx=w, on=min(1., k))
     def bulto(lon, lat, r, m, col=ORO, k=0.):
         if abs(m) > 1e-3 or k > .003: f.bultos.append((lon, lat, r, m, col, k))
+    f.nube = .75 * L(9., 40., v.w * 360) * (1 - .35 * L(20, 22, t) * (1 - L(30, 33, t)))      # las nubes solo se ven desde lejos
     # ---------- apertura: media luz y el Everest que se enciende ----------
-    f.dim = li(.42, 1., L(1.0, 4.6, t)); 
+    f.dim = li(.60, 1., L(.4, 3.6, t)); 
     if t < 9: bulto(*EV, .10, 0, (1., .80, .46), .62 * v_(t, .5, 7.2, 2.0, 2.2))
-    mastil(f, "EVEREST", vis(t, 1.0, 4.8, .7), 92)
     # ---------- China y Nepal, y la medida ----------
     k = v_(t, 5.7, 9.8, .6, .8); pon("CHN", .005, edge=k * .9, ecol=ORO, w=4.2); pon("NPL", .005, edge=k * .9, ecol=ORO, w=4.2)
     f.pais("CHINA", 86.75, 28.62, .085, vis(t, 5.9, 9.3, .5), .004, 2.5); f.pais("NEPAL", 86.75, 27.30, .085, vis(t, 6.5, 9.3, .5), .004, 2.5)
@@ -73,7 +80,7 @@ def pinta(f, t):
         u = L(19.3, 22.0, t) if t < 24 else 1 - (.10 * L(26.6, 28.6, t) + .90 * float(np.clip((t - 27.4) / 4.0, 0, 1)) ** 1.35)
         u = max(0., u); f.pas = L(18.9, 20.9, t) * (1 - L(31.5, 34.6, t)); f.india = (u, L(18.6, 19.2, t) * (1 - L(33.6, 35.0, t)))
         lo, la = capas.lleva(79, 21.5, u); f.pais("INDIA", lo, la, .085, vis(t, 22.7, 31.0, .5), .004, 72); f.pais("ASIA", 90, 35.5, .105, vis(t, 21.0, 30.4, .5), .004, 72)
-        ma = 80 if t < 27.2 else 80 - 30 * float(np.clip((t - 27.2) / 4.2, 0, 1)); q = vis(t, 20.2, 33.2, .6); f.cifra(f"HACE {int(round(ma))} MILLONES DE AÑOS", 540, 285, 92, q, BLANCO, BOL)
+        ma = 80 if t < 27.2 else 80 - 30 * float(np.clip((t - 27.2) / 4.2, 0, 1)); q = vis(t, 20.2, 33.2, .6); f.velo(285, 1300, 330, q * .7 * L(28.9, 30.4, t)); f.cifra(f"HACE {int(round(ma))} MILLONES DE AÑOS", 540, 285, 92, q, BLANCO, BOL)
         a = vis(t, 23.9, 27.4, .5); p = capas.lleva(83, 28, u); f.linea("dist%.3f" % u, [(p[0], p[1] + 1.4), (82.6, 26.2)], ORO, a, w=6, fin=max(.01, L(24.0, 25.5, t))); f.pais("6.400 km", 86.6, 0.5, .062, vis(t, 24.6, 27.4, .5), .004, 72, col=ORO, track=.03)
         f.pais("9 m por siglo", capas.lleva(84, 12, u)[0] + 21, capas.lleva(84, 12, u)[1] + 5, .052, vis(t, 27.8, 30.6, .45), .004, 72, col=ORO, track=.03)
     f.pais("HIMALAYA", 84.8, 31.2, .085, vis(t, 34.6, 36.9, .5), .01, 13)
@@ -124,7 +131,7 @@ def pinta(f, t):
     if 117.9 < t < 143:
         ab = L(118.3, 121.4, t) * (1 - L(139.0, 141.4, t)); x = 86.93 + 46 * (1 - ab) ** 2; v.kz *= 1 + 1.0 * ab
         em = .25 * L(121, 123, t) + .75 * v_(t, 124.0, 134.0, .9, 2.) + .35 * L(133, 135, t); pe = v_(t, 120.9, 124.4, .8, 1.) + v_(t, 126.2, 139.6, .9, 1.) * (.75 + .25 * L(128, 129.4, t))
-        f.corte = dict(lon=x, lat=28, a=1., kd=v.kz * .52, empuje=em, peso=min(1, pe), brillo=v_(t, 131, 134.5, .8, 1.)); sube = L(126.2, 129.4, t) * (1 - L(131.4, 134.6, t)); bulto(86.9, 28.3, 1.15, 3400 * sube, BRASA, .35 * sube)
+        f.corte = dict(lon=x, lat=28, a=1., kd=v.kz * .66, empuje=em, peso=min(1, pe), brillo=v_(t, 131, 134.5, .8, 1.)); sube = L(126.2, 129.4, t) * (1 - L(131.4, 134.6, t)); bulto(86.9, 28.3, 1.15, 3400 * sube, BRASA, .35 * sube)
         titulo(f, t, 118.0, 121.3, "ESTUDIO DE 2020", "revista Nature", s=100); titulo(f, t, 121.5, 124.0, "SU PROPIO PESO", None, s=124, col=CIELO); tope(f, "EMPUJE", 86.93, 24.3, -31000, vis(t, 124.5, 138.4, .5), 66, ORO, BOL); tope(f, "PESO", 86.93, 30.5, -19000, vis(t, 127.4, 138.4, .5), 66, CIELO, BOL)
         tope(f, "INDIA", 86.93, 24.2, 200, vis(t, 121.4, 139.2, .6), 58, HUESO, BOL, dy=-48); tope(f, "TÍBET", 86.93, 31.6, 5000, vis(t, 121.6, 139.2, .6), 58, HUESO, BOL, dy=-48)
         m = vis(t, 135.6, 139.4, .6)
@@ -149,7 +156,7 @@ def pinta(f, t):
 def pinta_m(f, t):
     """Marte: alturas en metros sobre el nivel de referencia; el motor las guarda con +8.200 m y la escala del planeta"""
     import marte; e = f.e; f.borders = 0.; f.dim, f.desat = 1., 0.; f.bultos = []; f.groups = []; A = lambda m: (m + 8200) * marte.ESCALA; v = f.v; top = 21200; f.fade = 1.
-    titulo(f, t, 161.7, 164.2, "MARTE", None, s=170); tope(f, "MONTE OLIMPO", *OL, A(top), vis(t, 163.7, 169.0, .6), 88, BLANCO, BOL, dy=-60)
+    titulo(f, t, 161.7, 164.2, "MARTE", None, s=170, y=245); tope(f, "MONTE OLIMPO", *OL, A(top), vis(t, 163.7, 169.0, .6), 88, BLANCO, BOL, dy=-105)
     base = 0; lon = OL[0] + 6.1; a = vis(t, 165.5, 170.0, .6)     # comparación a la misma escala, junto al volcán
     def par(a, h1, h2, l1, l2, c1, c2, g1=1., g2=1.):
         for x, h, l, c, g in ((OL[0] - 6.4, h1, l1, c1, g1), (OL[0] + 5.2, h2, l2, c2, g2)): poste(f, x, OL[1] - 3.4, A(base), A(base + h * g), c, a * (g > .01), 17.); tope(f, l, x, OL[1] - 3.4, A(base + h * g), a * min(1, g * 1.5), 80, c, BOL, dy=-46)
