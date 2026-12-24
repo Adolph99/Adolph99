@@ -104,6 +104,10 @@ void main(){vec3 k=texture(tx,u).rgb; vec3 b=max(textureLod(tx,u,4.).rgb-.42,0.)
  vec2 q=(u-.5)*vec2(1.,1.15); k*=1.-vig*smoothstep(.28,.80,length(q)); k+=(h(gl_FragCoord.xy)-.5)*.007; o=vec4(k*fade,1.);}
 """
 
+def _triang(q):
+    """triángulos de un polígono; si al simplificarlo se cruza consigo mismo, se repara antes"""
+    try: return list(shapely.constrained_delaunay_triangles(q).geoms)
+    except shapely.errors.GEOSException: return [t for r in getattr(shapely.make_valid(q), "geoms", [shapely.make_valid(q)]) if r.geom_type in ("Polygon", "MultiPolygon") for u in getattr(r, "geoms", [r]) for t in shapely.constrained_delaunay_triangles(u).geoms]
 class Engine:
     def __init__(s, ss_=1.0):
         s.c = c = moderngl.create_context(standalone=True, backend="egl", require=330); s.res = (int(W * ss_), int(H * ss_)); s.paises = geo.countries(); s.tri = {}; s.lin = {}; s.txt = {}; s.lev = []; s.org = (0., 0.)
@@ -145,7 +149,7 @@ class Engine:
             g = s.geom(name, simple); p = f"{geo.CACHE}/ne/osmc_{name}_{simple}.npy"
             if name in s.paises and os.path.exists(p): v = np.load(p)
             else:
-                v = np.concatenate([np.array(t.exterior.coords)[:3, :2] for q in getattr(g, "geoms", [g]) if q.geom_type == "Polygon" for t in shapely.constrained_delaunay_triangles(q).geoms])
+                v = np.concatenate([np.array(t.exterior.coords)[:3, :2] for q in getattr(g, "geoms", [g]) if q.geom_type == "Polygon" for t in _triang(q)])
                 if name in s.paises: np.save(p[:-4] + f".{os.getpid()}.npy", v); os.replace(p[:-4] + f".{os.getpid()}.npy", p)
             w = []
             for r in s.rings(g): a, b = r[:-1], r[1:]; o, i = np.zeros(len(a)), np.ones(len(a)); w.append(np.stack([np.c_[a, o], np.c_[b, o], np.c_[a, i], np.c_[b, o], np.c_[b, i], np.c_[a, i]], 1).reshape(-1, 3))

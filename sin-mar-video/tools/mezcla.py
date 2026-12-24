@@ -1,5 +1,5 @@
 """Voz + música + efectos → public/mezcla.wav (-14 LUFS). Uso: python3 tools/mezcla.py [sin_efectos]"""
-import subprocess, sys, numpy as np; sys.path.insert(0, "src"); from tiempos import a_voz, DUR
+import subprocess, sys, numpy as np; sys.path.insert(0, "src"); from tiempos import a_voz, corre, DUR
 SR = 48000; N = int(SR * DUR); P = "public/"; db = lambda x: 10 ** (x / 20)
 def load(f, af=None):
     r = subprocess.run(["ffmpeg", "-v", "error", "-i", P + f] + (["-af", af] if af else []) + ["-ac", "2", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True); return np.frombuffer(r.stdout, np.float32).reshape(-1, 2).astype(np.float64)
@@ -10,11 +10,11 @@ m = load("musica.ogg")[:N]; lv = np.sqrt(smooth((m ** 2).mean(1), 4000)) + 1e-4;
 E = []
 def fx(t, f, g, **o): E.append((t, f, g, o))
 # sin olas ni agua: molestaban
-fx(.35, "gaviota1", -31, dur=1.7, fin=.6, pan=-.4)
+fx(-2.1, "gaviota1", -31, dur=1.7, fin=.6, pan=-.4)
 # los vuelos de cámara van sin sonido: el soplido molestaba
 # países que se levantan
-for q, g in ((2.95, -21), (4.25, -24), (6.0, -23), (24.85, -22), (34.95, -21), (41.0, -22), (49.15, -24), (49.95, -24), (50.7, -24), (51.64, -25), (52.47, -24), (53.2, -24), (53.93, -24), (57.3, -26), (58.5, -26), (59.3, -26), (60.0, -26), (61.15, -26), (62.0, -26), (75.55, -21), (79.1, -25), (79.75, -25), (80.4, -24), (81.45, -25), (82.45, -21), (100.95, -21), (102.05, -21), (114.3, -23), (114.64, -24), (114.98, -24)): fx(q, "golpe", g, v=.95 + (q * 11 % 7) * .04, dur=1.1, fin=.7); fx(q, "madera", g - 11, v=.7 + (q * 5 % 4) * .06)
-for q in (71.1, 72.1): fx(q, "campanita", -30, v=1.0 if q < 72 else 1.12)
+for q, g in ((2.95, -21), (6.0, -23), (24.85, -22), (34.95, -21), (41.0, -22), (49.15, -24), (49.95, -24), (50.7, -24), (51.64, -25), (52.47, -24), (53.2, -24), (53.93, -24), (57.3, -26), (58.5, -26), (59.3, -26), (60.0, -26), (61.15, -26), (62.0, -26), (75.55, -21), (79.1, -25), (79.75, -25), (80.4, -24), (81.45, -25), (82.45, -21), (100.95, -21), (102.05, -21), (114.3, -23), (114.64, -24), (114.98, -24)): fx(q, "golpe", g, v=.95 + (q * 11 % 7) * .04, dur=1.1, fin=.7); fx(q, "madera", g - 11, v=.7 + (q * 5 % 4) * .06)
+for q in (71.1, 72.1, 74.99): fx(q, "campanita", -30, v=1.0 if q < 72 else 1.12)
 for q, g in ((9.95, -20), (12.0, -21), (105.75, -23), (106.5, -22)): fx(q, "slam_01", g - 6, v=.6); fx(q, "golpe", g, dur=1.6, fin=1)
 for q in (20.75, 32.8): 
     for i in range(12): fx(q + .09 * i, "pot_01", -34 + i * .3, v=1.2 + .05 * i, dur=.12, fin=.08, pan=(i % 3 - 1) * .4)
@@ -27,7 +27,7 @@ sfx = np.zeros((N + SR * 6, 2)); cache = {}
 for q, f, g, o in E:
     if f not in cache: cache[f] = load(f"sfx/{f}.ogg").mean(1)
     x = cache[f]; v = o.get("v", 1); x = np.interp(np.arange(0, len(x) - 1, v), np.arange(len(x)), x); x = x[:int(o.get("dur", 99) * SR)].copy()
-    n = min(len(x), int(o.get("fin", .05) * SR)); x[-n:] *= np.linspace(1, 0, n); n = min(len(x), int(o.get("ini", .003) * SR)); x[:n] *= np.linspace(0, 1, n); x *= db(g) / loud(x[:, None]); a = (o.get("pan", 0) + 1) * np.pi / 4; i = int(a_voz(q) * SR); x = x[:len(sfx) - i]; sfx[i:i + len(x)] += x[:, None] * np.array([np.cos(a), np.sin(a)]) * np.sqrt(2)
+    n = min(len(x), int(o.get("fin", .05) * SR)); x[-n:] *= np.linspace(1, 0, n); n = min(len(x), int(o.get("ini", .003) * SR)); x[:n] *= np.linspace(0, 1, n); x *= db(g) / loud(x[:, None]); a = (o.get("pan", 0) + 1) * np.pi / 4; i = int(a_voz(75.5 if q == 74.99 else corre(q)) * SR); x = x[:len(sfx) - i]; sfx[i:i + len(x)] += x[:, None] * np.array([np.cos(a), np.sin(a)]) * np.sqrt(2)
 sfx = sfx[:N]; env = np.clip(smooth(np.abs(voz).max(1), 250) / db(-26), 0, 1); env = np.roll(smooth(env, 350), -int(.15 * SR))[:, None]; m *= 1 - .45 * env; sfx *= 1 - .25 * env
 v = env[:, 0] > .8; rms = lambda x: 20 * np.log10(np.sqrt((x[v] ** 2).mean()) + 1e-9); m *= db(rms(voz) - 14 - rms(m)); print("con voz: voz %.1f · música %.1f · efectos %.1f dB" % (rms(voz), rms(m), rms(sfx)))
 ff = lambda af, *o, inp: subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-af", af, *o], input=inp, capture_output=True, check=True).stderr.decode()

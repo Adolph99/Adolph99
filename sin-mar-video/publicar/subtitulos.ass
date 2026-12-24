@@ -11,340 +11,347 @@ Style: S,Barlow Condensed SemiBold,122,&H00F2F8FC,&H00F2F8FC,&H00140E0A,&H600000
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,-1:59:59.98,0:00:00.10,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}¿Para{\1c&HF2F8FC&} qué un país
-Dialogue: 0,0:00:00.10,0:00:00.26,S,,0,0,0,,{\pos(540,1500)}¿Para {\1c&H2BBCFF&}qué{\1c&HF2F8FC&} un país
-Dialogue: 0,0:00:00.26,0:00:00.42,S,,0,0,0,,{\pos(540,1500)}¿Para qué {\1c&H2BBCFF&}un{\1c&HF2F8FC&} país
-Dialogue: 0,0:00:00.42,0:00:00.74,S,,0,0,0,,{\pos(540,1500)}¿Para qué un {\1c&H2BBCFF&}país{\1c&HF2F8FC&}
-Dialogue: 0,0:00:00.74,0:00:00.98,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}sin{\1c&HF2F8FC&} mar querría
-Dialogue: 0,0:00:00.98,0:00:01.22,S,,0,0,0,,{\pos(540,1500)}sin {\1c&H2BBCFF&}mar{\1c&HF2F8FC&} querría
-Dialogue: 0,0:00:01.22,0:00:01.78,S,,0,0,0,,{\pos(540,1500)}sin mar {\1c&H2BBCFF&}querría{\1c&HF2F8FC&}
-Dialogue: 0,0:00:01.78,0:00:02.10,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}marina{\1c&HF2F8FC&} de guerra?
-Dialogue: 0,0:00:02.10,0:00:02.26,S,,0,0,0,,{\pos(540,1500)}marina {\1c&H2BBCFF&}de{\1c&HF2F8FC&} guerra?
-Dialogue: 0,0:00:02.26,0:00:02.90,S,,0,0,0,,{\pos(540,1500)}marina de {\1c&H2BBCFF&}guerra?{\1c&HF2F8FC&}
-Dialogue: 0,0:00:02.90,0:00:03.14,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Pues{\1c&HF2F8FC&} Bolivia la tiene,
-Dialogue: 0,0:00:03.14,0:00:03.86,S,,0,0,0,,{\pos(540,1500)}Pues {\1c&H2BBCFF&}Bolivia{\1c&HF2F8FC&} la tiene,
-Dialogue: 0,0:00:03.86,0:00:04.02,S,,0,0,0,,{\pos(540,1500)}Pues Bolivia {\1c&H2BBCFF&}la{\1c&HF2F8FC&} tiene,
-Dialogue: 0,0:00:04.02,0:00:04.45,S,,0,0,0,,{\pos(540,1500)}Pues Bolivia la {\1c&H2BBCFF&}tiene,{\1c&HF2F8FC&}
-Dialogue: 0,0:00:04.45,0:00:04.58,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}y{\1c&HF2F8FC&} no es la única.
-Dialogue: 0,0:00:04.58,0:00:04.74,S,,0,0,0,,{\pos(540,1500)}y {\1c&H2BBCFF&}no{\1c&HF2F8FC&} es la única.
-Dialogue: 0,0:00:04.74,0:00:04.86,S,,0,0,0,,{\pos(540,1500)}y no {\1c&H2BBCFF&}es{\1c&HF2F8FC&} la única.
-Dialogue: 0,0:00:04.86,0:00:04.98,S,,0,0,0,,{\pos(540,1500)}y no es {\1c&H2BBCFF&}la{\1c&HF2F8FC&} única.
-Dialogue: 0,0:00:04.98,0:00:05.58,S,,0,0,0,,{\pos(540,1500)}y no es la {\1c&H2BBCFF&}única.{\1c&HF2F8FC&}
-Dialogue: 0,0:00:05.58,0:00:06.26,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Bolivia{\1c&HF2F8FC&} sí tenía mar.
-Dialogue: 0,0:00:06.26,0:00:06.46,S,,0,0,0,,{\pos(540,1500)}Bolivia {\1c&H2BBCFF&}sí{\1c&HF2F8FC&} tenía mar.
-Dialogue: 0,0:00:06.46,0:00:06.58,S,,0,0,0,,{\pos(540,1500)}Bolivia sí {\1c&H2BBCFF&}tenía{\1c&HF2F8FC&} mar.
-Dialogue: 0,0:00:06.58,0:00:07.21,S,,0,0,0,,{\pos(540,1500)}Bolivia sí tenía {\1c&H2BBCFF&}mar.{\1c&HF2F8FC&}
-Dialogue: 0,0:00:07.21,0:00:07.35,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Tenía{\1c&HF2F8FC&} 400 kilómetros
-Dialogue: 0,0:00:07.35,0:00:07.91,S,,0,0,0,,{\pos(540,1500)}Tenía {\1c&H2BBCFF&}400{\1c&HF2F8FC&} kilómetros
-Dialogue: 0,0:00:07.91,0:00:08.67,S,,0,0,0,,{\pos(540,1500)}Tenía 400 {\1c&H2BBCFF&}kilómetros{\1c&HF2F8FC&}
-Dialogue: 0,0:00:08.67,0:00:08.79,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}de{\1c&HF2F8FC&} costa.
-Dialogue: 0,0:00:08.79,0:00:09.19,S,,0,0,0,,{\pos(540,1500)}de {\1c&H2BBCFF&}costa.{\1c&HF2F8FC&}
-Dialogue: 0,0:00:09.19,0:00:09.37,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Pero{\1c&HF2F8FC&} en 1879 perdió
-Dialogue: 0,0:00:09.37,0:00:09.51,S,,0,0,0,,{\pos(540,1500)}Pero {\1c&H2BBCFF&}en{\1c&HF2F8FC&} 1879 perdió
-Dialogue: 0,0:00:09.51,0:00:11.11,S,,0,0,0,,{\pos(540,1500)}Pero en {\1c&H2BBCFF&}1879{\1c&HF2F8FC&} perdió
-Dialogue: 0,0:00:11.11,0:00:11.39,S,,0,0,0,,{\pos(540,1500)}Pero en 1879 {\1c&H2BBCFF&}perdió{\1c&HF2F8FC&}
-Dialogue: 0,0:00:11.39,0:00:11.51,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}la{\1c&HF2F8FC&} guerra del Pacífico
-Dialogue: 0,0:00:11.51,0:00:11.87,S,,0,0,0,,{\pos(540,1500)}la {\1c&H2BBCFF&}guerra{\1c&HF2F8FC&} del Pacífico
-Dialogue: 0,0:00:11.87,0:00:11.99,S,,0,0,0,,{\pos(540,1500)}la guerra {\1c&H2BBCFF&}del{\1c&HF2F8FC&} Pacífico
-Dialogue: 0,0:00:11.99,0:00:12.55,S,,0,0,0,,{\pos(540,1500)}la guerra del {\1c&H2BBCFF&}Pacífico{\1c&HF2F8FC&}
-Dialogue: 0,0:00:12.55,0:00:12.79,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}contra{\1c&HF2F8FC&} Chile y se
-Dialogue: 0,0:00:12.79,0:00:13.15,S,,0,0,0,,{\pos(540,1500)}contra {\1c&H2BBCFF&}Chile{\1c&HF2F8FC&} y se
-Dialogue: 0,0:00:13.15,0:00:13.27,S,,0,0,0,,{\pos(540,1500)}contra Chile {\1c&H2BBCFF&}y{\1c&HF2F8FC&} se
-Dialogue: 0,0:00:13.27,0:00:13.43,S,,0,0,0,,{\pos(540,1500)}contra Chile y {\1c&H2BBCFF&}se{\1c&HF2F8FC&}
-Dialogue: 0,0:00:13.43,0:00:13.75,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}quedó{\1c&HF2F8FC&} encerrada.
-Dialogue: 0,0:00:13.75,0:00:14.38,S,,0,0,0,,{\pos(540,1500)}quedó {\1c&H2BBCFF&}encerrada.{\1c&HF2F8FC&}
-Dialogue: 0,0:00:14.38,0:00:14.65,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Y{\1c&HF2F8FC&} su marina
-Dialogue: 0,0:00:14.65,0:00:14.78,S,,0,0,0,,{\pos(540,1500)}Y {\1c&H2BBCFF&}su{\1c&HF2F8FC&} marina
-Dialogue: 0,0:00:14.78,0:00:15.12,S,,0,0,0,,{\pos(540,1500)}Y su {\1c&H2BBCFF&}marina{\1c&HF2F8FC&}
-Dialogue: 0,0:00:15.12,0:00:15.43,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}ahora{\1c&HF2F8FC&} navega en el
-Dialogue: 0,0:00:15.43,0:00:15.76,S,,0,0,0,,{\pos(540,1500)}ahora {\1c&H2BBCFF&}navega{\1c&HF2F8FC&} en el
-Dialogue: 0,0:00:15.76,0:00:15.88,S,,0,0,0,,{\pos(540,1500)}ahora navega {\1c&H2BBCFF&}en{\1c&HF2F8FC&} el
-Dialogue: 0,0:00:15.88,0:00:16.00,S,,0,0,0,,{\pos(540,1500)}ahora navega en {\1c&H2BBCFF&}el{\1c&HF2F8FC&}
-Dialogue: 0,0:00:16.00,0:00:16.24,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}lago{\1c&HF2F8FC&} Titicaca,
-Dialogue: 0,0:00:16.24,0:00:16.99,S,,0,0,0,,{\pos(540,1500)}lago {\1c&H2BBCFF&}Titicaca,{\1c&HF2F8FC&}
-Dialogue: 0,0:00:16.99,0:00:17.11,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}a{\1c&HF2F8FC&} 3.800 metros
-Dialogue: 0,0:00:17.11,0:00:18.31,S,,0,0,0,,{\pos(540,1500)}a {\1c&H2BBCFF&}3.800{\1c&HF2F8FC&} metros
-Dialogue: 0,0:00:18.31,0:00:18.67,S,,0,0,0,,{\pos(540,1500)}a 3.800 {\1c&H2BBCFF&}metros{\1c&HF2F8FC&}
-Dialogue: 0,0:00:18.67,0:00:18.79,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}de{\1c&HF2F8FC&} altura.
-Dialogue: 0,0:00:18.79,0:00:19.47,S,,0,0,0,,{\pos(540,1500)}de {\1c&H2BBCFF&}altura.{\1c&HF2F8FC&}
-Dialogue: 0,0:00:19.47,0:00:19.59,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Pero{\1c&HF2F8FC&} Bolivia
-Dialogue: 0,0:00:19.59,0:00:20.24,S,,0,0,0,,{\pos(540,1500)}Pero {\1c&H2BBCFF&}Bolivia{\1c&HF2F8FC&}
-Dialogue: 0,0:00:20.24,0:00:20.43,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}no{\1c&HF2F8FC&} está sola.
-Dialogue: 0,0:00:20.43,0:00:20.55,S,,0,0,0,,{\pos(540,1500)}no {\1c&H2BBCFF&}está{\1c&HF2F8FC&} sola.
-Dialogue: 0,0:00:20.55,0:00:20.99,S,,0,0,0,,{\pos(540,1500)}no está {\1c&H2BBCFF&}sola.{\1c&HF2F8FC&}
-Dialogue: 0,0:00:20.99,0:00:21.11,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Hay{\1c&HF2F8FC&} 44 países
-Dialogue: 0,0:00:21.11,0:00:21.94,S,,0,0,0,,{\pos(540,1500)}Hay {\1c&H2BBCFF&}44{\1c&HF2F8FC&} países
-Dialogue: 0,0:00:21.94,0:00:22.30,S,,0,0,0,,{\pos(540,1500)}Hay 44 {\1c&H2BBCFF&}países{\1c&HF2F8FC&}
-Dialogue: 0,0:00:22.30,0:00:22.42,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}en{\1c&HF2F8FC&} el mundo sin playa.
-Dialogue: 0,0:00:22.42,0:00:22.58,S,,0,0,0,,{\pos(540,1500)}en {\1c&H2BBCFF&}el{\1c&HF2F8FC&} mundo sin playa.
-Dialogue: 0,0:00:22.58,0:00:22.82,S,,0,0,0,,{\pos(540,1500)}en el {\1c&H2BBCFF&}mundo{\1c&HF2F8FC&} sin playa.
-Dialogue: 0,0:00:22.82,0:00:23.14,S,,0,0,0,,{\pos(540,1500)}en el mundo {\1c&H2BBCFF&}sin{\1c&HF2F8FC&} playa.
-Dialogue: 0,0:00:23.14,0:00:23.72,S,,0,0,0,,{\pos(540,1500)}en el mundo sin {\1c&H2BBCFF&}playa.{\1c&HF2F8FC&}
-Dialogue: 0,0:00:23.72,0:00:23.84,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}En{\1c&HF2F8FC&} Sudamérica hay otro,
-Dialogue: 0,0:00:23.84,0:00:24.46,S,,0,0,0,,{\pos(540,1500)}En {\1c&H2BBCFF&}Sudamérica{\1c&HF2F8FC&} hay otro,
-Dialogue: 0,0:00:24.46,0:00:24.58,S,,0,0,0,,{\pos(540,1500)}En Sudamérica {\1c&H2BBCFF&}hay{\1c&HF2F8FC&} otro,
-Dialogue: 0,0:00:24.58,0:00:24.92,S,,0,0,0,,{\pos(540,1500)}En Sudamérica hay {\1c&H2BBCFF&}otro,{\1c&HF2F8FC&}
-Dialogue: 0,0:00:24.92,0:00:25.64,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Paraguay.{\1c&HF2F8FC&}
-Dialogue: 0,0:00:25.64,0:00:26.18,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Tampoco{\1c&HF2F8FC&} tiene mar
-Dialogue: 0,0:00:26.18,0:00:26.42,S,,0,0,0,,{\pos(540,1500)}Tampoco {\1c&H2BBCFF&}tiene{\1c&HF2F8FC&} mar
-Dialogue: 0,0:00:26.42,0:00:26.66,S,,0,0,0,,{\pos(540,1500)}Tampoco tiene {\1c&H2BBCFF&}mar{\1c&HF2F8FC&}
-Dialogue: 0,0:00:26.66,0:00:26.82,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}y{\1c&HF2F8FC&} también tiene marina.
-Dialogue: 0,0:00:26.82,0:00:27.18,S,,0,0,0,,{\pos(540,1500)}y {\1c&H2BBCFF&}también{\1c&HF2F8FC&} tiene marina.
-Dialogue: 0,0:00:27.18,0:00:27.30,S,,0,0,0,,{\pos(540,1500)}y también {\1c&H2BBCFF&}tiene{\1c&HF2F8FC&} marina.
-Dialogue: 0,0:00:27.30,0:00:28.08,S,,0,0,0,,{\pos(540,1500)}y también tiene {\1c&H2BBCFF&}marina.{\1c&HF2F8FC&}
-Dialogue: 0,0:00:28.08,0:00:28.31,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Navega{\1c&HF2F8FC&} por el río
-Dialogue: 0,0:00:28.31,0:00:28.43,S,,0,0,0,,{\pos(540,1500)}Navega {\1c&H2BBCFF&}por{\1c&HF2F8FC&} el río
-Dialogue: 0,0:00:28.43,0:00:28.55,S,,0,0,0,,{\pos(540,1500)}Navega por {\1c&H2BBCFF&}el{\1c&HF2F8FC&} río
-Dialogue: 0,0:00:28.55,0:00:28.87,S,,0,0,0,,{\pos(540,1500)}Navega por el {\1c&H2BBCFF&}río{\1c&HF2F8FC&}
-Dialogue: 0,0:00:28.87,0:00:29.43,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Paraguay{\1c&HF2F8FC&} para llegar
-Dialogue: 0,0:00:29.43,0:00:29.60,S,,0,0,0,,{\pos(540,1500)}Paraguay {\1c&H2BBCFF&}para{\1c&HF2F8FC&} llegar
-Dialogue: 0,0:00:29.60,0:00:29.87,S,,0,0,0,,{\pos(540,1500)}Paraguay para {\1c&H2BBCFF&}llegar{\1c&HF2F8FC&}
-Dialogue: 0,0:00:29.87,0:00:29.99,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}al{\1c&HF2F8FC&} Atlántico,
-Dialogue: 0,0:00:29.99,0:00:30.71,S,,0,0,0,,{\pos(540,1500)}al {\1c&H2BBCFF&}Atlántico,{\1c&HF2F8FC&}
-Dialogue: 0,0:00:30.71,0:00:31.19,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}cruzando{\1c&HF2F8FC&} por Argentina.
-Dialogue: 0,0:00:31.19,0:00:31.36,S,,0,0,0,,{\pos(540,1500)}cruzando {\1c&H2BBCFF&}por{\1c&HF2F8FC&} Argentina.
-Dialogue: 0,0:00:31.36,0:00:32.19,S,,0,0,0,,{\pos(540,1500)}cruzando por {\1c&H2BBCFF&}Argentina.{\1c&HF2F8FC&}
-Dialogue: 0,0:00:32.19,0:00:32.32,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}En{\1c&HF2F8FC&} África hay 16.
-Dialogue: 0,0:00:32.32,0:00:32.87,S,,0,0,0,,{\pos(540,1500)}En {\1c&H2BBCFF&}África{\1c&HF2F8FC&} hay 16.
-Dialogue: 0,0:00:32.87,0:00:33.11,S,,0,0,0,,{\pos(540,1500)}En África {\1c&H2BBCFF&}hay{\1c&HF2F8FC&} 16.
-Dialogue: 0,0:00:33.11,0:00:33.70,S,,0,0,0,,{\pos(540,1500)\fad(0,90)}En África hay {\1c&H2BBCFF&}16.{\1c&HF2F8FC&}
-Dialogue: 0,0:00:34.10,0:00:34.65,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Etiopía,{\1c&HF2F8FC&} que tiene
-Dialogue: 0,0:00:34.65,0:00:34.77,S,,0,0,0,,{\pos(540,1500)}Etiopía, {\1c&H2BBCFF&}que{\1c&HF2F8FC&} tiene
-Dialogue: 0,0:00:34.77,0:00:35.00,S,,0,0,0,,{\pos(540,1500)}Etiopía, que {\1c&H2BBCFF&}tiene{\1c&HF2F8FC&}
-Dialogue: 0,0:00:35.00,0:00:35.16,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}más{\1c&HF2F8FC&} de 120 millones
-Dialogue: 0,0:00:35.16,0:00:35.32,S,,0,0,0,,{\pos(540,1500)}más {\1c&H2BBCFF&}de{\1c&HF2F8FC&} 120 millones
-Dialogue: 0,0:00:35.32,0:00:36.04,S,,0,0,0,,{\pos(540,1500)}más de {\1c&H2BBCFF&}120{\1c&HF2F8FC&} millones
-Dialogue: 0,0:00:36.04,0:00:36.40,S,,0,0,0,,{\pos(540,1500)}más de 120 {\1c&H2BBCFF&}millones{\1c&HF2F8FC&}
-Dialogue: 0,0:00:36.40,0:00:36.52,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}de{\1c&HF2F8FC&} personas, es el país
-Dialogue: 0,0:00:36.52,0:00:37.08,S,,0,0,0,,{\pos(540,1500)}de {\1c&H2BBCFF&}personas,{\1c&HF2F8FC&} es el país
-Dialogue: 0,0:00:37.08,0:00:37.20,S,,0,0,0,,{\pos(540,1500)}de personas, {\1c&H2BBCFF&}es{\1c&HF2F8FC&} el país
-Dialogue: 0,0:00:37.20,0:00:37.32,S,,0,0,0,,{\pos(540,1500)}de personas, es {\1c&H2BBCFF&}el{\1c&HF2F8FC&} país
-Dialogue: 0,0:00:37.32,0:00:37.64,S,,0,0,0,,{\pos(540,1500)}de personas, es el {\1c&H2BBCFF&}país{\1c&HF2F8FC&}
-Dialogue: 0,0:00:37.64,0:00:37.89,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}sin{\1c&HF2F8FC&} mar con más
-Dialogue: 0,0:00:37.89,0:00:38.12,S,,0,0,0,,{\pos(540,1500)}sin {\1c&H2BBCFF&}mar{\1c&HF2F8FC&} con más
-Dialogue: 0,0:00:38.12,0:00:38.29,S,,0,0,0,,{\pos(540,1500)}sin mar {\1c&H2BBCFF&}con{\1c&HF2F8FC&} más
-Dialogue: 0,0:00:38.29,0:00:38.52,S,,0,0,0,,{\pos(540,1500)}sin mar con {\1c&H2BBCFF&}más{\1c&HF2F8FC&}
-Dialogue: 0,0:00:38.52,0:00:38.76,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}gente{\1c&HF2F8FC&} en el mundo.
-Dialogue: 0,0:00:38.76,0:00:38.88,S,,0,0,0,,{\pos(540,1500)}gente {\1c&H2BBCFF&}en{\1c&HF2F8FC&} el mundo.
-Dialogue: 0,0:00:38.88,0:00:39.00,S,,0,0,0,,{\pos(540,1500)}gente en {\1c&H2BBCFF&}el{\1c&HF2F8FC&} mundo.
-Dialogue: 0,0:00:39.00,0:00:39.33,S,,0,0,0,,{\pos(540,1500)}gente en el {\1c&H2BBCFF&}mundo.{\1c&HF2F8FC&}
-Dialogue: 0,0:00:39.33,0:00:39.55,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Y{\1c&HF2F8FC&} también está Lesoto,
-Dialogue: 0,0:00:39.55,0:00:39.80,S,,0,0,0,,{\pos(540,1500)}Y {\1c&H2BBCFF&}también{\1c&HF2F8FC&} está Lesoto,
-Dialogue: 0,0:00:39.80,0:00:40.04,S,,0,0,0,,{\pos(540,1500)}Y también {\1c&H2BBCFF&}está{\1c&HF2F8FC&} Lesoto,
-Dialogue: 0,0:00:40.04,0:00:40.64,S,,0,0,0,,{\pos(540,1500)}Y también está {\1c&H2BBCFF&}Lesoto,{\1c&HF2F8FC&}
-Dialogue: 0,0:00:40.64,0:00:40.76,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}que{\1c&HF2F8FC&} está metido
-Dialogue: 0,0:00:40.76,0:00:40.92,S,,0,0,0,,{\pos(540,1500)}que {\1c&H2BBCFF&}está{\1c&HF2F8FC&} metido
-Dialogue: 0,0:00:40.92,0:00:41.32,S,,0,0,0,,{\pos(540,1500)}que está {\1c&H2BBCFF&}metido{\1c&HF2F8FC&}
-Dialogue: 0,0:00:41.32,0:00:41.48,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}por{\1c&HF2F8FC&} completo
-Dialogue: 0,0:00:41.48,0:00:41.96,S,,0,0,0,,{\pos(540,1500)}por {\1c&H2BBCFF&}completo{\1c&HF2F8FC&}
-Dialogue: 0,0:00:41.96,0:00:42.25,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}dentro{\1c&HF2F8FC&} de Sudáfrica.
-Dialogue: 0,0:00:42.25,0:00:42.37,S,,0,0,0,,{\pos(540,1500)}dentro {\1c&H2BBCFF&}de{\1c&HF2F8FC&} Sudáfrica.
-Dialogue: 0,0:00:42.37,0:00:42.97,S,,0,0,0,,{\pos(540,1500)}dentro de {\1c&H2BBCFF&}Sudáfrica.{\1c&HF2F8FC&}
-Dialogue: 0,0:00:42.97,0:00:43.09,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}O{\1c&HF2F8FC&} sea, un país
-Dialogue: 0,0:00:43.09,0:00:43.41,S,,0,0,0,,{\pos(540,1500)}O {\1c&H2BBCFF&}sea,{\1c&HF2F8FC&} un país
-Dialogue: 0,0:00:43.41,0:00:43.65,S,,0,0,0,,{\pos(540,1500)}O sea, {\1c&H2BBCFF&}un{\1c&HF2F8FC&} país
-Dialogue: 0,0:00:43.65,0:00:44.05,S,,0,0,0,,{\pos(540,1500)}O sea, un {\1c&H2BBCFF&}país{\1c&HF2F8FC&}
-Dialogue: 0,0:00:44.05,0:00:44.37,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}dentro{\1c&HF2F8FC&} de otro país,
-Dialogue: 0,0:00:44.37,0:00:44.53,S,,0,0,0,,{\pos(540,1500)}dentro {\1c&H2BBCFF&}de{\1c&HF2F8FC&} otro país,
-Dialogue: 0,0:00:44.53,0:00:44.77,S,,0,0,0,,{\pos(540,1500)}dentro de {\1c&H2BBCFF&}otro{\1c&HF2F8FC&} país,
-Dialogue: 0,0:00:44.77,0:00:45.17,S,,0,0,0,,{\pos(540,1500)}dentro de otro {\1c&H2BBCFF&}país,{\1c&HF2F8FC&}
-Dialogue: 0,0:00:45.17,0:00:45.49,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}sin{\1c&HF2F8FC&} salida
-Dialogue: 0,0:00:45.49,0:00:45.89,S,,0,0,0,,{\pos(540,1500)}sin {\1c&H2BBCFF&}salida{\1c&HF2F8FC&}
-Dialogue: 0,0:00:45.89,0:00:46.05,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}a{\1c&HF2F8FC&} ningún lado.
-Dialogue: 0,0:00:46.05,0:00:46.53,S,,0,0,0,,{\pos(540,1500)}a {\1c&H2BBCFF&}ningún{\1c&HF2F8FC&} lado.
-Dialogue: 0,0:00:46.53,0:00:46.97,S,,0,0,0,,{\pos(540,1500)}a ningún {\1c&H2BBCFF&}lado.{\1c&HF2F8FC&}
-Dialogue: 0,0:00:46.97,0:00:47.09,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Y{\1c&HF2F8FC&} Zambia, Botsuana,
-Dialogue: 0,0:00:47.09,0:00:47.73,S,,0,0,0,,{\pos(540,1500)}Y {\1c&H2BBCFF&}Zambia,{\1c&HF2F8FC&} Botsuana,
-Dialogue: 0,0:00:47.73,0:00:48.53,S,,0,0,0,,{\pos(540,1500)}Y Zambia, {\1c&H2BBCFF&}Botsuana,{\1c&HF2F8FC&}
-Dialogue: 0,0:00:48.53,0:00:49.33,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Zimbabue,{\1c&HF2F8FC&} Uganda,
-Dialogue: 0,0:00:49.33,0:00:49.97,S,,0,0,0,,{\pos(540,1500)}Zimbabue, {\1c&H2BBCFF&}Uganda,{\1c&HF2F8FC&}
-Dialogue: 0,0:00:49.97,0:00:50.53,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Chad,{\1c&HF2F8FC&} Níger, Malí.
-Dialogue: 0,0:00:50.53,0:00:51.33,S,,0,0,0,,{\pos(540,1500)}Chad, {\1c&H2BBCFF&}Níger,{\1c&HF2F8FC&} Malí.
-Dialogue: 0,0:00:51.33,0:00:51.67,S,,0,0,0,,{\pos(540,1500)}Chad, Níger, {\1c&H2BBCFF&}Malí.{\1c&HF2F8FC&}
-Dialogue: 0,0:00:51.67,0:00:51.79,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Todo{\1c&HF2F8FC&} el centro
-Dialogue: 0,0:00:51.79,0:00:51.95,S,,0,0,0,,{\pos(540,1500)}Todo {\1c&H2BBCFF&}el{\1c&HF2F8FC&} centro
-Dialogue: 0,0:00:51.95,0:00:52.35,S,,0,0,0,,{\pos(540,1500)}Todo el {\1c&H2BBCFF&}centro{\1c&HF2F8FC&}
-Dialogue: 0,0:00:52.35,0:00:52.51,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}de{\1c&HF2F8FC&} África es así.
-Dialogue: 0,0:00:52.51,0:00:53.03,S,,0,0,0,,{\pos(540,1500)}de {\1c&H2BBCFF&}África{\1c&HF2F8FC&} es así.
-Dialogue: 0,0:00:53.03,0:00:53.15,S,,0,0,0,,{\pos(540,1500)}de África {\1c&H2BBCFF&}es{\1c&HF2F8FC&} así.
-Dialogue: 0,0:00:53.15,0:00:53.96,S,,0,0,0,,{\pos(540,1500)}de África es {\1c&H2BBCFF&}así.{\1c&HF2F8FC&}
-Dialogue: 0,0:00:53.96,0:00:54.08,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}En{\1c&HF2F8FC&} Europa está Suiza,
-Dialogue: 0,0:00:54.08,0:00:54.51,S,,0,0,0,,{\pos(540,1500)}En {\1c&H2BBCFF&}Europa{\1c&HF2F8FC&} está Suiza,
-Dialogue: 0,0:00:54.51,0:00:54.83,S,,0,0,0,,{\pos(540,1500)}En Europa {\1c&H2BBCFF&}está{\1c&HF2F8FC&} Suiza,
-Dialogue: 0,0:00:54.83,0:00:55.51,S,,0,0,0,,{\pos(540,1500)}En Europa está {\1c&H2BBCFF&}Suiza,{\1c&HF2F8FC&}
-Dialogue: 0,0:00:55.51,0:00:56.21,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Austria,{\1c&HF2F8FC&} Hungría,
-Dialogue: 0,0:00:56.21,0:00:56.93,S,,0,0,0,,{\pos(540,1500)}Austria, {\1c&H2BBCFF&}Hungría,{\1c&HF2F8FC&}
-Dialogue: 0,0:00:56.93,0:00:57.39,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}República{\1c&HF2F8FC&} Checa,
-Dialogue: 0,0:00:57.39,0:00:57.87,S,,0,0,0,,{\pos(540,1500)}República {\1c&H2BBCFF&}Checa,{\1c&HF2F8FC&}
-Dialogue: 0,0:00:57.87,0:00:58.67,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Eslovaquia,{\1c&HF2F8FC&} Luxemburgo.
-Dialogue: 0,0:00:58.67,0:00:59.53,S,,0,0,0,,{\pos(540,1500)}Eslovaquia, {\1c&H2BBCFF&}Luxemburgo.{\1c&HF2F8FC&}
-Dialogue: 0,0:00:59.53,0:00:59.85,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Países{\1c&HF2F8FC&} ricos,
-Dialogue: 0,0:00:59.85,0:01:00.33,S,,0,0,0,,{\pos(540,1500)}Países {\1c&H2BBCFF&}ricos,{\1c&HF2F8FC&}
-Dialogue: 0,0:01:00.33,0:01:00.57,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}pero{\1c&HF2F8FC&} para traer
-Dialogue: 0,0:01:00.57,0:01:00.73,S,,0,0,0,,{\pos(540,1500)}pero {\1c&H2BBCFF&}para{\1c&HF2F8FC&} traer
-Dialogue: 0,0:01:00.73,0:01:01.05,S,,0,0,0,,{\pos(540,1500)}pero para {\1c&H2BBCFF&}traer{\1c&HF2F8FC&}
-Dialogue: 0,0:01:01.05,0:01:01.21,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}un{\1c&HF2F8FC&} barco tienen que
-Dialogue: 0,0:01:01.21,0:01:01.53,S,,0,0,0,,{\pos(540,1500)}un {\1c&H2BBCFF&}barco{\1c&HF2F8FC&} tienen que
-Dialogue: 0,0:01:01.53,0:01:01.77,S,,0,0,0,,{\pos(540,1500)}un barco {\1c&H2BBCFF&}tienen{\1c&HF2F8FC&} que
-Dialogue: 0,0:01:01.77,0:01:01.93,S,,0,0,0,,{\pos(540,1500)}un barco tienen {\1c&H2BBCFF&}que{\1c&HF2F8FC&}
-Dialogue: 0,0:01:01.93,0:01:02.33,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}pedirle{\1c&HF2F8FC&} permiso
-Dialogue: 0,0:01:02.33,0:01:02.81,S,,0,0,0,,{\pos(540,1500)}pedirle {\1c&H2BBCFF&}permiso{\1c&HF2F8FC&}
-Dialogue: 0,0:01:02.81,0:01:02.97,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}a{\1c&HF2F8FC&} otro país.
-Dialogue: 0,0:01:02.97,0:01:03.30,S,,0,0,0,,{\pos(540,1500)}a {\1c&H2BBCFF&}otro{\1c&HF2F8FC&} país.
-Dialogue: 0,0:01:03.30,0:01:03.78,S,,0,0,0,,{\pos(540,1500)}a otro {\1c&H2BBCFF&}país.{\1c&HF2F8FC&}
-Dialogue: 0,0:01:03.78,0:01:04.01,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Y{\1c&HF2F8FC&} hay dos tan pequeños
-Dialogue: 0,0:01:04.01,0:01:04.25,S,,0,0,0,,{\pos(540,1500)}Y {\1c&H2BBCFF&}hay{\1c&HF2F8FC&} dos tan pequeños
-Dialogue: 0,0:01:04.25,0:01:04.57,S,,0,0,0,,{\pos(540,1500)}Y hay {\1c&H2BBCFF&}dos{\1c&HF2F8FC&} tan pequeños
-Dialogue: 0,0:01:04.57,0:01:04.82,S,,0,0,0,,{\pos(540,1500)}Y hay dos {\1c&H2BBCFF&}tan{\1c&HF2F8FC&} pequeños
-Dialogue: 0,0:01:04.82,0:01:05.29,S,,0,0,0,,{\pos(540,1500)}Y hay dos tan {\1c&H2BBCFF&}pequeños{\1c&HF2F8FC&}
-Dialogue: 0,0:01:05.29,0:01:05.45,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}que{\1c&HF2F8FC&} casi ni se ven
-Dialogue: 0,0:01:05.45,0:01:05.69,S,,0,0,0,,{\pos(540,1500)}que {\1c&H2BBCFF&}casi{\1c&HF2F8FC&} ni se ven
-Dialogue: 0,0:01:05.69,0:01:05.93,S,,0,0,0,,{\pos(540,1500)}que casi {\1c&H2BBCFF&}ni{\1c&HF2F8FC&} se ven
-Dialogue: 0,0:01:05.93,0:01:06.07,S,,0,0,0,,{\pos(540,1500)}que casi ni {\1c&H2BBCFF&}se{\1c&HF2F8FC&} ven
-Dialogue: 0,0:01:06.07,0:01:06.19,S,,0,0,0,,{\pos(540,1500)}que casi ni se {\1c&H2BBCFF&}ven{\1c&HF2F8FC&}
-Dialogue: 0,0:01:06.19,0:01:06.31,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}en{\1c&HF2F8FC&} el mapa:
-Dialogue: 0,0:01:06.31,0:01:06.43,S,,0,0,0,,{\pos(540,1500)}en {\1c&H2BBCFF&}el{\1c&HF2F8FC&} mapa:
-Dialogue: 0,0:01:06.43,0:01:06.55,S,,0,0,0,,{\pos(540,1500)}en el {\1c&H2BBCFF&}mapa:{\1c&HF2F8FC&}
-Dialogue: 0,0:01:06.55,0:01:06.88,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}el{\1c&HF2F8FC&} Vaticano
-Dialogue: 0,0:01:06.88,0:01:07.48,S,,0,0,0,,{\pos(540,1500)}el {\1c&H2BBCFF&}Vaticano{\1c&HF2F8FC&}
-Dialogue: 0,0:01:07.48,0:01:07.60,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}y{\1c&HF2F8FC&} San Marino, metidos
-Dialogue: 0,0:01:07.60,0:01:07.92,S,,0,0,0,,{\pos(540,1500)}y {\1c&H2BBCFF&}San{\1c&HF2F8FC&} Marino, metidos
-Dialogue: 0,0:01:07.92,0:01:08.48,S,,0,0,0,,{\pos(540,1500)}y San {\1c&H2BBCFF&}Marino,{\1c&HF2F8FC&} metidos
-Dialogue: 0,0:01:08.48,0:01:08.96,S,,0,0,0,,{\pos(540,1500)}y San Marino, {\1c&H2BBCFF&}metidos{\1c&HF2F8FC&}
-Dialogue: 0,0:01:08.96,0:01:09.24,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}dentro{\1c&HF2F8FC&} de Italia.
-Dialogue: 0,0:01:09.24,0:01:09.36,S,,0,0,0,,{\pos(540,1500)}dentro {\1c&H2BBCFF&}de{\1c&HF2F8FC&} Italia.
-Dialogue: 0,0:01:09.36,0:01:10.33,S,,0,0,0,,{\pos(540,1500)}dentro de {\1c&H2BBCFF&}Italia.{\1c&HF2F8FC&}
-Dialogue: 0,0:01:10.33,0:01:10.45,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}En{\1c&HF2F8FC&} Asia está Mongolia,
-Dialogue: 0,0:01:10.45,0:01:10.88,S,,0,0,0,,{\pos(540,1500)}En {\1c&H2BBCFF&}Asia{\1c&HF2F8FC&} está Mongolia,
-Dialogue: 0,0:01:10.88,0:01:11.12,S,,0,0,0,,{\pos(540,1500)}En Asia {\1c&H2BBCFF&}está{\1c&HF2F8FC&} Mongolia,
-Dialogue: 0,0:01:11.12,0:01:11.64,S,,0,0,0,,{\pos(540,1500)}En Asia está {\1c&H2BBCFF&}Mongolia,{\1c&HF2F8FC&}
-Dialogue: 0,0:01:11.64,0:01:11.76,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}que{\1c&HF2F8FC&} es uno de los
-Dialogue: 0,0:01:11.76,0:01:11.92,S,,0,0,0,,{\pos(540,1500)}que {\1c&H2BBCFF&}es{\1c&HF2F8FC&} uno de los
-Dialogue: 0,0:01:11.92,0:01:12.04,S,,0,0,0,,{\pos(540,1500)}que es {\1c&H2BBCFF&}uno{\1c&HF2F8FC&} de los
-Dialogue: 0,0:01:12.04,0:01:12.16,S,,0,0,0,,{\pos(540,1500)}que es uno {\1c&H2BBCFF&}de{\1c&HF2F8FC&} los
-Dialogue: 0,0:01:12.16,0:01:12.32,S,,0,0,0,,{\pos(540,1500)}que es uno de {\1c&H2BBCFF&}los{\1c&HF2F8FC&}
-Dialogue: 0,0:01:12.32,0:01:12.64,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}países{\1c&HF2F8FC&} sin mar
-Dialogue: 0,0:01:12.64,0:01:12.96,S,,0,0,0,,{\pos(540,1500)}países {\1c&H2BBCFF&}sin{\1c&HF2F8FC&} mar
-Dialogue: 0,0:01:12.96,0:01:13.28,S,,0,0,0,,{\pos(540,1500)}países sin {\1c&H2BBCFF&}mar{\1c&HF2F8FC&}
-Dialogue: 0,0:01:13.28,0:01:13.44,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}más{\1c&HF2F8FC&} grandes del mundo.
-Dialogue: 0,0:01:13.44,0:01:13.80,S,,0,0,0,,{\pos(540,1500)}más {\1c&H2BBCFF&}grandes{\1c&HF2F8FC&} del mundo.
-Dialogue: 0,0:01:13.80,0:01:13.92,S,,0,0,0,,{\pos(540,1500)}más grandes {\1c&H2BBCFF&}del{\1c&HF2F8FC&} mundo.
-Dialogue: 0,0:01:13.92,0:01:14.41,S,,0,0,0,,{\pos(540,1500)}más grandes del {\1c&H2BBCFF&}mundo.{\1c&HF2F8FC&}
-Dialogue: 0,0:01:14.41,0:01:14.53,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Y{\1c&HF2F8FC&} Nepal, Laos,
-Dialogue: 0,0:01:14.53,0:01:15.31,S,,0,0,0,,{\pos(540,1500)}Y {\1c&H2BBCFF&}Nepal,{\1c&HF2F8FC&} Laos,
-Dialogue: 0,0:01:15.31,0:01:15.86,S,,0,0,0,,{\pos(540,1500)}Y Nepal, {\1c&H2BBCFF&}Laos,{\1c&HF2F8FC&}
-Dialogue: 0,0:01:15.86,0:01:16.82,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Afganistán,{\1c&HF2F8FC&} Bután.
-Dialogue: 0,0:01:16.82,0:01:17.58,S,,0,0,0,,{\pos(540,1500)}Afganistán, {\1c&H2BBCFF&}Bután.{\1c&HF2F8FC&}
-Dialogue: 0,0:01:17.58,0:01:17.70,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Y{\1c&HF2F8FC&} Kazajistán, que es
-Dialogue: 0,0:01:17.70,0:01:18.78,S,,0,0,0,,{\pos(540,1500)}Y {\1c&H2BBCFF&}Kazajistán,{\1c&HF2F8FC&} que es
-Dialogue: 0,0:01:18.78,0:01:18.90,S,,0,0,0,,{\pos(540,1500)}Y Kazajistán, {\1c&H2BBCFF&}que{\1c&HF2F8FC&} es
-Dialogue: 0,0:01:18.90,0:01:19.06,S,,0,0,0,,{\pos(540,1500)}Y Kazajistán, que {\1c&H2BBCFF&}es{\1c&HF2F8FC&}
-Dialogue: 0,0:01:19.06,0:01:19.23,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}tan{\1c&HF2F8FC&} grande que parece
-Dialogue: 0,0:01:19.23,0:01:19.54,S,,0,0,0,,{\pos(540,1500)}tan {\1c&H2BBCFF&}grande{\1c&HF2F8FC&} que parece
-Dialogue: 0,0:01:19.54,0:01:19.71,S,,0,0,0,,{\pos(540,1500)}tan grande {\1c&H2BBCFF&}que{\1c&HF2F8FC&} parece
-Dialogue: 0,0:01:19.71,0:01:20.02,S,,0,0,0,,{\pos(540,1500)}tan grande que {\1c&H2BBCFF&}parece{\1c&HF2F8FC&}
-Dialogue: 0,0:01:20.02,0:01:20.18,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}que{\1c&HF2F8FC&} sí tiene mar.
-Dialogue: 0,0:01:20.18,0:01:20.32,S,,0,0,0,,{\pos(540,1500)}que {\1c&H2BBCFF&}sí{\1c&HF2F8FC&} tiene mar.
-Dialogue: 0,0:01:20.32,0:01:20.44,S,,0,0,0,,{\pos(540,1500)}que sí {\1c&H2BBCFF&}tiene{\1c&HF2F8FC&} mar.
-Dialogue: 0,0:01:20.44,0:01:20.56,S,,0,0,0,,{\pos(540,1500)}que sí tiene {\1c&H2BBCFF&}mar.{\1c&HF2F8FC&}
-Dialogue: 0,0:01:20.56,0:01:20.87,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Pero{\1c&HF2F8FC&} lo que tiene
-Dialogue: 0,0:01:20.87,0:01:20.99,S,,0,0,0,,{\pos(540,1500)}Pero {\1c&H2BBCFF&}lo{\1c&HF2F8FC&} que tiene
-Dialogue: 0,0:01:20.99,0:01:21.12,S,,0,0,0,,{\pos(540,1500)}Pero lo {\1c&H2BBCFF&}que{\1c&HF2F8FC&} tiene
-Dialogue: 0,0:01:21.12,0:01:21.28,S,,0,0,0,,{\pos(540,1500)}Pero lo que {\1c&H2BBCFF&}tiene{\1c&HF2F8FC&}
-Dialogue: 0,0:01:21.28,0:01:21.40,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}es{\1c&HF2F8FC&} el mar Caspio,
-Dialogue: 0,0:01:21.40,0:01:21.52,S,,0,0,0,,{\pos(540,1500)}es {\1c&H2BBCFF&}el{\1c&HF2F8FC&} mar Caspio,
-Dialogue: 0,0:01:21.52,0:01:21.76,S,,0,0,0,,{\pos(540,1500)}es el {\1c&H2BBCFF&}mar{\1c&HF2F8FC&} Caspio,
-Dialogue: 0,0:01:21.76,0:01:22.36,S,,0,0,0,,{\pos(540,1500)}es el mar {\1c&H2BBCFF&}Caspio,{\1c&HF2F8FC&}
-Dialogue: 0,0:01:22.36,0:01:22.48,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}que{\1c&HF2F8FC&} en realidad
-Dialogue: 0,0:01:22.48,0:01:22.64,S,,0,0,0,,{\pos(540,1500)}que {\1c&H2BBCFF&}en{\1c&HF2F8FC&} realidad
-Dialogue: 0,0:01:22.64,0:01:23.04,S,,0,0,0,,{\pos(540,1500)}que en {\1c&H2BBCFF&}realidad{\1c&HF2F8FC&}
-Dialogue: 0,0:01:23.04,0:01:23.16,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}es{\1c&HF2F8FC&} un lago gigante.
-Dialogue: 0,0:01:23.16,0:01:23.28,S,,0,0,0,,{\pos(540,1500)}es {\1c&H2BBCFF&}un{\1c&HF2F8FC&} lago gigante.
-Dialogue: 0,0:01:23.28,0:01:23.60,S,,0,0,0,,{\pos(540,1500)}es un {\1c&H2BBCFF&}lago{\1c&HF2F8FC&} gigante.
-Dialogue: 0,0:01:23.60,0:01:24.24,S,,0,0,0,,{\pos(540,1500)}es un lago {\1c&H2BBCFF&}gigante.{\1c&HF2F8FC&}
-Dialogue: 0,0:01:24.24,0:01:24.48,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Así{\1c&HF2F8FC&} que tampoco cuenta.
-Dialogue: 0,0:01:24.48,0:01:24.64,S,,0,0,0,,{\pos(540,1500)}Así {\1c&H2BBCFF&}que{\1c&HF2F8FC&} tampoco cuenta.
-Dialogue: 0,0:01:24.64,0:01:24.83,S,,0,0,0,,{\pos(540,1500)}Así que {\1c&H2BBCFF&}tampoco{\1c&HF2F8FC&} cuenta.
-Dialogue: 0,0:01:24.83,0:01:25.65,S,,0,0,0,,{\pos(540,1500)\fad(0,90)}Así que tampoco {\1c&H2BBCFF&}cuenta.{\1c&HF2F8FC&}
-Dialogue: 0,0:01:26.12,0:01:26.24,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Todos{\1c&HF2F8FC&} dependen
-Dialogue: 0,0:01:26.24,0:01:26.72,S,,0,0,0,,{\pos(540,1500)}Todos {\1c&H2BBCFF&}dependen{\1c&HF2F8FC&}
-Dialogue: 0,0:01:26.72,0:01:26.84,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}de{\1c&HF2F8FC&} un vecino
-Dialogue: 0,0:01:26.84,0:01:26.96,S,,0,0,0,,{\pos(540,1500)}de {\1c&H2BBCFF&}un{\1c&HF2F8FC&} vecino
-Dialogue: 0,0:01:26.96,0:01:27.44,S,,0,0,0,,{\pos(540,1500)}de un {\1c&H2BBCFF&}vecino{\1c&HF2F8FC&}
-Dialogue: 0,0:01:27.44,0:01:27.60,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}para{\1c&HF2F8FC&} llegar al mar.
-Dialogue: 0,0:01:27.60,0:01:27.82,S,,0,0,0,,{\pos(540,1500)}para {\1c&H2BBCFF&}llegar{\1c&HF2F8FC&} al mar.
-Dialogue: 0,0:01:27.82,0:01:27.94,S,,0,0,0,,{\pos(540,1500)}para llegar {\1c&H2BBCFF&}al{\1c&HF2F8FC&} mar.
-Dialogue: 0,0:01:27.94,0:01:28.06,S,,0,0,0,,{\pos(540,1500)}para llegar al {\1c&H2BBCFF&}mar.{\1c&HF2F8FC&}
-Dialogue: 0,0:01:28.06,0:01:28.36,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Si{\1c&HF2F8FC&} tu vecino
-Dialogue: 0,0:01:28.36,0:01:28.48,S,,0,0,0,,{\pos(540,1500)}Si {\1c&H2BBCFF&}tu{\1c&HF2F8FC&} vecino
-Dialogue: 0,0:01:28.48,0:01:28.81,S,,0,0,0,,{\pos(540,1500)}Si tu {\1c&H2BBCFF&}vecino{\1c&HF2F8FC&}
-Dialogue: 0,0:01:28.81,0:01:28.93,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}se{\1c&HF2F8FC&} enoja contigo,
-Dialogue: 0,0:01:28.93,0:01:29.33,S,,0,0,0,,{\pos(540,1500)}se {\1c&H2BBCFF&}enoja{\1c&HF2F8FC&} contigo,
-Dialogue: 0,0:01:29.33,0:01:29.73,S,,0,0,0,,{\pos(540,1500)}se enoja {\1c&H2BBCFF&}contigo,{\1c&HF2F8FC&}
-Dialogue: 0,0:01:29.73,0:01:29.89,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}te{\1c&HF2F8FC&} quedas sin comer,
-Dialogue: 0,0:01:29.89,0:01:30.29,S,,0,0,0,,{\pos(540,1500)}te {\1c&H2BBCFF&}quedas{\1c&HF2F8FC&} sin comer,
-Dialogue: 0,0:01:30.29,0:01:30.45,S,,0,0,0,,{\pos(540,1500)}te quedas {\1c&H2BBCFF&}sin{\1c&HF2F8FC&} comer,
-Dialogue: 0,0:01:30.45,0:01:30.85,S,,0,0,0,,{\pos(540,1500)}te quedas sin {\1c&H2BBCFF&}comer,{\1c&HF2F8FC&}
-Dialogue: 0,0:01:30.85,0:01:31.09,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}sin{\1c&HF2F8FC&} barcos, sin nada.
-Dialogue: 0,0:01:31.09,0:01:31.69,S,,0,0,0,,{\pos(540,1500)}sin {\1c&H2BBCFF&}barcos,{\1c&HF2F8FC&} sin nada.
-Dialogue: 0,0:01:31.69,0:01:31.81,S,,0,0,0,,{\pos(540,1500)}sin barcos, {\1c&H2BBCFF&}sin{\1c&HF2F8FC&} nada.
-Dialogue: 0,0:01:31.81,0:01:32.45,S,,0,0,0,,{\pos(540,1500)}sin barcos, sin {\1c&H2BBCFF&}nada.{\1c&HF2F8FC&}
-Dialogue: 0,0:01:32.45,0:01:32.73,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Y{\1c&HF2F8FC&} hay dos que son
-Dialogue: 0,0:01:32.73,0:01:32.93,S,,0,0,0,,{\pos(540,1500)}Y {\1c&H2BBCFF&}hay{\1c&HF2F8FC&} dos que son
-Dialogue: 0,0:01:32.93,0:01:33.17,S,,0,0,0,,{\pos(540,1500)}Y hay {\1c&H2BBCFF&}dos{\1c&HF2F8FC&} que son
-Dialogue: 0,0:01:33.17,0:01:33.33,S,,0,0,0,,{\pos(540,1500)}Y hay dos {\1c&H2BBCFF&}que{\1c&HF2F8FC&} son
-Dialogue: 0,0:01:33.33,0:01:33.57,S,,0,0,0,,{\pos(540,1500)}Y hay dos que {\1c&H2BBCFF&}son{\1c&HF2F8FC&}
-Dialogue: 0,0:01:33.57,0:01:34.13,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}peores{\1c&HF2F8FC&} que todos:
-Dialogue: 0,0:01:34.13,0:01:34.29,S,,0,0,0,,{\pos(540,1500)}peores {\1c&H2BBCFF&}que{\1c&HF2F8FC&} todos:
-Dialogue: 0,0:01:34.29,0:01:34.68,S,,0,0,0,,{\pos(540,1500)}peores que {\1c&H2BBCFF&}todos:{\1c&HF2F8FC&}
-Dialogue: 0,0:01:34.68,0:01:35.32,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Uzbekistán{\1c&HF2F8FC&}
-Dialogue: 0,0:01:35.32,0:01:35.48,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}y{\1c&HF2F8FC&} Liechtenstein.
-Dialogue: 0,0:01:35.48,0:01:36.60,S,,0,0,0,,{\pos(540,1500)}y {\1c&H2BBCFF&}Liechtenstein.{\1c&HF2F8FC&}
-Dialogue: 0,0:01:36.60,0:01:36.84,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Son{\1c&HF2F8FC&} doblemente sin mar.
-Dialogue: 0,0:01:36.84,0:01:37.44,S,,0,0,0,,{\pos(540,1500)}Son {\1c&H2BBCFF&}doblemente{\1c&HF2F8FC&} sin mar.
-Dialogue: 0,0:01:37.44,0:01:37.56,S,,0,0,0,,{\pos(540,1500)}Son doblemente {\1c&H2BBCFF&}sin{\1c&HF2F8FC&} mar.
-Dialogue: 0,0:01:37.56,0:01:38.22,S,,0,0,0,,{\pos(540,1500)}Son doblemente sin {\1c&H2BBCFF&}mar.{\1c&HF2F8FC&}
-Dialogue: 0,0:01:38.22,0:01:38.34,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Para{\1c&HF2F8FC&} llegar al mar
-Dialogue: 0,0:01:38.34,0:01:38.60,S,,0,0,0,,{\pos(540,1500)}Para {\1c&H2BBCFF&}llegar{\1c&HF2F8FC&} al mar
-Dialogue: 0,0:01:38.60,0:01:38.76,S,,0,0,0,,{\pos(540,1500)}Para llegar {\1c&H2BBCFF&}al{\1c&HF2F8FC&} mar
-Dialogue: 0,0:01:38.76,0:01:39.01,S,,0,0,0,,{\pos(540,1500)}Para llegar al {\1c&H2BBCFF&}mar{\1c&HF2F8FC&}
-Dialogue: 0,0:01:39.01,0:01:39.24,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}tienen{\1c&HF2F8FC&} que cruzar
-Dialogue: 0,0:01:39.24,0:01:39.40,S,,0,0,0,,{\pos(540,1500)}tienen {\1c&H2BBCFF&}que{\1c&HF2F8FC&} cruzar
-Dialogue: 0,0:01:39.40,0:01:39.88,S,,0,0,0,,{\pos(540,1500)}tienen que {\1c&H2BBCFF&}cruzar{\1c&HF2F8FC&}
-Dialogue: 0,0:01:39.88,0:01:40.20,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}dos{\1c&HF2F8FC&} países.
-Dialogue: 0,0:01:40.20,0:01:40.67,S,,0,0,0,,{\pos(540,1500)}dos {\1c&H2BBCFF&}países.{\1c&HF2F8FC&}
-Dialogue: 0,0:01:40.67,0:01:40.79,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}No{\1c&HF2F8FC&} hay otro lugar
-Dialogue: 0,0:01:40.79,0:01:40.99,S,,0,0,0,,{\pos(540,1500)}No {\1c&H2BBCFF&}hay{\1c&HF2F8FC&} otro lugar
-Dialogue: 0,0:01:40.99,0:01:41.24,S,,0,0,0,,{\pos(540,1500)}No hay {\1c&H2BBCFF&}otro{\1c&HF2F8FC&} lugar
-Dialogue: 0,0:01:41.24,0:01:41.59,S,,0,0,0,,{\pos(540,1500)}No hay otro {\1c&H2BBCFF&}lugar{\1c&HF2F8FC&}
-Dialogue: 0,0:01:41.59,0:01:41.71,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}en{\1c&HF2F8FC&} el mundo así.
-Dialogue: 0,0:01:41.71,0:01:41.83,S,,0,0,0,,{\pos(540,1500)}en {\1c&H2BBCFF&}el{\1c&HF2F8FC&} mundo así.
-Dialogue: 0,0:01:41.83,0:01:41.95,S,,0,0,0,,{\pos(540,1500)}en el {\1c&H2BBCFF&}mundo{\1c&HF2F8FC&} así.
-Dialogue: 0,0:01:41.95,0:01:42.60,S,,0,0,0,,{\pos(540,1500)\fad(0,90)}en el mundo {\1c&H2BBCFF&}así.{\1c&HF2F8FC&}
-Dialogue: 0,0:01:43.00,0:01:43.15,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Así{\1c&HF2F8FC&} que sí,
-Dialogue: 0,0:01:43.15,0:01:43.31,S,,0,0,0,,{\pos(540,1500)}Así {\1c&H2BBCFF&}que{\1c&HF2F8FC&} sí,
-Dialogue: 0,0:01:43.31,0:01:43.78,S,,0,0,0,,{\pos(540,1500)}Así que {\1c&H2BBCFF&}sí,{\1c&HF2F8FC&}
-Dialogue: 0,0:01:43.78,0:01:44.03,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}pobre{\1c&HF2F8FC&} Bolivia.
-Dialogue: 0,0:01:44.03,0:01:44.71,S,,0,0,0,,{\pos(540,1500)}pobre {\1c&H2BBCFF&}Bolivia.{\1c&HF2F8FC&}
-Dialogue: 0,0:01:44.71,0:01:44.83,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Pero{\1c&HF2F8FC&} imagínate ser
-Dialogue: 0,0:01:44.83,0:01:45.47,S,,0,0,0,,{\pos(540,1500)}Pero {\1c&H2BBCFF&}imagínate{\1c&HF2F8FC&} ser
-Dialogue: 0,0:01:45.47,0:01:45.59,S,,0,0,0,,{\pos(540,1500)}Pero imagínate {\1c&H2BBCFF&}ser{\1c&HF2F8FC&}
-Dialogue: 0,0:01:45.59,0:01:45.71,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}de{\1c&HF2F8FC&} Uzbekistán:
-Dialogue: 0,0:01:45.71,0:01:46.67,S,,0,0,0,,{\pos(540,1500)}de {\1c&H2BBCFF&}Uzbekistán:{\1c&HF2F8FC&}
-Dialogue: 0,0:01:46.67,0:01:47.08,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}estás{\1c&HF2F8FC&} encerrado
-Dialogue: 0,0:01:47.08,0:01:47.87,S,,0,0,0,,{\pos(540,1500)}estás {\1c&H2BBCFF&}encerrado{\1c&HF2F8FC&}
-Dialogue: 0,0:01:47.87,0:01:48.19,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}dentro{\1c&HF2F8FC&} de un encerrado.
-Dialogue: 0,0:01:48.19,0:01:48.35,S,,0,0,0,,{\pos(540,1500)}dentro {\1c&H2BBCFF&}de{\1c&HF2F8FC&} un encerrado.
-Dialogue: 0,0:01:48.35,0:01:48.51,S,,0,0,0,,{\pos(540,1500)}dentro de {\1c&H2BBCFF&}un{\1c&HF2F8FC&} encerrado.
-Dialogue: 0,0:01:48.51,0:01:49.35,S,,0,0,0,,{\pos(540,1500)}dentro de un {\1c&H2BBCFF&}encerrado.{\1c&HF2F8FC&}
-Dialogue: 0,0:01:49.35,0:01:49.85,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}¿De{\1c&HF2F8FC&} qué país eres tú?
-Dialogue: 0,0:01:49.85,0:01:49.97,S,,0,0,0,,{\pos(540,1500)}¿De {\1c&H2BBCFF&}qué{\1c&HF2F8FC&} país eres tú?
-Dialogue: 0,0:01:49.97,0:01:50.23,S,,0,0,0,,{\pos(540,1500)}¿De qué {\1c&H2BBCFF&}país{\1c&HF2F8FC&} eres tú?
-Dialogue: 0,0:01:50.23,0:01:50.35,S,,0,0,0,,{\pos(540,1500)}¿De qué país {\1c&H2BBCFF&}eres{\1c&HF2F8FC&} tú?
-Dialogue: 0,0:01:50.35,0:01:51.07,S,,0,0,0,,{\pos(540,1500)}¿De qué país eres {\1c&H2BBCFF&}tú?{\1c&HF2F8FC&}
-Dialogue: 0,0:01:51.07,0:01:51.23,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}¿Tu{\1c&HF2F8FC&} país tiene mar
-Dialogue: 0,0:01:51.23,0:01:51.55,S,,0,0,0,,{\pos(540,1500)}¿Tu {\1c&H2BBCFF&}país{\1c&HF2F8FC&} tiene mar
-Dialogue: 0,0:01:51.55,0:01:51.79,S,,0,0,0,,{\pos(540,1500)}¿Tu país {\1c&H2BBCFF&}tiene{\1c&HF2F8FC&} mar
-Dialogue: 0,0:01:51.79,0:01:52.08,S,,0,0,0,,{\pos(540,1500)}¿Tu país tiene {\1c&H2BBCFF&}mar{\1c&HF2F8FC&}
-Dialogue: 0,0:01:52.08,0:01:52.20,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}o{\1c&HF2F8FC&} no?
-Dialogue: 0,0:01:52.20,0:01:52.95,S,,0,0,0,,{\pos(540,1500)}o {\1c&H2BBCFF&}no?{\1c&HF2F8FC&}
+Dialogue: 0,0:00:00.00,0:00:00.50,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Bolivia{\1c&HF2F8FC&} tiene marina
+Dialogue: 0,0:00:00.50,0:00:00.82,S,,0,0,0,,{\pos(540,1500)}Bolivia {\1c&H2BBCFF&}tiene{\1c&HF2F8FC&} marina
+Dialogue: 0,0:00:00.82,0:00:01.26,S,,0,0,0,,{\pos(540,1500)}Bolivia tiene {\1c&H2BBCFF&}marina{\1c&HF2F8FC&}
+Dialogue: 0,0:00:01.26,0:00:01.38,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}de{\1c&HF2F8FC&} guerra, tiene barcos
+Dialogue: 0,0:00:01.38,0:00:01.97,S,,0,0,0,,{\pos(540,1500)}de {\1c&H2BBCFF&}guerra,{\1c&HF2F8FC&} tiene barcos
+Dialogue: 0,0:00:01.97,0:00:02.18,S,,0,0,0,,{\pos(540,1500)}de guerra, {\1c&H2BBCFF&}tiene{\1c&HF2F8FC&} barcos
+Dialogue: 0,0:00:02.18,0:00:02.66,S,,0,0,0,,{\pos(540,1500)}de guerra, tiene {\1c&H2BBCFF&}barcos{\1c&HF2F8FC&}
+Dialogue: 0,0:00:02.66,0:00:02.82,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}y{\1c&HF2F8FC&} tiene almirantes.
+Dialogue: 0,0:00:02.82,0:00:03.06,S,,0,0,0,,{\pos(540,1500)}y {\1c&H2BBCFF&}tiene{\1c&HF2F8FC&} almirantes.
+Dialogue: 0,0:00:03.06,0:00:04.00,S,,0,0,0,,{\pos(540,1500)}y tiene {\1c&H2BBCFF&}almirantes.{\1c&HF2F8FC&}
+Dialogue: 0,0:00:04.00,0:00:04.11,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Lo{\1c&HF2F8FC&} único que no tiene
+Dialogue: 0,0:00:04.11,0:00:04.42,S,,0,0,0,,{\pos(540,1500)}Lo {\1c&H2BBCFF&}único{\1c&HF2F8FC&} que no tiene
+Dialogue: 0,0:00:04.42,0:00:04.58,S,,0,0,0,,{\pos(540,1500)}Lo único {\1c&H2BBCFF&}que{\1c&HF2F8FC&} no tiene
+Dialogue: 0,0:00:04.58,0:00:04.74,S,,0,0,0,,{\pos(540,1500)}Lo único que {\1c&H2BBCFF&}no{\1c&HF2F8FC&} tiene
+Dialogue: 0,0:00:04.74,0:00:05.22,S,,0,0,0,,{\pos(540,1500)}Lo único que no {\1c&H2BBCFF&}tiene{\1c&HF2F8FC&}
+Dialogue: 0,0:00:05.22,0:00:05.46,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}es{\1c&HF2F8FC&} mar.
+Dialogue: 0,0:00:05.46,0:00:06.03,S,,0,0,0,,{\pos(540,1500)}es {\1c&H2BBCFF&}mar.{\1c&HF2F8FC&}
+Dialogue: 0,0:00:06.03,0:00:06.50,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Bolivia{\1c&HF2F8FC&} sí tenía mar.
+Dialogue: 0,0:00:06.50,0:00:06.70,S,,0,0,0,,{\pos(540,1500)}Bolivia {\1c&H2BBCFF&}sí{\1c&HF2F8FC&} tenía mar.
+Dialogue: 0,0:00:06.70,0:00:06.82,S,,0,0,0,,{\pos(540,1500)}Bolivia sí {\1c&H2BBCFF&}tenía{\1c&HF2F8FC&} mar.
+Dialogue: 0,0:00:06.82,0:00:07.43,S,,0,0,0,,{\pos(540,1500)}Bolivia sí tenía {\1c&H2BBCFF&}mar.{\1c&HF2F8FC&}
+Dialogue: 0,0:00:07.43,0:00:07.58,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Tenía{\1c&HF2F8FC&} 400 kilómetros
+Dialogue: 0,0:00:07.58,0:00:08.22,S,,0,0,0,,{\pos(540,1500)}Tenía {\1c&H2BBCFF&}400{\1c&HF2F8FC&} kilómetros
+Dialogue: 0,0:00:08.22,0:00:08.98,S,,0,0,0,,{\pos(540,1500)}Tenía 400 {\1c&H2BBCFF&}kilómetros{\1c&HF2F8FC&}
+Dialogue: 0,0:00:08.98,0:00:09.10,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}de{\1c&HF2F8FC&} costa.
+Dialogue: 0,0:00:09.10,0:00:09.71,S,,0,0,0,,{\pos(540,1500)}de {\1c&H2BBCFF&}costa.{\1c&HF2F8FC&}
+Dialogue: 0,0:00:09.71,0:00:09.84,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Pero{\1c&HF2F8FC&} en 1879 perdió
+Dialogue: 0,0:00:09.84,0:00:09.95,S,,0,0,0,,{\pos(540,1500)}Pero {\1c&H2BBCFF&}en{\1c&HF2F8FC&} 1879 perdió
+Dialogue: 0,0:00:09.95,0:00:11.34,S,,0,0,0,,{\pos(540,1500)}Pero en {\1c&H2BBCFF&}1879{\1c&HF2F8FC&} perdió
+Dialogue: 0,0:00:11.34,0:00:11.62,S,,0,0,0,,{\pos(540,1500)}Pero en 1879 {\1c&H2BBCFF&}perdió{\1c&HF2F8FC&}
+Dialogue: 0,0:00:11.62,0:00:11.74,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}la{\1c&HF2F8FC&} guerra del Pacífico
+Dialogue: 0,0:00:11.74,0:00:12.10,S,,0,0,0,,{\pos(540,1500)}la {\1c&H2BBCFF&}guerra{\1c&HF2F8FC&} del Pacífico
+Dialogue: 0,0:00:12.10,0:00:12.22,S,,0,0,0,,{\pos(540,1500)}la guerra {\1c&H2BBCFF&}del{\1c&HF2F8FC&} Pacífico
+Dialogue: 0,0:00:12.22,0:00:12.78,S,,0,0,0,,{\pos(540,1500)}la guerra del {\1c&H2BBCFF&}Pacífico{\1c&HF2F8FC&}
+Dialogue: 0,0:00:12.78,0:00:13.10,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}contra{\1c&HF2F8FC&} Chile
+Dialogue: 0,0:00:13.10,0:00:13.50,S,,0,0,0,,{\pos(540,1500)}contra {\1c&H2BBCFF&}Chile{\1c&HF2F8FC&}
+Dialogue: 0,0:00:13.50,0:00:13.62,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}y{\1c&HF2F8FC&} se quedó encerrada.
+Dialogue: 0,0:00:13.62,0:00:13.74,S,,0,0,0,,{\pos(540,1500)}y {\1c&H2BBCFF&}se{\1c&HF2F8FC&} quedó encerrada.
+Dialogue: 0,0:00:13.74,0:00:14.00,S,,0,0,0,,{\pos(540,1500)}y se {\1c&H2BBCFF&}quedó{\1c&HF2F8FC&} encerrada.
+Dialogue: 0,0:00:14.00,0:00:14.74,S,,0,0,0,,{\pos(540,1500)}y se quedó {\1c&H2BBCFF&}encerrada.{\1c&HF2F8FC&}
+Dialogue: 0,0:00:14.74,0:00:14.83,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Y{\1c&HF2F8FC&} su marina ahora
+Dialogue: 0,0:00:14.83,0:00:14.94,S,,0,0,0,,{\pos(540,1500)}Y {\1c&H2BBCFF&}su{\1c&HF2F8FC&} marina ahora
+Dialogue: 0,0:00:14.94,0:00:15.23,S,,0,0,0,,{\pos(540,1500)}Y su {\1c&H2BBCFF&}marina{\1c&HF2F8FC&} ahora
+Dialogue: 0,0:00:15.23,0:00:15.47,S,,0,0,0,,{\pos(540,1500)}Y su marina {\1c&H2BBCFF&}ahora{\1c&HF2F8FC&}
+Dialogue: 0,0:00:15.47,0:00:15.79,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}navega{\1c&HF2F8FC&} en el lago
+Dialogue: 0,0:00:15.79,0:00:15.91,S,,0,0,0,,{\pos(540,1500)}navega {\1c&H2BBCFF&}en{\1c&HF2F8FC&} el lago
+Dialogue: 0,0:00:15.91,0:00:16.03,S,,0,0,0,,{\pos(540,1500)}navega en {\1c&H2BBCFF&}el{\1c&HF2F8FC&} lago
+Dialogue: 0,0:00:16.03,0:00:16.35,S,,0,0,0,,{\pos(540,1500)}navega en el {\1c&H2BBCFF&}lago{\1c&HF2F8FC&}
+Dialogue: 0,0:00:16.35,0:00:17.13,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Titicaca,{\1c&HF2F8FC&}
+Dialogue: 0,0:00:17.13,0:00:17.31,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}a{\1c&HF2F8FC&} 3.800 metros
+Dialogue: 0,0:00:17.31,0:00:18.51,S,,0,0,0,,{\pos(540,1500)}a {\1c&H2BBCFF&}3.800{\1c&HF2F8FC&} metros
+Dialogue: 0,0:00:18.51,0:00:18.79,S,,0,0,0,,{\pos(540,1500)}a 3.800 {\1c&H2BBCFF&}metros{\1c&HF2F8FC&}
+Dialogue: 0,0:00:18.79,0:00:18.91,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}de{\1c&HF2F8FC&} altura.
+Dialogue: 0,0:00:18.91,0:00:19.85,S,,0,0,0,,{\pos(540,1500)}de {\1c&H2BBCFF&}altura.{\1c&HF2F8FC&}
+Dialogue: 0,0:00:19.85,0:00:19.98,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Pero{\1c&HF2F8FC&} Bolivia
+Dialogue: 0,0:00:19.98,0:00:20.35,S,,0,0,0,,{\pos(540,1500)}Pero {\1c&H2BBCFF&}Bolivia{\1c&HF2F8FC&}
+Dialogue: 0,0:00:20.35,0:00:20.55,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}no{\1c&HF2F8FC&} está sola.
+Dialogue: 0,0:00:20.55,0:00:20.67,S,,0,0,0,,{\pos(540,1500)}no {\1c&H2BBCFF&}está{\1c&HF2F8FC&} sola.
+Dialogue: 0,0:00:20.67,0:00:21.02,S,,0,0,0,,{\pos(540,1500)}no está {\1c&H2BBCFF&}sola.{\1c&HF2F8FC&}
+Dialogue: 0,0:00:21.02,0:00:21.15,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Hay{\1c&HF2F8FC&} 44 países
+Dialogue: 0,0:00:21.15,0:00:22.06,S,,0,0,0,,{\pos(540,1500)}Hay {\1c&H2BBCFF&}44{\1c&HF2F8FC&} países
+Dialogue: 0,0:00:22.06,0:00:22.50,S,,0,0,0,,{\pos(540,1500)}Hay 44 {\1c&H2BBCFF&}países{\1c&HF2F8FC&}
+Dialogue: 0,0:00:22.50,0:00:22.62,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}en{\1c&HF2F8FC&} el mundo sin playa.
+Dialogue: 0,0:00:22.62,0:00:22.78,S,,0,0,0,,{\pos(540,1500)}en {\1c&H2BBCFF&}el{\1c&HF2F8FC&} mundo sin playa.
+Dialogue: 0,0:00:22.78,0:00:23.10,S,,0,0,0,,{\pos(540,1500)}en el {\1c&H2BBCFF&}mundo{\1c&HF2F8FC&} sin playa.
+Dialogue: 0,0:00:23.10,0:00:23.34,S,,0,0,0,,{\pos(540,1500)}en el mundo {\1c&H2BBCFF&}sin{\1c&HF2F8FC&} playa.
+Dialogue: 0,0:00:23.34,0:00:24.22,S,,0,0,0,,{\pos(540,1500)}en el mundo sin {\1c&H2BBCFF&}playa.{\1c&HF2F8FC&}
+Dialogue: 0,0:00:24.22,0:00:24.33,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}En{\1c&HF2F8FC&} Sudamérica hay otro,
+Dialogue: 0,0:00:24.33,0:00:25.02,S,,0,0,0,,{\pos(540,1500)}En {\1c&H2BBCFF&}Sudamérica{\1c&HF2F8FC&} hay otro,
+Dialogue: 0,0:00:25.02,0:00:25.26,S,,0,0,0,,{\pos(540,1500)}En Sudamérica {\1c&H2BBCFF&}hay{\1c&HF2F8FC&} otro,
+Dialogue: 0,0:00:25.26,0:00:25.74,S,,0,0,0,,{\pos(540,1500)}En Sudamérica hay {\1c&H2BBCFF&}otro,{\1c&HF2F8FC&}
+Dialogue: 0,0:00:25.74,0:00:26.58,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Paraguay.{\1c&HF2F8FC&}
+Dialogue: 0,0:00:26.58,0:00:26.94,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Tampoco{\1c&HF2F8FC&} tiene mar
+Dialogue: 0,0:00:26.94,0:00:27.26,S,,0,0,0,,{\pos(540,1500)}Tampoco {\1c&H2BBCFF&}tiene{\1c&HF2F8FC&} mar
+Dialogue: 0,0:00:27.26,0:00:27.50,S,,0,0,0,,{\pos(540,1500)}Tampoco tiene {\1c&H2BBCFF&}mar{\1c&HF2F8FC&}
+Dialogue: 0,0:00:27.50,0:00:27.66,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}y{\1c&HF2F8FC&} también tiene marina.
+Dialogue: 0,0:00:27.66,0:00:28.02,S,,0,0,0,,{\pos(540,1500)}y {\1c&H2BBCFF&}también{\1c&HF2F8FC&} tiene marina.
+Dialogue: 0,0:00:28.02,0:00:28.14,S,,0,0,0,,{\pos(540,1500)}y también {\1c&H2BBCFF&}tiene{\1c&HF2F8FC&} marina.
+Dialogue: 0,0:00:28.14,0:00:28.85,S,,0,0,0,,{\pos(540,1500)}y también tiene {\1c&H2BBCFF&}marina.{\1c&HF2F8FC&}
+Dialogue: 0,0:00:28.85,0:00:28.98,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Navega{\1c&HF2F8FC&} por el río
+Dialogue: 0,0:00:28.98,0:00:29.11,S,,0,0,0,,{\pos(540,1500)}Navega {\1c&H2BBCFF&}por{\1c&HF2F8FC&} el río
+Dialogue: 0,0:00:29.11,0:00:29.22,S,,0,0,0,,{\pos(540,1500)}Navega por {\1c&H2BBCFF&}el{\1c&HF2F8FC&} río
+Dialogue: 0,0:00:29.22,0:00:29.52,S,,0,0,0,,{\pos(540,1500)}Navega por el {\1c&H2BBCFF&}río{\1c&HF2F8FC&}
+Dialogue: 0,0:00:29.52,0:00:30.08,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Paraguay{\1c&HF2F8FC&} para llegar
+Dialogue: 0,0:00:30.08,0:00:30.24,S,,0,0,0,,{\pos(540,1500)}Paraguay {\1c&H2BBCFF&}para{\1c&HF2F8FC&} llegar
+Dialogue: 0,0:00:30.24,0:00:30.48,S,,0,0,0,,{\pos(540,1500)}Paraguay para {\1c&H2BBCFF&}llegar{\1c&HF2F8FC&}
+Dialogue: 0,0:00:30.48,0:00:30.64,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}al{\1c&HF2F8FC&} Atlántico,
+Dialogue: 0,0:00:30.64,0:00:31.33,S,,0,0,0,,{\pos(540,1500)}al {\1c&H2BBCFF&}Atlántico,{\1c&HF2F8FC&}
+Dialogue: 0,0:00:31.33,0:00:31.80,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}cruzando{\1c&HF2F8FC&} por Argentina.
+Dialogue: 0,0:00:31.80,0:00:31.92,S,,0,0,0,,{\pos(540,1500)}cruzando {\1c&H2BBCFF&}por{\1c&HF2F8FC&} Argentina.
+Dialogue: 0,0:00:31.92,0:00:32.92,S,,0,0,0,,{\pos(540,1500)}cruzando por {\1c&H2BBCFF&}Argentina.{\1c&HF2F8FC&}
+Dialogue: 0,0:00:32.92,0:00:33.03,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}En{\1c&HF2F8FC&} África hay 16.
+Dialogue: 0,0:00:33.03,0:00:33.28,S,,0,0,0,,{\pos(540,1500)}En {\1c&H2BBCFF&}África{\1c&HF2F8FC&} hay 16.
+Dialogue: 0,0:00:33.28,0:00:33.52,S,,0,0,0,,{\pos(540,1500)}En África {\1c&H2BBCFF&}hay{\1c&HF2F8FC&} 16.
+Dialogue: 0,0:00:33.52,0:00:34.12,S,,0,0,0,,{\pos(540,1500)\fad(0,90)}En África hay {\1c&H2BBCFF&}16.{\1c&HF2F8FC&}
+Dialogue: 0,0:00:34.52,0:00:35.04,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Etiopía,{\1c&HF2F8FC&} que tiene
+Dialogue: 0,0:00:35.04,0:00:35.20,S,,0,0,0,,{\pos(540,1500)}Etiopía, {\1c&H2BBCFF&}que{\1c&HF2F8FC&} tiene
+Dialogue: 0,0:00:35.20,0:00:35.36,S,,0,0,0,,{\pos(540,1500)}Etiopía, que {\1c&H2BBCFF&}tiene{\1c&HF2F8FC&}
+Dialogue: 0,0:00:35.36,0:00:35.48,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}más{\1c&HF2F8FC&} de 120 millones
+Dialogue: 0,0:00:35.48,0:00:35.60,S,,0,0,0,,{\pos(540,1500)}más {\1c&H2BBCFF&}de{\1c&HF2F8FC&} 120 millones
+Dialogue: 0,0:00:35.60,0:00:36.24,S,,0,0,0,,{\pos(540,1500)}más de {\1c&H2BBCFF&}120{\1c&HF2F8FC&} millones
+Dialogue: 0,0:00:36.24,0:00:36.64,S,,0,0,0,,{\pos(540,1500)}más de 120 {\1c&H2BBCFF&}millones{\1c&HF2F8FC&}
+Dialogue: 0,0:00:36.64,0:00:36.80,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}de{\1c&HF2F8FC&} personas, es el país
+Dialogue: 0,0:00:36.80,0:00:37.28,S,,0,0,0,,{\pos(540,1500)}de {\1c&H2BBCFF&}personas,{\1c&HF2F8FC&} es el país
+Dialogue: 0,0:00:37.28,0:00:37.40,S,,0,0,0,,{\pos(540,1500)}de personas, {\1c&H2BBCFF&}es{\1c&HF2F8FC&} el país
+Dialogue: 0,0:00:37.40,0:00:37.52,S,,0,0,0,,{\pos(540,1500)}de personas, es {\1c&H2BBCFF&}el{\1c&HF2F8FC&} país
+Dialogue: 0,0:00:37.52,0:00:37.76,S,,0,0,0,,{\pos(540,1500)}de personas, es el {\1c&H2BBCFF&}país{\1c&HF2F8FC&}
+Dialogue: 0,0:00:37.76,0:00:38.08,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}sin{\1c&HF2F8FC&} mar con más gente
+Dialogue: 0,0:00:38.08,0:00:38.32,S,,0,0,0,,{\pos(540,1500)}sin {\1c&H2BBCFF&}mar{\1c&HF2F8FC&} con más gente
+Dialogue: 0,0:00:38.32,0:00:38.56,S,,0,0,0,,{\pos(540,1500)}sin mar {\1c&H2BBCFF&}con{\1c&HF2F8FC&} más gente
+Dialogue: 0,0:00:38.56,0:00:38.80,S,,0,0,0,,{\pos(540,1500)}sin mar con {\1c&H2BBCFF&}más{\1c&HF2F8FC&} gente
+Dialogue: 0,0:00:38.80,0:00:39.06,S,,0,0,0,,{\pos(540,1500)}sin mar con más {\1c&H2BBCFF&}gente{\1c&HF2F8FC&}
+Dialogue: 0,0:00:39.06,0:00:39.18,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}en{\1c&HF2F8FC&} el mundo.
+Dialogue: 0,0:00:39.18,0:00:39.30,S,,0,0,0,,{\pos(540,1500)}en {\1c&H2BBCFF&}el{\1c&HF2F8FC&} mundo.
+Dialogue: 0,0:00:39.30,0:00:39.96,S,,0,0,0,,{\pos(540,1500)}en el {\1c&H2BBCFF&}mundo.{\1c&HF2F8FC&}
+Dialogue: 0,0:00:39.96,0:00:40.05,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Y{\1c&HF2F8FC&} también está Lesoto,
+Dialogue: 0,0:00:40.05,0:00:40.29,S,,0,0,0,,{\pos(540,1500)}Y {\1c&H2BBCFF&}también{\1c&HF2F8FC&} está Lesoto,
+Dialogue: 0,0:00:40.29,0:00:40.53,S,,0,0,0,,{\pos(540,1500)}Y también {\1c&H2BBCFF&}está{\1c&HF2F8FC&} Lesoto,
+Dialogue: 0,0:00:40.53,0:00:41.30,S,,0,0,0,,{\pos(540,1500)}Y también está {\1c&H2BBCFF&}Lesoto,{\1c&HF2F8FC&}
+Dialogue: 0,0:00:41.30,0:00:41.43,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}que{\1c&HF2F8FC&} está metido
+Dialogue: 0,0:00:41.43,0:00:41.57,S,,0,0,0,,{\pos(540,1500)}que {\1c&H2BBCFF&}está{\1c&HF2F8FC&} metido
+Dialogue: 0,0:00:41.57,0:00:42.05,S,,0,0,0,,{\pos(540,1500)}que está {\1c&H2BBCFF&}metido{\1c&HF2F8FC&}
+Dialogue: 0,0:00:42.05,0:00:42.21,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}por{\1c&HF2F8FC&} completo
+Dialogue: 0,0:00:42.21,0:00:42.77,S,,0,0,0,,{\pos(540,1500)}por {\1c&H2BBCFF&}completo{\1c&HF2F8FC&}
+Dialogue: 0,0:00:42.77,0:00:42.97,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}dentro{\1c&HF2F8FC&} de Sudáfrica.
+Dialogue: 0,0:00:42.97,0:00:43.09,S,,0,0,0,,{\pos(540,1500)}dentro {\1c&H2BBCFF&}de{\1c&HF2F8FC&} Sudáfrica.
+Dialogue: 0,0:00:43.09,0:00:44.00,S,,0,0,0,,{\pos(540,1500)}dentro de {\1c&H2BBCFF&}Sudáfrica.{\1c&HF2F8FC&}
+Dialogue: 0,0:00:44.00,0:00:44.09,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}O{\1c&HF2F8FC&} sea, un país
+Dialogue: 0,0:00:44.09,0:00:44.37,S,,0,0,0,,{\pos(540,1500)}O {\1c&H2BBCFF&}sea,{\1c&HF2F8FC&} un país
+Dialogue: 0,0:00:44.37,0:00:44.53,S,,0,0,0,,{\pos(540,1500)}O sea, {\1c&H2BBCFF&}un{\1c&HF2F8FC&} país
+Dialogue: 0,0:00:44.53,0:00:44.93,S,,0,0,0,,{\pos(540,1500)}O sea, un {\1c&H2BBCFF&}país{\1c&HF2F8FC&}
+Dialogue: 0,0:00:44.93,0:00:45.25,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}dentro{\1c&HF2F8FC&} de otro país,
+Dialogue: 0,0:00:45.25,0:00:45.41,S,,0,0,0,,{\pos(540,1500)}dentro {\1c&H2BBCFF&}de{\1c&HF2F8FC&} otro país,
+Dialogue: 0,0:00:45.41,0:00:45.65,S,,0,0,0,,{\pos(540,1500)}dentro de {\1c&H2BBCFF&}otro{\1c&HF2F8FC&} país,
+Dialogue: 0,0:00:45.65,0:00:46.05,S,,0,0,0,,{\pos(540,1500)}dentro de otro {\1c&H2BBCFF&}país,{\1c&HF2F8FC&}
+Dialogue: 0,0:00:46.05,0:00:46.29,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}sin{\1c&HF2F8FC&} salida
+Dialogue: 0,0:00:46.29,0:00:46.69,S,,0,0,0,,{\pos(540,1500)}sin {\1c&H2BBCFF&}salida{\1c&HF2F8FC&}
+Dialogue: 0,0:00:46.69,0:00:46.84,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}a{\1c&HF2F8FC&} ningún lado.
+Dialogue: 0,0:00:46.84,0:00:46.96,S,,0,0,0,,{\pos(540,1500)}a {\1c&H2BBCFF&}ningún{\1c&HF2F8FC&} lado.
+Dialogue: 0,0:00:46.96,0:00:47.66,S,,0,0,0,,{\pos(540,1500)\fad(0,90)}a ningún {\1c&H2BBCFF&}lado.{\1c&HF2F8FC&}
+Dialogue: 0,0:00:48.10,0:00:48.19,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Y{\1c&HF2F8FC&} Zambia, Botsuana,
+Dialogue: 0,0:00:48.19,0:00:48.71,S,,0,0,0,,{\pos(540,1500)}Y {\1c&H2BBCFF&}Zambia,{\1c&HF2F8FC&} Botsuana,
+Dialogue: 0,0:00:48.71,0:00:49.44,S,,0,0,0,,{\pos(540,1500)}Y Zambia, {\1c&H2BBCFF&}Botsuana,{\1c&HF2F8FC&}
+Dialogue: 0,0:00:49.44,0:00:50.23,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Zimbabue,{\1c&HF2F8FC&} Uganda,
+Dialogue: 0,0:00:50.23,0:00:50.95,S,,0,0,0,,{\pos(540,1500)}Zimbabue, {\1c&H2BBCFF&}Uganda,{\1c&HF2F8FC&}
+Dialogue: 0,0:00:50.95,0:00:51.62,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Chad,{\1c&HF2F8FC&} Níger, Malí.
+Dialogue: 0,0:00:51.62,0:00:52.23,S,,0,0,0,,{\pos(540,1500)}Chad, {\1c&H2BBCFF&}Níger,{\1c&HF2F8FC&} Malí.
+Dialogue: 0,0:00:52.23,0:00:52.90,S,,0,0,0,,{\pos(540,1500)}Chad, Níger, {\1c&H2BBCFF&}Malí.{\1c&HF2F8FC&}
+Dialogue: 0,0:00:52.90,0:00:53.03,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Todo{\1c&HF2F8FC&} el centro
+Dialogue: 0,0:00:53.03,0:00:53.14,S,,0,0,0,,{\pos(540,1500)}Todo {\1c&H2BBCFF&}el{\1c&HF2F8FC&} centro
+Dialogue: 0,0:00:53.14,0:00:53.39,S,,0,0,0,,{\pos(540,1500)}Todo el {\1c&H2BBCFF&}centro{\1c&HF2F8FC&}
+Dialogue: 0,0:00:53.39,0:00:53.51,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}de{\1c&HF2F8FC&} África es así.
+Dialogue: 0,0:00:53.51,0:00:53.97,S,,0,0,0,,{\pos(540,1500)}de {\1c&H2BBCFF&}África{\1c&HF2F8FC&} es así.
+Dialogue: 0,0:00:53.97,0:00:54.09,S,,0,0,0,,{\pos(540,1500)}de África {\1c&H2BBCFF&}es{\1c&HF2F8FC&} así.
+Dialogue: 0,0:00:54.09,0:00:55.00,S,,0,0,0,,{\pos(540,1500)}de África es {\1c&H2BBCFF&}así.{\1c&HF2F8FC&}
+Dialogue: 0,0:00:55.00,0:00:55.11,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}En{\1c&HF2F8FC&} Europa está Suiza,
+Dialogue: 0,0:00:55.11,0:00:55.44,S,,0,0,0,,{\pos(540,1500)}En {\1c&H2BBCFF&}Europa{\1c&HF2F8FC&} está Suiza,
+Dialogue: 0,0:00:55.44,0:00:55.68,S,,0,0,0,,{\pos(540,1500)}En Europa {\1c&H2BBCFF&}está{\1c&HF2F8FC&} Suiza,
+Dialogue: 0,0:00:55.68,0:00:56.36,S,,0,0,0,,{\pos(540,1500)}En Europa está {\1c&H2BBCFF&}Suiza,{\1c&HF2F8FC&}
+Dialogue: 0,0:00:56.36,0:00:56.80,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Austria,{\1c&HF2F8FC&} Hungría,
+Dialogue: 0,0:00:56.80,0:00:57.44,S,,0,0,0,,{\pos(540,1500)}Austria, {\1c&H2BBCFF&}Hungría,{\1c&HF2F8FC&}
+Dialogue: 0,0:00:57.44,0:00:58.00,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}República{\1c&HF2F8FC&} Checa,
+Dialogue: 0,0:00:58.00,0:00:58.48,S,,0,0,0,,{\pos(540,1500)}República {\1c&H2BBCFF&}Checa,{\1c&HF2F8FC&}
+Dialogue: 0,0:00:58.48,0:00:59.20,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Eslovaquia,{\1c&HF2F8FC&} Luxemburgo.
+Dialogue: 0,0:00:59.20,0:01:00.14,S,,0,0,0,,{\pos(540,1500)}Eslovaquia, {\1c&H2BBCFF&}Luxemburgo.{\1c&HF2F8FC&}
+Dialogue: 0,0:01:00.14,0:01:00.58,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Países{\1c&HF2F8FC&} ricos,
+Dialogue: 0,0:01:00.58,0:01:01.20,S,,0,0,0,,{\pos(540,1500)}Países {\1c&H2BBCFF&}ricos,{\1c&HF2F8FC&}
+Dialogue: 0,0:01:01.20,0:01:01.33,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}pero{\1c&HF2F8FC&} para traer
+Dialogue: 0,0:01:01.33,0:01:01.46,S,,0,0,0,,{\pos(540,1500)}pero {\1c&H2BBCFF&}para{\1c&HF2F8FC&} traer
+Dialogue: 0,0:01:01.46,0:01:01.67,S,,0,0,0,,{\pos(540,1500)}pero para {\1c&H2BBCFF&}traer{\1c&HF2F8FC&}
+Dialogue: 0,0:01:01.67,0:01:01.82,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}un{\1c&HF2F8FC&} barco tienen que
+Dialogue: 0,0:01:01.82,0:01:02.22,S,,0,0,0,,{\pos(540,1500)}un {\1c&H2BBCFF&}barco{\1c&HF2F8FC&} tienen que
+Dialogue: 0,0:01:02.22,0:01:02.42,S,,0,0,0,,{\pos(540,1500)}un barco {\1c&H2BBCFF&}tienen{\1c&HF2F8FC&} que
+Dialogue: 0,0:01:02.42,0:01:02.54,S,,0,0,0,,{\pos(540,1500)}un barco tienen {\1c&H2BBCFF&}que{\1c&HF2F8FC&}
+Dialogue: 0,0:01:02.54,0:01:02.94,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}pedirle{\1c&HF2F8FC&} permiso
+Dialogue: 0,0:01:02.94,0:01:03.42,S,,0,0,0,,{\pos(540,1500)}pedirle {\1c&H2BBCFF&}permiso{\1c&HF2F8FC&}
+Dialogue: 0,0:01:03.42,0:01:03.55,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}a{\1c&HF2F8FC&} otro país.
+Dialogue: 0,0:01:03.55,0:01:03.67,S,,0,0,0,,{\pos(540,1500)}a {\1c&H2BBCFF&}otro{\1c&HF2F8FC&} país.
+Dialogue: 0,0:01:03.67,0:01:04.57,S,,0,0,0,,{\pos(540,1500)}a otro {\1c&H2BBCFF&}país.{\1c&HF2F8FC&}
+Dialogue: 0,0:01:04.57,0:01:04.66,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Y{\1c&HF2F8FC&} hay dos tan pequeños
+Dialogue: 0,0:01:04.66,0:01:04.79,S,,0,0,0,,{\pos(540,1500)}Y {\1c&H2BBCFF&}hay{\1c&HF2F8FC&} dos tan pequeños
+Dialogue: 0,0:01:04.79,0:01:05.03,S,,0,0,0,,{\pos(540,1500)}Y hay {\1c&H2BBCFF&}dos{\1c&HF2F8FC&} tan pequeños
+Dialogue: 0,0:01:05.03,0:01:05.18,S,,0,0,0,,{\pos(540,1500)}Y hay dos {\1c&H2BBCFF&}tan{\1c&HF2F8FC&} pequeños
+Dialogue: 0,0:01:05.18,0:01:05.58,S,,0,0,0,,{\pos(540,1500)}Y hay dos tan {\1c&H2BBCFF&}pequeños{\1c&HF2F8FC&}
+Dialogue: 0,0:01:05.58,0:01:05.74,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}que{\1c&HF2F8FC&} casi ni se ven
+Dialogue: 0,0:01:05.74,0:01:05.99,S,,0,0,0,,{\pos(540,1500)}que {\1c&H2BBCFF&}casi{\1c&HF2F8FC&} ni se ven
+Dialogue: 0,0:01:05.99,0:01:06.22,S,,0,0,0,,{\pos(540,1500)}que casi {\1c&H2BBCFF&}ni{\1c&HF2F8FC&} se ven
+Dialogue: 0,0:01:06.22,0:01:06.38,S,,0,0,0,,{\pos(540,1500)}que casi ni {\1c&H2BBCFF&}se{\1c&HF2F8FC&} ven
+Dialogue: 0,0:01:06.38,0:01:06.56,S,,0,0,0,,{\pos(540,1500)}que casi ni se {\1c&H2BBCFF&}ven{\1c&HF2F8FC&}
+Dialogue: 0,0:01:06.56,0:01:06.68,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}en{\1c&HF2F8FC&} el mapa:
+Dialogue: 0,0:01:06.68,0:01:06.80,S,,0,0,0,,{\pos(540,1500)}en {\1c&H2BBCFF&}el{\1c&HF2F8FC&} mapa:
+Dialogue: 0,0:01:06.80,0:01:07.25,S,,0,0,0,,{\pos(540,1500)}en el {\1c&H2BBCFF&}mapa:{\1c&HF2F8FC&}
+Dialogue: 0,0:01:07.25,0:01:07.36,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}el{\1c&HF2F8FC&} Vaticano
+Dialogue: 0,0:01:07.36,0:01:07.79,S,,0,0,0,,{\pos(540,1500)}el {\1c&H2BBCFF&}Vaticano{\1c&HF2F8FC&}
+Dialogue: 0,0:01:07.79,0:01:07.96,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}y{\1c&HF2F8FC&} San Marino, metidos
+Dialogue: 0,0:01:07.96,0:01:08.27,S,,0,0,0,,{\pos(540,1500)}y {\1c&H2BBCFF&}San{\1c&HF2F8FC&} Marino, metidos
+Dialogue: 0,0:01:08.27,0:01:08.83,S,,0,0,0,,{\pos(540,1500)}y San {\1c&H2BBCFF&}Marino,{\1c&HF2F8FC&} metidos
+Dialogue: 0,0:01:08.83,0:01:09.32,S,,0,0,0,,{\pos(540,1500)}y San Marino, {\1c&H2BBCFF&}metidos{\1c&HF2F8FC&}
+Dialogue: 0,0:01:09.32,0:01:09.63,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}dentro{\1c&HF2F8FC&} de Italia.
+Dialogue: 0,0:01:09.63,0:01:09.79,S,,0,0,0,,{\pos(540,1500)}dentro {\1c&H2BBCFF&}de{\1c&HF2F8FC&} Italia.
+Dialogue: 0,0:01:09.79,0:01:10.62,S,,0,0,0,,{\pos(540,1500)}dentro de {\1c&H2BBCFF&}Italia.{\1c&HF2F8FC&}
+Dialogue: 0,0:01:10.62,0:01:10.71,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Y{\1c&HF2F8FC&} también está Andorra,
+Dialogue: 0,0:01:10.71,0:01:10.84,S,,0,0,0,,{\pos(540,1500)}Y {\1c&H2BBCFF&}también{\1c&HF2F8FC&} está Andorra,
+Dialogue: 0,0:01:10.84,0:01:11.08,S,,0,0,0,,{\pos(540,1500)}Y también {\1c&H2BBCFF&}está{\1c&HF2F8FC&} Andorra,
+Dialogue: 0,0:01:11.08,0:01:11.63,S,,0,0,0,,{\pos(540,1500)}Y también está {\1c&H2BBCFF&}Andorra,{\1c&HF2F8FC&}
+Dialogue: 0,0:01:11.63,0:01:12.11,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}escondida{\1c&HF2F8FC&} entre
+Dialogue: 0,0:01:12.11,0:01:12.43,S,,0,0,0,,{\pos(540,1500)}escondida {\1c&H2BBCFF&}entre{\1c&HF2F8FC&}
+Dialogue: 0,0:01:12.43,0:01:12.65,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}España{\1c&HF2F8FC&} y Francia.
+Dialogue: 0,0:01:12.65,0:01:12.77,S,,0,0,0,,{\pos(540,1500)}España {\1c&H2BBCFF&}y{\1c&HF2F8FC&} Francia.
+Dialogue: 0,0:01:12.77,0:01:13.65,S,,0,0,0,,{\pos(540,1500)}España y {\1c&H2BBCFF&}Francia.{\1c&HF2F8FC&}
+Dialogue: 0,0:01:13.65,0:01:13.76,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}En{\1c&HF2F8FC&} Asia está Mongolia,
+Dialogue: 0,0:01:13.76,0:01:14.09,S,,0,0,0,,{\pos(540,1500)}En {\1c&H2BBCFF&}Asia{\1c&HF2F8FC&} está Mongolia,
+Dialogue: 0,0:01:14.09,0:01:14.25,S,,0,0,0,,{\pos(540,1500)}En Asia {\1c&H2BBCFF&}está{\1c&HF2F8FC&} Mongolia,
+Dialogue: 0,0:01:14.25,0:01:14.85,S,,0,0,0,,{\pos(540,1500)}En Asia está {\1c&H2BBCFF&}Mongolia,{\1c&HF2F8FC&}
+Dialogue: 0,0:01:14.85,0:01:14.97,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}que{\1c&HF2F8FC&} es uno
+Dialogue: 0,0:01:14.97,0:01:15.13,S,,0,0,0,,{\pos(540,1500)}que {\1c&H2BBCFF&}es{\1c&HF2F8FC&} uno
+Dialogue: 0,0:01:15.13,0:01:15.25,S,,0,0,0,,{\pos(540,1500)}que es {\1c&H2BBCFF&}uno{\1c&HF2F8FC&}
+Dialogue: 0,0:01:15.25,0:01:15.37,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}de{\1c&HF2F8FC&} los países sin mar
+Dialogue: 0,0:01:15.37,0:01:15.54,S,,0,0,0,,{\pos(540,1500)}de {\1c&H2BBCFF&}los{\1c&HF2F8FC&} países sin mar
+Dialogue: 0,0:01:15.54,0:01:15.85,S,,0,0,0,,{\pos(540,1500)}de los {\1c&H2BBCFF&}países{\1c&HF2F8FC&} sin mar
+Dialogue: 0,0:01:15.85,0:01:16.09,S,,0,0,0,,{\pos(540,1500)}de los países {\1c&H2BBCFF&}sin{\1c&HF2F8FC&} mar
+Dialogue: 0,0:01:16.09,0:01:16.41,S,,0,0,0,,{\pos(540,1500)}de los países sin {\1c&H2BBCFF&}mar{\1c&HF2F8FC&}
+Dialogue: 0,0:01:16.41,0:01:16.57,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}más{\1c&HF2F8FC&} grandes del mundo.
+Dialogue: 0,0:01:16.57,0:01:17.01,S,,0,0,0,,{\pos(540,1500)}más {\1c&H2BBCFF&}grandes{\1c&HF2F8FC&} del mundo.
+Dialogue: 0,0:01:17.01,0:01:17.13,S,,0,0,0,,{\pos(540,1500)}más grandes {\1c&H2BBCFF&}del{\1c&HF2F8FC&} mundo.
+Dialogue: 0,0:01:17.13,0:01:17.69,S,,0,0,0,,{\pos(540,1500)}más grandes del {\1c&H2BBCFF&}mundo.{\1c&HF2F8FC&}
+Dialogue: 0,0:01:17.69,0:01:17.78,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Y{\1c&HF2F8FC&} Nepal, Laos,
+Dialogue: 0,0:01:17.78,0:01:18.54,S,,0,0,0,,{\pos(540,1500)}Y {\1c&H2BBCFF&}Nepal,{\1c&HF2F8FC&} Laos,
+Dialogue: 0,0:01:18.54,0:01:18.97,S,,0,0,0,,{\pos(540,1500)}Y Nepal, {\1c&H2BBCFF&}Laos,{\1c&HF2F8FC&}
+Dialogue: 0,0:01:18.97,0:01:19.87,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Afganistán,{\1c&HF2F8FC&} Bután.
+Dialogue: 0,0:01:19.87,0:01:20.74,S,,0,0,0,,{\pos(540,1500)}Afganistán, {\1c&H2BBCFF&}Bután.{\1c&HF2F8FC&}
+Dialogue: 0,0:01:20.74,0:01:20.90,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Y{\1c&HF2F8FC&} Kazajistán,
+Dialogue: 0,0:01:20.90,0:01:21.49,S,,0,0,0,,{\pos(540,1500)}Y {\1c&H2BBCFF&}Kazajistán,{\1c&HF2F8FC&}
+Dialogue: 0,0:01:21.49,0:01:21.61,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}que{\1c&HF2F8FC&} es tan grande
+Dialogue: 0,0:01:21.61,0:01:21.77,S,,0,0,0,,{\pos(540,1500)}que {\1c&H2BBCFF&}es{\1c&HF2F8FC&} tan grande
+Dialogue: 0,0:01:21.77,0:01:21.93,S,,0,0,0,,{\pos(540,1500)}que es {\1c&H2BBCFF&}tan{\1c&HF2F8FC&} grande
+Dialogue: 0,0:01:21.93,0:01:22.33,S,,0,0,0,,{\pos(540,1500)}que es tan {\1c&H2BBCFF&}grande{\1c&HF2F8FC&}
+Dialogue: 0,0:01:22.33,0:01:22.49,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}que{\1c&HF2F8FC&} parece que sí tiene
+Dialogue: 0,0:01:22.49,0:01:22.81,S,,0,0,0,,{\pos(540,1500)}que {\1c&H2BBCFF&}parece{\1c&HF2F8FC&} que sí tiene
+Dialogue: 0,0:01:22.81,0:01:22.97,S,,0,0,0,,{\pos(540,1500)}que parece {\1c&H2BBCFF&}que{\1c&HF2F8FC&} sí tiene
+Dialogue: 0,0:01:22.97,0:01:23.25,S,,0,0,0,,{\pos(540,1500)}que parece que {\1c&H2BBCFF&}sí{\1c&HF2F8FC&} tiene
+Dialogue: 0,0:01:23.25,0:01:23.37,S,,0,0,0,,{\pos(540,1500)}que parece que sí {\1c&H2BBCFF&}tiene{\1c&HF2F8FC&}
+Dialogue: 0,0:01:23.37,0:01:23.98,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}mar.{\1c&HF2F8FC&}
+Dialogue: 0,0:01:23.98,0:01:24.11,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Pero{\1c&HF2F8FC&} lo que tiene
+Dialogue: 0,0:01:24.11,0:01:24.22,S,,0,0,0,,{\pos(540,1500)}Pero {\1c&H2BBCFF&}lo{\1c&HF2F8FC&} que tiene
+Dialogue: 0,0:01:24.22,0:01:24.35,S,,0,0,0,,{\pos(540,1500)}Pero lo {\1c&H2BBCFF&}que{\1c&HF2F8FC&} tiene
+Dialogue: 0,0:01:24.35,0:01:24.48,S,,0,0,0,,{\pos(540,1500)}Pero lo que {\1c&H2BBCFF&}tiene{\1c&HF2F8FC&}
+Dialogue: 0,0:01:24.48,0:01:24.59,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}es{\1c&HF2F8FC&} el mar Caspio,
+Dialogue: 0,0:01:24.59,0:01:24.70,S,,0,0,0,,{\pos(540,1500)}es {\1c&H2BBCFF&}el{\1c&HF2F8FC&} mar Caspio,
+Dialogue: 0,0:01:24.70,0:01:24.89,S,,0,0,0,,{\pos(540,1500)}es el {\1c&H2BBCFF&}mar{\1c&HF2F8FC&} Caspio,
+Dialogue: 0,0:01:24.89,0:01:25.56,S,,0,0,0,,{\pos(540,1500)}es el mar {\1c&H2BBCFF&}Caspio,{\1c&HF2F8FC&}
+Dialogue: 0,0:01:25.56,0:01:25.69,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}que{\1c&HF2F8FC&} en realidad
+Dialogue: 0,0:01:25.69,0:01:25.80,S,,0,0,0,,{\pos(540,1500)}que {\1c&H2BBCFF&}en{\1c&HF2F8FC&} realidad
+Dialogue: 0,0:01:25.80,0:01:26.09,S,,0,0,0,,{\pos(540,1500)}que en {\1c&H2BBCFF&}realidad{\1c&HF2F8FC&}
+Dialogue: 0,0:01:26.09,0:01:26.21,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}es{\1c&HF2F8FC&} un lago gigante.
+Dialogue: 0,0:01:26.21,0:01:26.33,S,,0,0,0,,{\pos(540,1500)}es {\1c&H2BBCFF&}un{\1c&HF2F8FC&} lago gigante.
+Dialogue: 0,0:01:26.33,0:01:26.73,S,,0,0,0,,{\pos(540,1500)}es un {\1c&H2BBCFF&}lago{\1c&HF2F8FC&} gigante.
+Dialogue: 0,0:01:26.73,0:01:27.36,S,,0,0,0,,{\pos(540,1500)}es un lago {\1c&H2BBCFF&}gigante.{\1c&HF2F8FC&}
+Dialogue: 0,0:01:27.36,0:01:27.50,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Así{\1c&HF2F8FC&} que tampoco cuenta.
+Dialogue: 0,0:01:27.50,0:01:27.62,S,,0,0,0,,{\pos(540,1500)}Así {\1c&H2BBCFF&}que{\1c&HF2F8FC&} tampoco cuenta.
+Dialogue: 0,0:01:27.62,0:01:27.90,S,,0,0,0,,{\pos(540,1500)}Así que {\1c&H2BBCFF&}tampoco{\1c&HF2F8FC&} cuenta.
+Dialogue: 0,0:01:27.90,0:01:28.90,S,,0,0,0,,{\pos(540,1500)}Así que tampoco {\1c&H2BBCFF&}cuenta.{\1c&HF2F8FC&}
+Dialogue: 0,0:01:28.90,0:01:29.03,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Todos{\1c&HF2F8FC&} dependen
+Dialogue: 0,0:01:29.03,0:01:29.43,S,,0,0,0,,{\pos(540,1500)}Todos {\1c&H2BBCFF&}dependen{\1c&HF2F8FC&}
+Dialogue: 0,0:01:29.43,0:01:29.55,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}de{\1c&HF2F8FC&} un vecino
+Dialogue: 0,0:01:29.55,0:01:29.71,S,,0,0,0,,{\pos(540,1500)}de {\1c&H2BBCFF&}un{\1c&HF2F8FC&} vecino
+Dialogue: 0,0:01:29.71,0:01:30.03,S,,0,0,0,,{\pos(540,1500)}de un {\1c&H2BBCFF&}vecino{\1c&HF2F8FC&}
+Dialogue: 0,0:01:30.03,0:01:30.19,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}para{\1c&HF2F8FC&} llegar al mar.
+Dialogue: 0,0:01:30.19,0:01:30.47,S,,0,0,0,,{\pos(540,1500)}para {\1c&H2BBCFF&}llegar{\1c&HF2F8FC&} al mar.
+Dialogue: 0,0:01:30.47,0:01:30.59,S,,0,0,0,,{\pos(540,1500)}para llegar {\1c&H2BBCFF&}al{\1c&HF2F8FC&} mar.
+Dialogue: 0,0:01:30.59,0:01:31.07,S,,0,0,0,,{\pos(540,1500)}para llegar al {\1c&H2BBCFF&}mar.{\1c&HF2F8FC&}
+Dialogue: 0,0:01:31.07,0:01:31.18,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Si{\1c&HF2F8FC&} tu vecino se enoja
+Dialogue: 0,0:01:31.18,0:01:31.29,S,,0,0,0,,{\pos(540,1500)}Si {\1c&H2BBCFF&}tu{\1c&HF2F8FC&} vecino se enoja
+Dialogue: 0,0:01:31.29,0:01:31.55,S,,0,0,0,,{\pos(540,1500)}Si tu {\1c&H2BBCFF&}vecino{\1c&HF2F8FC&} se enoja
+Dialogue: 0,0:01:31.55,0:01:31.71,S,,0,0,0,,{\pos(540,1500)}Si tu vecino {\1c&H2BBCFF&}se{\1c&HF2F8FC&} enoja
+Dialogue: 0,0:01:31.71,0:01:32.11,S,,0,0,0,,{\pos(540,1500)}Si tu vecino se {\1c&H2BBCFF&}enoja{\1c&HF2F8FC&}
+Dialogue: 0,0:01:32.11,0:01:32.53,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}contigo,{\1c&HF2F8FC&} te quedas
+Dialogue: 0,0:01:32.53,0:01:32.67,S,,0,0,0,,{\pos(540,1500)}contigo, {\1c&H2BBCFF&}te{\1c&HF2F8FC&} quedas
+Dialogue: 0,0:01:32.67,0:01:33.03,S,,0,0,0,,{\pos(540,1500)}contigo, te {\1c&H2BBCFF&}quedas{\1c&HF2F8FC&}
+Dialogue: 0,0:01:33.03,0:01:33.15,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}sin{\1c&HF2F8FC&} comer, sin barcos,
+Dialogue: 0,0:01:33.15,0:01:33.70,S,,0,0,0,,{\pos(540,1500)}sin {\1c&H2BBCFF&}comer,{\1c&HF2F8FC&} sin barcos,
+Dialogue: 0,0:01:33.70,0:01:33.83,S,,0,0,0,,{\pos(540,1500)}sin comer, {\1c&H2BBCFF&}sin{\1c&HF2F8FC&} barcos,
+Dialogue: 0,0:01:33.83,0:01:34.61,S,,0,0,0,,{\pos(540,1500)}sin comer, sin {\1c&H2BBCFF&}barcos,{\1c&HF2F8FC&}
+Dialogue: 0,0:01:34.61,0:01:34.87,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}sin{\1c&HF2F8FC&} nada.
+Dialogue: 0,0:01:34.87,0:01:35.86,S,,0,0,0,,{\pos(540,1500)}sin {\1c&H2BBCFF&}nada.{\1c&HF2F8FC&}
+Dialogue: 0,0:01:35.86,0:01:35.95,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Y{\1c&HF2F8FC&} hay dos que son
+Dialogue: 0,0:01:35.95,0:01:36.08,S,,0,0,0,,{\pos(540,1500)}Y {\1c&H2BBCFF&}hay{\1c&HF2F8FC&} dos que son
+Dialogue: 0,0:01:36.08,0:01:36.21,S,,0,0,0,,{\pos(540,1500)}Y hay {\1c&H2BBCFF&}dos{\1c&HF2F8FC&} que son
+Dialogue: 0,0:01:36.21,0:01:36.34,S,,0,0,0,,{\pos(540,1500)}Y hay dos {\1c&H2BBCFF&}que{\1c&HF2F8FC&} son
+Dialogue: 0,0:01:36.34,0:01:36.47,S,,0,0,0,,{\pos(540,1500)}Y hay dos que {\1c&H2BBCFF&}son{\1c&HF2F8FC&}
+Dialogue: 0,0:01:36.47,0:01:36.87,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}peores{\1c&HF2F8FC&} que todos:
+Dialogue: 0,0:01:36.87,0:01:37.03,S,,0,0,0,,{\pos(540,1500)}peores {\1c&H2BBCFF&}que{\1c&HF2F8FC&} todos:
+Dialogue: 0,0:01:37.03,0:01:37.65,S,,0,0,0,,{\pos(540,1500)}peores que {\1c&H2BBCFF&}todos:{\1c&HF2F8FC&}
+Dialogue: 0,0:01:37.65,0:01:38.56,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Uzbekistán{\1c&HF2F8FC&}
+Dialogue: 0,0:01:38.56,0:01:38.65,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}y{\1c&HF2F8FC&} Liechtenstein.
+Dialogue: 0,0:01:38.65,0:01:39.84,S,,0,0,0,,{\pos(540,1500)}y {\1c&H2BBCFF&}Liechtenstein.{\1c&HF2F8FC&}
+Dialogue: 0,0:01:39.84,0:01:39.97,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Son{\1c&HF2F8FC&} doblemente sin mar.
+Dialogue: 0,0:01:39.97,0:01:40.65,S,,0,0,0,,{\pos(540,1500)}Son {\1c&H2BBCFF&}doblemente{\1c&HF2F8FC&} sin mar.
+Dialogue: 0,0:01:40.65,0:01:40.77,S,,0,0,0,,{\pos(540,1500)}Son doblemente {\1c&H2BBCFF&}sin{\1c&HF2F8FC&} mar.
+Dialogue: 0,0:01:40.77,0:01:41.51,S,,0,0,0,,{\pos(540,1500)}Son doblemente sin {\1c&H2BBCFF&}mar.{\1c&HF2F8FC&}
+Dialogue: 0,0:01:41.51,0:01:41.64,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Para{\1c&HF2F8FC&} llegar al mar
+Dialogue: 0,0:01:41.64,0:01:41.77,S,,0,0,0,,{\pos(540,1500)}Para {\1c&H2BBCFF&}llegar{\1c&HF2F8FC&} al mar
+Dialogue: 0,0:01:41.77,0:01:41.89,S,,0,0,0,,{\pos(540,1500)}Para llegar {\1c&H2BBCFF&}al{\1c&HF2F8FC&} mar
+Dialogue: 0,0:01:41.89,0:01:42.21,S,,0,0,0,,{\pos(540,1500)}Para llegar al {\1c&H2BBCFF&}mar{\1c&HF2F8FC&}
+Dialogue: 0,0:01:42.21,0:01:42.41,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}tienen{\1c&HF2F8FC&} que cruzar
+Dialogue: 0,0:01:42.41,0:01:42.53,S,,0,0,0,,{\pos(540,1500)}tienen {\1c&H2BBCFF&}que{\1c&HF2F8FC&} cruzar
+Dialogue: 0,0:01:42.53,0:01:43.01,S,,0,0,0,,{\pos(540,1500)}tienen que {\1c&H2BBCFF&}cruzar{\1c&HF2F8FC&}
+Dialogue: 0,0:01:43.01,0:01:43.17,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}dos{\1c&HF2F8FC&} países.
+Dialogue: 0,0:01:43.17,0:01:43.95,S,,0,0,0,,{\pos(540,1500)}dos {\1c&H2BBCFF&}países.{\1c&HF2F8FC&}
+Dialogue: 0,0:01:43.95,0:01:44.06,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}No{\1c&HF2F8FC&} hay otro lugar
+Dialogue: 0,0:01:44.06,0:01:44.19,S,,0,0,0,,{\pos(540,1500)}No {\1c&H2BBCFF&}hay{\1c&HF2F8FC&} otro lugar
+Dialogue: 0,0:01:44.19,0:01:44.32,S,,0,0,0,,{\pos(540,1500)}No hay {\1c&H2BBCFF&}otro{\1c&HF2F8FC&} lugar
+Dialogue: 0,0:01:44.32,0:01:44.57,S,,0,0,0,,{\pos(540,1500)}No hay otro {\1c&H2BBCFF&}lugar{\1c&HF2F8FC&}
+Dialogue: 0,0:01:44.57,0:01:44.69,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}en{\1c&HF2F8FC&} el mundo así.
+Dialogue: 0,0:01:44.69,0:01:44.81,S,,0,0,0,,{\pos(540,1500)}en {\1c&H2BBCFF&}el{\1c&HF2F8FC&} mundo así.
+Dialogue: 0,0:01:44.81,0:01:44.93,S,,0,0,0,,{\pos(540,1500)}en el {\1c&H2BBCFF&}mundo{\1c&HF2F8FC&} así.
+Dialogue: 0,0:01:44.93,0:01:45.58,S,,0,0,0,,{\pos(540,1500)\fad(0,90)}en el mundo {\1c&H2BBCFF&}así.{\1c&HF2F8FC&}
+Dialogue: 0,0:01:45.93,0:01:46.06,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Así{\1c&HF2F8FC&} que sí,
+Dialogue: 0,0:01:46.06,0:01:46.19,S,,0,0,0,,{\pos(540,1500)}Así {\1c&H2BBCFF&}que{\1c&HF2F8FC&} sí,
+Dialogue: 0,0:01:46.19,0:01:46.45,S,,0,0,0,,{\pos(540,1500)}Así que {\1c&H2BBCFF&}sí,{\1c&HF2F8FC&}
+Dialogue: 0,0:01:46.45,0:01:46.79,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}pobre{\1c&HF2F8FC&} Bolivia.
+Dialogue: 0,0:01:46.79,0:01:47.47,S,,0,0,0,,{\pos(540,1500)}pobre {\1c&H2BBCFF&}Bolivia.{\1c&HF2F8FC&}
+Dialogue: 0,0:01:47.47,0:01:47.68,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Pero{\1c&HF2F8FC&} imagínate ser
+Dialogue: 0,0:01:47.68,0:01:47.99,S,,0,0,0,,{\pos(540,1500)}Pero {\1c&H2BBCFF&}imagínate{\1c&HF2F8FC&} ser
+Dialogue: 0,0:01:47.99,0:01:48.11,S,,0,0,0,,{\pos(540,1500)}Pero imagínate {\1c&H2BBCFF&}ser{\1c&HF2F8FC&}
+Dialogue: 0,0:01:48.11,0:01:48.23,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}de{\1c&HF2F8FC&} Uzbekistán:
+Dialogue: 0,0:01:48.23,0:01:49.29,S,,0,0,0,,{\pos(540,1500)}de {\1c&H2BBCFF&}Uzbekistán:{\1c&HF2F8FC&}
+Dialogue: 0,0:01:49.29,0:01:49.59,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}estás{\1c&HF2F8FC&} encerrado
+Dialogue: 0,0:01:49.59,0:01:50.23,S,,0,0,0,,{\pos(540,1500)}estás {\1c&H2BBCFF&}encerrado{\1c&HF2F8FC&}
+Dialogue: 0,0:01:50.23,0:01:50.47,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}dentro{\1c&HF2F8FC&} de un encerrado.
+Dialogue: 0,0:01:50.47,0:01:50.63,S,,0,0,0,,{\pos(540,1500)}dentro {\1c&H2BBCFF&}de{\1c&HF2F8FC&} un encerrado.
+Dialogue: 0,0:01:50.63,0:01:50.80,S,,0,0,0,,{\pos(540,1500)}dentro de {\1c&H2BBCFF&}un{\1c&HF2F8FC&} encerrado.
+Dialogue: 0,0:01:50.80,0:01:51.78,S,,0,0,0,,{\pos(540,1500)}dentro de un {\1c&H2BBCFF&}encerrado.{\1c&HF2F8FC&}
+Dialogue: 0,0:01:51.78,0:01:51.91,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}¿De{\1c&HF2F8FC&} qué país eres tú?
+Dialogue: 0,0:01:51.91,0:01:52.04,S,,0,0,0,,{\pos(540,1500)}¿De {\1c&H2BBCFF&}qué{\1c&HF2F8FC&} país eres tú?
+Dialogue: 0,0:01:52.04,0:01:52.31,S,,0,0,0,,{\pos(540,1500)}¿De qué {\1c&H2BBCFF&}país{\1c&HF2F8FC&} eres tú?
+Dialogue: 0,0:01:52.31,0:01:52.55,S,,0,0,0,,{\pos(540,1500)}¿De qué país {\1c&H2BBCFF&}eres{\1c&HF2F8FC&} tú?
+Dialogue: 0,0:01:52.55,0:01:52.98,S,,0,0,0,,{\pos(540,1500)}¿De qué país eres {\1c&H2BBCFF&}tú?{\1c&HF2F8FC&}
+Dialogue: 0,0:01:52.98,0:01:53.19,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}¿Tu{\1c&HF2F8FC&} país tiene
+Dialogue: 0,0:01:53.19,0:01:53.51,S,,0,0,0,,{\pos(540,1500)}¿Tu {\1c&H2BBCFF&}país{\1c&HF2F8FC&} tiene
+Dialogue: 0,0:01:53.51,0:01:53.76,S,,0,0,0,,{\pos(540,1500)}¿Tu país {\1c&H2BBCFF&}tiene{\1c&HF2F8FC&}
+Dialogue: 0,0:01:53.76,0:01:53.93,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}mar{\1c&HF2F8FC&} o no?
+Dialogue: 0,0:01:53.93,0:01:54.05,S,,0,0,0,,{\pos(540,1500)}mar {\1c&H2BBCFF&}o{\1c&HF2F8FC&} no?
+Dialogue: 0,0:01:54.05,0:01:54.64,S,,0,0,0,,{\pos(540,1500)\fad(0,90)}mar o {\1c&H2BBCFF&}no?{\1c&HF2F8FC&}
