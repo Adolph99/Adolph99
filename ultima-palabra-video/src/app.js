@@ -8,4 +8,6 @@ window.fotograma = (f, calidad = .93) => { // determinista: cada plano se simula
   while (ult < f) { ult++; pl.pose((ult - f0) / FPS, dt, ult / FPS); }
   const t = (f - f0) / FPS, o = pl.camara(t, t / (b - a), f / FPS); M.g.clearRect(0, 0, M.W, M.H); textos(M.g, M.W, M.H, f / FPS); M.render(o.s, o.cam, {...o, t: f / FPS}); return M.r.domElement.toDataURL('image/jpeg', calidad);
 };
-window.THREE = THREE; window.P_ = () => P;
+window.THREE = THREE; window.P_ = () => P; window.PLANOS_ = {PLANOS, DUR};
+// Cámara de inspección (solo para revisar): encuadra un hueso desde un ángulo; sin desenfoque ni textos
+window.espia = (f, quien, hueso, dir, dist = .55) => { window.fotograma(f); const i = cual(f), [id, a] = PLANOS[i], o = P[id].camara((f - Math.round(a * FPS)) / FPS, .5, f / FPS), A = P.actores[quien === 'el' ? 0 : 1], c = A.p(hueso), k = new THREE.PerspectiveCamera(32, 9 / 16, .02, 260); A.r.visible = true; k.position.copy(dir === 'cam' ? o.cam.position.clone().sub(c).normalize().multiplyScalar(dist).add(c) : new THREE.Vector3(...dir).normalize().multiplyScalar(dist).add(c)); k.lookAt(c); M.g.clearRect(0, 0, M.W, M.H); M.render(o.s, k, {...o, cam: k, foco: dist, ap: 0, mx: .0001, negro: 0, vi: 0, ex: 1.25, t: f / FPS}); return M.r.domElement.toDataURL('image/jpeg', .92); };

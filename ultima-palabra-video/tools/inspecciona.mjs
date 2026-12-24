@@ -1,0 +1,5 @@
+// node tools/inspecciona.mjs salida.png "t quien hueso x,y,z|cam dist" …  → hoja de primeros planos para revisar manos y contactos
+import {abrir} from './servidor.mjs'; import {writeFileSync, mkdirSync, rmSync} from 'node:fs'; import {execFileSync} from 'node:child_process';
+const [out, ...L] = process.argv.slice(2), d = `out/i${process.pid}`; mkdirSync(d, {recursive: true}); const {p, cerrar} = await abrir(450, 800); let i = 0;
+for (const s of L) { const [t, q, h, dir, dist] = s.split(' '), u = await p.evaluate((a) => window.espia(...a), [Math.round(t * 30), q, h, dir === 'cam' ? dir : dir.split(',').map(Number), Number(dist ?? .55)]); writeFileSync(`${d}/${String(i++).padStart(3, '0')}.jpg`, Buffer.from(u.split(',')[1], 'base64')); }
+await cerrar(); const c = Math.min(L.length, Number(process.env.COL ?? 6)); execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', `${d}/%03d.jpg`, '-vf', `tile=${c}x${Math.ceil(L.length / c)}:padding=4`, '-frames:v', '1', out]); rmSync(d, {recursive: true});

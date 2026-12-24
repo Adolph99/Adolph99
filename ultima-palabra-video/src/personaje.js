@@ -45,8 +45,26 @@ export function brazo(vrm, lado, destino, codo, peso = 1, mano = null) {
   const nB = A.clone().addScaledVector(d, x).addScaledVector(p, h), nC = A.clone().addScaledVector(d, D);
   const alinea = (o, hijo, meta) => { o.updateWorldMatrix(true, true); const P = o.getWorldPosition(new V()), u = hijo.getWorldPosition(new V()).sub(P).normalize(), v = meta.clone().sub(P).normalize(), r = new Q().setFromUnitVectors(u, v), w = o.getWorldQuaternion(new Q()).premultiply(r), pw = o.parent.getWorldQuaternion(new Q()).invert(); o.quaternion.copy(pw.multiply(w)); };
   alinea(a, b, nB); alinea(b, c, nC);
-  if (mano) { c.updateWorldMatrix(true, false); c.quaternion.copy(c.parent.getWorldQuaternion(new Q()).invert().multiply(mano)); }
+  if (mano) { c.updateWorldMatrix(true, false); c.quaternion.copy(c.parent.getWorldQuaternion(new Q()).invert().multiply(mano));
+    // el giro de la mano lo reparte el antebrazo (radio y cúbito), si no el puño de la manga se retuerce
+    const q = c.quaternion, e = c.position.clone().normalize(), pr = q.x * e.x + q.y * e.y + q.z * e.z, s = q.w < 0 ? -1 : 1, g = 2 * Math.atan2(pr * s, q.w * s) * .65, T = new Q().setFromAxisAngle(e, g);
+    b.quaternion.multiply(T); c.quaternion.premultiply(T.invert()); }
   if (peso < 1) { a.quaternion.slerpQuaternions(qa, a.quaternion.clone(), peso); b.quaternion.slerpQuaternions(qb, b.quaternion.clone(), peso); c.quaternion.slerpQuaternions(qc, c.quaternion.clone(), peso); }
 }
-export const dedos = (vrm, lado, k, pulgar = k * .5) => { const s = lado === 'left' ? 1 : -1; for (const d of ['Index', 'Middle', 'Ring', 'Little']) for (const [j, f] of [['Proximal', .8], ['Intermediate', 1], ['Distal', .7]]) pon(vrm, lado + d + j, 0, 0, -s * k * f * (d === 'Index' ? .8 : 1)); pon(vrm, lado + 'ThumbProximal', 0, -s * pulgar, 0); pon(vrm, lado + 'ThumbDistal', 0, -s * pulgar, 0); };
+// Formas de la mano. Por dedo [nudillo, media, punta] en radianes; pulgar: [hacia los dedos, hacia la palma, flexión]; abre = separación entre dedos
+export const FORMAS = {
+  relajada: {d: [[.24, .34, .20], [.34, .44, .26], [.42, .50, .30], [.48, .54, .32]], p: [.52, .30, .22], abre: .02},
+  plana: {d: [[.05, .10, .06], [.04, .10, .06], [.05, .11, .07], [.08, .13, .08]], p: [.42, .12, .10], abre: .05},
+  apoyo: {d: [[.10, .20, .16], [.12, .24, .18], [.14, .26, .20], [.18, .30, .22]], p: [.45, .18, .16], abre: .045},
+  agarre: {d: [[.62, .92, .50], [.70, .98, .54], [.76, 1.02, .56], [.80, 1.04, .58]], p: [.48, .62, .42], abre: .0},
+  pinza: {d: [[.72, .78, .34], [.78, .90, .46], [.84, 1.0, .54], [.88, 1.04, .58]], p: [.40, .72, .30], abre: .0},
+  telefono: {d: [[.34, .62, .50], [.36, .70, .56], [.40, .74, .58], [.46, .78, .60]], p: [.22, .20, .46], abre: .03},
+};
+const mezF = (a, b, k) => ({d: a.d.map((f, i) => f.map((x, j) => x + (b.d[i][j] - x) * k)), p: a.p.map((x, i) => x + (b.p[i] - x) * k), abre: a.abre + (b.abre - a.abre) * k});
+// t: tiempo para el temblor natural de los dedos; cada dedo lleva su fase para que nunca se muevan a la vez
+export function dedos(vrm, lado, A = 'relajada', t = 0, B = null, k = 0, vida = 1) {
+  const F = B ? mezF(FORMAS[A], FORMAS[B], k) : FORMAS[A], s = lado === 'left' ? 1 : -1, f0 = lado === 'left' ? 0 : 1.9;
+  ['Index', 'Middle', 'Ring', 'Little'].forEach((n, i) => { const w = vida * (.030 * Math.sin(t * 1.15 + i * .75 + f0) + .018 * Math.sin(t * 2.3 + i * 1.3 + f0 * 2)), [a, b, c] = F.d[i]; pon(vrm, lado + n + 'Proximal', 0, s * F.abre * (1.5 - i), -s * (a + w)); pon(vrm, lado + n + 'Intermediate', 0, 0, -s * (b + w * 1.2)); pon(vrm, lado + n + 'Distal', 0, 0, -s * (c + w * .7)); });
+  const w = vida * .025 * Math.sin(t * .9 + f0), [a, o, c] = F.p; pon(vrm, lado + 'ThumbMetacarpal', o * .45, s * a * .45, 0); pon(vrm, lado + 'ThumbProximal', o * .55, s * (a * .55 + w), 0); pon(vrm, lado + 'ThumbDistal', c * .35, s * (c + w), 0);
+}
 export const cara = (vrm, o) => { const e = vrm.expressionManager; for (const k of ['aa', 'ih', 'ou', 'ee', 'oh', 'blink', 'happy', 'sad', 'relaxed', 'angry']) e.setValue(k, o[k] ?? 0); };
