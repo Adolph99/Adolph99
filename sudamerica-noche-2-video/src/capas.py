@@ -70,5 +70,9 @@ def parche(k):
                 e = g.bounds
                 if e[0] * N < x1 and e[2] * N > x0 and e[1] * N < y1 and e[3] * N > y0: cv2.fillPoly(t, [np.round((np.array(r.coords)[:, :2] * N - [x0, y0]) * 16).astype(np.int32) for r in (g.exterior, *g.interiors)], 255, cv2.LINE_AA, 4)
         a = G(t.astype(np.float32) / 255, 1.2)[..., None]; q = np.clip(G(t.astype(np.float32) / 255, 26) * 1.7, 0, 1)[..., None]; mar = np.array([9, 34, 55], np.float32) * (1 - q) + np.array([24, 72, 92], np.float32) * q; c = np.dstack([c[..., :3] * a + mar * (1 - a), c[..., 3:] * a + 128 * (1 - a)]).astype(np.uint8); h = h * a[..., 0]; L = L * (.25 + .75 * a[..., 0])
-    n, d = noche(c, h, L, z); np.save(f"{D}/p_{k}_n.npy", np.dstack([n, (np.sqrt(L) * 255).astype(np.uint8)])); np.save(f"{D}/p_{k}_d.npy", d); json.dump([z, *b], open(f"{D}/p_{k}.json", "w")); print(k, d.shape)
+    n, d = noche(c, h, L, z)
+    if k == "uyuni":      # color y sal de Blue Marble (salar seco y blanco) con el detalle fino de Sentinel-2
+        B = np.load(f"{D}/d_8.npy", mmap_mode="r"); X, Y = x0 // f - R8[0], y0 // f - R8[1]; B = np.ascontiguousarray(B[Y - 2:Y + (y1 - y0) // f + 2, X - 2:X + (x1 - x0) // f + 2]).astype(np.float32); B = cv2.resize(B, None, fx=f, fy=f, interpolation=cv2.INTER_CUBIC)[2 * f:2 * f + y1 - y0, 2 * f:2 * f + x1 - x0]
+        g = d.astype(np.float32).mean(2); sal = np.clip((B.min(2) - 120) / 50, 0, 1); d = np.clip(B + ((g - G(g, 3.2)) * (1 - .85 * G(sal, 5)))[..., None], 0, 255).astype(np.uint8)
+    np.save(f"{D}/p_{k}_n.npy", np.dstack([n, (np.sqrt(L) * 255).astype(np.uint8)])); np.save(f"{D}/p_{k}_d.npy", d); json.dump([z, *b], open(f"{D}/p_{k}.json", "w")); print(k, d.shape)
 if __name__ == "__main__": globals()[sys.argv[1]](*sys.argv[2:])

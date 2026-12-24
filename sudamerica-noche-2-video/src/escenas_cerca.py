@@ -67,7 +67,7 @@ def pinta(f, t):
         for k, (lo, la, r) in enumerate(((-76.88, .06, 50), (-76.72, -.33, 105), (-76.3, .02, 42))): f.aro(lo, la, r, vis(t, 73.0 + .22 * k, 80.4), NARANJA, pulso=73.2 + .3 * k)
         c = v.ll(-76.6, -1.02)[0]; f.sprite(sprite_txt("CAMPOS PETROLEROS", 42, BLANCO), *c, vis(t, 77.0, 80.4)); f.sprite(sprite_txt("gas quemado", 34, NARANJA, 700), *(c + [0, 46 * ESC]), vis(t, 78.2, 80.4))
         a = vis(t, 80.9, 84.9, .5); f.trazo([(-80.9, -1.0), (-89.4, -.85)], a, 3.6, BLANCO, ss(t, 80.9, 83.2), guion=17, brillo=.3)
-        f.sprite(sprite_txt("casi 1 000 km", 36, BLANCO), *(v.ll(-85.2, -.35)[0]), vis(t, 81.3, 84.6, .4)); f.limite("ECU", vis(t, 82.2, 87.6, .7) * .9)
+        f.sprite(sprite_txt("casi 1 000 km", 36, BLANCO), *(v.ll(-85.2, -.35)[0]), vis(t, 81.3, 84.6, .4)); f.limite("ECU", vis(t, 82.2, 89.3, .7) * .9)
         f.sprite(sprite_txt("GALÁPAGOS", 50, BLANCO), *(v.ll(-90.5, .95)[0]), vis(t, 83.8, 87.3)); f.sprite(sprite_txt("menos de 30 000 habitantes", 33, ORO, 700), *(v.ll(-90.5, .95)[0] + [0, 48 * ESC]), vis(t, 85.2, 87.3)); f.aro(-90.31, -.74, 26, vis(t, 83.2, 87.2), pulso=83.4); f.aro(-89.61, -.90, 26, vis(t, 83.4, 87.2), pulso=83.8)
     # Colombia
     if 87 < t < 125:
