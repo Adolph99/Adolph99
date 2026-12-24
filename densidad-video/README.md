@@ -1,8 +1,8 @@
 # Esto no son montañas, son personas
 
-Vídeo vertical 1080×1920, ~1:23, para @ge0mad_. Un solo mapa 3D de densidad de población (el de `mapa-densidad/`); la cámara viaja sin cortes.
+Vídeo vertical 1080×1920, 1:14, para @ge0mad_. Un solo mapa 3D de densidad de población (el de `mapa-densidad/`); la cámara viaja sin cortes.
 
-- `guion_tts.txt`: texto para la voz (sale de `src/guion.py`). Sin voz, los tiempos son estimados; al recibirla: `public/voz.wav` + `publicar/palabras.json` (`[[palabra, segundo], …]`, mismas palabras que en `guion.py`, con «95 %» como una sola) y todo se reajusta solo.
+- `guion_tts.txt`: texto de la voz (sale de `src/guion.py`). `public/voz.wav`: voz del autor. `tools/reconocer.py` + `tools/sincronizar.py` → `publicar/palabras.json` (segundo de cada palabra), al que van atados cámara, rótulos y subtítulos.
 - `src/prep.py` (celdas) → `src/capas.py` (luz y costas) → `src/grupos.py` (zonas resaltadas). `src/motor.py`: motor OpenGL. `src/escenas.py`: cámara, resaltados, rótulos.
 
 ```

@@ -23,4 +23,6 @@ for c, f, p in G:
         PAL.append((w, t, c)); w2 = w.replace("\u00a0", " "); t += .155 * silabas(w2) + (.28 if w[-1] in ".:?," else .02)
     F[c] = t; t += p
 FIN = t
+if voz:                           # una frase no puede acabar después de que empiece la siguiente
+    for (a, *_), (b, *_) in zip(G, G[1:]): F[a] = min(F[a], T[b] - .05)
 if __name__ == "__main__": print("\n\n".join(hablado(f) for _, f, _ in G)); print(FIN)

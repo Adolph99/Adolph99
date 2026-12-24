@@ -16,6 +16,7 @@ K = [(0, 81, 24, 50, 24, 10, .75), (F["a2"] + .1, 81, 23.5, 58, 28, 6, .75), (F[
      (T["g1"] + 1.7, 110, -7.6, 34, 42, 8, .42), (F["g3"] + .2, 110, -7.4, 27, 36, -4, .42),
      (T["h1"] + 1.6, 83, 25.6, 45, 30, 6, .5), (F["h1"], 84.5, 26.2, 43, 32, 0, .5), (T["h2"] + 1.4, 87, 30.5, 48, 44, -4, .5), (F["h2"] + .2, 87, 31.5, 48, 46, -4, .5),
      (T["i1"] + 1.8, 98.5, 20.5, 170, 64, 0, 1.), (F["i3"], 98.5, 20.5, 160, 60, 0, 1.), (T["j1"] + 1.5, 56, 21, 296, 60, 0, 1.15), (FIN, 56, 21, 286, 60, 0, 1.15)]
+assert all(a[0] < b[0] for a, b in zip(K, K[1:])), 'claves de cámara desordenadas'
 def _pista():
     dt = 1 / 120; n = int((FIN + 4) / dt); tt = np.arange(n) * dt - 2; X = np.array([[k[0], *P(k[1], k[2]), np.log(k[3]), *k[4:]] for k in K]); o = np.zeros((n, 6))
     for i, t in enumerate(tt):
@@ -103,7 +104,7 @@ def rotula(im, t, M):
     for i, l in enumerate(SUB):
         a = l[0][1]; b = SUB[i + 1][0][1] if i + 1 < len(SUB) else FIN; b = min(b, l[-1][1] + 1.5)
         if a <= t < b:
-            f = fu(BC, 92 * u); es = f.getlength(" "); w = sum(f.getlength(x[0]) for x in l) + es * (len(l) - 1); z = min(1, 960 * u / w); f = fu(BC, 92 * u * z); es = f.getlength(" "); w = sum(f.getlength(x[0]) for x in l) + es * (len(l) - 1); x = (W - w) / 2; k = float(sm(a - .01, a + .09, t))
+            f = fu(BC, 92 * u); es = f.getlength(" "); w = sum(f.getlength(x[0]) for x in l) + es * (len(l) - 1); z = min(1, 960 * u / w); f = fu(BC, 92 * u * z); es = f.getlength(" "); w = sum(f.getlength(x[0]) for x in l) + es * (len(l) - 1); x = (W - w) / 2; k = 1. if i and a - min(a, SUB[i - 1][-1][1] + 1.5) < .01 else float(sm(a - .01, a + .09, t))
             for j, q in enumerate(l):
                 sig = l[j + 1][1] if j + 1 < len(l) else b; txt((x, 1500 * u), q[0], f, ROS if q[1] <= t < sig else INK, k, "ls", 8); x += f.getlength(q[0]) + es
     return Image.alpha_composite(im.convert("RGBA"), capa).convert("RGB") if capa else im
