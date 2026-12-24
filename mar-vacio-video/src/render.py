@@ -1,5 +1,5 @@
 """render.py hoja salida.jpg t … | tramo salida.mp4 f0 f1     ESC=.5 versión ligera, ESC=1 final; FPS, SUB = pasadas por fotograma (suavizado y desenfoque)"""
-import os, sys, subprocess, time; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import os, sys, math, subprocess, time; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np, cv2; from PIL import Image, ImageDraw, ImageFont
 from globo import Globo, Vista, vec, exagera; import escenas as X; from escenas import D
 ESC = float(os.environ.get("ESC", .5)); FPS = int(os.environ.get("FPS", 30)); SUB = int(os.environ.get("SUB", 4)); W, H = round(1080 * ESC), round(1920 * ESC)
@@ -50,8 +50,8 @@ def rotulos(im, t, v):
                 m = np.zeros((H, W), np.uint8); [cv2.circle(m, (round(x * ESC * 16), round(y_ * ESC * 16)), round(r * ESC * 16), k, -1, cv2.LINE_AA, 4) for r, k in ((13, 90), (8, 255))]; im += (1 - im) * (m.astype(np.float32) / 255 * al)[..., None]
                 if an == "b": pega(im, s, x, y_ + 62, 44, 600, al)
                 else: pega(im, s, x + (24 if an == "d" else -24), y_ + 14, 44, 600, al, anc="i" if an == "d" else "d")
-    if 35.6 < t < 37.9:      # señala el charco
-        q, _ = v.pantalla(np.array([vec(142.42, 11.37, 1 - 10700 * exagera(v.ancho) / 6371000)]), W); al = sm(35.6, 36.1, t) * (1 - sm(37.5, 37.85, t)); m = np.zeros((H, W), np.uint8); ra = 235 * (140 / v.ancho) ** .5 * (1 + .25 * (1 - sm(35.6, 36.3, t))) * ESC
+    if 35.6 < t < 37.7:      # señala el charco
+        q, _ = v.pantalla(np.array([vec(142.42, 11.37, 1 - 10700 * exagera(v.ancho) / 6371000)]), W); al = sm(35.6, 36.1, t) * (1 - sm(37.35, 37.65, t)); m = np.zeros((H, W), np.uint8); ra = 235 * (140 / v.ancho) ** .5 * (1 + .25 * (1 - sm(35.6, 36.3, t))) * ESC
         cv2.ellipse(m, (round(q[0, 0] * 16), round(q[0, 1] * 16)), (round(ra * 16), round(ra * .42 * 16)), 0, 0, 360, 255, max(1, round(5 * ESC)), cv2.LINE_AA, 4); m = m.astype(np.float32) / 255; g = cv2.GaussianBlur(m, (0, 0), 9 * ESC); im += (g * .5 * al)[..., None] * AMB; im += (AMB - im) * (m * al)[..., None]
     # contador y agua que queda
     n = X.nivel(t); r = round(-n); r = r if r < 400 else round(r / 10) * 10; num = ("−" if r else "") + (f"{r:,}".replace(",", ".")); al = 1.
@@ -72,11 +72,11 @@ def rotulos(im, t, v):
                 if p: pega(im, p, 540, y0_ + (len(L) - 1) * 78 + 60, 44, 500, al * sm(a + .3, a + .8, t), col=(1, .90, .66))
 JIT = [(.125, .375), (-.375, .125), (.375, -.125), (-.125, -.375)]
 def cuadro(G, t):
-    ac = 0
-    for i in range(SUB):
-        ts = t + ((i + .5) / SUB - .5) * .5 / FPS; lo, la, w, inc = X.camara(ts); v = Vista(lo, la, w, inc, 0, dy=0.02); jx, jy = JIT[i % 4] if SUB > 1 else (0, 0); J = np.eye(4); J[0, 3], J[1, 3] = jx * 2 / W, jy * 2 / H; v.M = J @ v.M
+    ac = 0; a, b = X.camara(t - .25 / FPS), X.camara(t + .25 / FPS); px = max(np.linalg.norm(vec(*a[:2]) - vec(*b[:2])) * 6371 / a[2] * W, abs(math.log(a[2] / b[2])) * H / 2); SU = SUB if SUB == 1 else int(np.clip(px / 2.5, SUB, 14))   # más pasadas cuanto más rápido va
+    for i in range(SU):
+        ts = t + ((i + .5) / SU - .5) * .5 / FPS; lo, la, w, inc = X.camara(ts); v = Vista(lo, la, w, inc, 0, dy=0.02); jx, jy = JIT[i % 4] if SU > 1 else (0, 0); J = np.eye(4); J[0, 3], J[1, 3] = jx * 2 / W, jy * 2 / H; v.M = J @ v.M
         ac = ac + G.dibuja(v, X.nivel(ts), mojado=max(12, -X.nivel(ts) * .16))
-    im = np.ascontiguousarray(ac / SUB); lo, la, w, inc = X.camara(t); v = Vista(lo, la, w, inc, 0, dy=0.02); im = np.clip(im, 0, 1.2); rotulos(im, t % D, v)
+    im = np.ascontiguousarray(ac / SU); lo, la, w, inc = X.camara(t); v = Vista(lo, la, w, inc, 0, dy=0.02); im = np.clip(im, 0, 1.2); rotulos(im, t % D, v)
     rng = np.random.default_rng(int(t * FPS)); im += (rng.random((H, W, 1), np.float32) - .5) / 255; return (np.clip(im, 0, 1) * 255 + .5).astype(np.uint8)
 if __name__ == "__main__":
     G = Globo(W, H); m, a = sys.argv[1], sys.argv[2:]
