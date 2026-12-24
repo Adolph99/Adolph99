@@ -129,5 +129,5 @@ Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
     open("sub16.ass","w").write(A)
     if "--parcial" in sys.argv: print("etiquetas hechas");return
     T=m16.INI[-1];crf=sys.argv[2] if len(sys.argv)>2 else "27"
-    subprocess.run(["ffmpeg","-v","error","-y","-f","concat","-safe","0","-i","lista16.txt","-i","mezcla16.wav","-map","0:v","-map","1:a","-vf",f"eq=saturation=1.05:contrast=1.02:gamma=1.03,vignette=PI/12,ass=sub16.ass,fade=t=out:st={T-1.2:.2f}:d=1.2","-af",f"afade=t=out:st={T-2:.2f}:d=2","-c:v","libx264","-preset","medium","-crf",crf,"-c:a","aac","-b:a","160k","-movflags","+faststart",sys.argv[1]],check=True);print("listo",sys.argv[1],os.path.getsize(sys.argv[1])//10**6,"MB")
+    subprocess.run(["ffmpeg","-v","error","-y","-f","concat","-safe","0","-i","lista16.txt","-i","mezcla16.wav","-map","0:v","-map","1:a","-vf",f"eq=saturation=1.05:contrast=1.02:gamma=1.03,gradfun=1.6:20,vignette=PI/12,ass=sub16.ass,fade=t=out:st={T-1.2:.2f}:d=1.2","-af",f"afade=t=out:st={T-2:.2f}:d=2","-c:v","libx264","-preset","medium","-crf",crf,"-c:a","aac","-b:a","160k","-movflags","+faststart",sys.argv[1]],check=True);print("listo",sys.argv[1],os.path.getsize(sys.argv[1])//10**6,"MB")
 if __name__=="__main__": main()
