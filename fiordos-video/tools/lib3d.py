@@ -9,7 +9,7 @@ def limpia():
     sc.cycles.samples=int(os.environ.get('SPP','8'));sc.cycles.use_adaptive_sampling=False
     sc.cycles.use_denoising=True;sc.cycles.denoiser='OPENIMAGEDENOISE';sc.cycles.denoising_prefilter='NONE'
     sc.cycles.max_bounces=int(os.environ.get('REB','4'));sc.cycles.diffuse_bounces=2;sc.cycles.glossy_bounces=2;sc.cycles.transmission_bounces=2
-    sc.render.use_persistent_data=True;sc.cycles.debug_use_compact_bvh=True
+    sc.render.use_persistent_data=os.environ.get("PERS","1")=="1";sc.cycles.debug_use_compact_bvh=True
     if os.environ.get('RAPIDO'):
         sc.cycles.use_fast_gi=True;sc.cycles.fast_gi_method='REPLACE';sc.cycles.ao_bounces=1;sc.cycles.ao_bounces_render=1
     sc.render.resolution_x,sc.render.resolution_y=960,540
