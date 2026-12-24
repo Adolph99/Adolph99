@@ -1,0 +1,603 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: S,Barlow Condensed SemiBold,110,&H00F2F8FC,&H00F2F8FC,&H00140E0A,&H60000000,0,0,0,0,100,100,1.4,0,1,6,4,5,40,40,40,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.48,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Esta{\1c&HF2F8FC&} es la montaña
+Dialogue: 0,0:00:00.48,0:00:00.64,S,,0,0,0,,{\pos(540,1500)}Esta {\1c&H2BBCFF&}es{\1c&HF2F8FC&} la montaña
+Dialogue: 0,0:00:00.64,0:00:00.80,S,,0,0,0,,{\pos(540,1500)}Esta es {\1c&H2BBCFF&}la{\1c&HF2F8FC&} montaña
+Dialogue: 0,0:00:00.80,0:00:01.36,S,,0,0,0,,{\pos(540,1500)}Esta es la {\1c&H2BBCFF&}montaña{\1c&HF2F8FC&}
+Dialogue: 0,0:00:01.36,0:00:01.60,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}más{\1c&HF2F8FC&} alta del planeta.
+Dialogue: 0,0:00:01.60,0:00:01.92,S,,0,0,0,,{\pos(540,1500)}más {\1c&H2BBCFF&}alta{\1c&HF2F8FC&} del planeta.
+Dialogue: 0,0:00:01.92,0:00:02.08,S,,0,0,0,,{\pos(540,1500)}más alta {\1c&H2BBCFF&}del{\1c&HF2F8FC&} planeta.
+Dialogue: 0,0:00:02.08,0:00:02.64,S,,0,0,0,,{\pos(540,1500)}más alta del {\1c&H2BBCFF&}planeta.{\1c&HF2F8FC&}
+Dialogue: 0,0:00:02.64,0:00:02.88,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Y{\1c&HF2F8FC&} todavía no ha
+Dialogue: 0,0:00:02.88,0:00:03.36,S,,0,0,0,,{\pos(540,1500)}Y {\1c&H2BBCFF&}todavía{\1c&HF2F8FC&} no ha
+Dialogue: 0,0:00:03.36,0:00:03.52,S,,0,0,0,,{\pos(540,1500)}Y todavía {\1c&H2BBCFF&}no{\1c&HF2F8FC&} ha
+Dialogue: 0,0:00:03.52,0:00:03.68,S,,0,0,0,,{\pos(540,1500)}Y todavía no {\1c&H2BBCFF&}ha{\1c&HF2F8FC&}
+Dialogue: 0,0:00:03.68,0:00:04.16,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}terminado{\1c&HF2F8FC&} de crecer.
+Dialogue: 0,0:00:04.16,0:00:04.32,S,,0,0,0,,{\pos(540,1500)}terminado {\1c&H2BBCFF&}de{\1c&HF2F8FC&} crecer.
+Dialogue: 0,0:00:04.32,0:00:05.21,S,,0,0,0,,{\pos(540,1500)}terminado de {\1c&H2BBCFF&}crecer.{\1c&HF2F8FC&}
+Dialogue: 0,0:00:05.21,0:00:05.40,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}En{\1c&HF2F8FC&} 2020,
+Dialogue: 0,0:00:05.40,0:00:06.30,S,,0,0,0,,{\pos(540,1500)}En {\1c&H2BBCFF&}2020,{\1c&HF2F8FC&}
+Dialogue: 0,0:00:06.30,0:00:06.64,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}China{\1c&HF2F8FC&} y Nepal anunciaron
+Dialogue: 0,0:00:06.64,0:00:06.88,S,,0,0,0,,{\pos(540,1500)}China {\1c&H2BBCFF&}y{\1c&HF2F8FC&} Nepal anunciaron
+Dialogue: 0,0:00:06.88,0:00:07.36,S,,0,0,0,,{\pos(540,1500)}China y {\1c&H2BBCFF&}Nepal{\1c&HF2F8FC&} anunciaron
+Dialogue: 0,0:00:07.36,0:00:08.00,S,,0,0,0,,{\pos(540,1500)}China y Nepal {\1c&H2BBCFF&}anunciaron{\1c&HF2F8FC&}
+Dialogue: 0,0:00:08.00,0:00:08.40,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}juntos{\1c&HF2F8FC&} la medida
+Dialogue: 0,0:00:08.40,0:00:08.56,S,,0,0,0,,{\pos(540,1500)}juntos {\1c&H2BBCFF&}la{\1c&HF2F8FC&} medida
+Dialogue: 0,0:00:08.56,0:00:08.88,S,,0,0,0,,{\pos(540,1500)}juntos la {\1c&H2BBCFF&}medida{\1c&HF2F8FC&}
+Dialogue: 0,0:00:08.88,0:00:09.28,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}oficial{\1c&HF2F8FC&} del Everest:
+Dialogue: 0,0:00:09.28,0:00:09.52,S,,0,0,0,,{\pos(540,1500)}oficial {\1c&H2BBCFF&}del{\1c&HF2F8FC&} Everest:
+Dialogue: 0,0:00:09.52,0:00:09.90,S,,0,0,0,,{\pos(540,1500)}oficial del {\1c&H2BBCFF&}Everest:{\1c&HF2F8FC&}
+Dialogue: 0,0:00:09.90,0:00:12.16,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}8.848{\1c&HF2F8FC&} metros,
+Dialogue: 0,0:00:12.16,0:00:12.59,S,,0,0,0,,{\pos(540,1500)}8.848 {\1c&H2BBCFF&}metros,{\1c&HF2F8FC&}
+Dialogue: 0,0:00:12.59,0:00:12.82,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}con{\1c&HF2F8FC&} 86 centímetros.
+Dialogue: 0,0:00:12.82,0:00:13.60,S,,0,0,0,,{\pos(540,1500)}con {\1c&H2BBCFF&}86{\1c&HF2F8FC&} centímetros.
+Dialogue: 0,0:00:13.60,0:00:14.56,S,,0,0,0,,{\pos(540,1500)}con 86 {\1c&H2BBCFF&}centímetros.{\1c&HF2F8FC&}
+Dialogue: 0,0:00:14.56,0:00:14.80,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Los{\1c&HF2F8FC&} GPS indican
+Dialogue: 0,0:00:14.80,0:00:15.44,S,,0,0,0,,{\pos(540,1500)}Los {\1c&H2BBCFF&}GPS{\1c&HF2F8FC&} indican
+Dialogue: 0,0:00:15.44,0:00:15.76,S,,0,0,0,,{\pos(540,1500)}Los GPS {\1c&H2BBCFF&}indican{\1c&HF2F8FC&}
+Dialogue: 0,0:00:15.76,0:00:15.92,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}que{\1c&HF2F8FC&} sube unos 2
+Dialogue: 0,0:00:15.92,0:00:16.32,S,,0,0,0,,{\pos(540,1500)}que {\1c&H2BBCFF&}sube{\1c&HF2F8FC&} unos 2
+Dialogue: 0,0:00:16.32,0:00:16.56,S,,0,0,0,,{\pos(540,1500)}que sube {\1c&H2BBCFF&}unos{\1c&HF2F8FC&} 2
+Dialogue: 0,0:00:16.56,0:00:16.88,S,,0,0,0,,{\pos(540,1500)}que sube unos {\1c&H2BBCFF&}2{\1c&HF2F8FC&}
+Dialogue: 0,0:00:16.88,0:00:17.52,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}milímetros{\1c&HF2F8FC&} cada año.
+Dialogue: 0,0:00:17.52,0:00:17.76,S,,0,0,0,,{\pos(540,1500)}milímetros {\1c&H2BBCFF&}cada{\1c&HF2F8FC&} año.
+Dialogue: 0,0:00:17.76,0:00:18.65,S,,0,0,0,,{\pos(540,1500)}milímetros cada {\1c&H2BBCFF&}año.{\1c&HF2F8FC&}
+Dialogue: 0,0:00:18.65,0:00:18.80,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Para{\1c&HF2F8FC&} entender por qué,
+Dialogue: 0,0:00:18.80,0:00:19.36,S,,0,0,0,,{\pos(540,1500)}Para {\1c&H2BBCFF&}entender{\1c&HF2F8FC&} por qué,
+Dialogue: 0,0:00:19.36,0:00:19.52,S,,0,0,0,,{\pos(540,1500)}Para entender {\1c&H2BBCFF&}por{\1c&HF2F8FC&} qué,
+Dialogue: 0,0:00:19.52,0:00:19.92,S,,0,0,0,,{\pos(540,1500)}Para entender por {\1c&H2BBCFF&}qué,{\1c&HF2F8FC&}
+Dialogue: 0,0:00:19.92,0:00:20.08,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}hay{\1c&HF2F8FC&} que retroceder
+Dialogue: 0,0:00:20.08,0:00:20.24,S,,0,0,0,,{\pos(540,1500)}hay {\1c&H2BBCFF&}que{\1c&HF2F8FC&} retroceder
+Dialogue: 0,0:00:20.24,0:00:21.04,S,,0,0,0,,{\pos(540,1500)}hay que {\1c&H2BBCFF&}retroceder{\1c&HF2F8FC&}
+Dialogue: 0,0:00:21.04,0:00:21.60,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}80{\1c&HF2F8FC&} millones de años.
+Dialogue: 0,0:00:21.60,0:00:22.00,S,,0,0,0,,{\pos(540,1500)}80 {\1c&H2BBCFF&}millones{\1c&HF2F8FC&} de años.
+Dialogue: 0,0:00:22.00,0:00:22.16,S,,0,0,0,,{\pos(540,1500)}80 millones {\1c&H2BBCFF&}de{\1c&HF2F8FC&} años.
+Dialogue: 0,0:00:22.16,0:00:22.91,S,,0,0,0,,{\pos(540,1500)}80 millones de {\1c&H2BBCFF&}años.{\1c&HF2F8FC&}
+Dialogue: 0,0:00:22.91,0:00:23.60,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}India{\1c&HF2F8FC&} estaba
+Dialogue: 0,0:00:23.60,0:00:23.80,S,,0,0,0,,{\pos(540,1500)}India {\1c&H2BBCFF&}estaba{\1c&HF2F8FC&}
+Dialogue: 0,0:00:23.80,0:00:24.00,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}a{\1c&HF2F8FC&} unos 6.400 kilómetros
+Dialogue: 0,0:00:24.00,0:00:24.36,S,,0,0,0,,{\pos(540,1500)}a {\1c&H2BBCFF&}unos{\1c&HF2F8FC&} 6.400 kilómetros
+Dialogue: 0,0:00:24.36,0:00:25.44,S,,0,0,0,,{\pos(540,1500)}a unos {\1c&H2BBCFF&}6.400{\1c&HF2F8FC&} kilómetros
+Dialogue: 0,0:00:25.44,0:00:26.00,S,,0,0,0,,{\pos(540,1500)}a unos 6.400 {\1c&H2BBCFF&}kilómetros{\1c&HF2F8FC&}
+Dialogue: 0,0:00:26.00,0:00:26.16,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}al{\1c&HF2F8FC&} sur de Asia,
+Dialogue: 0,0:00:26.16,0:00:26.40,S,,0,0,0,,{\pos(540,1500)}al {\1c&H2BBCFF&}sur{\1c&HF2F8FC&} de Asia,
+Dialogue: 0,0:00:26.40,0:00:26.56,S,,0,0,0,,{\pos(540,1500)}al sur {\1c&H2BBCFF&}de{\1c&HF2F8FC&} Asia,
+Dialogue: 0,0:00:26.56,0:00:27.04,S,,0,0,0,,{\pos(540,1500)}al sur de {\1c&H2BBCFF&}Asia,{\1c&HF2F8FC&}
+Dialogue: 0,0:00:27.04,0:00:27.20,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}y{\1c&HF2F8FC&} avanzaba 9
+Dialogue: 0,0:00:27.20,0:00:27.84,S,,0,0,0,,{\pos(540,1500)}y {\1c&H2BBCFF&}avanzaba{\1c&HF2F8FC&} 9
+Dialogue: 0,0:00:27.84,0:00:28.16,S,,0,0,0,,{\pos(540,1500)}y avanzaba {\1c&H2BBCFF&}9{\1c&HF2F8FC&}
+Dialogue: 0,0:00:28.16,0:00:28.48,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}metros{\1c&HF2F8FC&} por siglo.
+Dialogue: 0,0:00:28.48,0:00:28.72,S,,0,0,0,,{\pos(540,1500)}metros {\1c&H2BBCFF&}por{\1c&HF2F8FC&} siglo.
+Dialogue: 0,0:00:28.72,0:00:29.36,S,,0,0,0,,{\pos(540,1500)}metros por {\1c&H2BBCFF&}siglo.{\1c&HF2F8FC&}
+Dialogue: 0,0:00:29.36,0:00:29.76,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Hace{\1c&HF2F8FC&} unos 50 millones
+Dialogue: 0,0:00:29.76,0:00:30.00,S,,0,0,0,,{\pos(540,1500)}Hace {\1c&H2BBCFF&}unos{\1c&HF2F8FC&} 50 millones
+Dialogue: 0,0:00:30.00,0:00:30.48,S,,0,0,0,,{\pos(540,1500)}Hace unos {\1c&H2BBCFF&}50{\1c&HF2F8FC&} millones
+Dialogue: 0,0:00:30.48,0:00:30.80,S,,0,0,0,,{\pos(540,1500)}Hace unos 50 {\1c&H2BBCFF&}millones{\1c&HF2F8FC&}
+Dialogue: 0,0:00:30.80,0:00:30.88,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}de{\1c&HF2F8FC&} años, chocaron.
+Dialogue: 0,0:00:30.88,0:00:31.40,S,,0,0,0,,{\pos(540,1500)}de {\1c&H2BBCFF&}años,{\1c&HF2F8FC&} chocaron.
+Dialogue: 0,0:00:31.40,0:00:32.37,S,,0,0,0,,{\pos(540,1500)}de años, {\1c&H2BBCFF&}chocaron.{\1c&HF2F8FC&}
+Dialogue: 0,0:00:32.37,0:00:32.48,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}El{\1c&HF2F8FC&} océano que había
+Dialogue: 0,0:00:32.48,0:00:32.88,S,,0,0,0,,{\pos(540,1500)}El {\1c&H2BBCFF&}océano{\1c&HF2F8FC&} que había
+Dialogue: 0,0:00:32.88,0:00:33.12,S,,0,0,0,,{\pos(540,1500)}El océano {\1c&H2BBCFF&}que{\1c&HF2F8FC&} había
+Dialogue: 0,0:00:33.12,0:00:33.36,S,,0,0,0,,{\pos(540,1500)}El océano que {\1c&H2BBCFF&}había{\1c&HF2F8FC&}
+Dialogue: 0,0:00:33.36,0:00:33.44,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}en{\1c&HF2F8FC&} medio se cerró,
+Dialogue: 0,0:00:33.44,0:00:33.76,S,,0,0,0,,{\pos(540,1500)}en {\1c&H2BBCFF&}medio{\1c&HF2F8FC&} se cerró,
+Dialogue: 0,0:00:33.76,0:00:33.92,S,,0,0,0,,{\pos(540,1500)}en medio {\1c&H2BBCFF&}se{\1c&HF2F8FC&} cerró,
+Dialogue: 0,0:00:33.92,0:00:34.48,S,,0,0,0,,{\pos(540,1500)}en medio se {\1c&H2BBCFF&}cerró,{\1c&HF2F8FC&}
+Dialogue: 0,0:00:34.48,0:00:34.72,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}y{\1c&HF2F8FC&} parte de aquel fondo
+Dialogue: 0,0:00:34.72,0:00:34.88,S,,0,0,0,,{\pos(540,1500)}y {\1c&H2BBCFF&}parte{\1c&HF2F8FC&} de aquel fondo
+Dialogue: 0,0:00:34.88,0:00:34.96,S,,0,0,0,,{\pos(540,1500)}y parte {\1c&H2BBCFF&}de{\1c&HF2F8FC&} aquel fondo
+Dialogue: 0,0:00:34.96,0:00:35.28,S,,0,0,0,,{\pos(540,1500)}y parte de {\1c&H2BBCFF&}aquel{\1c&HF2F8FC&} fondo
+Dialogue: 0,0:00:35.28,0:00:35.60,S,,0,0,0,,{\pos(540,1500)}y parte de aquel {\1c&H2BBCFF&}fondo{\1c&HF2F8FC&}
+Dialogue: 0,0:00:35.60,0:00:36.08,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}marino{\1c&HF2F8FC&} quedó aquí arriba.
+Dialogue: 0,0:00:36.08,0:00:36.64,S,,0,0,0,,{\pos(540,1500)}marino {\1c&H2BBCFF&}quedó{\1c&HF2F8FC&} aquí arriba.
+Dialogue: 0,0:00:36.64,0:00:36.96,S,,0,0,0,,{\pos(540,1500)}marino quedó {\1c&H2BBCFF&}aquí{\1c&HF2F8FC&} arriba.
+Dialogue: 0,0:00:36.96,0:00:37.98,S,,0,0,0,,{\pos(540,1500)}marino quedó aquí {\1c&H2BBCFF&}arriba.{\1c&HF2F8FC&}
+Dialogue: 0,0:00:37.98,0:00:38.04,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}La{\1c&HF2F8FC&} cima del Everest
+Dialogue: 0,0:00:38.04,0:00:38.32,S,,0,0,0,,{\pos(540,1500)}La {\1c&H2BBCFF&}cima{\1c&HF2F8FC&} del Everest
+Dialogue: 0,0:00:38.32,0:00:38.48,S,,0,0,0,,{\pos(540,1500)}La cima {\1c&H2BBCFF&}del{\1c&HF2F8FC&} Everest
+Dialogue: 0,0:00:38.48,0:00:39.04,S,,0,0,0,,{\pos(540,1500)}La cima del {\1c&H2BBCFF&}Everest{\1c&HF2F8FC&}
+Dialogue: 0,0:00:39.04,0:00:39.20,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}es{\1c&HF2F8FC&} roca caliza,
+Dialogue: 0,0:00:39.20,0:00:39.52,S,,0,0,0,,{\pos(540,1500)}es {\1c&H2BBCFF&}roca{\1c&HF2F8FC&} caliza,
+Dialogue: 0,0:00:39.52,0:00:40.20,S,,0,0,0,,{\pos(540,1500)}es roca {\1c&H2BBCFF&}caliza,{\1c&HF2F8FC&}
+Dialogue: 0,0:00:40.20,0:00:40.40,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}con{\1c&HF2F8FC&} fragmentos
+Dialogue: 0,0:00:40.40,0:00:40.96,S,,0,0,0,,{\pos(540,1500)}con {\1c&H2BBCFF&}fragmentos{\1c&HF2F8FC&}
+Dialogue: 0,0:00:40.96,0:00:41.20,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}de{\1c&HF2F8FC&} trilobites,
+Dialogue: 0,0:00:41.20,0:00:42.38,S,,0,0,0,,{\pos(540,1500)}de {\1c&H2BBCFF&}trilobites,{\1c&HF2F8FC&}
+Dialogue: 0,0:00:42.38,0:00:42.72,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}animales{\1c&HF2F8FC&} que vivieron
+Dialogue: 0,0:00:42.72,0:00:42.88,S,,0,0,0,,{\pos(540,1500)}animales {\1c&H2BBCFF&}que{\1c&HF2F8FC&} vivieron
+Dialogue: 0,0:00:42.88,0:00:43.28,S,,0,0,0,,{\pos(540,1500)}animales que {\1c&H2BBCFF&}vivieron{\1c&HF2F8FC&}
+Dialogue: 0,0:00:43.28,0:00:43.36,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}en{\1c&HF2F8FC&} el mar hace
+Dialogue: 0,0:00:43.36,0:00:43.60,S,,0,0,0,,{\pos(540,1500)}en {\1c&H2BBCFF&}el{\1c&HF2F8FC&} mar hace
+Dialogue: 0,0:00:43.60,0:00:43.84,S,,0,0,0,,{\pos(540,1500)}en el {\1c&H2BBCFF&}mar{\1c&HF2F8FC&} hace
+Dialogue: 0,0:00:43.84,0:00:44.08,S,,0,0,0,,{\pos(540,1500)}en el mar {\1c&H2BBCFF&}hace{\1c&HF2F8FC&}
+Dialogue: 0,0:00:44.08,0:00:44.24,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}más{\1c&HF2F8FC&} de 450
+Dialogue: 0,0:00:44.24,0:00:44.75,S,,0,0,0,,{\pos(540,1500)}más {\1c&H2BBCFF&}de{\1c&HF2F8FC&} 450
+Dialogue: 0,0:00:44.75,0:00:45.34,S,,0,0,0,,{\pos(540,1500)\fad(0,90)}más de {\1c&H2BBCFF&}450{\1c&HF2F8FC&}
+Dialogue: 0,0:00:45.76,0:00:46.16,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}millones{\1c&HF2F8FC&} de años.
+Dialogue: 0,0:00:46.16,0:00:46.40,S,,0,0,0,,{\pos(540,1500)}millones {\1c&H2BBCFF&}de{\1c&HF2F8FC&} años.
+Dialogue: 0,0:00:46.40,0:00:47.40,S,,0,0,0,,{\pos(540,1500)}millones de {\1c&H2BBCFF&}años.{\1c&HF2F8FC&}
+Dialogue: 0,0:00:47.40,0:00:47.46,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}El{\1c&HF2F8FC&} choque no ha
+Dialogue: 0,0:00:47.46,0:00:47.92,S,,0,0,0,,{\pos(540,1500)}El {\1c&H2BBCFF&}choque{\1c&HF2F8FC&} no ha
+Dialogue: 0,0:00:47.92,0:00:48.08,S,,0,0,0,,{\pos(540,1500)}El choque {\1c&H2BBCFF&}no{\1c&HF2F8FC&} ha
+Dialogue: 0,0:00:48.08,0:00:48.16,S,,0,0,0,,{\pos(540,1500)}El choque no {\1c&H2BBCFF&}ha{\1c&HF2F8FC&}
+Dialogue: 0,0:00:48.16,0:00:48.88,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}terminado.{\1c&HF2F8FC&}
+Dialogue: 0,0:00:48.88,0:00:49.44,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}India{\1c&HF2F8FC&} sigue avanzando
+Dialogue: 0,0:00:49.44,0:00:49.76,S,,0,0,0,,{\pos(540,1500)}India {\1c&H2BBCFF&}sigue{\1c&HF2F8FC&} avanzando
+Dialogue: 0,0:00:49.76,0:00:50.24,S,,0,0,0,,{\pos(540,1500)}India sigue {\1c&H2BBCFF&}avanzando{\1c&HF2F8FC&}
+Dialogue: 0,0:00:50.24,0:00:50.56,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}hacia{\1c&HF2F8FC&} Asia unos 4
+Dialogue: 0,0:00:50.56,0:00:50.96,S,,0,0,0,,{\pos(540,1500)}hacia {\1c&H2BBCFF&}Asia{\1c&HF2F8FC&} unos 4
+Dialogue: 0,0:00:50.96,0:00:51.28,S,,0,0,0,,{\pos(540,1500)}hacia Asia {\1c&H2BBCFF&}unos{\1c&HF2F8FC&} 4
+Dialogue: 0,0:00:51.28,0:00:51.60,S,,0,0,0,,{\pos(540,1500)}hacia Asia unos {\1c&H2BBCFF&}4{\1c&HF2F8FC&}
+Dialogue: 0,0:00:51.60,0:00:52.16,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}centímetros{\1c&HF2F8FC&} al año,
+Dialogue: 0,0:00:52.16,0:00:52.32,S,,0,0,0,,{\pos(540,1500)}centímetros {\1c&H2BBCFF&}al{\1c&HF2F8FC&} año,
+Dialogue: 0,0:00:52.32,0:00:52.80,S,,0,0,0,,{\pos(540,1500)}centímetros al {\1c&H2BBCFF&}año,{\1c&HF2F8FC&}
+Dialogue: 0,0:00:52.80,0:00:52.96,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}y{\1c&HF2F8FC&} cerca de la mitad
+Dialogue: 0,0:00:52.96,0:00:53.20,S,,0,0,0,,{\pos(540,1500)}y {\1c&H2BBCFF&}cerca{\1c&HF2F8FC&} de la mitad
+Dialogue: 0,0:00:53.20,0:00:53.36,S,,0,0,0,,{\pos(540,1500)}y cerca {\1c&H2BBCFF&}de{\1c&HF2F8FC&} la mitad
+Dialogue: 0,0:00:53.36,0:00:53.44,S,,0,0,0,,{\pos(540,1500)}y cerca de {\1c&H2BBCFF&}la{\1c&HF2F8FC&} mitad
+Dialogue: 0,0:00:53.44,0:00:53.84,S,,0,0,0,,{\pos(540,1500)}y cerca de la {\1c&H2BBCFF&}mitad{\1c&HF2F8FC&}
+Dialogue: 0,0:00:53.84,0:00:54.08,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}la{\1c&HF2F8FC&} absorbe el Himalaya.
+Dialogue: 0,0:00:54.08,0:00:54.56,S,,0,0,0,,{\pos(540,1500)}la {\1c&H2BBCFF&}absorbe{\1c&HF2F8FC&} el Himalaya.
+Dialogue: 0,0:00:54.56,0:00:54.72,S,,0,0,0,,{\pos(540,1500)}la absorbe {\1c&H2BBCFF&}el{\1c&HF2F8FC&} Himalaya.
+Dialogue: 0,0:00:54.72,0:00:55.68,S,,0,0,0,,{\pos(540,1500)}la absorbe el {\1c&H2BBCFF&}Himalaya.{\1c&HF2F8FC&}
+Dialogue: 0,0:00:55.68,0:00:55.92,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Pero{\1c&HF2F8FC&} el Everest
+Dialogue: 0,0:00:55.92,0:00:56.08,S,,0,0,0,,{\pos(540,1500)}Pero {\1c&H2BBCFF&}el{\1c&HF2F8FC&} Everest
+Dialogue: 0,0:00:56.08,0:00:56.64,S,,0,0,0,,{\pos(540,1500)}Pero el {\1c&H2BBCFF&}Everest{\1c&HF2F8FC&}
+Dialogue: 0,0:00:56.64,0:00:56.88,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}tiene{\1c&HF2F8FC&} otra ayuda.
+Dialogue: 0,0:00:56.88,0:00:57.04,S,,0,0,0,,{\pos(540,1500)}tiene {\1c&H2BBCFF&}otra{\1c&HF2F8FC&} ayuda.
+Dialogue: 0,0:00:57.04,0:00:57.77,S,,0,0,0,,{\pos(540,1500)}tiene otra {\1c&H2BBCFF&}ayuda.{\1c&HF2F8FC&}
+Dialogue: 0,0:00:57.77,0:00:58.08,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Al{\1c&HF2F8FC&} este corre
+Dialogue: 0,0:00:58.08,0:00:58.40,S,,0,0,0,,{\pos(540,1500)}Al {\1c&H2BBCFF&}este{\1c&HF2F8FC&} corre
+Dialogue: 0,0:00:58.40,0:00:58.80,S,,0,0,0,,{\pos(540,1500)}Al este {\1c&H2BBCFF&}corre{\1c&HF2F8FC&}
+Dialogue: 0,0:00:58.80,0:00:58.88,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}el{\1c&HF2F8FC&} río Arun.
+Dialogue: 0,0:00:58.88,0:00:59.20,S,,0,0,0,,{\pos(540,1500)}el {\1c&H2BBCFF&}río{\1c&HF2F8FC&} Arun.
+Dialogue: 0,0:00:59.20,0:01:00.13,S,,0,0,0,,{\pos(540,1500)}el río {\1c&H2BBCFF&}Arun.{\1c&HF2F8FC&}
+Dialogue: 0,0:01:00.13,0:01:00.48,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Según{\1c&HF2F8FC&} un estudio de 2024,
+Dialogue: 0,0:01:00.48,0:01:00.64,S,,0,0,0,,{\pos(540,1500)}Según {\1c&H2BBCFF&}un{\1c&HF2F8FC&} estudio de 2024,
+Dialogue: 0,0:01:00.64,0:01:00.96,S,,0,0,0,,{\pos(540,1500)}Según un {\1c&H2BBCFF&}estudio{\1c&HF2F8FC&} de 2024,
+Dialogue: 0,0:01:00.96,0:01:01.28,S,,0,0,0,,{\pos(540,1500)}Según un estudio {\1c&H2BBCFF&}de{\1c&HF2F8FC&} 2024,
+Dialogue: 0,0:01:01.28,0:01:02.23,S,,0,0,0,,{\pos(540,1500)}Según un estudio de {\1c&H2BBCFF&}2024,{\1c&HF2F8FC&}
+Dialogue: 0,0:01:02.23,0:01:02.48,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}hace{\1c&HF2F8FC&} unos 89.000
+Dialogue: 0,0:01:02.48,0:01:02.75,S,,0,0,0,,{\pos(540,1500)}hace {\1c&H2BBCFF&}unos{\1c&HF2F8FC&} 89.000
+Dialogue: 0,0:01:02.75,0:01:03.51,S,,0,0,0,,{\pos(540,1500)\fad(0,90)}hace unos {\1c&H2BBCFF&}89.000{\1c&HF2F8FC&}
+Dialogue: 0,0:01:03.84,0:01:04.24,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}años{\1c&HF2F8FC&} su cauce se unió
+Dialogue: 0,0:01:04.24,0:01:04.48,S,,0,0,0,,{\pos(540,1500)}años {\1c&H2BBCFF&}su{\1c&HF2F8FC&} cauce se unió
+Dialogue: 0,0:01:04.48,0:01:04.88,S,,0,0,0,,{\pos(540,1500)}años su {\1c&H2BBCFF&}cauce{\1c&HF2F8FC&} se unió
+Dialogue: 0,0:01:04.88,0:01:05.04,S,,0,0,0,,{\pos(540,1500)}años su cauce {\1c&H2BBCFF&}se{\1c&HF2F8FC&} unió
+Dialogue: 0,0:01:05.04,0:01:05.44,S,,0,0,0,,{\pos(540,1500)}años su cauce se {\1c&H2BBCFF&}unió{\1c&HF2F8FC&}
+Dialogue: 0,0:01:05.44,0:01:05.60,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}a{\1c&HF2F8FC&} otro sistema de ríos
+Dialogue: 0,0:01:05.60,0:01:05.92,S,,0,0,0,,{\pos(540,1500)}a {\1c&H2BBCFF&}otro{\1c&HF2F8FC&} sistema de ríos
+Dialogue: 0,0:01:05.92,0:01:06.16,S,,0,0,0,,{\pos(540,1500)}a otro {\1c&H2BBCFF&}sistema{\1c&HF2F8FC&} de ríos
+Dialogue: 0,0:01:06.16,0:01:06.32,S,,0,0,0,,{\pos(540,1500)}a otro sistema {\1c&H2BBCFF&}de{\1c&HF2F8FC&} ríos
+Dialogue: 0,0:01:06.32,0:01:06.72,S,,0,0,0,,{\pos(540,1500)}a otro sistema de {\1c&H2BBCFF&}ríos{\1c&HF2F8FC&}
+Dialogue: 0,0:01:06.72,0:01:06.88,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}y{\1c&HF2F8FC&} empezó a excavar
+Dialogue: 0,0:01:06.88,0:01:07.20,S,,0,0,0,,{\pos(540,1500)}y {\1c&H2BBCFF&}empezó{\1c&HF2F8FC&} a excavar
+Dialogue: 0,0:01:07.20,0:01:07.36,S,,0,0,0,,{\pos(540,1500)}y empezó {\1c&H2BBCFF&}a{\1c&HF2F8FC&} excavar
+Dialogue: 0,0:01:07.36,0:01:07.84,S,,0,0,0,,{\pos(540,1500)}y empezó a {\1c&H2BBCFF&}excavar{\1c&HF2F8FC&}
+Dialogue: 0,0:01:07.84,0:01:08.08,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}mucho{\1c&HF2F8FC&} más rápido.
+Dialogue: 0,0:01:08.08,0:01:08.24,S,,0,0,0,,{\pos(540,1500)}mucho {\1c&H2BBCFF&}más{\1c&HF2F8FC&} rápido.
+Dialogue: 0,0:01:08.24,0:01:09.04,S,,0,0,0,,{\pos(540,1500)}mucho más {\1c&H2BBCFF&}rápido.{\1c&HF2F8FC&}
+Dialogue: 0,0:01:09.04,0:01:09.12,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Al{\1c&HF2F8FC&} perder ese peso,
+Dialogue: 0,0:01:09.12,0:01:09.52,S,,0,0,0,,{\pos(540,1500)}Al {\1c&H2BBCFF&}perder{\1c&HF2F8FC&} ese peso,
+Dialogue: 0,0:01:09.52,0:01:09.76,S,,0,0,0,,{\pos(540,1500)}Al perder {\1c&H2BBCFF&}ese{\1c&HF2F8FC&} peso,
+Dialogue: 0,0:01:09.76,0:01:10.17,S,,0,0,0,,{\pos(540,1500)}Al perder ese {\1c&H2BBCFF&}peso,{\1c&HF2F8FC&}
+Dialogue: 0,0:01:10.17,0:01:10.24,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}la{\1c&HF2F8FC&} corteza terrestre
+Dialogue: 0,0:01:10.24,0:01:10.72,S,,0,0,0,,{\pos(540,1500)}la {\1c&H2BBCFF&}corteza{\1c&HF2F8FC&} terrestre
+Dialogue: 0,0:01:10.72,0:01:11.20,S,,0,0,0,,{\pos(540,1500)}la corteza {\1c&H2BBCFF&}terrestre{\1c&HF2F8FC&}
+Dialogue: 0,0:01:11.20,0:01:11.60,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}flota{\1c&HF2F8FC&} más alto
+Dialogue: 0,0:01:11.60,0:01:11.76,S,,0,0,0,,{\pos(540,1500)}flota {\1c&H2BBCFF&}más{\1c&HF2F8FC&} alto
+Dialogue: 0,0:01:11.76,0:01:12.00,S,,0,0,0,,{\pos(540,1500)}flota más {\1c&H2BBCFF&}alto{\1c&HF2F8FC&}
+Dialogue: 0,0:01:12.00,0:01:12.24,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}sobre{\1c&HF2F8FC&} el manto.
+Dialogue: 0,0:01:12.24,0:01:12.40,S,,0,0,0,,{\pos(540,1500)}sobre {\1c&H2BBCFF&}el{\1c&HF2F8FC&} manto.
+Dialogue: 0,0:01:12.40,0:01:13.01,S,,0,0,0,,{\pos(540,1500)}sobre el {\1c&H2BBCFF&}manto.{\1c&HF2F8FC&}
+Dialogue: 0,0:01:13.01,0:01:13.12,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Eso{\1c&HF2F8FC&} le habría dado
+Dialogue: 0,0:01:13.12,0:01:13.28,S,,0,0,0,,{\pos(540,1500)}Eso {\1c&H2BBCFF&}le{\1c&HF2F8FC&} habría dado
+Dialogue: 0,0:01:13.28,0:01:13.52,S,,0,0,0,,{\pos(540,1500)}Eso le {\1c&H2BBCFF&}habría{\1c&HF2F8FC&} dado
+Dialogue: 0,0:01:13.52,0:01:13.68,S,,0,0,0,,{\pos(540,1500)}Eso le habría {\1c&H2BBCFF&}dado{\1c&HF2F8FC&}
+Dialogue: 0,0:01:13.68,0:01:13.84,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}al{\1c&HF2F8FC&} Everest entre 15
+Dialogue: 0,0:01:13.84,0:01:14.48,S,,0,0,0,,{\pos(540,1500)}al {\1c&H2BBCFF&}Everest{\1c&HF2F8FC&} entre 15
+Dialogue: 0,0:01:14.48,0:01:14.72,S,,0,0,0,,{\pos(540,1500)}al Everest {\1c&H2BBCFF&}entre{\1c&HF2F8FC&} 15
+Dialogue: 0,0:01:14.72,0:01:15.20,S,,0,0,0,,{\pos(540,1500)}al Everest entre {\1c&H2BBCFF&}15{\1c&HF2F8FC&}
+Dialogue: 0,0:01:15.20,0:01:15.44,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}y{\1c&HF2F8FC&} 50 metros.
+Dialogue: 0,0:01:15.44,0:01:16.00,S,,0,0,0,,{\pos(540,1500)}y {\1c&H2BBCFF&}50{\1c&HF2F8FC&} metros.
+Dialogue: 0,0:01:16.00,0:01:16.82,S,,0,0,0,,{\pos(540,1500)\fad(0,90)}y 50 {\1c&H2BBCFF&}metros.{\1c&HF2F8FC&}
+Dialogue: 0,0:01:17.22,0:01:18.09,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Entonces,{\1c&HF2F8FC&} ¿hasta
+Dialogue: 0,0:01:18.09,0:01:18.48,S,,0,0,0,,{\pos(540,1500)}Entonces, {\1c&H2BBCFF&}¿hasta{\1c&HF2F8FC&}
+Dialogue: 0,0:01:18.48,0:01:18.88,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}dónde{\1c&HF2F8FC&} puede llegar?
+Dialogue: 0,0:01:18.88,0:01:19.20,S,,0,0,0,,{\pos(540,1500)}dónde {\1c&H2BBCFF&}puede{\1c&HF2F8FC&} llegar?
+Dialogue: 0,0:01:19.20,0:01:20.07,S,,0,0,0,,{\pos(540,1500)}dónde puede {\1c&H2BBCFF&}llegar?{\1c&HF2F8FC&}
+Dialogue: 0,0:01:20.07,0:01:20.16,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}A{\1c&HF2F8FC&} largo plazo,
+Dialogue: 0,0:01:20.16,0:01:20.48,S,,0,0,0,,{\pos(540,1500)}A {\1c&H2BBCFF&}largo{\1c&HF2F8FC&} plazo,
+Dialogue: 0,0:01:20.48,0:01:20.88,S,,0,0,0,,{\pos(540,1500)}A largo {\1c&H2BBCFF&}plazo,{\1c&HF2F8FC&}
+Dialogue: 0,0:01:20.88,0:01:21.04,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}el{\1c&HF2F8FC&} ritmo se acerca más
+Dialogue: 0,0:01:21.04,0:01:21.36,S,,0,0,0,,{\pos(540,1500)}el {\1c&H2BBCFF&}ritmo{\1c&HF2F8FC&} se acerca más
+Dialogue: 0,0:01:21.36,0:01:21.52,S,,0,0,0,,{\pos(540,1500)}el ritmo {\1c&H2BBCFF&}se{\1c&HF2F8FC&} acerca más
+Dialogue: 0,0:01:21.52,0:01:21.92,S,,0,0,0,,{\pos(540,1500)}el ritmo se {\1c&H2BBCFF&}acerca{\1c&HF2F8FC&} más
+Dialogue: 0,0:01:21.92,0:01:22.16,S,,0,0,0,,{\pos(540,1500)}el ritmo se acerca {\1c&H2BBCFF&}más{\1c&HF2F8FC&}
+Dialogue: 0,0:01:22.16,0:01:22.24,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}a{\1c&HF2F8FC&} 1 milímetro por año.
+Dialogue: 0,0:01:22.24,0:01:22.40,S,,0,0,0,,{\pos(540,1500)}a {\1c&H2BBCFF&}1{\1c&HF2F8FC&} milímetro por año.
+Dialogue: 0,0:01:22.40,0:01:22.96,S,,0,0,0,,{\pos(540,1500)}a 1 {\1c&H2BBCFF&}milímetro{\1c&HF2F8FC&} por año.
+Dialogue: 0,0:01:22.96,0:01:23.12,S,,0,0,0,,{\pos(540,1500)}a 1 milímetro {\1c&H2BBCFF&}por{\1c&HF2F8FC&} año.
+Dialogue: 0,0:01:23.12,0:01:23.66,S,,0,0,0,,{\pos(540,1500)}a 1 milímetro por {\1c&H2BBCFF&}año.{\1c&HF2F8FC&}
+Dialogue: 0,0:01:23.66,0:01:23.76,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}En{\1c&HF2F8FC&} un siglo, son apenas
+Dialogue: 0,0:01:23.76,0:01:23.92,S,,0,0,0,,{\pos(540,1500)}En {\1c&H2BBCFF&}un{\1c&HF2F8FC&} siglo, son apenas
+Dialogue: 0,0:01:23.92,0:01:24.40,S,,0,0,0,,{\pos(540,1500)}En un {\1c&H2BBCFF&}siglo,{\1c&HF2F8FC&} son apenas
+Dialogue: 0,0:01:24.40,0:01:24.64,S,,0,0,0,,{\pos(540,1500)}En un siglo, {\1c&H2BBCFF&}son{\1c&HF2F8FC&} apenas
+Dialogue: 0,0:01:24.64,0:01:24.96,S,,0,0,0,,{\pos(540,1500)}En un siglo, son {\1c&H2BBCFF&}apenas{\1c&HF2F8FC&}
+Dialogue: 0,0:01:24.96,0:01:25.36,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}10{\1c&HF2F8FC&} centímetros.
+Dialogue: 0,0:01:25.36,0:01:26.24,S,,0,0,0,,{\pos(540,1500)}10 {\1c&H2BBCFF&}centímetros.{\1c&HF2F8FC&}
+Dialogue: 0,0:01:26.24,0:01:26.48,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}En{\1c&HF2F8FC&} un millón de años,
+Dialogue: 0,0:01:26.48,0:01:26.64,S,,0,0,0,,{\pos(540,1500)}En {\1c&H2BBCFF&}un{\1c&HF2F8FC&} millón de años,
+Dialogue: 0,0:01:26.64,0:01:26.96,S,,0,0,0,,{\pos(540,1500)}En un {\1c&H2BBCFF&}millón{\1c&HF2F8FC&} de años,
+Dialogue: 0,0:01:26.96,0:01:27.12,S,,0,0,0,,{\pos(540,1500)}En un millón {\1c&H2BBCFF&}de{\1c&HF2F8FC&} años,
+Dialogue: 0,0:01:27.12,0:01:27.60,S,,0,0,0,,{\pos(540,1500)}En un millón de {\1c&H2BBCFF&}años,{\1c&HF2F8FC&}
+Dialogue: 0,0:01:27.60,0:01:28.24,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}rozaría{\1c&HF2F8FC&} los 10.000
+Dialogue: 0,0:01:28.24,0:01:28.53,S,,0,0,0,,{\pos(540,1500)}rozaría {\1c&H2BBCFF&}los{\1c&HF2F8FC&} 10.000
+Dialogue: 0,0:01:28.53,0:01:29.12,S,,0,0,0,,{\pos(540,1500)}rozaría los {\1c&H2BBCFF&}10.000{\1c&HF2F8FC&}
+Dialogue: 0,0:01:29.12,0:01:30.13,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}metros.{\1c&HF2F8FC&}
+Dialogue: 0,0:01:30.13,0:01:30.32,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Pero{\1c&HF2F8FC&} hay buenas
+Dialogue: 0,0:01:30.32,0:01:30.56,S,,0,0,0,,{\pos(540,1500)}Pero {\1c&H2BBCFF&}hay{\1c&HF2F8FC&} buenas
+Dialogue: 0,0:01:30.56,0:01:30.88,S,,0,0,0,,{\pos(540,1500)}Pero hay {\1c&H2BBCFF&}buenas{\1c&HF2F8FC&}
+Dialogue: 0,0:01:30.88,0:01:31.28,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}razones{\1c&HF2F8FC&} para pensar
+Dialogue: 0,0:01:31.28,0:01:31.52,S,,0,0,0,,{\pos(540,1500)}razones {\1c&H2BBCFF&}para{\1c&HF2F8FC&} pensar
+Dialogue: 0,0:01:31.52,0:01:31.84,S,,0,0,0,,{\pos(540,1500)}razones para {\1c&H2BBCFF&}pensar{\1c&HF2F8FC&}
+Dialogue: 0,0:01:31.84,0:01:32.00,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}que{\1c&HF2F8FC&} no llegará.
+Dialogue: 0,0:01:32.00,0:01:32.16,S,,0,0,0,,{\pos(540,1500)}que {\1c&H2BBCFF&}no{\1c&HF2F8FC&} llegará.
+Dialogue: 0,0:01:32.16,0:01:33.03,S,,0,0,0,,{\pos(540,1500)\fad(0,90)}que no {\1c&H2BBCFF&}llegará.{\1c&HF2F8FC&}
+Dialogue: 0,0:01:33.38,0:01:33.44,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}En{\1c&HF2F8FC&} abril de 2015,
+Dialogue: 0,0:01:33.44,0:01:33.76,S,,0,0,0,,{\pos(540,1500)}En {\1c&H2BBCFF&}abril{\1c&HF2F8FC&} de 2015,
+Dialogue: 0,0:01:33.76,0:01:34.00,S,,0,0,0,,{\pos(540,1500)}En abril {\1c&H2BBCFF&}de{\1c&HF2F8FC&} 2015,
+Dialogue: 0,0:01:34.00,0:01:34.77,S,,0,0,0,,{\pos(540,1500)}En abril de {\1c&H2BBCFF&}2015,{\1c&HF2F8FC&}
+Dialogue: 0,0:01:34.77,0:01:34.88,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}un{\1c&HF2F8FC&} terremoto de magnitud
+Dialogue: 0,0:01:34.88,0:01:35.44,S,,0,0,0,,{\pos(540,1500)}un {\1c&H2BBCFF&}terremoto{\1c&HF2F8FC&} de magnitud
+Dialogue: 0,0:01:35.44,0:01:35.52,S,,0,0,0,,{\pos(540,1500)}un terremoto {\1c&H2BBCFF&}de{\1c&HF2F8FC&} magnitud
+Dialogue: 0,0:01:35.52,0:01:35.86,S,,0,0,0,,{\pos(540,1500)}un terremoto de {\1c&H2BBCFF&}magnitud{\1c&HF2F8FC&}
+Dialogue: 0,0:01:35.86,0:01:36.88,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}7,8{\1c&HF2F8FC&} sacudió Nepal.
+Dialogue: 0,0:01:36.88,0:01:37.60,S,,0,0,0,,{\pos(540,1500)}7,8 {\1c&H2BBCFF&}sacudió{\1c&HF2F8FC&} Nepal.
+Dialogue: 0,0:01:37.60,0:01:38.30,S,,0,0,0,,{\pos(540,1500)}7,8 sacudió {\1c&H2BBCFF&}Nepal.{\1c&HF2F8FC&}
+Dialogue: 0,0:01:38.30,0:01:38.56,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}En{\1c&HF2F8FC&} segundos,
+Dialogue: 0,0:01:38.56,0:01:39.28,S,,0,0,0,,{\pos(540,1500)}En {\1c&H2BBCFF&}segundos,{\1c&HF2F8FC&}
+Dialogue: 0,0:01:39.28,0:01:39.44,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}parte{\1c&HF2F8FC&} del alto Himalaya
+Dialogue: 0,0:01:39.44,0:01:39.68,S,,0,0,0,,{\pos(540,1500)}parte {\1c&H2BBCFF&}del{\1c&HF2F8FC&} alto Himalaya
+Dialogue: 0,0:01:39.68,0:01:39.92,S,,0,0,0,,{\pos(540,1500)}parte del {\1c&H2BBCFF&}alto{\1c&HF2F8FC&} Himalaya
+Dialogue: 0,0:01:39.92,0:01:40.56,S,,0,0,0,,{\pos(540,1500)}parte del alto {\1c&H2BBCFF&}Himalaya{\1c&HF2F8FC&}
+Dialogue: 0,0:01:40.56,0:01:40.88,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}bajó{\1c&HF2F8FC&} unos 60 centímetros.
+Dialogue: 0,0:01:40.88,0:01:41.12,S,,0,0,0,,{\pos(540,1500)}bajó {\1c&H2BBCFF&}unos{\1c&HF2F8FC&} 60 centímetros.
+Dialogue: 0,0:01:41.12,0:01:41.60,S,,0,0,0,,{\pos(540,1500)}bajó unos {\1c&H2BBCFF&}60{\1c&HF2F8FC&} centímetros.
+Dialogue: 0,0:01:41.60,0:01:42.48,S,,0,0,0,,{\pos(540,1500)}bajó unos 60 {\1c&H2BBCFF&}centímetros.{\1c&HF2F8FC&}
+Dialogue: 0,0:01:42.48,0:01:42.72,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}El{\1c&HF2F8FC&} Everest, más al este,
+Dialogue: 0,0:01:42.72,0:01:43.36,S,,0,0,0,,{\pos(540,1500)}El {\1c&H2BBCFF&}Everest,{\1c&HF2F8FC&} más al este,
+Dialogue: 0,0:01:43.36,0:01:43.52,S,,0,0,0,,{\pos(540,1500)}El Everest, {\1c&H2BBCFF&}más{\1c&HF2F8FC&} al este,
+Dialogue: 0,0:01:43.52,0:01:43.76,S,,0,0,0,,{\pos(540,1500)}El Everest, más {\1c&H2BBCFF&}al{\1c&HF2F8FC&} este,
+Dialogue: 0,0:01:43.76,0:01:44.08,S,,0,0,0,,{\pos(540,1500)}El Everest, más al {\1c&H2BBCFF&}este,{\1c&HF2F8FC&}
+Dialogue: 0,0:01:44.08,0:01:44.40,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}apenas{\1c&HF2F8FC&} se movió
+Dialogue: 0,0:01:44.40,0:01:44.56,S,,0,0,0,,{\pos(540,1500)}apenas {\1c&H2BBCFF&}se{\1c&HF2F8FC&} movió
+Dialogue: 0,0:01:44.56,0:01:44.96,S,,0,0,0,,{\pos(540,1500)}apenas se {\1c&H2BBCFF&}movió{\1c&HF2F8FC&}
+Dialogue: 0,0:01:44.96,0:01:45.12,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}unos{\1c&HF2F8FC&} centímetros.
+Dialogue: 0,0:01:45.12,0:01:46.03,S,,0,0,0,,{\pos(540,1500)}unos {\1c&H2BBCFF&}centímetros.{\1c&HF2F8FC&}
+Dialogue: 0,0:01:46.03,0:01:46.16,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Pero{\1c&HF2F8FC&} aquello dejó
+Dialogue: 0,0:01:46.16,0:01:46.56,S,,0,0,0,,{\pos(540,1500)}Pero {\1c&H2BBCFF&}aquello{\1c&HF2F8FC&} dejó
+Dialogue: 0,0:01:46.56,0:01:46.96,S,,0,0,0,,{\pos(540,1500)}Pero aquello {\1c&H2BBCFF&}dejó{\1c&HF2F8FC&}
+Dialogue: 0,0:01:46.96,0:01:47.12,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}algo{\1c&HF2F8FC&} claro:
+Dialogue: 0,0:01:47.12,0:01:47.79,S,,0,0,0,,{\pos(540,1500)}algo {\1c&H2BBCFF&}claro:{\1c&HF2F8FC&}
+Dialogue: 0,0:01:47.79,0:01:47.92,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}el{\1c&HF2F8FC&} Himalaya no solo sube,
+Dialogue: 0,0:01:47.92,0:01:48.56,S,,0,0,0,,{\pos(540,1500)}el {\1c&H2BBCFF&}Himalaya{\1c&HF2F8FC&} no solo sube,
+Dialogue: 0,0:01:48.56,0:01:48.72,S,,0,0,0,,{\pos(540,1500)}el Himalaya {\1c&H2BBCFF&}no{\1c&HF2F8FC&} solo sube,
+Dialogue: 0,0:01:48.72,0:01:48.96,S,,0,0,0,,{\pos(540,1500)}el Himalaya no {\1c&H2BBCFF&}solo{\1c&HF2F8FC&} sube,
+Dialogue: 0,0:01:48.96,0:01:49.62,S,,0,0,0,,{\pos(540,1500)}el Himalaya no solo {\1c&H2BBCFF&}sube,{\1c&HF2F8FC&}
+Dialogue: 0,0:01:49.62,0:01:50.08,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}también{\1c&HF2F8FC&} se hunde.
+Dialogue: 0,0:01:50.08,0:01:50.40,S,,0,0,0,,{\pos(540,1500)}también {\1c&H2BBCFF&}se{\1c&HF2F8FC&} hunde.
+Dialogue: 0,0:01:50.40,0:01:51.07,S,,0,0,0,,{\pos(540,1500)}también se {\1c&H2BBCFF&}hunde.{\1c&HF2F8FC&}
+Dialogue: 0,0:01:51.07,0:01:51.28,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Y{\1c&HF2F8FC&} mientras sube,
+Dialogue: 0,0:01:51.28,0:01:51.68,S,,0,0,0,,{\pos(540,1500)}Y {\1c&H2BBCFF&}mientras{\1c&HF2F8FC&} sube,
+Dialogue: 0,0:01:51.68,0:01:52.16,S,,0,0,0,,{\pos(540,1500)}Y mientras {\1c&H2BBCFF&}sube,{\1c&HF2F8FC&}
+Dialogue: 0,0:01:52.16,0:01:52.32,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}los{\1c&HF2F8FC&} glaciares y los ríos
+Dialogue: 0,0:01:52.32,0:01:52.88,S,,0,0,0,,{\pos(540,1500)}los {\1c&H2BBCFF&}glaciares{\1c&HF2F8FC&} y los ríos
+Dialogue: 0,0:01:52.88,0:01:53.04,S,,0,0,0,,{\pos(540,1500)}los glaciares {\1c&H2BBCFF&}y{\1c&HF2F8FC&} los ríos
+Dialogue: 0,0:01:53.04,0:01:53.12,S,,0,0,0,,{\pos(540,1500)}los glaciares y {\1c&H2BBCFF&}los{\1c&HF2F8FC&} ríos
+Dialogue: 0,0:01:53.12,0:01:53.52,S,,0,0,0,,{\pos(540,1500)}los glaciares y los {\1c&H2BBCFF&}ríos{\1c&HF2F8FC&}
+Dialogue: 0,0:01:53.52,0:01:53.60,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}lo{\1c&HF2F8FC&} desgastan.
+Dialogue: 0,0:01:53.60,0:01:54.54,S,,0,0,0,,{\pos(540,1500)}lo {\1c&H2BBCFF&}desgastan.{\1c&HF2F8FC&}
+Dialogue: 0,0:01:54.54,0:01:54.80,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Muchos{\1c&HF2F8FC&} geólogos
+Dialogue: 0,0:01:54.80,0:01:55.36,S,,0,0,0,,{\pos(540,1500)}Muchos {\1c&H2BBCFF&}geólogos{\1c&HF2F8FC&}
+Dialogue: 0,0:01:55.36,0:01:55.84,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}pensaban{\1c&HF2F8FC&} que ese era
+Dialogue: 0,0:01:55.84,0:01:56.08,S,,0,0,0,,{\pos(540,1500)}pensaban {\1c&H2BBCFF&}que{\1c&HF2F8FC&} ese era
+Dialogue: 0,0:01:56.08,0:01:56.40,S,,0,0,0,,{\pos(540,1500)}pensaban que {\1c&H2BBCFF&}ese{\1c&HF2F8FC&} era
+Dialogue: 0,0:01:56.40,0:01:56.56,S,,0,0,0,,{\pos(540,1500)}pensaban que ese {\1c&H2BBCFF&}era{\1c&HF2F8FC&}
+Dialogue: 0,0:01:56.56,0:01:56.72,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}el{\1c&HF2F8FC&} gran freno.
+Dialogue: 0,0:01:56.72,0:01:56.96,S,,0,0,0,,{\pos(540,1500)}el {\1c&H2BBCFF&}gran{\1c&HF2F8FC&} freno.
+Dialogue: 0,0:01:56.96,0:01:57.78,S,,0,0,0,,{\pos(540,1500)}el gran {\1c&H2BBCFF&}freno.{\1c&HF2F8FC&}
+Dialogue: 0,0:01:57.78,0:01:57.92,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Pero{\1c&HF2F8FC&} en 2020,
+Dialogue: 0,0:01:57.92,0:01:58.14,S,,0,0,0,,{\pos(540,1500)}Pero {\1c&H2BBCFF&}en{\1c&HF2F8FC&} 2020,
+Dialogue: 0,0:01:58.14,0:01:58.80,S,,0,0,0,,{\pos(540,1500)}Pero en {\1c&H2BBCFF&}2020,{\1c&HF2F8FC&}
+Dialogue: 0,0:01:58.80,0:01:58.96,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}un{\1c&HF2F8FC&} estudio publicado
+Dialogue: 0,0:01:58.96,0:01:59.28,S,,0,0,0,,{\pos(540,1500)}un {\1c&H2BBCFF&}estudio{\1c&HF2F8FC&} publicado
+Dialogue: 0,0:01:59.28,0:01:59.68,S,,0,0,0,,{\pos(540,1500)}un estudio {\1c&H2BBCFF&}publicado{\1c&HF2F8FC&}
+Dialogue: 0,0:01:59.68,0:01:59.84,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}en{\1c&HF2F8FC&} Nature señaló otro:
+Dialogue: 0,0:01:59.84,0:02:00.40,S,,0,0,0,,{\pos(540,1500)}en {\1c&H2BBCFF&}Nature{\1c&HF2F8FC&} señaló otro:
+Dialogue: 0,0:02:00.40,0:02:00.96,S,,0,0,0,,{\pos(540,1500)}en Nature {\1c&H2BBCFF&}señaló{\1c&HF2F8FC&} otro:
+Dialogue: 0,0:02:00.96,0:02:01.54,S,,0,0,0,,{\pos(540,1500)}en Nature señaló {\1c&H2BBCFF&}otro:{\1c&HF2F8FC&}
+Dialogue: 0,0:02:01.54,0:02:01.92,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}su{\1c&HF2F8FC&} propio peso.
+Dialogue: 0,0:02:01.92,0:02:02.40,S,,0,0,0,,{\pos(540,1500)}su {\1c&H2BBCFF&}propio{\1c&HF2F8FC&} peso.
+Dialogue: 0,0:02:02.40,0:02:03.12,S,,0,0,0,,{\pos(540,1500)}su propio {\1c&H2BBCFF&}peso.{\1c&HF2F8FC&}
+Dialogue: 0,0:02:03.12,0:02:03.44,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Una{\1c&HF2F8FC&} cordillera
+Dialogue: 0,0:02:03.44,0:02:04.08,S,,0,0,0,,{\pos(540,1500)}Una {\1c&H2BBCFF&}cordillera{\1c&HF2F8FC&}
+Dialogue: 0,0:02:04.08,0:02:04.16,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}se{\1c&HF2F8FC&} mantiene en pie porque
+Dialogue: 0,0:02:04.16,0:02:04.48,S,,0,0,0,,{\pos(540,1500)}se {\1c&H2BBCFF&}mantiene{\1c&HF2F8FC&} en pie porque
+Dialogue: 0,0:02:04.48,0:02:04.56,S,,0,0,0,,{\pos(540,1500)}se mantiene {\1c&H2BBCFF&}en{\1c&HF2F8FC&} pie porque
+Dialogue: 0,0:02:04.56,0:02:04.88,S,,0,0,0,,{\pos(540,1500)}se mantiene en {\1c&H2BBCFF&}pie{\1c&HF2F8FC&} porque
+Dialogue: 0,0:02:04.88,0:02:05.12,S,,0,0,0,,{\pos(540,1500)}se mantiene en pie {\1c&H2BBCFF&}porque{\1c&HF2F8FC&}
+Dialogue: 0,0:02:05.12,0:02:05.20,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}las{\1c&HF2F8FC&} placas la empujan.
+Dialogue: 0,0:02:05.20,0:02:05.60,S,,0,0,0,,{\pos(540,1500)}las {\1c&H2BBCFF&}placas{\1c&HF2F8FC&} la empujan.
+Dialogue: 0,0:02:05.60,0:02:05.76,S,,0,0,0,,{\pos(540,1500)}las placas {\1c&H2BBCFF&}la{\1c&HF2F8FC&} empujan.
+Dialogue: 0,0:02:05.76,0:02:06.40,S,,0,0,0,,{\pos(540,1500)}las placas la {\1c&H2BBCFF&}empujan.{\1c&HF2F8FC&}
+Dialogue: 0,0:02:06.40,0:02:06.64,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Pero{\1c&HF2F8FC&} cuanto más alta es,
+Dialogue: 0,0:02:06.64,0:02:06.96,S,,0,0,0,,{\pos(540,1500)}Pero {\1c&H2BBCFF&}cuanto{\1c&HF2F8FC&} más alta es,
+Dialogue: 0,0:02:06.96,0:02:07.20,S,,0,0,0,,{\pos(540,1500)}Pero cuanto {\1c&H2BBCFF&}más{\1c&HF2F8FC&} alta es,
+Dialogue: 0,0:02:07.20,0:02:07.52,S,,0,0,0,,{\pos(540,1500)}Pero cuanto más {\1c&H2BBCFF&}alta{\1c&HF2F8FC&} es,
+Dialogue: 0,0:02:07.52,0:02:07.92,S,,0,0,0,,{\pos(540,1500)}Pero cuanto más alta {\1c&H2BBCFF&}es,{\1c&HF2F8FC&}
+Dialogue: 0,0:02:07.92,0:02:08.16,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}más{\1c&HF2F8FC&} pesa,
+Dialogue: 0,0:02:08.16,0:02:08.69,S,,0,0,0,,{\pos(540,1500)}más {\1c&H2BBCFF&}pesa,{\1c&HF2F8FC&}
+Dialogue: 0,0:02:08.69,0:02:08.88,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}y{\1c&HF2F8FC&} más aplasta la roca
+Dialogue: 0,0:02:08.88,0:02:09.12,S,,0,0,0,,{\pos(540,1500)}y {\1c&H2BBCFF&}más{\1c&HF2F8FC&} aplasta la roca
+Dialogue: 0,0:02:09.12,0:02:09.68,S,,0,0,0,,{\pos(540,1500)}y más {\1c&H2BBCFF&}aplasta{\1c&HF2F8FC&} la roca
+Dialogue: 0,0:02:09.68,0:02:09.84,S,,0,0,0,,{\pos(540,1500)}y más aplasta {\1c&H2BBCFF&}la{\1c&HF2F8FC&} roca
+Dialogue: 0,0:02:09.84,0:02:10.08,S,,0,0,0,,{\pos(540,1500)}y más aplasta la {\1c&H2BBCFF&}roca{\1c&HF2F8FC&}
+Dialogue: 0,0:02:10.08,0:02:10.24,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}que{\1c&HF2F8FC&} tiene debajo.
+Dialogue: 0,0:02:10.24,0:02:10.48,S,,0,0,0,,{\pos(540,1500)}que {\1c&H2BBCFF&}tiene{\1c&HF2F8FC&} debajo.
+Dialogue: 0,0:02:10.48,0:02:11.15,S,,0,0,0,,{\pos(540,1500)}que tiene {\1c&H2BBCFF&}debajo.{\1c&HF2F8FC&}
+Dialogue: 0,0:02:11.15,0:02:11.36,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Llega{\1c&HF2F8FC&} un punto en que
+Dialogue: 0,0:02:11.36,0:02:11.44,S,,0,0,0,,{\pos(540,1500)}Llega {\1c&H2BBCFF&}un{\1c&HF2F8FC&} punto en que
+Dialogue: 0,0:02:11.44,0:02:11.60,S,,0,0,0,,{\pos(540,1500)}Llega un {\1c&H2BBCFF&}punto{\1c&HF2F8FC&} en que
+Dialogue: 0,0:02:11.60,0:02:11.68,S,,0,0,0,,{\pos(540,1500)}Llega un punto {\1c&H2BBCFF&}en{\1c&HF2F8FC&} que
+Dialogue: 0,0:02:11.68,0:02:11.84,S,,0,0,0,,{\pos(540,1500)}Llega un punto en {\1c&H2BBCFF&}que{\1c&HF2F8FC&}
+Dialogue: 0,0:02:11.84,0:02:12.00,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}el{\1c&HF2F8FC&} empuje ya no puede
+Dialogue: 0,0:02:12.00,0:02:12.48,S,,0,0,0,,{\pos(540,1500)}el {\1c&H2BBCFF&}empuje{\1c&HF2F8FC&} ya no puede
+Dialogue: 0,0:02:12.48,0:02:12.64,S,,0,0,0,,{\pos(540,1500)}el empuje {\1c&H2BBCFF&}ya{\1c&HF2F8FC&} no puede
+Dialogue: 0,0:02:12.64,0:02:12.72,S,,0,0,0,,{\pos(540,1500)}el empuje ya {\1c&H2BBCFF&}no{\1c&HF2F8FC&} puede
+Dialogue: 0,0:02:12.72,0:02:12.96,S,,0,0,0,,{\pos(540,1500)}el empuje ya no {\1c&H2BBCFF&}puede{\1c&HF2F8FC&}
+Dialogue: 0,0:02:12.96,0:02:13.44,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}sostener{\1c&HF2F8FC&} más altura.
+Dialogue: 0,0:02:13.44,0:02:13.68,S,,0,0,0,,{\pos(540,1500)}sostener {\1c&H2BBCFF&}más{\1c&HF2F8FC&} altura.
+Dialogue: 0,0:02:13.68,0:02:14.39,S,,0,0,0,,{\pos(540,1500)}sostener más {\1c&H2BBCFF&}altura.{\1c&HF2F8FC&}
+Dialogue: 0,0:02:14.39,0:02:14.48,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Y{\1c&HF2F8FC&} al calcular ese punto,
+Dialogue: 0,0:02:14.48,0:02:14.64,S,,0,0,0,,{\pos(540,1500)}Y {\1c&H2BBCFF&}al{\1c&HF2F8FC&} calcular ese punto,
+Dialogue: 0,0:02:14.64,0:02:15.04,S,,0,0,0,,{\pos(540,1500)}Y al {\1c&H2BBCFF&}calcular{\1c&HF2F8FC&} ese punto,
+Dialogue: 0,0:02:15.04,0:02:15.28,S,,0,0,0,,{\pos(540,1500)}Y al calcular {\1c&H2BBCFF&}ese{\1c&HF2F8FC&} punto,
+Dialogue: 0,0:02:15.28,0:02:15.66,S,,0,0,0,,{\pos(540,1500)}Y al calcular ese {\1c&H2BBCFF&}punto,{\1c&HF2F8FC&}
+Dialogue: 0,0:02:15.66,0:02:16.16,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}coincide{\1c&HF2F8FC&} con la altura
+Dialogue: 0,0:02:16.16,0:02:16.32,S,,0,0,0,,{\pos(540,1500)}coincide {\1c&H2BBCFF&}con{\1c&HF2F8FC&} la altura
+Dialogue: 0,0:02:16.32,0:02:16.40,S,,0,0,0,,{\pos(540,1500)}coincide con {\1c&H2BBCFF&}la{\1c&HF2F8FC&} altura
+Dialogue: 0,0:02:16.40,0:02:16.72,S,,0,0,0,,{\pos(540,1500)}coincide con la {\1c&H2BBCFF&}altura{\1c&HF2F8FC&}
+Dialogue: 0,0:02:16.72,0:02:17.04,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}media{\1c&HF2F8FC&} que ya
+Dialogue: 0,0:02:17.04,0:02:17.20,S,,0,0,0,,{\pos(540,1500)}media {\1c&H2BBCFF&}que{\1c&HF2F8FC&} ya
+Dialogue: 0,0:02:17.20,0:02:17.36,S,,0,0,0,,{\pos(540,1500)}media que {\1c&H2BBCFF&}ya{\1c&HF2F8FC&}
+Dialogue: 0,0:02:17.36,0:02:17.68,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}tienen{\1c&HF2F8FC&} cordilleras
+Dialogue: 0,0:02:17.68,0:02:18.24,S,,0,0,0,,{\pos(540,1500)}tienen {\1c&H2BBCFF&}cordilleras{\1c&HF2F8FC&}
+Dialogue: 0,0:02:18.24,0:02:18.32,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}como{\1c&HF2F8FC&} el Himalaya.
+Dialogue: 0,0:02:18.32,0:02:18.56,S,,0,0,0,,{\pos(540,1500)}como {\1c&H2BBCFF&}el{\1c&HF2F8FC&} Himalaya.
+Dialogue: 0,0:02:18.56,0:02:19.58,S,,0,0,0,,{\pos(540,1500)}como el {\1c&H2BBCFF&}Himalaya.{\1c&HF2F8FC&}
+Dialogue: 0,0:02:19.58,0:02:19.76,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Hay{\1c&HF2F8FC&} una pista
+Dialogue: 0,0:02:19.76,0:02:19.92,S,,0,0,0,,{\pos(540,1500)}Hay {\1c&H2BBCFF&}una{\1c&HF2F8FC&} pista
+Dialogue: 0,0:02:19.92,0:02:20.24,S,,0,0,0,,{\pos(540,1500)}Hay una {\1c&H2BBCFF&}pista{\1c&HF2F8FC&}
+Dialogue: 0,0:02:20.24,0:02:20.56,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}justo{\1c&HF2F8FC&} detrás.
+Dialogue: 0,0:02:20.56,0:02:21.16,S,,0,0,0,,{\pos(540,1500)}justo {\1c&H2BBCFF&}detrás.{\1c&HF2F8FC&}
+Dialogue: 0,0:02:21.16,0:02:21.28,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}El{\1c&HF2F8FC&} Tíbet,
+Dialogue: 0,0:02:21.28,0:02:21.92,S,,0,0,0,,{\pos(540,1500)}El {\1c&H2BBCFF&}Tíbet,{\1c&HF2F8FC&}
+Dialogue: 0,0:02:21.92,0:02:22.08,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}a{\1c&HF2F8FC&} más de 4.000 metros
+Dialogue: 0,0:02:22.08,0:02:22.24,S,,0,0,0,,{\pos(540,1500)}a {\1c&H2BBCFF&}más{\1c&HF2F8FC&} de 4.000 metros
+Dialogue: 0,0:02:22.24,0:02:22.48,S,,0,0,0,,{\pos(540,1500)}a más {\1c&H2BBCFF&}de{\1c&HF2F8FC&} 4.000 metros
+Dialogue: 0,0:02:22.48,0:02:22.96,S,,0,0,0,,{\pos(540,1500)}a más de {\1c&H2BBCFF&}4.000{\1c&HF2F8FC&} metros
+Dialogue: 0,0:02:22.96,0:02:23.28,S,,0,0,0,,{\pos(540,1500)}a más de 4.000 {\1c&H2BBCFF&}metros{\1c&HF2F8FC&}
+Dialogue: 0,0:02:23.28,0:02:23.36,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}de{\1c&HF2F8FC&} altura media,
+Dialogue: 0,0:02:23.36,0:02:23.68,S,,0,0,0,,{\pos(540,1500)}de {\1c&H2BBCFF&}altura{\1c&HF2F8FC&} media,
+Dialogue: 0,0:02:23.68,0:02:24.10,S,,0,0,0,,{\pos(540,1500)}de altura {\1c&H2BBCFF&}media,{\1c&HF2F8FC&}
+Dialogue: 0,0:02:24.10,0:02:24.24,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}se{\1c&HF2F8FC&} está estirando
+Dialogue: 0,0:02:24.24,0:02:24.48,S,,0,0,0,,{\pos(540,1500)}se {\1c&H2BBCFF&}está{\1c&HF2F8FC&} estirando
+Dialogue: 0,0:02:24.48,0:02:24.96,S,,0,0,0,,{\pos(540,1500)}se está {\1c&H2BBCFF&}estirando{\1c&HF2F8FC&}
+Dialogue: 0,0:02:24.96,0:02:25.12,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}de{\1c&HF2F8FC&} oeste a este,
+Dialogue: 0,0:02:25.12,0:02:25.52,S,,0,0,0,,{\pos(540,1500)}de {\1c&H2BBCFF&}oeste{\1c&HF2F8FC&} a este,
+Dialogue: 0,0:02:25.52,0:02:25.68,S,,0,0,0,,{\pos(540,1500)}de oeste {\1c&H2BBCFF&}a{\1c&HF2F8FC&} este,
+Dialogue: 0,0:02:25.68,0:02:26.02,S,,0,0,0,,{\pos(540,1500)}de oeste a {\1c&H2BBCFF&}este,{\1c&HF2F8FC&}
+Dialogue: 0,0:02:26.02,0:02:26.32,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}unos{\1c&HF2F8FC&} 2 centímetros
+Dialogue: 0,0:02:26.32,0:02:26.48,S,,0,0,0,,{\pos(540,1500)}unos {\1c&H2BBCFF&}2{\1c&HF2F8FC&} centímetros
+Dialogue: 0,0:02:26.48,0:02:27.04,S,,0,0,0,,{\pos(540,1500)}unos 2 {\1c&H2BBCFF&}centímetros{\1c&HF2F8FC&}
+Dialogue: 0,0:02:27.04,0:02:27.20,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}al{\1c&HF2F8FC&} año.
+Dialogue: 0,0:02:27.20,0:02:27.68,S,,0,0,0,,{\pos(540,1500)}al {\1c&H2BBCFF&}año.{\1c&HF2F8FC&}
+Dialogue: 0,0:02:27.68,0:02:27.92,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Y{\1c&HF2F8FC&} una de las
+Dialogue: 0,0:02:27.92,0:02:28.16,S,,0,0,0,,{\pos(540,1500)}Y {\1c&H2BBCFF&}una{\1c&HF2F8FC&} de las
+Dialogue: 0,0:02:28.16,0:02:28.24,S,,0,0,0,,{\pos(540,1500)}Y una {\1c&H2BBCFF&}de{\1c&HF2F8FC&} las
+Dialogue: 0,0:02:28.24,0:02:28.40,S,,0,0,0,,{\pos(540,1500)}Y una de {\1c&H2BBCFF&}las{\1c&HF2F8FC&}
+Dialogue: 0,0:02:28.40,0:02:29.04,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}explicaciones{\1c&HF2F8FC&} es esa:
+Dialogue: 0,0:02:29.04,0:02:29.20,S,,0,0,0,,{\pos(540,1500)}explicaciones {\1c&H2BBCFF&}es{\1c&HF2F8FC&} esa:
+Dialogue: 0,0:02:29.20,0:02:29.69,S,,0,0,0,,{\pos(540,1500)}explicaciones es {\1c&H2BBCFF&}esa:{\1c&HF2F8FC&}
+Dialogue: 0,0:02:29.69,0:02:30.00,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}tanta{\1c&HF2F8FC&} roca acumulada
+Dialogue: 0,0:02:30.00,0:02:30.32,S,,0,0,0,,{\pos(540,1500)}tanta {\1c&H2BBCFF&}roca{\1c&HF2F8FC&} acumulada
+Dialogue: 0,0:02:30.32,0:02:30.96,S,,0,0,0,,{\pos(540,1500)}tanta roca {\1c&H2BBCFF&}acumulada{\1c&HF2F8FC&}
+Dialogue: 0,0:02:30.96,0:02:31.28,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}empieza{\1c&HF2F8FC&} a ceder
+Dialogue: 0,0:02:31.28,0:02:31.44,S,,0,0,0,,{\pos(540,1500)}empieza {\1c&H2BBCFF&}a{\1c&HF2F8FC&} ceder
+Dialogue: 0,0:02:31.44,0:02:31.84,S,,0,0,0,,{\pos(540,1500)}empieza a {\1c&H2BBCFF&}ceder{\1c&HF2F8FC&}
+Dialogue: 0,0:02:31.84,0:02:32.08,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}bajo{\1c&HF2F8FC&} su propio peso.
+Dialogue: 0,0:02:32.08,0:02:32.24,S,,0,0,0,,{\pos(540,1500)}bajo {\1c&H2BBCFF&}su{\1c&HF2F8FC&} propio peso.
+Dialogue: 0,0:02:32.24,0:02:32.48,S,,0,0,0,,{\pos(540,1500)}bajo su {\1c&H2BBCFF&}propio{\1c&HF2F8FC&} peso.
+Dialogue: 0,0:02:32.48,0:02:33.16,S,,0,0,0,,{\pos(540,1500)}bajo su propio {\1c&H2BBCFF&}peso.{\1c&HF2F8FC&}
+Dialogue: 0,0:02:33.16,0:02:33.22,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Y{\1c&HF2F8FC&} ese peso depende
+Dialogue: 0,0:02:33.22,0:02:33.44,S,,0,0,0,,{\pos(540,1500)}Y {\1c&H2BBCFF&}ese{\1c&HF2F8FC&} peso depende
+Dialogue: 0,0:02:33.44,0:02:33.76,S,,0,0,0,,{\pos(540,1500)}Y ese {\1c&H2BBCFF&}peso{\1c&HF2F8FC&} depende
+Dialogue: 0,0:02:33.76,0:02:34.08,S,,0,0,0,,{\pos(540,1500)}Y ese peso {\1c&H2BBCFF&}depende{\1c&HF2F8FC&}
+Dialogue: 0,0:02:34.08,0:02:34.24,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}de{\1c&HF2F8FC&} algo que no vemos:
+Dialogue: 0,0:02:34.24,0:02:34.48,S,,0,0,0,,{\pos(540,1500)}de {\1c&H2BBCFF&}algo{\1c&HF2F8FC&} que no vemos:
+Dialogue: 0,0:02:34.48,0:02:34.64,S,,0,0,0,,{\pos(540,1500)}de algo {\1c&H2BBCFF&}que{\1c&HF2F8FC&} no vemos:
+Dialogue: 0,0:02:34.64,0:02:34.88,S,,0,0,0,,{\pos(540,1500)}de algo que {\1c&H2BBCFF&}no{\1c&HF2F8FC&} vemos:
+Dialogue: 0,0:02:34.88,0:02:35.35,S,,0,0,0,,{\pos(540,1500)}de algo que no {\1c&H2BBCFF&}vemos:{\1c&HF2F8FC&}
+Dialogue: 0,0:02:35.35,0:02:35.68,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}la{\1c&HF2F8FC&} gravedad.
+Dialogue: 0,0:02:35.68,0:02:36.67,S,,0,0,0,,{\pos(540,1500)}la {\1c&H2BBCFF&}gravedad.{\1c&HF2F8FC&}
+Dialogue: 0,0:02:36.67,0:02:36.88,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}En{\1c&HF2F8FC&} parte por eso,
+Dialogue: 0,0:02:36.88,0:02:37.20,S,,0,0,0,,{\pos(540,1500)}En {\1c&H2BBCFF&}parte{\1c&HF2F8FC&} por eso,
+Dialogue: 0,0:02:37.20,0:02:37.36,S,,0,0,0,,{\pos(540,1500)}En parte {\1c&H2BBCFF&}por{\1c&HF2F8FC&} eso,
+Dialogue: 0,0:02:37.36,0:02:37.68,S,,0,0,0,,{\pos(540,1500)}En parte por {\1c&H2BBCFF&}eso,{\1c&HF2F8FC&}
+Dialogue: 0,0:02:37.68,0:02:37.76,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}la{\1c&HF2F8FC&} montaña más alta
+Dialogue: 0,0:02:37.76,0:02:38.24,S,,0,0,0,,{\pos(540,1500)}la {\1c&H2BBCFF&}montaña{\1c&HF2F8FC&} más alta
+Dialogue: 0,0:02:38.24,0:02:38.48,S,,0,0,0,,{\pos(540,1500)}la montaña {\1c&H2BBCFF&}más{\1c&HF2F8FC&} alta
+Dialogue: 0,0:02:38.48,0:02:38.80,S,,0,0,0,,{\pos(540,1500)}la montaña más {\1c&H2BBCFF&}alta{\1c&HF2F8FC&}
+Dialogue: 0,0:02:38.80,0:02:38.96,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}de{\1c&HF2F8FC&} todos los planetas
+Dialogue: 0,0:02:38.96,0:02:39.12,S,,0,0,0,,{\pos(540,1500)}de {\1c&H2BBCFF&}todos{\1c&HF2F8FC&} los planetas
+Dialogue: 0,0:02:39.12,0:02:39.28,S,,0,0,0,,{\pos(540,1500)}de todos {\1c&H2BBCFF&}los{\1c&HF2F8FC&} planetas
+Dialogue: 0,0:02:39.28,0:02:39.76,S,,0,0,0,,{\pos(540,1500)}de todos los {\1c&H2BBCFF&}planetas{\1c&HF2F8FC&}
+Dialogue: 0,0:02:39.76,0:02:39.92,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}del{\1c&HF2F8FC&} sistema solar
+Dialogue: 0,0:02:39.92,0:02:40.24,S,,0,0,0,,{\pos(540,1500)}del {\1c&H2BBCFF&}sistema{\1c&HF2F8FC&} solar
+Dialogue: 0,0:02:40.24,0:02:40.64,S,,0,0,0,,{\pos(540,1500)}del sistema {\1c&H2BBCFF&}solar{\1c&HF2F8FC&}
+Dialogue: 0,0:02:40.64,0:02:40.80,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}no{\1c&HF2F8FC&} está en la Tierra.
+Dialogue: 0,0:02:40.80,0:02:40.96,S,,0,0,0,,{\pos(540,1500)}no {\1c&H2BBCFF&}está{\1c&HF2F8FC&} en la Tierra.
+Dialogue: 0,0:02:40.96,0:02:41.12,S,,0,0,0,,{\pos(540,1500)}no está {\1c&H2BBCFF&}en{\1c&HF2F8FC&} la Tierra.
+Dialogue: 0,0:02:41.12,0:02:41.20,S,,0,0,0,,{\pos(540,1500)}no está en {\1c&H2BBCFF&}la{\1c&HF2F8FC&} Tierra.
+Dialogue: 0,0:02:41.20,0:02:41.64,S,,0,0,0,,{\pos(540,1500)}no está en la {\1c&H2BBCFF&}Tierra.{\1c&HF2F8FC&}
+Dialogue: 0,0:02:41.64,0:02:42.00,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Está{\1c&HF2F8FC&} aquí, en Marte.
+Dialogue: 0,0:02:42.00,0:02:42.32,S,,0,0,0,,{\pos(540,1500)}Está {\1c&H2BBCFF&}aquí,{\1c&HF2F8FC&} en Marte.
+Dialogue: 0,0:02:42.32,0:02:42.56,S,,0,0,0,,{\pos(540,1500)}Está aquí, {\1c&H2BBCFF&}en{\1c&HF2F8FC&} Marte.
+Dialogue: 0,0:02:42.56,0:02:43.19,S,,0,0,0,,{\pos(540,1500)}Está aquí, en {\1c&H2BBCFF&}Marte.{\1c&HF2F8FC&}
+Dialogue: 0,0:02:43.19,0:02:43.36,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Es{\1c&HF2F8FC&} el monte Olimpo,
+Dialogue: 0,0:02:43.36,0:02:43.60,S,,0,0,0,,{\pos(540,1500)}Es {\1c&H2BBCFF&}el{\1c&HF2F8FC&} monte Olimpo,
+Dialogue: 0,0:02:43.60,0:02:44.00,S,,0,0,0,,{\pos(540,1500)}Es el {\1c&H2BBCFF&}monte{\1c&HF2F8FC&} Olimpo,
+Dialogue: 0,0:02:44.00,0:02:44.72,S,,0,0,0,,{\pos(540,1500)}Es el monte {\1c&H2BBCFF&}Olimpo,{\1c&HF2F8FC&}
+Dialogue: 0,0:02:44.72,0:02:44.88,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}un{\1c&HF2F8FC&} volcán de más de
+Dialogue: 0,0:02:44.88,0:02:45.28,S,,0,0,0,,{\pos(540,1500)}un {\1c&H2BBCFF&}volcán{\1c&HF2F8FC&} de más de
+Dialogue: 0,0:02:45.28,0:02:45.36,S,,0,0,0,,{\pos(540,1500)}un volcán {\1c&H2BBCFF&}de{\1c&HF2F8FC&} más de
+Dialogue: 0,0:02:45.36,0:02:45.52,S,,0,0,0,,{\pos(540,1500)}un volcán de {\1c&H2BBCFF&}más{\1c&HF2F8FC&} de
+Dialogue: 0,0:02:45.52,0:02:45.68,S,,0,0,0,,{\pos(540,1500)}un volcán de más {\1c&H2BBCFF&}de{\1c&HF2F8FC&}
+Dialogue: 0,0:02:45.68,0:02:46.24,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}21{\1c&HF2F8FC&} kilómetros de altura:
+Dialogue: 0,0:02:46.24,0:02:46.80,S,,0,0,0,,{\pos(540,1500)}21 {\1c&H2BBCFF&}kilómetros{\1c&HF2F8FC&} de altura:
+Dialogue: 0,0:02:46.80,0:02:46.96,S,,0,0,0,,{\pos(540,1500)}21 kilómetros {\1c&H2BBCFF&}de{\1c&HF2F8FC&} altura:
+Dialogue: 0,0:02:46.96,0:02:47.58,S,,0,0,0,,{\pos(540,1500)}21 kilómetros de {\1c&H2BBCFF&}altura:{\1c&HF2F8FC&}
+Dialogue: 0,0:02:47.58,0:02:47.68,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}más{\1c&HF2F8FC&} del doble
+Dialogue: 0,0:02:47.68,0:02:47.84,S,,0,0,0,,{\pos(540,1500)}más {\1c&H2BBCFF&}del{\1c&HF2F8FC&} doble
+Dialogue: 0,0:02:47.84,0:02:48.16,S,,0,0,0,,{\pos(540,1500)}más del {\1c&H2BBCFF&}doble{\1c&HF2F8FC&}
+Dialogue: 0,0:02:48.16,0:02:48.24,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}que{\1c&HF2F8FC&} el Everest.
+Dialogue: 0,0:02:48.24,0:02:48.40,S,,0,0,0,,{\pos(540,1500)}que {\1c&H2BBCFF&}el{\1c&HF2F8FC&} Everest.
+Dialogue: 0,0:02:48.40,0:02:49.29,S,,0,0,0,,{\pos(540,1500)}que el {\1c&H2BBCFF&}Everest.{\1c&HF2F8FC&}
+Dialogue: 0,0:02:49.29,0:02:49.44,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}En{\1c&HF2F8FC&} Marte la gravedad
+Dialogue: 0,0:02:49.44,0:02:49.92,S,,0,0,0,,{\pos(540,1500)}En {\1c&H2BBCFF&}Marte{\1c&HF2F8FC&} la gravedad
+Dialogue: 0,0:02:49.92,0:02:50.00,S,,0,0,0,,{\pos(540,1500)}En Marte {\1c&H2BBCFF&}la{\1c&HF2F8FC&} gravedad
+Dialogue: 0,0:02:50.00,0:02:50.40,S,,0,0,0,,{\pos(540,1500)}En Marte la {\1c&H2BBCFF&}gravedad{\1c&HF2F8FC&}
+Dialogue: 0,0:02:50.40,0:02:50.56,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}es{\1c&HF2F8FC&} el 38 %
+Dialogue: 0,0:02:50.56,0:02:50.76,S,,0,0,0,,{\pos(540,1500)}es {\1c&H2BBCFF&}el{\1c&HF2F8FC&} 38 %
+Dialogue: 0,0:02:50.76,0:02:51.41,S,,0,0,0,,{\pos(540,1500)\fad(0,90)}es el {\1c&H2BBCFF&}38 %{\1c&HF2F8FC&}
+Dialogue: 0,0:02:51.76,0:02:51.84,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}de{\1c&HF2F8FC&} la nuestra.
+Dialogue: 0,0:02:51.84,0:02:52.00,S,,0,0,0,,{\pos(540,1500)}de {\1c&H2BBCFF&}la{\1c&HF2F8FC&} nuestra.
+Dialogue: 0,0:02:52.00,0:02:52.60,S,,0,0,0,,{\pos(540,1500)}de la {\1c&H2BBCFF&}nuestra.{\1c&HF2F8FC&}
+Dialogue: 0,0:02:52.60,0:02:52.72,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}La{\1c&HF2F8FC&} misma roca
+Dialogue: 0,0:02:52.72,0:02:53.04,S,,0,0,0,,{\pos(540,1500)}La {\1c&H2BBCFF&}misma{\1c&HF2F8FC&} roca
+Dialogue: 0,0:02:53.04,0:02:53.36,S,,0,0,0,,{\pos(540,1500)}La misma {\1c&H2BBCFF&}roca{\1c&HF2F8FC&}
+Dialogue: 0,0:02:53.36,0:02:53.76,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}pesa{\1c&HF2F8FC&} mucho menos,
+Dialogue: 0,0:02:53.76,0:02:54.08,S,,0,0,0,,{\pos(540,1500)}pesa {\1c&H2BBCFF&}mucho{\1c&HF2F8FC&} menos,
+Dialogue: 0,0:02:54.08,0:02:54.44,S,,0,0,0,,{\pos(540,1500)}pesa mucho {\1c&H2BBCFF&}menos,{\1c&HF2F8FC&}
+Dialogue: 0,0:02:54.44,0:02:54.56,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}y{\1c&HF2F8FC&} una montaña puede
+Dialogue: 0,0:02:54.56,0:02:54.72,S,,0,0,0,,{\pos(540,1500)}y {\1c&H2BBCFF&}una{\1c&HF2F8FC&} montaña puede
+Dialogue: 0,0:02:54.72,0:02:55.20,S,,0,0,0,,{\pos(540,1500)}y una {\1c&H2BBCFF&}montaña{\1c&HF2F8FC&} puede
+Dialogue: 0,0:02:55.20,0:02:55.44,S,,0,0,0,,{\pos(540,1500)}y una montaña {\1c&H2BBCFF&}puede{\1c&HF2F8FC&}
+Dialogue: 0,0:02:55.44,0:02:55.84,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}subir{\1c&HF2F8FC&} mucho más antes de
+Dialogue: 0,0:02:55.84,0:02:56.08,S,,0,0,0,,{\pos(540,1500)}subir {\1c&H2BBCFF&}mucho{\1c&HF2F8FC&} más antes de
+Dialogue: 0,0:02:56.08,0:02:56.32,S,,0,0,0,,{\pos(540,1500)}subir mucho {\1c&H2BBCFF&}más{\1c&HF2F8FC&} antes de
+Dialogue: 0,0:02:56.32,0:02:56.56,S,,0,0,0,,{\pos(540,1500)}subir mucho más {\1c&H2BBCFF&}antes{\1c&HF2F8FC&} de
+Dialogue: 0,0:02:56.56,0:02:56.72,S,,0,0,0,,{\pos(540,1500)}subir mucho más antes {\1c&H2BBCFF&}de{\1c&HF2F8FC&}
+Dialogue: 0,0:02:56.72,0:02:56.88,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}que{\1c&HF2F8FC&} su peso la frene.
+Dialogue: 0,0:02:56.88,0:02:57.04,S,,0,0,0,,{\pos(540,1500)}que {\1c&H2BBCFF&}su{\1c&HF2F8FC&} peso la frene.
+Dialogue: 0,0:02:57.04,0:02:57.28,S,,0,0,0,,{\pos(540,1500)}que su {\1c&H2BBCFF&}peso{\1c&HF2F8FC&} la frene.
+Dialogue: 0,0:02:57.28,0:02:57.44,S,,0,0,0,,{\pos(540,1500)}que su peso {\1c&H2BBCFF&}la{\1c&HF2F8FC&} frene.
+Dialogue: 0,0:02:57.44,0:02:58.24,S,,0,0,0,,{\pos(540,1500)}que su peso la {\1c&H2BBCFF&}frene.{\1c&HF2F8FC&}
+Dialogue: 0,0:02:58.24,0:02:58.40,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Haz{\1c&HF2F8FC&} la cuenta:
+Dialogue: 0,0:02:58.40,0:02:58.56,S,,0,0,0,,{\pos(540,1500)}Haz {\1c&H2BBCFF&}la{\1c&HF2F8FC&} cuenta:
+Dialogue: 0,0:02:58.56,0:02:59.05,S,,0,0,0,,{\pos(540,1500)}Haz la {\1c&H2BBCFF&}cuenta:{\1c&HF2F8FC&}
+Dialogue: 0,0:02:59.05,0:02:59.44,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}divide{\1c&HF2F8FC&} la altura
+Dialogue: 0,0:02:59.44,0:02:59.52,S,,0,0,0,,{\pos(540,1500)}divide {\1c&H2BBCFF&}la{\1c&HF2F8FC&} altura
+Dialogue: 0,0:02:59.52,0:02:59.68,S,,0,0,0,,{\pos(540,1500)}divide la {\1c&H2BBCFF&}altura{\1c&HF2F8FC&}
+Dialogue: 0,0:02:59.68,0:02:59.84,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}del{\1c&HF2F8FC&} Everest entre 0,38.
+Dialogue: 0,0:02:59.84,0:03:00.48,S,,0,0,0,,{\pos(540,1500)}del {\1c&H2BBCFF&}Everest{\1c&HF2F8FC&} entre 0,38.
+Dialogue: 0,0:03:00.48,0:03:00.75,S,,0,0,0,,{\pos(540,1500)}del Everest {\1c&H2BBCFF&}entre{\1c&HF2F8FC&} 0,38.
+Dialogue: 0,0:03:00.75,0:03:01.46,S,,0,0,0,,{\pos(540,1500)\fad(0,90)}del Everest entre {\1c&H2BBCFF&}0,38.{\1c&HF2F8FC&}
+Dialogue: 0,0:03:02.15,0:03:02.48,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Salen{\1c&HF2F8FC&} unos 23 kilómetros,
+Dialogue: 0,0:03:02.48,0:03:02.80,S,,0,0,0,,{\pos(540,1500)}Salen {\1c&H2BBCFF&}unos{\1c&HF2F8FC&} 23 kilómetros,
+Dialogue: 0,0:03:02.80,0:03:03.28,S,,0,0,0,,{\pos(540,1500)}Salen unos {\1c&H2BBCFF&}23{\1c&HF2F8FC&} kilómetros,
+Dialogue: 0,0:03:03.28,0:03:03.93,S,,0,0,0,,{\pos(540,1500)}Salen unos 23 {\1c&H2BBCFF&}kilómetros,{\1c&HF2F8FC&}
+Dialogue: 0,0:03:03.93,0:03:04.16,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}muy{\1c&HF2F8FC&} cerca de lo que
+Dialogue: 0,0:03:04.16,0:03:04.48,S,,0,0,0,,{\pos(540,1500)}muy {\1c&H2BBCFF&}cerca{\1c&HF2F8FC&} de lo que
+Dialogue: 0,0:03:04.48,0:03:04.56,S,,0,0,0,,{\pos(540,1500)}muy cerca {\1c&H2BBCFF&}de{\1c&HF2F8FC&} lo que
+Dialogue: 0,0:03:04.56,0:03:04.64,S,,0,0,0,,{\pos(540,1500)}muy cerca de {\1c&H2BBCFF&}lo{\1c&HF2F8FC&} que
+Dialogue: 0,0:03:04.64,0:03:04.88,S,,0,0,0,,{\pos(540,1500)}muy cerca de lo {\1c&H2BBCFF&}que{\1c&HF2F8FC&}
+Dialogue: 0,0:03:04.88,0:03:05.20,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}mide{\1c&HF2F8FC&} el monte Olimpo.
+Dialogue: 0,0:03:05.20,0:03:05.28,S,,0,0,0,,{\pos(540,1500)}mide {\1c&H2BBCFF&}el{\1c&HF2F8FC&} monte Olimpo.
+Dialogue: 0,0:03:05.28,0:03:05.52,S,,0,0,0,,{\pos(540,1500)}mide el {\1c&H2BBCFF&}monte{\1c&HF2F8FC&} Olimpo.
+Dialogue: 0,0:03:05.52,0:03:06.35,S,,0,0,0,,{\pos(540,1500)}mide el monte {\1c&H2BBCFF&}Olimpo.{\1c&HF2F8FC&}
+Dialogue: 0,0:03:06.35,0:03:06.48,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Pero{\1c&HF2F8FC&} no es solo
+Dialogue: 0,0:03:06.48,0:03:06.64,S,,0,0,0,,{\pos(540,1500)}Pero {\1c&H2BBCFF&}no{\1c&HF2F8FC&} es solo
+Dialogue: 0,0:03:06.64,0:03:06.80,S,,0,0,0,,{\pos(540,1500)}Pero no {\1c&H2BBCFF&}es{\1c&HF2F8FC&} solo
+Dialogue: 0,0:03:06.80,0:03:07.04,S,,0,0,0,,{\pos(540,1500)}Pero no es {\1c&H2BBCFF&}solo{\1c&HF2F8FC&}
+Dialogue: 0,0:03:07.04,0:03:07.12,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}la{\1c&HF2F8FC&} gravedad:
+Dialogue: 0,0:03:07.12,0:03:07.85,S,,0,0,0,,{\pos(540,1500)}la {\1c&H2BBCFF&}gravedad:{\1c&HF2F8FC&}
+Dialogue: 0,0:03:07.85,0:03:08.08,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}allí{\1c&HF2F8FC&} las placas
+Dialogue: 0,0:03:08.08,0:03:08.24,S,,0,0,0,,{\pos(540,1500)}allí {\1c&H2BBCFF&}las{\1c&HF2F8FC&} placas
+Dialogue: 0,0:03:08.24,0:03:08.56,S,,0,0,0,,{\pos(540,1500)}allí las {\1c&H2BBCFF&}placas{\1c&HF2F8FC&}
+Dialogue: 0,0:03:08.56,0:03:08.72,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}no{\1c&HF2F8FC&} se mueven como aquí,
+Dialogue: 0,0:03:08.72,0:03:08.80,S,,0,0,0,,{\pos(540,1500)}no {\1c&H2BBCFF&}se{\1c&HF2F8FC&} mueven como aquí,
+Dialogue: 0,0:03:08.80,0:03:09.12,S,,0,0,0,,{\pos(540,1500)}no se {\1c&H2BBCFF&}mueven{\1c&HF2F8FC&} como aquí,
+Dialogue: 0,0:03:09.12,0:03:09.28,S,,0,0,0,,{\pos(540,1500)}no se mueven {\1c&H2BBCFF&}como{\1c&HF2F8FC&} aquí,
+Dialogue: 0,0:03:09.28,0:03:09.74,S,,0,0,0,,{\pos(540,1500)}no se mueven como {\1c&H2BBCFF&}aquí,{\1c&HF2F8FC&}
+Dialogue: 0,0:03:09.74,0:03:09.84,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}y{\1c&HF2F8FC&} ese volcán pudo
+Dialogue: 0,0:03:09.84,0:03:10.00,S,,0,0,0,,{\pos(540,1500)}y {\1c&H2BBCFF&}ese{\1c&HF2F8FC&} volcán pudo
+Dialogue: 0,0:03:10.00,0:03:10.40,S,,0,0,0,,{\pos(540,1500)}y ese {\1c&H2BBCFF&}volcán{\1c&HF2F8FC&} pudo
+Dialogue: 0,0:03:10.40,0:03:10.72,S,,0,0,0,,{\pos(540,1500)}y ese volcán {\1c&H2BBCFF&}pudo{\1c&HF2F8FC&}
+Dialogue: 0,0:03:10.72,0:03:11.04,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}crecer{\1c&HF2F8FC&} en el mismo sitio
+Dialogue: 0,0:03:11.04,0:03:11.12,S,,0,0,0,,{\pos(540,1500)}crecer {\1c&H2BBCFF&}en{\1c&HF2F8FC&} el mismo sitio
+Dialogue: 0,0:03:11.12,0:03:11.28,S,,0,0,0,,{\pos(540,1500)}crecer en {\1c&H2BBCFF&}el{\1c&HF2F8FC&} mismo sitio
+Dialogue: 0,0:03:11.28,0:03:11.52,S,,0,0,0,,{\pos(540,1500)}crecer en el {\1c&H2BBCFF&}mismo{\1c&HF2F8FC&} sitio
+Dialogue: 0,0:03:11.52,0:03:11.84,S,,0,0,0,,{\pos(540,1500)}crecer en el mismo {\1c&H2BBCFF&}sitio{\1c&HF2F8FC&}
+Dialogue: 0,0:03:11.84,0:03:12.16,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}durante{\1c&HF2F8FC&} muchísimo tiempo.
+Dialogue: 0,0:03:12.16,0:03:12.96,S,,0,0,0,,{\pos(540,1500)}durante {\1c&H2BBCFF&}muchísimo{\1c&HF2F8FC&} tiempo.
+Dialogue: 0,0:03:12.96,0:03:13.52,S,,0,0,0,,{\pos(540,1500)}durante muchísimo {\1c&H2BBCFF&}tiempo.{\1c&HF2F8FC&}
+Dialogue: 0,0:03:13.52,0:03:13.84,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}El{\1c&HF2F8FC&} Everest
+Dialogue: 0,0:03:13.84,0:03:14.56,S,,0,0,0,,{\pos(540,1500)}El {\1c&H2BBCFF&}Everest{\1c&HF2F8FC&}
+Dialogue: 0,0:03:14.56,0:03:14.64,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}no{\1c&HF2F8FC&} tiene esa suerte.
+Dialogue: 0,0:03:14.64,0:03:14.88,S,,0,0,0,,{\pos(540,1500)}no {\1c&H2BBCFF&}tiene{\1c&HF2F8FC&} esa suerte.
+Dialogue: 0,0:03:14.88,0:03:15.12,S,,0,0,0,,{\pos(540,1500)}no tiene {\1c&H2BBCFF&}esa{\1c&HF2F8FC&} suerte.
+Dialogue: 0,0:03:15.12,0:03:15.70,S,,0,0,0,,{\pos(540,1500)}no tiene esa {\1c&H2BBCFF&}suerte.{\1c&HF2F8FC&}
+Dialogue: 0,0:03:15.70,0:03:16.08,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Seguirá{\1c&HF2F8FC&} ganando
+Dialogue: 0,0:03:16.08,0:03:16.48,S,,0,0,0,,{\pos(540,1500)}Seguirá {\1c&H2BBCFF&}ganando{\1c&HF2F8FC&}
+Dialogue: 0,0:03:16.48,0:03:17.12,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}milímetros,{\1c&HF2F8FC&} quizá metros,
+Dialogue: 0,0:03:17.12,0:03:17.52,S,,0,0,0,,{\pos(540,1500)}milímetros, {\1c&H2BBCFF&}quizá{\1c&HF2F8FC&} metros,
+Dialogue: 0,0:03:17.52,0:03:18.00,S,,0,0,0,,{\pos(540,1500)}milímetros, quizá {\1c&H2BBCFF&}metros,{\1c&HF2F8FC&}
+Dialogue: 0,0:03:18.00,0:03:18.24,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}pero{\1c&HF2F8FC&} difícilmente
+Dialogue: 0,0:03:18.24,0:03:18.96,S,,0,0,0,,{\pos(540,1500)}pero {\1c&H2BBCFF&}difícilmente{\1c&HF2F8FC&}
+Dialogue: 0,0:03:18.96,0:03:20.06,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}kilómetros.{\1c&HF2F8FC&}
+Dialogue: 0,0:03:20.06,0:03:20.12,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}No{\1c&HF2F8FC&} es una montaña
+Dialogue: 0,0:03:20.12,0:03:20.24,S,,0,0,0,,{\pos(540,1500)}No {\1c&H2BBCFF&}es{\1c&HF2F8FC&} una montaña
+Dialogue: 0,0:03:20.24,0:03:20.40,S,,0,0,0,,{\pos(540,1500)}No es {\1c&H2BBCFF&}una{\1c&HF2F8FC&} montaña
+Dialogue: 0,0:03:20.40,0:03:20.88,S,,0,0,0,,{\pos(540,1500)}No es una {\1c&H2BBCFF&}montaña{\1c&HF2F8FC&}
+Dialogue: 0,0:03:20.88,0:03:21.50,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}terminada.{\1c&HF2F8FC&}
+Dialogue: 0,0:03:21.50,0:03:21.68,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}Es{\1c&HF2F8FC&} un equilibrio entre un
+Dialogue: 0,0:03:21.68,0:03:21.84,S,,0,0,0,,{\pos(540,1500)}Es {\1c&H2BBCFF&}un{\1c&HF2F8FC&} equilibrio entre un
+Dialogue: 0,0:03:21.84,0:03:22.40,S,,0,0,0,,{\pos(540,1500)}Es un {\1c&H2BBCFF&}equilibrio{\1c&HF2F8FC&} entre un
+Dialogue: 0,0:03:22.40,0:03:22.56,S,,0,0,0,,{\pos(540,1500)}Es un equilibrio {\1c&H2BBCFF&}entre{\1c&HF2F8FC&} un
+Dialogue: 0,0:03:22.56,0:03:22.72,S,,0,0,0,,{\pos(540,1500)}Es un equilibrio entre {\1c&H2BBCFF&}un{\1c&HF2F8FC&}
+Dialogue: 0,0:03:22.72,0:03:23.12,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}continente{\1c&HF2F8FC&} que empuja,
+Dialogue: 0,0:03:23.12,0:03:23.36,S,,0,0,0,,{\pos(540,1500)}continente {\1c&H2BBCFF&}que{\1c&HF2F8FC&} empuja,
+Dialogue: 0,0:03:23.36,0:03:24.00,S,,0,0,0,,{\pos(540,1500)}continente que {\1c&H2BBCFF&}empuja,{\1c&HF2F8FC&}
+Dialogue: 0,0:03:24.00,0:03:24.16,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}y{\1c&HF2F8FC&} un planeta que tira
+Dialogue: 0,0:03:24.16,0:03:24.24,S,,0,0,0,,{\pos(540,1500)}y {\1c&H2BBCFF&}un{\1c&HF2F8FC&} planeta que tira
+Dialogue: 0,0:03:24.24,0:03:24.64,S,,0,0,0,,{\pos(540,1500)}y un {\1c&H2BBCFF&}planeta{\1c&HF2F8FC&} que tira
+Dialogue: 0,0:03:24.64,0:03:24.88,S,,0,0,0,,{\pos(540,1500)}y un planeta {\1c&H2BBCFF&}que{\1c&HF2F8FC&} tira
+Dialogue: 0,0:03:24.88,0:03:25.20,S,,0,0,0,,{\pos(540,1500)}y un planeta que {\1c&H2BBCFF&}tira{\1c&HF2F8FC&}
+Dialogue: 0,0:03:25.20,0:03:25.28,S,,0,0,0,,{\pos(540,1500)\fad(70,0)}{\1c&H2BBCFF&}de{\1c&HF2F8FC&} ella hacia abajo.
+Dialogue: 0,0:03:25.28,0:03:25.52,S,,0,0,0,,{\pos(540,1500)}de {\1c&H2BBCFF&}ella{\1c&HF2F8FC&} hacia abajo.
+Dialogue: 0,0:03:25.52,0:03:25.84,S,,0,0,0,,{\pos(540,1500)}de ella {\1c&H2BBCFF&}hacia{\1c&HF2F8FC&} abajo.
+Dialogue: 0,0:03:25.84,0:03:26.10,S,,0,0,0,,{\pos(540,1500)}de ella hacia {\1c&H2BBCFF&}abajo.{\1c&HF2F8FC&}
