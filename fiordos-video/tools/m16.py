@@ -4,7 +4,7 @@ import numpy as np
 from scipy.interpolate import PchipInterpolator
 from PIL import Image
 S=os.path.dirname(os.path.abspath(__file__));os.chdir(S)
-W=int(os.environ.get("ANCHO","960"));H=W*9//16;FPS=24;FR=int(os.environ.get("FR","12"));DIR=os.environ.get("DIR3D","f16")
+W=int(os.environ.get("ANCHO","960"));H=W*9//16;FPS=24;FR=int(os.environ.get("FR","12"));DIR=os.environ.get("DIR3D","f16");LST="lst" if DIR=="f16" else "lst_"+DIR
 FRE={} if os.environ.get("PLENO") else {"hielo":6,"ola":8,"tafjord":8,"vuelo":24,"dalsnibba":12}   # escenas con mallas pesadas a menos fps
 from montaje import G as GV
 RET=[2.0,2.5,3.25]+[4.0]*40   # retraso de la voz por grupo: entra a los 2 s y respira entre las primeras frases (multiplos de 1/24)
@@ -65,10 +65,10 @@ def curva(p,k0,k1):
     f=PchipInterpolator(X,U,extrapolate=False);return lambda t:float(np.nan_to_num(f(min(max(t,X[0]),X[-1])),nan=U[-1]))
 def listas():
     """json por plano 3D con (u,salida) a FR fps; cada json se pasa a escenas.py"""
-    os.makedirs("lst",exist_ok=True);o=[]
+    os.makedirs(LST,exist_ok=True);o=[]
     for i,(p,k0,k1) in enumerate(planos()):
         if p[2]!="3": continue
-        f=curva(p,k0,k1);fr=FRE.get(p[3][0],FR);n=int(np.ceil((k1-k0)/FPS*fr))+1;L=[(f(k0/FPS+j/fr),f"{S}/{DIR}/{i:02d}_{p[3][0]}/{j:04d}.jpg") for j in range(n)];json.dump(L,open(f"lst/{i:02d}_{p[3][0]}.json","w"));o.append((i,p[3][0],n))
+        f=curva(p,k0,k1);fr=FRE.get(p[3][0],FR);n=int(np.ceil((k1-k0)/FPS*fr))+1;L=[(f(k0/FPS+j/fr),f"{S}/{DIR}/{i:02d}_{p[3][0]}/{j:04d}.jpg") for j in range(n)];json.dump(L,open(f"{LST}/{i:02d}_{p[3][0]}.json","w"));o.append((i,p[3][0],n))
     return o
 def salida(q): return subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r",str(FPS),"-i","-","-c:v","libx264","-preset","veryfast","-crf","16","-pix_fmt","yuv420p",q],stdin=subprocess.PIPE)
 def hace(i,p,k0,k1,out):
@@ -86,7 +86,7 @@ def hace(i,p,k0,k1,out):
     elif p[2]=="v":
         d,t0,a,b,z,*gm=p[3];subprocess.run(["ffmpeg","-v","error","-y","-ss",str(t0),"-i",f"px/o/v{d}.mp4","-an","-vf",f"fps={FPS},scale={round(W*z/2)*2}:{round(H*z/2)*2}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H}:(iw-ow)*{a[0]}:(ih-oh)*({a[1]}+({b[1]}-{a[1]})*(n/{n})),{f'eq=gamma={gm[0]}:contrast=1.08,' if gm else ''}tpad=stop_mode=clone:stop_duration=3","-frames:v",str(n),"-c:v","libx264","-preset","veryfast","-crf","16","-pix_fmt","yuv420p",tmp],check=True)
     else:
-        L=[q for _,q in json.load(open(f"lst/{i:02d}_{p[3][0]}.json"))]
+        L=[q for _,q in json.load(open(f"{LST}/{i:02d}_{p[3][0]}.json"))]
         if not all(os.path.exists(q) for q in L): return False
         fr=FRE.get(p[3][0],FR);T=p[3][2] if len(p[3])>2 and not os.environ.get("PLENO") else None
         if T: L=L[T[0]:T[1]+1];fr=round((T[1]-T[0])*FPS/(n-1),4)   # solo un tramo, mas lento

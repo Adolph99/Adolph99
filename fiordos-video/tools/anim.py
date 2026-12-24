@@ -12,7 +12,7 @@ R[3691645]=dict(cielo=_([(-20,-20),(-20,120),(60,115),(150,101),(240,120),(270,1
 def recorte(im,x,y,z,W,H):
     w,h=im.size;cw=min(w,h*W/H)/z;ch=cw*H/W;X=min(max(x*w-cw/2,0),w-cw);Y=min(max(y*h-ch/2,0),h-ch);return X,Y,cw,ch
 def anima(d,a,W,H,n,FPS=24):
-    im=Image.open(f"px/o/f{d}.jpg").convert("RGB");w,h=im.size;X,Y,cw,ch=recorte(im,*a,W,H);r=R[d];e=W/960
+    im=Image.open(f"px/o2x/f{d}.png" if W>960 and os.path.exists(f"px/o2x/f{d}.png") else f"px/o/f{d}.jpg").convert("RGB");w,h=im.size;X,Y,cw,ch=recorte(im,*a,W,H);r=R[d];e=W/960
     I=np.asarray(im.transform((W,H),Image.Transform.EXTENT,(X,Y,X+cw,Y+ch),Image.Resampling.BICUBIC)).astype(np.float32)
     P=lambda q:np.array([[(x*w-X)/cw*W,(y*h-Y)/ch*H] for x,y in q],np.int32)
     G=lambda x,s:cv2.GaussianBlur(x,(0,0),s*e)

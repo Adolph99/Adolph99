@@ -40,6 +40,8 @@ def plano(j):
         for k,u in enumerate(U):
             if P[0,0]<=u<=P[-1,0]:
                 x,y=np.interp(u,P[:,0],P[:,1]),np.interp(u,P[:,0],P[:,2])
+                if tx=="250 m":   # el punto va en la mitad visible de la linea, por encima del subtitulo
+                    a,b=np.array(D["tr"]["alto"])[int(min(u,1)*300)][:2];q=min(1,max(0,(min(440,(a[1]+b[1])/2)-a[1])/(b[1]-a[1])));x,y=a+(b-a)*q
                 if 12<x<948 and -8<y<532: v.append((k,x,max(y,4)))
         if len(v)>=20: ET.append((tx,dx,dy,{k:(x,y) for k,x,y in v},v[0][0],v[-1][0]))
     TR={q:np.array(v) for q,v in D["tr"].items()}
@@ -71,7 +73,7 @@ def plano(j):
 def ts(x): x=round(x*100);return f"{x//360000}:{x//6000%60:02d}:{x//100%60:02d}.{x%100:02d}"
 def subs():
     """una linea por subtitulo: corta por frases y, si no caben, por el mejor punto (coma, antes de nexo, mitades parejas)"""
-    L=[];MX=48;PAL=m16.PAL;fr=[];c=[]
+    L=[];MX=52;PAL=m16.PAL;fr=[];c=[]
     for a,q in enumerate(PAL):
         c.append(q)
         if q[2][-1] in ".?!…:" or a+1==len(PAL) or PAL[a+1][0]!=q[0]: fr.append(c);c=[]
@@ -84,6 +86,7 @@ def subs():
             if c[k-1][2][-1]==",": m-=16
             if m16.norm(c[k][2]) in("y","que","a","de","en","por","con","sin","como","cuando","sobre","hasta","o","al","para"): m-=6
             if m16.norm(c[k-1][2]) in("y","que","a","de","del","en","por","con","sin","como","el","la","los","las","un","una","unos","unas","al","se","lo","más","casi","mil","su","sus","muy","varios","esos","poco","sobre","hasta","doscientos","cuando","mis","mismas","no"): m+=14
+            if m16.norm(c[k][2]) in("metros","kilómetros","personas","mil"): m+=24   # no separar la cifra de su unidad
             if b is None or m<b[0]: b=(m,k)
         return parte(c[:b[1]])+parte(c[b[1]:])
     T=[]
