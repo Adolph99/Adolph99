@@ -1,8 +1,8 @@
 # Los tres estrechos que mueven Asia
 
-Guion para @ge0mad_, con enfoque geopolítico. Duración estimada: entre 2:45 y 2:55 (según la voz). Un solo mapa visto desde arriba, con relieve; la cámara va de un estrecho a otro sin cortes. Texto para la voz: `guion_tts.txt`.
+Guion para @ge0mad_, con enfoque geopolítico. Duración estimada: unos 2:55 (según la voz). Un solo mapa visto desde arriba, con relieve; la cámara va de un estrecho a otro sin cortes. Texto para la voz: `guion_tts.txt`.
 
-Idea central: quien puede cerrar un estrecho tiene poder sobre países mucho más grandes. Ormuz es el arma de Irán; Bab el-Mandeb, la de un grupo armado; Malaca, el miedo de China.
+Idea central: quien puede cerrar un estrecho tiene poder sobre países mucho más grandes. Ormuz es el arma de Irán, aunque hoy nadie lo controla del todo; Bab el-Mandeb, la de un grupo armado; Malaca, el miedo de China.
 
 Colores: un color fijo por actor en todo el vídeo (Irán y hutíes, rojo tenue; Estados Unidos, azul; China, ámbar; Indonesia, verde).
 
