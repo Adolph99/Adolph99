@@ -4,14 +4,14 @@ Guion para @ge0mad_. Duración estimada: 1:30, según la voz. Un solo mapa visto
 
 ## 1. Gancho
 
-> Afganistán. Pakistán. Uzbekistán. Kazajistán. Kirguistán. Tayikistán. Turkmenistán. Siete países que terminan igual. Y esa terminación está emparentada con una palabra que tú usas todos los días.
+> El presidente de este país quiso cambiarle el nombre por culpa de cuatro letras: «stán». Son las mismas con las que terminan otros seis países. ¿Qué significan, y por qué las llevan tantos?
 
-**Mapa:** Asia Central desde arriba, a oscuras. Los siete países se encienden uno a uno con luz amarilla tenue, al ritmo de la voz. Rótulo: «-STÁN».
+**Mapa:** Desde el primer fotograma, Kazajistán encendido y el resto a oscuras, sin decir cuál es. Aparece «____STÁN» y las cuatro letras parpadean. Al decir «otros seis», alejamiento rápido y se encienden los demás con sus nombres, todos con el final «STÁN» resaltado.
 
 ## 2. Qué significa
 
 > «Stán» viene del persa, y significa «lugar de», o «tierra de». Kazajistán: la tierra de los kazajos. Uzbekistán: la tierra de los uzbekos.  
-> Y viene de una raíz antiquísima, que significaba «estar de pie». De esa misma raíz sale nuestro verbo «estar».
+> Y viene de una raíz antiquísima, que significaba «estar de pie». De esa misma raíz sale un verbo que tú usas todos los días: «estar».
 
 **Mapa:** Acercamiento a Kazajistán y después a Uzbekistán. Rótulos: «-STÁN = TIERRA DE», «ESTAR».
 
@@ -38,7 +38,7 @@ Guion para @ge0mad_. Duración estimada: 1:30, según la voz. Un solo mapa visto
 
 ## 6. El que quiso quitárselo
 
-> A otro, el nombre no le convencía. En dos mil catorce, el presidente de Kazajistán propuso quitarle el «stán», para distinguirlo de sus vecinos, y llamarlo Kazak Yelí. Pero el cambio nunca se hizo.
+> ¿Y el presidente que quería quitárselo? Era el de Kazajistán. En dos mil catorce propuso llamarlo Kazak Yelí, para distinguirlo de sus vecinos. Pero el cambio nunca se hizo.
 
 **Mapa:** Alejamiento hasta Kazajistán. El rótulo «KAZAJISTÁN» pierde el final y pasa a «KAZAK YELI»; luego vuelve. Rótulo: «2014».
 
