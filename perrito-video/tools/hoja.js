@@ -1,0 +1,3 @@
+// Hoja de fotogramas: node tools/hoja.js salida.jpg columnas ancho t1 t2 …
+const {cuadro, FPS, W, H} = require('../src/cuadro'), {createCanvas} = require('@napi-rs/canvas'), fs = require('fs'); const [o, n, w, ...ts] = process.argv.slice(2), cw = +w, ch = Math.round(cw * H / W), C = createCanvas(n * (cw + 6), Math.ceil(ts.length / n) * (ch + 6)), c = C.getContext('2d');
+ts.forEach((t, i) => c.drawImage(cuadro(Math.round(t * FPS), +(process.env.NIVEL || .5)), (i % n) * (cw + 6), Math.floor(i / n) * (ch + 6), cw, ch)); fs.writeFileSync(o, C.toBuffer('image/jpeg', 90));
