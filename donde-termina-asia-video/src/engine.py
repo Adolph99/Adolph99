@@ -92,7 +92,8 @@ float mval(int g,vec2 u,float l){
 }
 // sombra que arroja un país levantado a la altura h: barre desde su base, sigue la luz del relieve (arriba a la izquierda) y se difumina con la distancia
 float arroja(int g,vec2 u,float h){
- vec2 d=vec2(.76,-.65),n=vec2(.65,.76); float L=h*4.6,tx=1./(mk.z*float(textureSize(m0,0).x)),q=0.;
+ vec2 d=vec2(.76,-.65),n=vec2(.65,.76); float L=h*4.6,tx=1./(mk.z*float(textureSize(m0,0).x)),q=0.; if(h<=0.) return 0.;
+ {float lo=log2(L*.75/tx),c=0.; for(int i=0;i<3;i++) c+=mval(g,u-d*L*(float(i)*.5)*mk.zw,lo); if(c<.0005) return 0.;}      // lejos del país no hay nada que calcular
  for(int j=0;j<12;j++){float e=(float(j)+.6)/12.,r=L*(.018+.17*e*e)+tx,l=max(log2(r/tx),0.); float c=0.; for(int i=-1;i<2;i++) c+=mval(g,u-(d*L*e+n*float(i)*r*1.1)*mk.zw,l)*(i==0?.44:.28); q=max(q,smoothstep(.04,.96,c)*(1.-.42*e*e));}
  return q;}
 float alto(vec2 q){return texture(hB,q*vec2(uB.z,-uB.w)+uB.xy).r;}
@@ -171,7 +172,7 @@ TER_G = """{
   tn=mix(tn,tint[I_].rgb,m*glow[I_]*.62/(glow[I_]*.62+tk+1e-5)); tk=max(tk,m*glow[I_]*.62); ad+=tint[I_].rgb*glow[I_]*(m*pow(1.-b3,1.4)*.16+(1.-m)*(b5*.13+b3*.05));
   
 #if GP<0 && LIFT_
-{float h=lifts[I_],q=arroja(I_,u,h); sh*=(1.-.84*q*(1.-m)*smoothstep(0.,.006,h))*(1.-.50*smoothstep(.0,.75,max(b5*.8,b3))*(1.-m)*min(1.,h*90.)); bajo=max(bajo,smoothstep(.08,.5,mval(I_,u,1.2))*min(1.,lifts[I_]*120.));}
+{float h=lifts[I_],q=m>.99?0.:arroja(I_,u,h); sh*=(1.-.84*q*(1.-m)*smoothstep(0.,.006,h))*(1.-.50*smoothstep(.0,.75,max(b5*.8,b3))*(1.-m)*min(1.,h*90.)); bajo=max(bajo,smoothstep(.08,.5,mval(I_,u,1.2))*min(1.,lifts[I_]*120.));}
 #endif
 #endif
 }
