@@ -5,7 +5,7 @@ const FPS = 30, DUR = 38.6;
 const grano = i => layer('grano' + i, 540, 960, c => {const d = c.createImageData(540, 960); for (let k = 0; k < d.data.length; k += 4) {const v = 128 + (Math.random() + Math.random() - 1) * 120; d.data[k] = d.data[k + 1] = d.data[k + 2] = v; d.data[k + 3] = 255;} c.putImageData(d, 0, 0);});
 const vin = () => layer('vin', W, H, c => {c.fillStyle = lg(c, 0, 0, 0, H, [[0, 'rgba(0,0,0,.62)'], [.2, 'rgba(0,0,0,.18)'], [.34, 'rgba(0,0,0,0)'], [.7, 'rgba(0,0,0,0)'], [.86, 'rgba(0,0,0,.3)'], [1, 'rgba(0,0,0,.72)']]); c.fillRect(0, 0, W, H); c.save(); c.translate(W / 2, 960); c.scale(1, 1.5); c.fillStyle = rg(c, 0, 0, 860, [[0, 'rgba(0,0,0,0)'], [.6, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,.6)']]); c.fillRect(-700, -900, 1400, 1800); c.restore();});
 // Punto de la pantalla donde queda clavada la cabeza del perro mientras corre: se mueve el mundo, no la cabeza.
-const FIJO = [650, 915];
+const FIJO = [690, 940];
 const cabeza = (e, t) => {SECO.on = true; SECO.p = SECO.cam = null; e.f(nada, t); SECO.on = false; const [x, y] = SECO.p, m = SECO.cam; return m ? [m[3] + (x - m[1]) * m[0], m[4] + (y - m[2]) * m[0]] : [x, y];};
 /** Oscuridad alrededor de la zona iluminada y haces de luz con polvo en el aire. */
 const ambiente = (c, L, t) => {
@@ -33,8 +33,8 @@ const cuadro = (f, nivel = 1) => {
   if (L.tono) etalonar(ca, L.tono);
   ca.save(); ca.globalAlpha = L.foso ? .7 : 1; ca.drawImage(vin(), 0, 0); ca.restore();
   const a = T - e.a; if (e.golpe) {const g = e.golpe * Math.exp(-a * (e.golpe === 1 ? 11 : 20)); if (g > .01) {ca.fillStyle = `rgba(255,246,228,${cl(g)})`; ca.fillRect(0, 0, W, H);}}
-  if (T > 5.03 && T < 5.4) {ca.fillStyle = `rgba(255,246,228,${.8 * Math.exp(-(T - 5.03) * 15)})`; ca.fillRect(0, 0, W, H);} if (T >= 4.13 && T < 4.6) {ca.fillStyle = `rgba(255,226,190,${1 - ss(4.1, 4.5, T)})`; ca.fillRect(0, 0, W, H);} if (T > 3.95 && T < 4.13) {ca.fillStyle = `rgba(255,226,190,${ss(3.93, 4.14, T)})`; ca.fillRect(0, 0, W, H);}
-  let n = 0; if (e.ent) n = 1 - ss(0, e.ent, a); if (e.sal) n = Math.max(n, ss(e.sal[0], e.sal[1], T)); if (T > 37) n = Math.max(n, ss(37, 38.4, T)); if (T < .1) n = Math.max(n, 0); if (n > 0) {ca.fillStyle = `rgba(0,0,0,${n})`; ca.fillRect(0, 0, W, H);}
+  if (T >= 7.7 && T < 8.2) {ca.fillStyle = `rgba(255,226,190,${1 - ss(7.7, 8.15, T)})`; ca.fillRect(0, 0, W, H);} if (T > 7.35 && T < 7.7) {ca.fillStyle = `rgba(255,226,190,${ss(7.35, 7.7, T)})`; ca.fillRect(0, 0, W, H);}
+  let n = 0; if (e.ent) n = 1 - ss(0, e.ent, a); if (e.sal) n = Math.max(n, ss(e.sal[0], e.sal[1], T)); if (T > 37.3) n = Math.max(n, ss(37.4, 38.5, T)); if (T < .1) n = Math.max(n, 0); if (n > 0) {ca.fillStyle = `rgba(0,0,0,${n})`; ca.fillRect(0, 0, W, H);}
   ca.save(); ca.globalCompositeOperation = 'overlay'; ca.globalAlpha = .06; ca.drawImage(grano(f % 5), 0, 0, W, H); ca.restore();
   return ac;
 };
