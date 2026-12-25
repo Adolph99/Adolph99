@@ -71,7 +71,7 @@ def pinta(f, t):
         a = vis(t, 7.0, 9.35, .5); f.linea("700", BOSF, BLANCO, a, w=9, dash=None, fin=max(.01, L(7.1, 8.0, t)))
         for i in (0, 1): f.spr(e.img("punto", punto), *BOSF[i], 34, a * (1 if i == 0 else L(7.8, 8.1, t)), 1)
         pill("700 m", BOSF[:, 0].mean(), BOSF[0, 1], 84, 7.85, 9.35, (.08, .13, .20), dy=.85)
-        pill("ESTAMBUL", 28.88, 41.17, 74, 9.55, 13.1, (.08, .13, .20))
+        pill("ESTAMBUL", 28.88, 41.17, 74, 10.1, 13.1, (.08, .13, .20))
         raya("bos", np.vstack([MEDIO[:1] + [.02, .05], MEDIO, MEDIO[-1:] + [-.05, -.08]]), vis(t, 11.6, 13.7, .5), 0, L(11.7, 12.9, t), 9)
 
     # ---------- 2 · un solo bloque ----------
@@ -91,7 +91,7 @@ def pinta(f, t):
         if t > 33.8: G["ZONA "] = dict(k=.60 * s, lift=0., col=AZUL, ecol=AZUL, edge=0., wpx=1., on=1., crec=max(fr, 1e-4))
         pon("RUS", .012, 0, CREMA, edge=v_(t, 27.2, 29.0, .5, .7), ecol=(1, 1, 1), w=3.4)
         pill("EUROPA", 215, 640, 66, 26.4, 37.2, PAZ, px=1); pill("ASIA", 836, 880, 66, 26.9, 37.2, NARA, px=1)
-        alto_("SIGLO XVIII", es(33.85), es(35.3), ORO, px=84); alto_("STRAHLENBERG", es(35.4), es(37.95), BLANCO, px=66); alto_("Y TATÍSHCHEV", es(36.4), es(37.95), BLANCO, y=464, px=66); pill("MONTES URALES", 47.3, 58.6, 60, 35.9, 38.4, (.08, .13, .20))
+        alto_("SIGLO XVIII", es(33.85), es(35.3), ORO, px=84); alto_("STRAHLENBERG", es(35.4), es(37.95), BLANCO, px=66); alto_("Y TATÍSHCHEV", es(36.4), es(37.95), BLANCO, y=464, px=66); pill("MONTES URALES", 47.3, 58.6, 60, 35.9, 37.35, (.08, .13, .20))
 
     # ---------- 4 · la línea de hoy, de punta a punta ----------
     a = L(36.3, 36.9, t) * (1 - L(38.2, 38.8, t)) if t < 38.8 else 0.
@@ -130,7 +130,7 @@ def pinta(f, t):
         alto_("¿EUROPA O ASIA?", 65.9, 67.5, BLANCO); alto_("SEGÚN LA ONU: ASIA", 67.8, 70.7, (1., .66, .32), px=62); alto_("CONSEJO DE EUROPA", 71.3, 73.4, (.55, .76, 1.), px=64)
         a = L(65.2, 66.2, t) * li(1, .35, v_(t, 67.0, 73.4, .6, .8)) * (1 - L(77.9, 78.3, t)); raya("cau", LI["caucaso"], a, 0, 1, 8)
         a = L(79.1, 79.4, t) * (1 - L(81.3, 82.0, t)); raya("man", np.vstack([LI["azov"][::-1], LI["manych"]]), a, 0, 1, 7)
-        az = 1 - L(78.2, 78.6, t); x, y = 42.44, 43.35; NEG = (.08, .13, .20); pill("ELBRÚS · 5.642 m", x, y, 60, 74.3, 76.7, NEG, dy=1.25); pill("ELBRÚS · 5.642 m ", x, y, 60, 76.45, 78.5, PAZ, dy=1.25); pill("ELBRÚS", x, y, 56, 78.35, 80.1, NARA, dy=1.25)
+        az = 1 - L(78.2, 78.6, t); x, y = 42.44, 43.35; NEG = (.08, .13, .20); pill("ELBRÚS · 5.642 m", x, y, 60, 74.3, 76.7, NEG, dy=1.25); pill("ELBRÚS · 5.642 m ", x, y, 60, 76.45, 78.3, PAZ, dy=1.25); pill("ELBRÚS", x, y, 56, 78.95, 80.1, NARA, dy=1.25)
         f.spr(e.img("punto", punto), x, y, 32, vis(t, 74.2, 80.2, .4), 1); alto_("LA MÁS ALTA DE EUROPA", 76.6, 78.3, (.55, .76, 1.), px=58)
         f.spr(e.img("punto", punto), 6.865, 45.833, 32, vis(t, 80.05, 81.5, .4), 1); pill("MONT BLANC", 6.865, 45.833, 62, 80.1, 81.5, PAZ, dy=1.25)
 
