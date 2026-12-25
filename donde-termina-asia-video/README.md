@@ -10,6 +10,7 @@ P=3 ESC=1 FPS=60 tools/render_todo.sh out/donde_termina_asia.mp4           # fin
 - `src/linea.py`: traza la línea. Urales y Cáucaso siguen la cresta real del relieve; Ural y Don, el río.
 - `src/capas.py`: parte los países por la línea, suma superficies y calcula cuándo cruza el frente cada punto.
 - `src/ritmo.py`: ajusta las escenas (escritas sobre la primera voz) al ritmo de la voz definitiva.
+- `src/caida.py`: cuando un país levantado baja, cae rápido, suelta polvo por su borde y la cámara tiembla (menos de 1 s en total).
 - `src/escenas.py`: cámara, colores y rótulos segundo a segundo. `src/engine.py`: motor. `src/geo.py`: imágenes y fronteras.
 - `publicar/palabras.json`: segundo exacto de cada palabra (`tools/reconocer.py` + `tools/sincronizar.py`).
 

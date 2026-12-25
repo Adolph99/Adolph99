@@ -13,7 +13,7 @@ k = SR // 20; e = np.abs(voz)[:N // k * k].reshape(-1, k * 2).max(1); q = np.whe
 for x in q[1:]: s.append(s[-1] + (x - s[-1]) * (.35 if x < s[-1] else .06))
 mus *= np.interp(np.arange(N) / k, np.arange(len(s)), s)[:, None]
 fx = np.zeros((N, 2)); G = L("sfx/golpe.ogg"); G = G / np.abs(G).max()
-for t, d in ((15.1, -24), (36.4, -22), (48.4, -23), (79.3, -23), (96.9, -22)): pon(fx, G * db(d), float(video(t)))     # golpes suaves solo cuando la línea o los países encajan
+for t, d in ((15.1, -24), (36.4, -22), (53.2, -19), (56.0, -19), (64.35, -19), (72.6, -19), (86.8, -19), (91.65, -19), (96.9, -22)): pon(fx, G * db(d), float(video(t)))     # golpes suaves solo cuando la línea o los países encajan
 Y = voz + mus + fx; Y = Y / np.abs(Y).max() * .9
 for n, x in (("voz", voz), ("música", mus), ("golpes", fx)): print(n, round(20 * np.log10(rms(x) + 1e-9), 1))
 w = wave.open(R + "_t.wav", "wb"); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((Y * 32767).astype(np.int16).tobytes()); w.close()
