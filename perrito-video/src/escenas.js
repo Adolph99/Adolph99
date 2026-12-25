@@ -1,4 +1,4 @@
-// «Eres solo un perro»: las escenas y sus tiempos (segundos de la música).
+// Toby: las escenas y sus tiempos (segundos de la música).
 const n = require('./nucleo'), d0 = require('./decorados'), P = require('./perro');
 const {W, H, TAU, INK, B, D, beat, cl, lerp, ss, out, inn, back, mod, hash, rad, layer, tile, lg, rg, glow, rr, box, poly, line, circ, ell, txt, shade, solve, mixJ, mix2, run, fase, limb, fig, gorro, SECO} = n;
 const {GY, LUZ, iluminar, actor, uno, cero, pisadas, lluvia, globo, cam, hombro, parado, cuartoFondo, nieve, golpe, RX, V, dist, factura, F, foco, paso, FAROL, LUNA, dn, noche, cuartoL, tubos} = d0;
@@ -52,7 +52,7 @@ const sala = (c, t, z, fx, fy, pinta, o = {}) => {
 const pelota = (c, x, y, r, a) => {c.save(); c.translate(x, y); c.rotate(a); circ(c, 0, 0, r, '#c6e23c', 5); c.lineWidth = 3.5; c.strokeStyle = '#fff'; c.beginPath(); c.arc(-r * 1.2, 0, r, -.85, .85); c.moveTo(r * 1.2 + r * Math.cos(Math.PI - .85), r * Math.sin(Math.PI - .85)); c.arc(r * 1.2, 0, r, Math.PI - .85, Math.PI + .85); c.stroke(); c.restore();};
 const movil = (k, j) => {const p = j.aN[1]; k.save(); k.translate(p[0] + 5, p[1] - 8); k.rotate(.35); box(k, -5, -24, 12, 42, 4, '#20222e', 3.5); k.fillStyle = '#bfe4ff'; k.fillRect(-6, -20, 4, 34); k.restore(); circ(k, ...p, 10.5, '#fdfdff', 4);};
 
-const E1 = (c, t) => { // trae la pelota; «Eres solo un perro»
+const E1 = (c, t) => { // trae la pelota; «Ahora no, Toby.»
   const zz = ss(.55, 1.2, t), z = lerp(1.75 - .08 * t, 1.08, zz) + .08 * ss(1.2, 4.1, t), sv = .62, rd = cl((t - sv) / 1.0), bx = lerp(452, 628, 1 - Math.pow(1 - rd, 2)), triste = ss(2.5, 3.3, t);
   sala(c, t, z, lerp(425, 530, zz), lerp(1085, 1000, zz), () => {
     const J = solve(parado(t, {s: 1, lean: 4 - 9 * ss(2.2, 2.5, t), tilt: 10 - 3 * ss(2.2, 2.5, t), look: 16 - 4 * triste, aN: {h: [44, -168], s: -1}, aF: {a: [10, 26]}}));
@@ -61,7 +61,7 @@ const E1 = (c, t) => { // trae la pelota; «Eres solo un perro»
     const enBoca = t < sv; actor(c, 330, GY, 1.75, q => perro(q, resp(pos, t), VIEJO, {t, menea: (1 - ss(2.3, 2.8, t)) * .9, ojo: parpadeo(t, .4), w: z => .3 * Math.exp(-Math.pow((z - 2.62) / .16, 2)), encima: enBoca ? (k, j, at) => pelota(k, ...at(38, 17), 11, .4) : null}));
     if (!enBoca) {const h = Math.abs(Math.cos((t - sv) * 9)) * 74 * Math.exp(-(t - sv) * 4.2) * (rd < 1 ? 1 : 0); actor(c, bx, GY, 1, q => pelota(q, 0, -19 - h, 19, (bx - 452) / 19), {sombra: .5});}
   });
-  globo(c, 'Ahora no, Toby.', 660, 560, 740, 650, back(1.15, 1.4, t) * (1 - ss(2.12, 2.2, t))); globo(c, 'Eres solo un perro.', 640, 560, 740, 650, back(2.25, 2.5, t));
+  globo(c, 'Ahora no, Toby.', 660, 560, 740, 650, back(1.15, 1.4, t) * (1 - ss(3.35, 3.45, t)));
 };
 
 // ---------- el día que se conocieron ----------
@@ -224,18 +224,20 @@ const E21 = (c, t) => { // la foto, de cerca
   });
   txt(c, 'Toby y yo', 502, 1050, 1, '#000'); const br = lerp(-500, 1300, ss(.5, 1.5, a)); c.save(); c.beginPath(); c.rect(168, 596, 668, 508); c.clip(); c.globalCompositeOperation = 'screen'; poly(c, [[br, 560], [br + 120, 560], [br - 160, 1140], [br - 280, 1140]], 'rgba(255,255,255,.2)'); c.restore(); c.restore();
 };
-const E22 = (c, t1) => {const t = t1 + .5; // «Toby, yo...»: un ladrido, un lametón, cierra los ojos y se echa
+const E22 = (c, t1) => {const t = t1 + .5; // llega y lo acaricia, sin decir nada; Toby ladra, lo lame, cierra los ojos y se echa
   const a = t1 - 31, sube = ss(33.45, 33.95, t), baja = ss(36.2, 37.0, t), en = sube * (1 - baja), lad = Math.exp(-Math.pow((t - 34.2) / .13, 2)), lm = ss(34.85, 35.0, t) * (1 - ss(35.95, 36.1, t)), fl = lm * (.5 - .5 * Math.cos((t - 34.85) * TAU * 2.7)), acerca = ss(34.7, 34.95, t) * (1 - ss(36.0, 36.35, t));
   sala(c, t, 1.14 + .12 * ss(0, 5.5, a), 560, lerp(1010, 1035, ss(0, 4, a)), () => {
-    const J = solve({hip: [0, -21 + hombro(t, 1) * .3], lean: rad(9 + 11 * acerca + 4 * baja), tilt: rad(12 - 3 * fl), look: rad(16 - 5 * lm + 6 * baja), lN: {p: [122, -11], ft: 150}, lF: {p: [112, -13], ft: 150}, aN: {h: [58, -56], s: -1}, aF: {h: [-34, -14], s: -1}});
-    actor(c, 806, GY, 1.98, q => fig(q, J, DUENO, {t}), {flip: 1});
     const alza = ss(31.3, 31.8, t), ech = mezP(ECHADO, {...ECHADO, s: [36, -46], hd: [92, -80], ha: -.16}, alza), sen = {...SENTADO, s: [28, -92 - 7 * acerca], hd: [lerp(52, 60, acerca), -142 - 12 * acerca - 7 * lad - 5 * fl], ha: -.1 - .12 * acerca - .22 * lad - .1 * fl, cola: 88}, fin = {...ECHADO, s: [40, -46], hd: [98, -56], ha: .06};
-    const Jp = baja > 0 ? mezP(sen, fin, baja) : mezP(ech, sen, sube), x = lerp(lerp(412, 484, sube), 428, baja);
+    const Jp = baja > 0 ? mezP(sen, fin, baja) : mezP(ech, sen, sube), x = lerp(lerp(430, 500, sube), 422, baja);
+    // la mano busca la cabeza de Toby: lo acaricia al sentarse y otra vez cuando se duerme
+    const ca = Math.max(ss(31.75, 32.3, t) * (1 - ss(33.3, 33.6, t)), ss(36.55, 37.1, t)), rz = 5 * Math.sin(t * 4.2), hd = mix2(Jp.s, Jp.hd, .93), hx = (806 - x - (hd[0] - lerp(15, 24, baja) - rz) * 1.75) / 1.98, hy = (hd[1] - 23 + .06 * rz * rz) * 1.75 / 1.98;
+    const J = solve({hip: [0, -21 + hombro(t, 1) * .3], lean: rad(9 + 11 * Math.max(acerca, ca * .25)), tilt: rad(12 - 3 * fl + 4 * ca), look: rad(16 - 5 * lm + 8 * ca), lN: {p: [122, -11], ft: 150}, lF: {p: [112, -13], ft: 150}, aN: {h: [lerp(58, hx, ca), lerp(-56, hy, ca) - 26 * Math.sin(Math.PI * ca)], s: -1}, aF: {h: [-34, -14], s: -1}});
+    actor(c, 806, GY, 1.98, q => fig(q, J, DUENO, {t}), {flip: 1});
     actor(c, x, GY, 1.75, q => perro(q, resp(Jp, t, .8), VIEJO, {t, menea: .8 * ss(33.3, 33.7, t) * (1 - .75 * baja), ojo: t > 36.12 || (lm > .5 && fl > .5) ? 0 : parpadeo(t, .2), ladra: lad, lame: fl, w: z => .45 * Math.exp(-Math.pow((z - 34.3) / .13, 2))}), {proyecta: .4});
+    if (ca > .1) iluminar(c, {x: 806, gy: GY, S: 1.98, proyecta: 0}, q => {q.translate(806, GY); q.scale(-1.98, 1.98); limb(q, [J.s0, J.aN[0], J.aN[1]], 20, DUENO.sleeve); circ(q, ...J.aN[1], 11.5, '#fdfdff', 4);});
     if (t > 34.08) golpe(c, x + 180, 1000, t - 34.08, 40, 100);
     actor(c, 560, GY + 62, 1, q => pelota(q, 0, -19, 19, .7), {sombra: .5});
   }, {sinFoto: true});
-  const M = 'Toby, yo...', let8 = Math.floor(cl((t - 31.95) / .55) * 8), pts = [32.65, 32.95, 33.25].filter(q => t > q).length; globo(c, M, 690, 640, 752, 728, back(31.8, 32.0, t) * (1 - ss(34.3, 34.45, t)), let8 + pts);
   globo(c, '¡Guau!', 450, 790, 540, 880, back(34.06, 34.2, t) * (1 - ss(34.72, 34.85, t)));
 };
 

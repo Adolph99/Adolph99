@@ -1,4 +1,4 @@
-# Eres solo un perro
+# Toby (el perro y su dueño)
 
 Vídeo vertical 1080×1920, 30 fps, 38,6 s, hermano de `solo-una-mama-video`: misma música y mismo motor (canvas 2D), con un perro (Toby) y su dueño. Sin voces.
 

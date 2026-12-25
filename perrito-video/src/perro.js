@@ -21,21 +21,22 @@ const posa = p => {let e = 0; return p.map(q => {if (q[1] > -6) {e += Math.min(3
 const cinta = (c, x, y, len, t, w, ph, an, sil, silr, o) => {const p = posa(mechon(x, y, len, t, w, ph, {amp: 1.2, ...o})), gira = u => Math.cos(TAU * (u * 1.05 - .9 * t / B) + ph), f = u => an * (.5 + .5 * Math.abs(gira(u))) * (1 - .2 * u); if (!sil) tubo(c, p, f, 6.5, INK); tubo(c, p, f, 0, sil ? silr : u => {const q = gira(u); return q > .35 ? '#ff5140' : q > 0 ? ROJO : '#a81a1c';});};
 /** L: {edad 0..1 canas, cria 0..1 cachorro, panuelo}. o: {t, w(viento), menea 0..1, heroe, sil, silr, ojo 0..1, correa} */
 const perro = (c, J, L = {}, o = {}) => {
+  J = {...J, hd: mix2(J.s, J.hd, .93)}; // cabeza más recogida sobre el cuello
   if (SECO.on) {if (o.heroe) SECO.hd = J.hd; return;}
-  const {t = 0, w = () => 0, sil, silr = '#ff3b28'} = o, E = L.edad || 0, K = L.cria || 0, pelo = mezcla(PELO, '#b9a592', .8 * E), osc = shade(pelo, -.2), lej = shade(pelo, -.36), crema = mezcla(CREMA, '#ffffff', .6 * E), z = 1 + .34 * K, X = sil ? 0 : 9;
+  const {t = 0, w = () => 0, sil, silr = '#ff3b28'} = o, E = L.edad || 0, K = L.cria || 0, pelo = mezcla(PELO, '#b9a592', .8 * E), osc = shade(pelo, -.2), lej = shade(pelo, -.36), crema = mezcla(CREMA, '#ffffff', .6 * E), z = .85 + .27 * K, X = sil ? 0 : 9;
   const gr = (pts, f, col, luz) => {if (!sil) tubo(c, pts, f, X, INK); tubo(c, pts, f, 0, sil || shade(col, -.16)); if (!sil && luz !== 0) tubo(c, pts.map(p => [p[0] + 1, p[1] - 2.4]), u => f(u) * .66, 0, col);};
   // cola: ondea al correr, se menea cuando está contento
   const cola = () => {const q = [[J.h[0] - 10, J.h[1] - 6]], n = 14, ww = cl(w(t)), m = o.menea || 0; for (let i = 0; i < n; i++) {const u = i / n, a = rad(J.cola + J.curva * u) + m * (.25 + .75 * u) * .75 * Math.sin(t * 25 - u * 1.6) + ww * (.1 + .42 * u) * Math.sin(TAU * (u * .9 - t / B) + .6) + .05 * Math.sin(t * 2 - u * 2); const p = q[i]; q.push([p[0] - Math.sin(a) * 4.7, p[1] + Math.cos(a) * 4.7]);} const f = u => (11 + 11 * Math.sin(Math.PI * Math.pow(u, .75))) * (1 - .3 * u); gr(q, f, pelo); if (!sil) tubo(c, q.slice(9), u => f(.64 + .36 * u) * .82, 0, crema);};
-  const tras = (p, le) => {const col = le ? lej : pelo, H0 = [J.h[0] + (le ? 5 : 0), J.h[1] + 10], hk = [p[0] - 11, p[1] - 21], [r, k] = ik(H0, hk, 33, 31, 1); gr([k, mix2(k, p, .5), p], () => 12, col); gr([H0, mix2(H0, r, .5), r, mix2(r, k, .5), k], u => lerp(33, 13, Math.pow(u, .7)), col); pie(p, le);};
-  const del = (p, le) => {const col = le ? lej : pelo, S0 = [J.s[0] - (le ? 3 : 0), J.s[1] + 20], [r, k] = ik(S0, [p[0], p[1] - 2], 32, 34, J.codo); gr([S0, mix2(S0, r, .5), r, mix2(r, k, .5), k], u => lerp(24, 13, Math.pow(u, .6)), col); if (!sil && !le) {const q = mix2(S0, r, .12); circ(c, q[0] + 1, q[1] - 5, 15.5, pelo);} pie(p, le);};
+  const tras = (p, le) => {const col = le ? lej : pelo, H0 = [J.h[0] + (le ? 5 : 0), J.h[1] + 10], hk = [p[0] - 11, p[1] - 21], [r, k] = ik(H0, hk, 33, 31, 1); gr([k, mix2(k, p, .5), p], () => 13, col); gr([H0, mix2(H0, r, .5), r, mix2(r, k, .5), k], u => lerp(38, 14, Math.pow(u, .7)), col); pie(p, le);};
+  const del = (p, le) => {const col = le ? lej : pelo, S0 = [J.s[0] - (le ? 3 : 0), J.s[1] + 20], [r, k] = ik(S0, [p[0], p[1] - 2], 32, 34, J.codo); gr([S0, mix2(S0, r, .5), r, mix2(r, k, .5), k], u => lerp(27, 14, Math.pow(u, .6)), col); if (!sil && !le) {const q = mix2(S0, r, .12); circ(c, q[0] + 1, q[1] - 5, 17, pelo);} pie(p, le);};
   const pie = (p, le) => {const q = [[p[0] - 3, p[1]], [p[0] + 8, p[1] + 1]]; if (!sil) line(c, q, 21, INK); line(c, q, 13, sil || (le ? shade(crema, -.3) : crema));};
   const cs = Math.cos(J.ha), sn = Math.sin(J.ha), at = (x, y) => [J.hd[0] + (x * cs - y * sn) * z, J.hd[1] + (x * sn + y * cs) * z];
-  const oreja = (x, y, le) => {const p = posa(mechon(...at(x, y), (le ? 64 : 70) * (1 + .1 * K), t - (le ? .05 : 0), w, le ? 2.2 : .3, {amp: .98, hang: .1 - J.ha, sway: .7, ...o.oreja})), f = u => (12 + 13 * Math.sin(Math.PI * Math.pow(u, 1.15) * .86)) * z * .92; gr(p, f, le ? shade(osc, -.22) : mezcla(osc, '#7a4218', .45 * (1 - E)));};
+  const oreja = (x, y, le) => {const p = posa(mechon(...at(x, y), (le ? 58 : 63) * (1 + .1 * K), t - (le ? .05 : 0), w, le ? 2.2 : .3, {amp: .98, hang: .1 - J.ha, sway: .7, ...o.oreja})), f = u => (12 + 13 * Math.sin(Math.PI * Math.pow(u, 1.15) * .86)) * z * .92; gr(p, f, le ? shade(osc, -.22) : mezcla(osc, '#7a4218', .45 * (1 - E)));};
   cola(); tras(J.tf, true); del(J.df, true);
   oreja(2, -17, true);
   // tronco: pecho hondo y cintura recogida
-  const T = bez([J.h[0] - 4, J.h[1] + 4], [(J.h[0] + J.s[0]) / 2, (J.h[1] + J.s[1]) / 2 - J.b * 1.7 + 2], [J.s[0] - 1, J.s[1] + 10]), an = u => (1 + .1 * K) * lerp(41, 50, u) - 11 * Math.sin(Math.PI * u) * (1 - K);
-  const nu = [J.s[0] - 4, J.s[1] + 6], cu = at(-6, 5), dq = [cu[0] - nu[0], cu[1] - nu[1]], C = bez(nu, [nu[0] + dq[0] * .62 + 3, nu[1] + dq[1] * .42 + 2], cu), cn = u => lerp(49, 37, Math.pow(u, .8)) * (1 + .12 * K);
+  const T = bez([J.h[0] - 4, J.h[1] + 4], [(J.h[0] + J.s[0]) / 2, (J.h[1] + J.s[1]) / 2 - J.b * 1.7 + 2], [J.s[0] - 1, J.s[1] + 10]), an = u => (1 + .1 * K) * lerp(45, 57, u) - 10 * Math.sin(Math.PI * u) * (1 - K);
+  const nu = [J.s[0] - 4, J.s[1] + 6], cu = at(-6, 5), dq = [cu[0] - nu[0], cu[1] - nu[1]], C = bez(nu, [nu[0] + dq[0] * .62 + 3, nu[1] + dq[1] * .42 + 2], cu), cn = u => lerp(54, 34, Math.pow(u, .75)) * (1 + .1 * K);
   if (!sil) {tubo(c, T, an, X, INK); tubo(c, C, cn, X, INK);}
   tubo(c, T, an, 0, sil || shade(pelo, -.16)); tubo(c, C, cn, 0, sil || shade(pelo, -.16)); if (!sil) {tubo(c, T.map(p => [p[0] + 1, p[1] - 2.4]), u => an(u) * .66, 0, pelo); tubo(c, C.map(p => [p[0] - 1, p[1] - 3]), u => cn(u) * .7, 0, pelo);}
   tras(J.tn, false); del(J.dn, false);
