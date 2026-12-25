@@ -171,10 +171,10 @@ def pinta(f, t):
         a = vis(t, 86.7, 90.9, .4); cae = float(ss(t, 87.65, 88.4)); X, Y = pantalla(67.5, 48.3, up + .003); T = 86; w1, w2 = an("KAZAJI") * T, an("STÁN") * T; x0 = X - (w1 + w2) / 2
         duo([("KAZAJI", BL)], x0 + w1 / 2, Y, T, a, geo_=False); duo([("STÁN", OR)], x0 + w1 + w2 / 2, Y + 150 * cae ** 2, T, a * (1 - cae), geo_=False)
         alto_("2014", 88.35, 91.0, OR, px=104, y=440)
-        q = vis(t, 91.25, 94.55, .4); duo([("KAZAK YELI", BL)], 67.5, 48.3, 86, q, up + .003)
+        q = vis(t, 91.25, 95.05, .3) * (1 - .35 * L(94.15, 94.45, t)); duo([("KAZAK YELI", BL)], 67.5, 48.3, 86, q, up + .003)
         for n, c in enumerate(("UZB", "TKM", "KGZ", "TJK", "AFG", "PAK")):
             q = v_(t, 92.45 + .1 * n, 96.2, .5, .7); pon(c, .55 * q, 0, ORO, edge=.8 * q, w=2.2); pais_(c, vis(t, 92.5 + .1 * n, 96.0, .4), 34)
-        f.linea("tacha", [(55.5, 48.2), (79.5, 48.2)], (1., .28, .22), vis(t, 94.0, 94.5, .3), w=7, dash=None, fin=L(94.05, 94.4, t), halo=0); pais_("KAZ", vis(t, 94.75, 96.6, .4), 60)
+        f.linea("tacha", [(55.5, 48.2), (79.5, 48.2)], (1., .28, .22), vis(t, 94.0, 95.05, .3), w=10, dash=None, fin=L(94.05, 94.4, t), halo=0); pais_("KAZ", vis(t, 95.0, 96.6, .35), 66)
 
     # ---------- 7 · hay más ----------
     if 95.4 < t < 105.6:
