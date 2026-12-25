@@ -43,6 +43,8 @@ const TH = 66, SH = 64, UA = 54, FA = 50, TOR = 90, NK = 43;
 const shade = (hex, k) => {const n = parseInt(hex.slice(1), 16), f = v => Math.round(cl(k < 0 ? v * (1 + k) : v + (255 - v) * k, 0, 255)); return '#' + ((1 << 24) + (f(n >> 16) << 16) + (f(n >> 8 & 255) << 8) + f(n & 255)).toString(16).slice(1);};
 /** Mezcla dos colores. */
 const mezcla = (a, b, k) => {const p = parseInt(a.slice(1), 16), q = parseInt(b.slice(1), 16), f = s => Math.round(lerp(p >> s & 255, q >> s & 255, k)); return '#' + ((1 << 24) + (f(16) << 16) + (f(8) << 8) + f(0)).toString(16).slice(1);};
+/** Color del pelo según la edad: −1 = joven (castaño vivo), 0 = adulta, 1 = mayor (canoso). */
+const colorPelo = e => e < 0 ? mezcla(HAIR, '#8a4520', -e) : mezcla(HAIR, '#7c706b', .6 * e);
 const ik = (a, b, l1, l2, s) => {let dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 1e-6; const m = (l1 + l2) * .999; if (d > m) {dx *= m / d; dy *= m / d; d = m; b = [a[0] + dx, a[1] + dy];} const k = (l1 * l1 - l2 * l2 + d * d) / (2 * d), h = Math.sqrt(Math.max(0, l1 * l1 - k * k)); return [[a[0] + dx / d * k + s * dy / d * h, a[1] + dy / d * k - s * dx / d * h], b];};
 /** Convierte una pose en articulaciones. Piernas: {a:[muslo,espinilla,pie]} en grados o {p:[x,y],ft}. Brazos: {a:[brazo,antebrazo]} o {h:[x,y],s}. */
 const solve = P => {
@@ -89,12 +91,12 @@ const mechon = (x, y, len, t, w, ph, o = {}) => {
 const tubo = (c, pts, wf, extra, col) => {c.lineCap = 'round'; c.lineJoin = 'round'; for (let i = 0; i < pts.length - 1; i++) {const u = (i + .5) / (pts.length - 1); c.beginPath(); c.moveTo(...pts[i]); c.lineTo(...pts[i + 1]); c.lineWidth = wf(u) + extra; c.strokeStyle = typeof col === 'function' ? col(u) : col; c.stroke();}};
 /** Una coleta: tres mechones que comparten raíz + lazo rojo de dos cintas que giran como seda. */
 const coleta = (c, x, y, t, w, o = {}) => {
-  const L = o.len ?? 104, ph = o.ph ?? 0, far = o.far, sil = o.sil, E = o.edad || 0, pelo = mezcla(HAIR, '#7c706b', .6 * E), hc = sil || (far ? shade(pelo, -.35) : pelo), M = [[.95, 0, 17], [.82, .85, 13], [.86, -.75, 13]].map(([k, d, wd]) => ({p: mechon(x, y, L * k, t, w, ph + d, o), f: u => wd * (.55 + .75 * Math.sin(Math.PI * Math.pow(u, .55))) * (1 - .82 * Math.pow(u, 2.6))}));
+  const L = o.len ?? 104, ph = o.ph ?? 0, far = o.far, sil = o.sil, E = Math.max(0, o.edad || 0), Y = Math.max(0, -(o.edad || 0)), pelo = colorPelo(o.edad || 0), hc = sil || (far ? shade(pelo, -.35) : pelo), M = [[.95, 0, 17], [.82, .85, 13], [.86, -.75, 13]].map(([k, d, wd]) => ({p: mechon(x, y, L * k, t, w, ph + d, o), f: u => wd * (1 + .2 * Y) * (.55 + .75 * Math.sin(Math.PI * Math.pow(u, .55))) * (1 - .82 * Math.pow(u, 2.6))}));
   const cinta = (k, d, wd) => ({p: mechon(x, y, L * k, t, w, ph + d, {...o, amp: (o.amp ?? 1) * 1.1, abre: .1 * Math.sign(d)}), d, f: u => wd * (.42 + .58 * Math.abs(Math.cos(TAU * (u * 1.05 - .9 * t / B) + d))) * (1 - .25 * u), s: u => {const q = Math.cos(TAU * (u * 1.05 - .9 * t / B) + d); return far ? shade(q > 0 ? '#c42b22' : '#7d1316', -.12) : q > .35 ? '#ff5140' : q > 0 ? RED : REDD;}});
   const C = far ? [cinta(1.02, 1.9, 9)] : [cinta(1.06, 2.2, 10), cinta(.94, -1.7, 10)];
   if (!sil) for (const m of M) tubo(c, m.p, m.f, 8, INK);
   M.forEach((m, i) => tubo(c, m.p, m.f, 0, i === 1 && E && !sil ? mezcla(hc, far ? '#8f8986' : '#bdb6b2', .7 * E) : hc));
-  if (!sil && !far) for (const [m, k] of [[M[0], -.22], [M[0], .25], [M[1], 0], [M[2], .1]]) {const q = m.p.map((p, i) => {const n = m.p[Math.min(i + 1, m.p.length - 1)], b = m.p[Math.max(0, i - 1)], dx = n[0] - b[0], dy = n[1] - b[1], l = Math.hypot(dx, dy) || 1, u = i / (m.p.length - 1); return [p[0] - dy / l * m.f(u) * k, p[1] + dx / l * m.f(u) * k];}).slice(3, 18); line(c, q, 1.7 + .7 * E, mezcla(HAIRL, '#d8d2ce', E));}
+  if (!sil && !far) for (const [m, k] of [[M[0], -.22], [M[0], .25], [M[1], 0], [M[2], .1]]) {const q = m.p.map((p, i) => {const n = m.p[Math.min(i + 1, m.p.length - 1)], b = m.p[Math.max(0, i - 1)], dx = n[0] - b[0], dy = n[1] - b[1], l = Math.hypot(dx, dy) || 1, u = i / (m.p.length - 1); return [p[0] - dy / l * m.f(u) * k, p[1] + dx / l * m.f(u) * k];}).slice(3, 18); line(c, q, 1.7 + .7 * E, Y ? mezcla(HAIRL, '#d08a4c', Y) : mezcla(HAIRL, '#d8d2ce', E));}
   for (const r of C) {if (!sil) tubo(c, r.p, r.f, 6.5, INK); tubo(c, r.p, r.f, 0, sil ? o.silr || RED : r.s);}
   // lazo
   const kn = sil ? o.silr || RED : far ? '#b5261f' : RED;
@@ -127,9 +129,12 @@ const fig = (c, J, L, o = {}) => {
   if (!sil) {
     c.save(); c.beginPath(); c.arc(hx, hy, hr - 2.2, 0, TAU); c.clip(); c.translate(hx, hy); c.rotate(J.ha); c.scale(L.hs || 1, L.hs || 1);
     c.fillStyle = 'rgba(70,72,120,.13)'; c.beginPath(); c.arc(-9, 5, 40, 0, TAU); c.arc(7, -5, 36, 0, TAU, true); c.fill();
-    const E = L.tails ? L.edad || 0 : 0, pelo = L.hair || mezcla(HAIR, '#7c706b', .6 * E); c.fillStyle = pelo; c.beginPath();
+    const ed = L.tails ? L.edad || 0 : 0, E = Math.max(0, ed), Y = Math.max(0, -ed), pelo = L.hair || colorPelo(ed); c.fillStyle = pelo; c.beginPath();
     if (L.cap) {c.moveTo(-40, -2); c.quadraticCurveTo(0, -11, 40, -7); c.lineTo(40, -44); c.lineTo(-40, -44);} else {c.moveTo(27, -30); c.quadraticCurveTo(12, -13, -10, -12); c.quadraticCurveTo(-17, 8, -25, 26); c.lineTo(-46, 24); c.lineTo(-46, -46); c.lineTo(27, -46);}
     c.closePath(); c.fill(); c.strokeStyle = shade(pelo, .16); c.lineWidth = 2; c.beginPath(); if (L.cap) {c.arc(2, 8, 33, -2.3, -1.2);} else {c.moveTo(8, -27); c.quadraticCurveTo(-8, -26, -18, -20);} c.stroke();
+    if (Y > 0) {c.fillStyle = pelo; c.beginPath(); c.moveTo(-14, -34); c.lineTo(36, -34); c.lineTo(36, -20); c.quadraticCurveTo(33, lerp(-22, -5, Y), 27, lerp(-22, -3, Y)); c.quadraticCurveTo(26, lerp(-22, -13, Y), 21, -18); c.quadraticCurveTo(20, lerp(-20, -7, Y), 13, lerp(-19, -6, Y)); c.quadraticCurveTo(10, -14, 2, -15); c.lineTo(-14, -14); c.fill();
+      c.lineCap = 'round'; c.strokeStyle = `rgba(226,152,88,${.8 * Y})`; c.lineWidth = 2.2; for (const q of [[6, -29, 17, -26, 23, -17], [-4, -27, 6, -25, 13, -16]]) {c.beginPath(); c.moveTo(q[0], q[1]); c.quadraticCurveTo(q[2], q[3], q[4], q[5]); c.stroke();}
+      c.fillStyle = `rgba(255,120,120,${.42 * Y})`; c.beginPath(); c.ellipse(15, 11, 8, 5, 0, 0, TAU); c.fill();}
     if (E > 0) {c.lineCap = 'round'; c.strokeStyle = `rgba(214,208,204,${.85 * E})`; c.lineWidth = 1.8; for (const q of [[22, -26, 2, -19, -20, -13], [12, -31, -8, -25, -22, -18], [-13, -8, -19, 6, -25, 19]]) {c.beginPath(); c.moveTo(q[0], q[1]); c.quadraticCurveTo(q[2], q[3], q[4], q[5]); c.stroke();}}
     c.restore();
     circ(c, hx, hy, hr, null, 5);

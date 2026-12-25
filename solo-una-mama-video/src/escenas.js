@@ -23,7 +23,7 @@ const cam = (c, z, fx, fy, tx = W / 2, ty = 960) => {SECO.cam = [z, fx, fy, tx, 
 
 // ---------- vestuarios ----------
 const MAMA = {top: '#f3f0ec', sleeve: '#f7f5f2', legs: '#56699f', apron: '#7ba0d6', tails: true, edad: 1, shoe: '#fff'};
-const JOVEN = {top: '#ffffff', legs: '#e5482f', jersey: '#e5482f', tails: true};
+const JOVEN = {top: '#ffffff', legs: '#e5482f', jersey: '#e5482f', tails: true, edad: -1};
 const HIJO = {top: '#f0a52a', sleeve: '#f5b02e', legs: '#3a4270', hair: '#2a2740', cap: true, shoe: '#f4f4fa'};
 const hombro = (t, s) => Math.sin(t * 2.1 + s) * 1.3;
 const parado = (t, o = {}) => ({hip: [(o.x || 0), -(o.h ?? 124) + hombro(t, o.s || 0) * .5], lean: rad(o.lean ?? 5), tilt: rad(o.tilt ?? 0), look: o.look === undefined ? undefined : rad(o.look), lN: {p: o.pN || [14, -9]}, lF: {p: o.pF || [-16, -9]}, aN: o.aN || {a: [8, 26]}, aF: o.aF || {a: [2, 30]}});
@@ -137,7 +137,7 @@ const cuartoFondo = () => layer('cuarto', W, H, c => {
   for (const [x, y, r] of [[250, 690, -.04], [390, 670, .05]]) {c.save(); c.translate(x, y); c.rotate(r); c.fillStyle = '#d8dcec'; c.fillRect(-44, -58, 88, 116); circ(c, 0, -18, 9, '#8b5a3a'); line(c, [[0, -8], [4, 14], [-14, 34]], 6, '#c5553a'); line(c, [[4, 14], [20, 30]], 6, '#c5553a'); line(c, [[-14, -4], [14, 6]], 5, '#c5553a'); c.restore();}
   c.save(); c.globalCompositeOperation = 'screen'; poly(c, [[600, 930], [890, 930], [800, 1500], [330, 1500]], lg(c, 0, 930, 0, 1500, [[0, 'rgba(110,150,240,.22)'], [1, 'rgba(110,150,240,0)']])); c.restore();
 });
-const NOCHE = {top: '#7fa3dc', sleeve: '#8fb1e6', legs: '#4a5e9c', tails: true};
+const NOCHE = {top: '#7fa3dc', sleeve: '#8fb1e6', legs: '#4a5e9c', tails: true, edad: -1};
 const luzLuna = c => lg(c, 150, 800, 900, 1250, [[0, 'rgba(255,170,80,.16)'], [.4, 'rgba(20,30,100,.20)'], [1, 'rgba(60,100,210,.26)']]);
 const E3 = (c, t) => { // la beca y la cuna
   cam(c, 1 + .06 * ss(7.7, 9.6, t), 560, 1050, 540, 1050); c.drawImage(cuartoFondo(), 0, 0);
@@ -212,7 +212,7 @@ const coche = (c, x, t, lx) => {
   for (const q of [[[262, -372], [380, -378], [514, -374]], [[676, -240], [760, -234], [840, -222]], [[44, -226], [128, -236]]]) {line(c, q, 27, INK); line(c, q, 19, '#f3f7ff');}
   c.restore(); if (lx > .02) {c.save(); c.globalCompositeOperation = 'screen'; poly(c, [[x + 890, GY - 200], [x + 1500, GY - 380], [x + 1500, GY + 60], [x + 890, GY - 168]], lg(c, x + 890, 0, x + 1400, 0, [[0, `rgba(255,238,180,${.6 * lx})`], [1, 'rgba(255,238,180,0)']])); c.restore(); glow(c, x + 876, GY - 188, 190, '255,240,190', lx);}
 };
-const ABRIGO = {top: '#c4553f', sleeve: '#cf6450', legs: '#4c5e98', tails: true};
+const ABRIGO = {top: '#c4553f', sleeve: '#cf6450', legs: '#4c5e98', tails: true, edad: -1};
 const conNino = (t, o = {}) => ({pre: (c, J) => alaespalda(c, J, t, 2.5 * Math.sin(TAU * 2 * fase(t) + 1)), ...o});
 const luzNieve = c => lg(c, 200, 700, 900, 1260, [[0, 'rgba(20,40,130,.30)'], [.6, 'rgba(20,40,120,.12)'], [1, 'rgba(210,228,255,.18)']]);
 const E6 = (c, t) => { // el coche no arranca
@@ -273,8 +273,8 @@ const E10 = (c, t) => { // en sus marcas
 
 // ---------- la carrera de su vida ----------
 const HA = rad(7), RX = 555, RS = 2.02, V = VEL * RS;
-/** Los años pasan mientras corre: 0 en la nieve, casi 1 cuando corre él. */
-const EDAD = t => .95 * cl((t - beat(4)) / (21 * B));
+/** Los años pasan mientras corre: −1 (muy joven) en la nieve, casi 1 cuando corre él. */
+const EDAD = t => -1 + 1.95 * cl((t - beat(4)) / (21 * B));
 const corredora = (c, t, L, o = {}) => {
   const p = fase(t), J = solve(run(p, o.run || {})); pisadas(c, t, (o.x || RX), GY + 6, RS, o.polvo || '230,230,240', V, D);
   const JF = o.J ? o.J(J) : {...J}; JF.ha = HA;
