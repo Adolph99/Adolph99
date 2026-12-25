@@ -6,17 +6,16 @@ Idea central: quien puede cerrar un estrecho tiene poder sobre países mucho má
 
 Colores: un color fijo por actor en todo el vídeo (Irán y hutíes, rojo tenue; Estados Unidos, azul; China, ámbar; Indonesia, verde).
 
-## 1. Gancho
+## 1. Gancho (definitivo, elegido por el usuario)
 
-> Eran tres. Uno ya cayó. El segundo está bajo amenaza. Y el tercero… es el que aterra a China.
+> Alguien cerró este pedacito de agua… y a casi siete mil kilómetros, un país entero se declaró en emergencia.
+> Y hay otros dos pasos como este. El que le quita el sueño a China… sigue abierto.
 
-**Voz:** frases cortas, con una pausa después de cada una. Sin decir todavía de qué se habla.
-
-**Mapa:** Asia a oscuras con tres puntos de luz sin nombre. El primero se apaga en «cayó», con un golpe seco de sonido. El segundo parpadea. La cámara cae hacia el tercero mientras China se enciende en ámbar. Sin rótulos.
+**Mapa:** desde el primer fotograma, muy cerca de Ormuz, sin rótulo con el nombre. El paso se apaga en «cerró». La cámara se aleja de golpe hasta Filipinas, que se enciende en rojo en «emergencia». Después aparecen otros dos puntos sin nombre y uno late en ámbar. Rótulo: «6.800 km».
 
 ## 2. Ormuz: el arma de Irán
 
-> Son tres pasos de agua, y el que cayó es este: Ormuz. El golfo Pérsico es un saco, y esta es su única salida: menos de cuarenta kilómetros, con Irán en la orilla norte.
+> Fue aquí: Ormuz. El golfo Pérsico es un saco, y esta es su única salida: menos de cuarenta kilómetros, con Irán en la orilla norte.
 > Por aquí salía uno de cada cinco barriles del petróleo que consume el mundo. Y más de ocho de cada diez barriles de ese crudo iban a Asia.
 > En febrero de 2026, Estados Unidos e Israel atacaron Irán. E Irán respondió con su geografía: cerró el paso.
 
@@ -26,7 +25,7 @@ Colores: un color fijo por actor en todo el vídeo (Irán y hutíes, rojo tenue;
 
 > Pero no lo cerró para todos. A países como China, India o Pakistán les fue abriendo la puerta. Irán empezó a decidir quién pasa.
 > Estados Unidos contestó bloqueando los puertos iraníes. Dos bloqueos en el mismo estrecho. En diciembre, todavía cruzaban ocho de cada diez barcos menos que antes de la guerra.
-> ¿Quién pierde? Filipinas, que traía del Golfo casi todo su petróleo y se declaró en emergencia. Y Japón, que también dependía de Medio Oriente. ¿Quién gana? Rusia, con nuevos compradores en Asia.
+> ¿Quién pierde? Filipinas, el país de la emergencia, que traía del Golfo casi todo su petróleo. Y Japón, que también dependía de Medio Oriente. ¿Quién gana? Rusia, con nuevos compradores en Asia.
 
 **Mapa:** unas pocas líneas pasan hacia China, India y Pakistán; las demás se frenan en la boca. Una segunda barrera azul aparece al sur, frente a los puertos iraníes. Alejamiento: Filipinas y Japón pierden luz y Rusia la gana. Rótulos: «−80 % DE BARCOS», «FILIPINAS», «JAPÓN».
 
@@ -88,7 +87,7 @@ Contrastados con resúmenes de búsqueda el 25 de diciembre de 2026; las página
 - Paso selectivo: en marzo, el ministro de Exteriores iraní nombró a China, Rusia, India, Irak y Pakistán. [Eurasia Business News](https://eurasiabusinessnews.com/2026/03/27/iran-opens-strait-of-hormuz-to-friendly-countries/). En noviembre Irán citó a India, China, Irak y Catar. [The Week](https://www.theweek.in/news/middle-east/2026/11/04/iran-to-let-indian-and-chinese-ships-pass-through-strait-of-hormuz.html)
 - Cobros en Ormuz: se informó de al menos dos barcos que pagaron unos 2 millones de dólares, en yuanes. Irán niega que sean peajes y habla de «servicios». [Dawn](https://www.dawn.com/news/2053384), [Straits.live](https://straits.live/strait-of-hormuz-transit-fee)
 - Bloqueo estadounidense de los puertos iraníes: se levantó en junio, volvió en julio y seguía en diciembre. [Al Jazeera](https://www.aljazeera.com/news/2026/12/18/how-long-can-us-hold-out-in-hormuz-as-iran-pushes-back-against-blockade), [The Washington Post](https://www.washingtonpost.com/world/2026/12/19/with-little-progress-made-against-us-blockade-iran-escalates-attacks/)
-- Filipinas: emergencia nacional de energía declarada el 24 de marzo de 2026 ([CTV News](https://www.ctvnews.ca/world/article/philippines-declares-national-energy-emergency/)); importaba del Golfo el 98 % de su petróleo, según la prensa.
+- Filipinas: emergencia nacional de energía declarada el 24 de marzo de 2026 ([CTV News](https://www.ctvnews.ca/world/article/philippines-declares-national-energy-emergency/)); importaba del Golfo el 98 % de su petróleo, según la prensa. Distancia Ormuz–Manila: unos 6.800 km en línea recta, cálculo propio.
 - Japón: 94 % de su crudo venía de Medio Oriente en 2025; en octubre de 2026 había bajado al 79 %. [CSIS](https://www.csis.org/analysis/impact-hormuz-closure-japans-energy-shipments)
 - Rusia ganó compradores en Asia. [OSW](https://www.osw.waw.pl/en/publikacje/osw-commentary/2026-06-29/when-trouble-strikes-turn-to-kremlin-how-blockade-strait). Los exportadores de Estados Unidos también vendieron más. [Al Jazeera](https://aljazeera.com/news/2026/3/5/will-the-us-benefit-from-the-oil-crisis-sparked-by-the-war-on-iran)
 - Oleoducto saudí: 1.200 km y récord de 7 millones de barriles al día en marzo. [Oilprice](https://oilprice.com/Latest-Energy-News/World-News/East-West-Pipeline-Key-to-Saudi-Arabias-New-Oil-Export-Strategy.html)
