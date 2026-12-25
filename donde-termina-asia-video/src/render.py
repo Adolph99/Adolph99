@@ -1,13 +1,14 @@
 """render.py hoja salida.jpg t … | tramo salida.mp4 f0 f1   (ESC=.5 para la versión ligera, FPS=30|60)"""
 import sys, os, subprocess, time; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np; from PIL import Image
-from escenas import *
+from escenas import *; from ritmo import escena
 def motor(): e = Engine(ESC); e.extra = capas.zonas(); return e
 def toma(t): return max(0, min(len(CORTES) - 2, sum(t >= c for c in CORTES) - 1))
 def cuadro(E, t, u=[None]):
+    t2 = float(escena(t + .55 / 30)); t = float(escena(t))
     i = toma(t)
     if u[0] != i: E.load(CAM, CORTES[i], CORTES[i + 1]); u[0] = i
-    v = CAM.at(t); f = Frame(E, v); pinta(f, t); return E.frame(v, f, t, CAM.at(t + .55 / 30))
+    v = CAM.at(t); f = Frame(E, v); pinta(f, t); return E.frame(v, f, t, CAM.at(t2))
 if __name__ == "__main__":
     m, a = sys.argv[1], sys.argv[2:]; E = motor()
     if m == "hoja":

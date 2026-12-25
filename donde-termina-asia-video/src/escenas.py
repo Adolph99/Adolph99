@@ -3,7 +3,7 @@ import math, os, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import geo, capas
 from engine import *
-from engine import _agrupa
+from engine import _agrupa; from ritmo import escena as es
 DUR = 99.2
 v_ = lambda t, a, b, e=.6, s=.6: float(liso(a, a + e, t) * (1 - liso(b - s, b, t)))
 L = lambda a, b, t: float(liso(a, b, t)); li = lambda a, b, k: a + (b - a) * k
@@ -89,7 +89,7 @@ def pinta(f, t):
         if t > 33.8: G["ZONA "] = dict(k=.60 * s, lift=0., col=AZUL, ecol=AZUL, edge=0., wpx=1., on=1., crec=max(fr, 1e-4))
         pon("RUS", .012, 0, CREMA, edge=v_(t, 27.2, 29.0, .5, .7), ecol=(1, 1, 1), w=3.4)
         pill("EUROPA", 215, 640, 66, 26.4, 37.2, PAZ, px=1); pill("ASIA", 836, 880, 66, 26.9, 37.2, NARA, px=1)
-        alto_("PEDRO EL GRANDE", 28.85, 31.3, BLANCO); alto_("SIGLO XVIII", 31.8, 35.1, ORO, px=84); pill("MONTES URALES", 47.3, 58.6, 60, 35.9, 38.4, (.08, .13, .20))
+        alto_("SIGLO XVIII", es(33.85), es(35.3), ORO, px=84); alto_("STRAHLENBERG", es(35.4), es(37.95), BLANCO, px=66); alto_("Y TATÍSHCHEV", es(36.4), es(37.95), BLANCO, y=464, px=66); pill("MONTES URALES", 47.3, 58.6, 60, 35.9, 38.4, (.08, .13, .20))
 
     # ---------- 4 · la línea de hoy, de punta a punta ----------
     a = L(36.3, 36.9, t) * (1 - L(38.2, 38.8, t)) if t < 38.8 else 0.

@@ -2,7 +2,7 @@
 import json, re
 from PIL import ImageFont
 EM = 66; FU = ImageFont.truetype("public/fonts/montserrat-800.ttf", EM); ancho = lambda s: FU.getlength(s) / 32.5      # la línea nunca pasa de 800 px: cabe en la zona segura
-W = json.load(open("publicar/palabras.json")); FIN = 97.6; MAX = 24.6; X, Y = 502, 1246      # posición fija, algo por debajo del centro
+W = json.load(open("publicar/palabras.json")); FIN = 112.4; MAX = 24.6; X, Y = 502, 1246      # posición fija, algo por debajo del centro
 FLOJAS = set("a al con contra de del desde el en ese esa es está están la las lo los más muy ni no o para pero por que qué se si sin su tan te tu un una unos y ¿quién entonces, unas dos hay ¿y ¿has casi cada todos todo donde porque hasta hacia cerca otra san su sus treinta catorce más ese grandes agua así seis diez grandes son tiene va".split())
 # ---------- trozos de una línea ----------
 F = []; f = []
