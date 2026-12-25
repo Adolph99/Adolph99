@@ -156,13 +156,14 @@ def pinta(f, t):
         for r, st, a, b in (("P_PUN", "PUNYAB", 72.2, 80.3), ("P_KPK", "AFGANIA", 73.45, 80.3), ("P_CAS", "CACHEMIRA", 76.6, 80.3), ("P_SIN", "SIND", 78.15, 80.3), ("P_BAL", "BALUCHISTÁN", 79.4, 80.6)): pill(st, REG[r][1], REG[r][2], 44, a, b, lift=.008)
         pill("en disputa", REG["P_CAS"][1], REG["P_CAS"][2], 38, 76.9, 80.3, lift=.008, dy=-.56)
         # la palabra se arma arriba, letra a letra
-        T = 118; w = [max(76, an(s) * T + 10) for _, s in SLOT]; gap = 14; x = 502 - (sum(w) + gap * 5) / 2; Y0 = 424; jun = L(80.55, 81.2, t); viva = z * (1 - jun)
+        T = 118; w = [max(76, an(s) * T + 10) for _, s in SLOT]; gap = 14; x = 502 - (sum(w) + gap * 5) / 2; Y0 = 424; jun = L(80.55, 81.2, t); viva = z * (1 - L(81.2, 81.3, t)); hue = lambda c: tuple(li(p, q, round(jun * 8) / 8) for p, q in zip(c, BL))   # las letras se juntan hasta formar la palabra
+        ini = 502 - an("PAKISTÁN") * 64; fin = lambda s: ini + (an("PAKISTÁN"[:"PAKISTÁN".index(s)]) + an(s) / 2) * 128
         for (r, s), q in zip(SLOT, w):
-            cx = x + q / 2; x += q + gap; b = L(70.1, 70.7, t) * viva
+            cx = x + q / 2; x += q + gap; b = L(70.1, 70.7, t) * z * (1 - L(80.5, 80.75, t))
             if b > .01: f.spr(e.img(("raya", int(q)), lambda q=q: guion(q)), 0, 0, 6, b * .9, 2, px=(cx, Y0 + 66))
-            if r is None: duo([("I", BL)], cx, Y0, T, out(t, 80.0, .4) * viva * .85, geo_=False); continue
-            a = IN[r]; u = float(ss(t, a + .25, a + 1.0)); X, Y = pantalla(REG[r][1], REG[r][2] + 1.0, .01); letra(r, li(X, cx, u), li(Y, Y0, u), li(104, T, u), out(t, a, .3) * viva)
-        q = jun * (1 - ss(t, 85.5, 86.1)); pk = L(81.2, 81.6, t); st = L(83.5, 84.0, t); duo([("PAK", tuple(li(b, c, round(pk * 8) / 8) for b, c in zip(BL, (.62, .93, .70)))), ("I", BL), ("STÁN", tuple(li(b, c, round(st * 8) / 8) for b, c in zip(BL, OR)))], 502, Y0, 128, q, geo_=False)
+            if r is None: duo([("I", BL)], li(cx, fin("I"), jun), Y0, li(T, 128, jun), out(t, 80.0, .4) * viva * li(.85, 1, jun), geo_=False); continue
+            a = IN[r]; u = float(ss(t, a + .25, a + 1.0)); X, Y = pantalla(REG[r][1], REG[r][2] + 1.0, .01); duo([(s, hue(tuple(li(q, 1., .55) for q in REG[r][3])))], li(li(X, cx, u), fin(s), jun), li(Y, Y0, u), li(li(104, T, u), 128, jun), out(t, a, .3) * viva, geo_=False)
+        q = L(81.15, 81.25, t) * (1 - ss(t, 85.5, 86.1)); pk = L(81.3, 81.65, t); st = L(83.5, 84.0, t); duo([("PAK", tuple(li(b, c, round(pk * 8) / 8) for b, c in zip(BL, (.62, .93, .70)))), ("I", BL), ("STÁN", tuple(li(b, c, round(st * 8) / 8) for b, c in zip(BL, OR)))], 502, Y0, 128, q, geo_=False)
         alto_("«PAK» = PURO", 82.0, 84.3, (.62, .93, .70), px=60, y=540); alto_("TIERRA DE LOS PUROS", 84.3, 86.1, OR, px=56, y=540)
 
     # ---------- 6 · Kazajistán ----------
