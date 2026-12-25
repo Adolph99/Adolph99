@@ -384,11 +384,14 @@ F.metro = (c, t) => {
   c.fillStyle = lg(c, 0, 1190, 0, H, [[0, '#66727c'], [.3, '#333c44'], [.75, '#0c1013'], [1, '#040506']]); c.fillRect(-300, 1190, W + 600, H); c.fillStyle = '#ffc93a'; c.fillRect(-300, 1186, W + 600, 24); tile(c, 'plat', 700, 60, 1390, d * 1.2, q => {for (let i = 0; i < 5; i++) line(q, [[i * 140, 20], [i * 140 + 80, 20]], 4, 'rgba(255,255,255,.16)');});
   corredora(c, t, {top: '#4f8a68', sleeve: '#5c9a76', legs: '#3f7056'}, {reflejo: .12, luz: luz('rgba(0,10,20,.36)', 'rgba(255,240,170,.18)'), polvo: '200,205,210', run: {lean: 21}});
 };
-F.caida = (c, t) => { // tropieza… y se levanta con el golpe
-  const t0 = beat(22), g = beat(23), a = t - t0, d = V * (t < g ? .30 * (1 - Math.exp(-a / .16)) * 1 : .3 + Math.pow(Math.max(0, t - g), 1.5) * 1.4); 
+F.caida = (c, t) => { // tropieza, cae agachada, sube a «listos» con el golpe y sale disparada
+  const t0 = beat(22), arr = beat(23), g = beat(23.5), a = t - t0, d = V * (t < g ? .30 * (1 - Math.exp(-a / .16)) * 1 : .3 + Math.pow(Math.max(0, t - g), 1.5) * 1.4); 
   c.fillStyle = lg(c, -0, 0, 0, 1240, [[0, '#1c0508'], [.35, '#a82418'], [.75, '#f2622c'], [1, '#ffa24a']]); c.fillRect(-300, -300, 1700, 1800); glow(c, 600, 900, 700, '255,190,90', .7); circ(c, 600, 900, 300, '#ffe9a0'); glow(c, 600, 900, 420, '255,240,170', .6);
   tile(c, 'mont', 1500, 300, 1010, d * .1, q => {q.fillStyle = '#7a1c1c'; q.beginPath(); q.moveTo(0, 300); for (let x = 0; x <= 1500; x += 20) q.lineTo(x, 120 + 50 * Math.sin(x / 1500 * TAU * 2 + 1) + 22 * Math.sin(x / 1500 * TAU * 5)); q.lineTo(1500, 300); q.fill();}); tile(c, 'mont2', 1500, 800, 1150, d * .4, q => {q.fillStyle = '#2c080c'; q.beginPath(); q.moveTo(0, 800); for (let x = 0; x <= 1500; x += 20) q.lineTo(x, 50 + 16 * Math.sin(x / 1500 * TAU * 4)); q.lineTo(1500, 800); q.fill();}); c.fillStyle = '#0a0204'; c.fillRect(-300, GY - 2, 1700, 1200);
-  const J0 = solve(run(fase(Math.min(t, t0 + .12)), {})), caido = solve({hip: [-34, -64], lean: rad(58), tilt: rad(20), look: rad(52), lN: {p: [-82, -10], ft: 40}, lF: {p: [-104, -12], ft: 36}, aN: {h: [58, -10], s: -1}, aF: {h: [84, -10], s: -1}}), J1 = solve(run(fase(t), {lean: 24})), k = back(t0 + .06, t0 + .3, t, .8), u = out(g - .03, g + .2, t); J0.ha = J1.ha = HA; const J = mixJ(mixJ(J0, caido, k), J1, u);
+  const J0 = solve(run(fase(Math.min(t, t0 + .12)), {})), caido = solve({hip: [-34, -64], lean: rad(58), tilt: rad(20), look: rad(52), lN: {p: [-82, -10], ft: 40}, lF: {p: [-104, -12], ft: 36}, aN: {h: [58, -10], s: -1}, aF: {h: [84, -10], s: -1}}), J1 = solve(run(fase(t), {lean: 26})), k = ss(t0 + .05, t0 + .2, t), u = out(g - .02, g + .15, t);
+  // de la caída a la salida de atletismo: manos en el suelo y rodilla atrás; luego cadera arriba y mirada al frente
+  const marcas = solve(TACO), listos = solve({...LISTA, hip: [-14, -122], lean: rad(76), tilt: rad(-40), look: rad(8)}), m = ss(t0 + .2, t0 + .38, t), l = back(arr - .03, arr + .1, t, 1.2); J0.ha = J1.ha = HA;
+  const J = mixJ(mixJ(mixJ(mixJ(J0, caido, k), marcas, m), listos, l), J1, u);
   for (let i = 0; i < 26; i++) {const e = t < g ? t - (t0 + .17) : t - g; if (e < 0) break; const v = 260 + 620 * hash(i, 1), an = -2.6 + 2.1 * hash(i, 2), r = (4 + 9 * hash(i, 3)) * cl(1 - e * 1.6); if (r > 0) circ(c, 560 + 60 * (hash(i, 4) - .5) + Math.cos(an) * v * e, GY - 6 + Math.sin(an) * v * e + 900 * e * e, r, '#1c0508');}
   actor(c, RX + 10, GY, RS, q => fig(q, J, {tails: true, top: '#0a0204', legs: '#0a0204', len: 128}, {t, w: z => 1 - .72 * ss(t0 + .1, t0 + .34, z) + .74 * ss(g, g + .22, z), sil: '#0c0305', silr: '#ff3b28', hair: {hang: .1}}), {sombra: 0});
 };
@@ -470,7 +473,7 @@ const LUCES = {
   facturas: () => ({frio: '60,0,10', si: .62, suelo: '44,2,6', focos: [foco(900, 700, '255,150,96', .95, {sombra: .8, largo: .44, estira: 1.4}), foco(150, 500, '255,60,50', .45)], tono: [[4, -4, 4], [12, 2, -8]], foso: [580, 900, '118,50,52', .8], aire: ['255,120,70', .18]}),
   pasillo: t => tubos(630, 235, dist(t) * .75, '10,20,82', '30,52,120', '236,244,255', [540, 900, '66,86,136', .75], ['180,210,255', .1]),
   metro: t => ({frio: '2,12,26', si: .64, suelo: '8,16,24', focos: [foco(860, 760, '255,236,170', .82 + .1 * Math.sin(t * 21), {sombra: .7, largo: .5, estira: 1.3}), foco(220, 700, '255,226,160', .4)], tono: [[-4, 1, 8], [10, 6, -8]], foso: [560, 900, '70,78,92', .8], aire: ['255,230,160', .14]}),
-  caida: () => ({frio: '20,0,8', si: 0, focos: [foco(1000, 560, '255,190,96', .85, {filo: .8, suave: 0}), foco(180, 560, '255,120,60', .55, {filo: .7, suave: 0})], tono: [[4, -3, 6], [10, 3, -10]], foso: [600, 860, '128,60,58', .7], haz: {p: [600, 900], a: -Math.PI / 2, rgb: '255,190,100', abre: 4.6, n: 14, f: .24}}),
+  caida: () => ({frio: '20,0,8', si: 0, focos: [foco(1000, 560, '255,190,96', .85, {filo: .8, suave: 0}), foco(180, 560, '255,120,60', .55, {filo: .7, suave: 0})], tono: [[4, -3, 6], [10, 3, -10]], foso: [600, 860, '128,60,58', .7], haz: {p: [600, 900], a: -Math.PI / 2, rgb: '255,190,100', abre: 2.9, n: 10, f: .1}}),
   valla: () => estadioL(815),
 };
 const esc = (a, b, f, N = 1, o = {}) => ({a, b, f, N, ...o});
