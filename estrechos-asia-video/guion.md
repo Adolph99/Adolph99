@@ -8,10 +8,10 @@ Colores: un color fijo por actor en todo el vídeo (Irán y hutíes, rojo tenue;
 
 ## 1. Gancho
 
-> Alguien cerró este pedacito de agua… y a casi siete mil kilómetros, un país entero se declaró en emergencia.
-> Y hay otros dos pasos como este. El que le quita el sueño a China… sigue abierto.
+> China tiene el ejército más grande del mundo. Y le tiene miedo a esto: un pedazo de agua de menos de tres kilómetros.
+> Hay otros dos pasos como este. Y uno ya se cerró.
 
-**Mapa:** desde el primer fotograma, muy cerca de Ormuz, sin rótulo con el nombre. El paso se apaga en «cerró». La cámara se aleja de golpe hasta Filipinas, que se enciende en rojo en «emergencia». Después aparecen otros dos puntos sin nombre y uno late en ámbar. Rótulo: «6.800 km».
+**Mapa:** China entera encendida en ámbar, vista desde arriba. En «esto», la cámara cae de golpe hasta el paso junto a Singapur, sin nombre, y el resto del mapa se oscurece. Después se aleja, aparecen otros dos puntos sin nombre y uno se apaga en «se cerró». Rótulo: «2,7 km».
 
 ## 2. Ormuz: el arma de Irán
 
@@ -25,7 +25,7 @@ Colores: un color fijo por actor en todo el vídeo (Irán y hutíes, rojo tenue;
 
 > Pero no lo cerró para todos. A países como China, India o Pakistán les fue abriendo la puerta. Irán empezó a decidir quién pasa.
 > Estados Unidos contestó bloqueando los puertos iraníes. Dos bloqueos en el mismo estrecho. En diciembre, todavía cruzaban ocho de cada diez barcos menos que antes de la guerra.
-> ¿Quién pierde? Filipinas, el país de la emergencia, que traía del Golfo casi todo su petróleo. Y Japón, que también dependía de Medio Oriente. ¿Quién gana? Rusia, con nuevos compradores en Asia.
+> ¿Quién pierde? Filipinas, que traía del Golfo casi todo su petróleo y se declaró en emergencia. Y Japón, que también dependía de Medio Oriente. ¿Quién gana? Rusia, con nuevos compradores en Asia.
 
 **Mapa:** unas pocas líneas pasan hacia China, India y Pakistán; las demás se frenan en la boca. Una segunda barrera azul aparece al sur, frente a los puertos iraníes. Alejamiento: Filipinas y Japón pierden luz y Rusia la gana. Rótulos: «−80 % DE BARCOS», «FILIPINAS», «JAPÓN».
 
@@ -87,7 +87,7 @@ Contrastados con resúmenes de búsqueda el 25 de diciembre de 2026; las página
 - Paso selectivo: en marzo, el ministro de Exteriores iraní nombró a China, Rusia, India, Irak y Pakistán. [Eurasia Business News](https://eurasiabusinessnews.com/2026/03/27/iran-opens-strait-of-hormuz-to-friendly-countries/). En noviembre Irán citó a India, China, Irak y Catar. [The Week](https://www.theweek.in/news/middle-east/2026/11/04/iran-to-let-indian-and-chinese-ships-pass-through-strait-of-hormuz.html)
 - Cobros en Ormuz: se informó de al menos dos barcos que pagaron unos 2 millones de dólares, en yuanes. Irán niega que sean peajes y habla de «servicios». [Dawn](https://www.dawn.com/news/2053384), [Straits.live](https://straits.live/strait-of-hormuz-transit-fee)
 - Bloqueo estadounidense de los puertos iraníes: se levantó en junio, volvió en julio y seguía en diciembre. [Al Jazeera](https://www.aljazeera.com/news/2026/12/18/how-long-can-us-hold-out-in-hormuz-as-iran-pushes-back-against-blockade), [The Washington Post](https://www.washingtonpost.com/world/2026/12/19/with-little-progress-made-against-us-blockade-iran-escalates-attacks/)
-- Filipinas: emergencia nacional de energía declarada el 24 de marzo de 2026 ([CTV News](https://www.ctvnews.ca/world/article/philippines-declares-national-energy-emergency/)); importaba del Golfo el 98 % de su petróleo, según la prensa. Distancia Ormuz–Manila: unos 6.800 km en línea recta, cálculo propio.
+- Filipinas: emergencia nacional de energía declarada el 24 de marzo de 2026 ([CTV News](https://www.ctvnews.ca/world/article/philippines-declares-national-energy-emergency/)); importaba del Golfo el 98 % de su petróleo, según la prensa.
 - Japón: 94 % de su crudo venía de Medio Oriente en 2025; en octubre de 2026 había bajado al 79 %. [CSIS](https://www.csis.org/analysis/impact-hormuz-closure-japans-energy-shipments)
 - Rusia ganó compradores en Asia. [OSW](https://www.osw.waw.pl/en/publikacje/osw-commentary/2026-06-29/when-trouble-strikes-turn-to-kremlin-how-blockade-strait). Los exportadores de Estados Unidos también vendieron más. [Al Jazeera](https://aljazeera.com/news/2026/3/5/will-the-us-benefit-from-the-oil-crisis-sparked-by-the-war-on-iran)
 - Oleoducto saudí: 1.200 km y récord de 7 millones de barriles al día en marzo. [Oilprice](https://oilprice.com/Latest-Energy-News/World-News/East-West-Pipeline-Key-to-Saudi-Arabias-New-Oil-Export-Strategy.html)
@@ -97,6 +97,7 @@ Contrastados con resúmenes de búsqueda el 25 de diciembre de 2026; las página
 - Yibuti: bases de Estados Unidos, China, Francia, Japón e Italia. [Al Jazeera](https://www.aljazeera.com/news/2026/4/8/our-geography-is-our-oil-why-djibouti-hosts-many-foreign-military-bases). La china, a 7 millas (11 km) de Camp Lemonnier: dato de la misma búsqueda.
 - Malaca: más de 102.500 barcos en 2025 (uno cada 5,1 minutos) y 2,7 km en el canal Phillips, que está en el estrecho de Singapur. [Reuters, en Al-Monitor](https://www.al-monitor.com/originals/2026/04/explainer-hormuz-crisis-throws-spotlight-worlds-largest-chokepoint-malacca-strait)
 - China: entre el 60 y el 85 % del petróleo que importa pasa por Malaca, según el estudio; [Foreign Policy](https://foreignpolicy.com/2026/05/11/china-oil-economy-insurance-hormuz-strait-malacca-dilemma/) da un 80 %. Por eso «la mayor parte».
+- «El ejército más grande del mundo»: por número de militares en activo, unos dos millones; dato de conocimiento general, sin búsqueda propia.
 - «Dilema de Malaca»: se atribuye a Hu Jintao en 2003; otra fuente dice que lo popularizaron académicos chinos en 2004.  [Wikiwand](https://www.wikiwand.com/en/articles/Malacca_dilemma)
 - Los oleoductos no reemplazan a Malaca. [Wilson Center](https://wilsoncenter.org/blog-post/internal-politics-instability-and-chinas-frustrated-efforts-escape-malacca-dilemma)
 - Gran Nicobar: proyecto de unos 10.000 millones de dólares a 30 años; críticas por su impacto en el bosque y los pueblos indígenas. [NPR](https://www.npr.org/2026/06/07/g-s1-125586/island-isolated-india-great-nicobar-china-development), [Business Today](https://www.businesstoday.in/india/story/the-pearl-of-malacca-why-the-great-nicobar-project-is-important-for-india-516521-2026-02-17)
