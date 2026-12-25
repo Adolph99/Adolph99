@@ -4,7 +4,7 @@ Guion para @ge0mad_. Duración estimada: 1:30, según la voz. Un solo mapa visto
 
 ## 1. Gancho
 
-> Pakistán no es una palabra. Son siglas. Cada letra es un lugar distinto. Y hay otros seis países que terminan igual, en «stán». Pero ese final esconde otra cosa: una palabra que seguro ya dijiste hoy.
+> Pakistán no es una palabra. Son siglas. Sus letras salen de cinco lugares distintos. Y hay otros seis países que terminan igual, en «stán». Pero ese final esconde otra cosa: una palabra que seguro ya dijiste hoy.
 
 **Mapa:** Desde el primer fotograma, Pakistán encendido y el resto a oscuras, con «PAKISTÁN» encima. Al decir «son siglas», el nombre se parte en «P·A·K·I·S·TÁN» y las piezas se separan sobre el mapa, sin explicar todavía qué es cada una. Al decir «otros seis», alejamiento rápido y se encienden los demás, con el final «STÁN» resaltado.
 
@@ -38,7 +38,7 @@ Guion para @ge0mad_. Duración estimada: 1:30, según la voz. Un solo mapa visto
 
 ## 6. El que quiso quitárselo
 
-> Y hubo quien quiso quitárselo. En dos mil catorce, el presidente de Kazajistán propuso llamarlo Kazak Yelí, para distinguirlo de sus vecinos. Pero el cambio nunca se hizo.
+> Y hubo quien quiso quitarse el «stán». En dos mil catorce, el presidente de Kazajistán propuso llamarlo Kazak Yelí, para distinguirlo de sus vecinos. Pero el cambio nunca se hizo.
 
 **Mapa:** Alejamiento hasta Kazajistán. El rótulo «KAZAJISTÁN» pierde el final y pasa a «KAZAK YELI»; luego vuelve. Rótulo: «2014».
 
