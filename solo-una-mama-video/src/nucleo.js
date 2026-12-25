@@ -18,12 +18,15 @@ const dir = a => [Math.sin(a), Math.cos(a)];
 const add = (p, a, l) => [p[0] + Math.sin(a) * l, p[1] + Math.cos(a) * l];
 const mix2 = (p, q, k) => [lerp(p[0], q[0], k), lerp(p[1], q[1], k)];
 
+// Pasada en seco: averigua dónde quedaría la cabeza de ella sin pintar nada, para poder clavarla en un punto.
+const SECO = {on: false, hd: null, p: null, cam: null};
+const nada = new Proxy(function () {}, {get: (t, k) => k === Symbol.toPrimitive ? () => 0 : nada, set: () => true, apply: () => nada});
 // ---------- dibujo ----------
 const cache = new Map();
 /** Lienzo que se pinta una sola vez. */
 const layer = (key, w, h, fn) => {let c = cache.get(key); if (!c) {c = createCanvas(w, h); fn(c.getContext('2d'), w, h); cache.set(key, c);} return c;};
 /** Capa que se repite en horizontal y se desplaza x píxeles hacia la izquierda. */
-const tile = (c, key, w, h, y, x, fn) => {const l = layer(key, w, h, fn); let o = -mod(x, w); const m = 260; o -= w * Math.ceil((o + m) / w > 0 ? (o + m) / w : 0); for (; o < W + m; o += w) c.drawImage(l, o, y);};
+const tile = (c, key, w, h, y, x, fn) => {if (SECO.on) return; const l = layer(key, w, h, fn); let o = -mod(x, w); const m = 260; o -= w * Math.ceil((o + m) / w > 0 ? (o + m) / w : 0); for (; o < W + m; o += w) c.drawImage(l, o, y);};
 const lg = (c, x0, y0, x1, y1, st) => {const g = c.createLinearGradient(x0, y0, x1, y1); st.forEach(([k, s]) => g.addColorStop(k, s)); return g;};
 const rg = (c, x, y, r, st, r0 = 0) => {const g = c.createRadialGradient(x, y, r0, x, y, r); st.forEach(([k, s]) => g.addColorStop(k, s)); return g;};
 const glow = (c, x, y, r, rgb, a = 1, op = 'screen') => {c.save(); c.globalCompositeOperation = op; c.fillStyle = rg(c, x, y, r, [[0, `rgba(${rgb},${a})`], [.35, `rgba(${rgb},${a * .42})`], [.7, `rgba(${rgb},${a * .1})`], [1, `rgba(${rgb},0)`]]); c.fillRect(x - r, y - r, 2 * r, 2 * r); c.restore();};
@@ -38,6 +41,8 @@ const txt = (c, s, x, y, size, col, o = {}) => {c.save(); c.font = `${o.w || 600
 // ---------- figura ----------
 const TH = 66, SH = 64, UA = 54, FA = 50, TOR = 90, NK = 43;
 const shade = (hex, k) => {const n = parseInt(hex.slice(1), 16), f = v => Math.round(cl(k < 0 ? v * (1 + k) : v + (255 - v) * k, 0, 255)); return '#' + ((1 << 24) + (f(n >> 16) << 16) + (f(n >> 8 & 255) << 8) + f(n & 255)).toString(16).slice(1);};
+/** Mezcla dos colores. */
+const mezcla = (a, b, k) => {const p = parseInt(a.slice(1), 16), q = parseInt(b.slice(1), 16), f = s => Math.round(lerp(p >> s & 255, q >> s & 255, k)); return '#' + ((1 << 24) + (f(16) << 16) + (f(8) << 8) + f(0)).toString(16).slice(1);};
 const ik = (a, b, l1, l2, s) => {let dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 1e-6; const m = (l1 + l2) * .999; if (d > m) {dx *= m / d; dy *= m / d; d = m; b = [a[0] + dx, a[1] + dy];} const k = (l1 * l1 - l2 * l2 + d * d) / (2 * d), h = Math.sqrt(Math.max(0, l1 * l1 - k * k)); return [[a[0] + dx / d * k + s * dy / d * h, a[1] + dy / d * k - s * dx / d * h], b];};
 /** Convierte una pose en articulaciones. Piernas: {a:[muslo,espinilla,pie]} en grados o {p:[x,y],ft}. Brazos: {a:[brazo,antebrazo]} o {h:[x,y],s}. */
 const solve = P => {
@@ -84,12 +89,12 @@ const mechon = (x, y, len, t, w, ph, o = {}) => {
 const tubo = (c, pts, wf, extra, col) => {c.lineCap = 'round'; c.lineJoin = 'round'; for (let i = 0; i < pts.length - 1; i++) {const u = (i + .5) / (pts.length - 1); c.beginPath(); c.moveTo(...pts[i]); c.lineTo(...pts[i + 1]); c.lineWidth = wf(u) + extra; c.strokeStyle = typeof col === 'function' ? col(u) : col; c.stroke();}};
 /** Una coleta: tres mechones que comparten raíz + lazo rojo de dos cintas que giran como seda. */
 const coleta = (c, x, y, t, w, o = {}) => {
-  const L = o.len ?? 104, ph = o.ph ?? 0, far = o.far, sil = o.sil, hc = sil || (far ? shade(HAIR, -.35) : HAIR), M = [[.95, 0, 17], [.82, .85, 13], [.86, -.75, 13]].map(([k, d, wd]) => ({p: mechon(x, y, L * k, t, w, ph + d, o), f: u => wd * (.55 + .75 * Math.sin(Math.PI * Math.pow(u, .55))) * (1 - .82 * Math.pow(u, 2.6))}));
+  const L = o.len ?? 104, ph = o.ph ?? 0, far = o.far, sil = o.sil, E = o.edad || 0, pelo = mezcla(HAIR, '#7c706b', .6 * E), hc = sil || (far ? shade(pelo, -.35) : pelo), M = [[.95, 0, 17], [.82, .85, 13], [.86, -.75, 13]].map(([k, d, wd]) => ({p: mechon(x, y, L * k, t, w, ph + d, o), f: u => wd * (.55 + .75 * Math.sin(Math.PI * Math.pow(u, .55))) * (1 - .82 * Math.pow(u, 2.6))}));
   const cinta = (k, d, wd) => ({p: mechon(x, y, L * k, t, w, ph + d, {...o, amp: (o.amp ?? 1) * 1.1, abre: .1 * Math.sign(d)}), d, f: u => wd * (.42 + .58 * Math.abs(Math.cos(TAU * (u * 1.05 - .9 * t / B) + d))) * (1 - .25 * u), s: u => {const q = Math.cos(TAU * (u * 1.05 - .9 * t / B) + d); return far ? shade(q > 0 ? '#c42b22' : '#7d1316', -.12) : q > .35 ? '#ff5140' : q > 0 ? RED : REDD;}});
   const C = far ? [cinta(1.02, 1.9, 9)] : [cinta(1.06, 2.2, 10), cinta(.94, -1.7, 10)];
   if (!sil) for (const m of M) tubo(c, m.p, m.f, 8, INK);
-  for (const m of M) tubo(c, m.p, m.f, 0, hc);
-  if (!sil && !far) for (const [m, k] of [[M[0], -.22], [M[0], .25], [M[1], 0], [M[2], .1]]) {const q = m.p.map((p, i) => {const n = m.p[Math.min(i + 1, m.p.length - 1)], b = m.p[Math.max(0, i - 1)], dx = n[0] - b[0], dy = n[1] - b[1], l = Math.hypot(dx, dy) || 1, u = i / (m.p.length - 1); return [p[0] - dy / l * m.f(u) * k, p[1] + dx / l * m.f(u) * k];}).slice(3, 18); line(c, q, 1.7, HAIRL);}
+  M.forEach((m, i) => tubo(c, m.p, m.f, 0, i === 1 && E && !sil ? mezcla(hc, far ? '#8f8986' : '#bdb6b2', .7 * E) : hc));
+  if (!sil && !far) for (const [m, k] of [[M[0], -.22], [M[0], .25], [M[1], 0], [M[2], .1]]) {const q = m.p.map((p, i) => {const n = m.p[Math.min(i + 1, m.p.length - 1)], b = m.p[Math.max(0, i - 1)], dx = n[0] - b[0], dy = n[1] - b[1], l = Math.hypot(dx, dy) || 1, u = i / (m.p.length - 1); return [p[0] - dy / l * m.f(u) * k, p[1] + dx / l * m.f(u) * k];}).slice(3, 18); line(c, q, 1.7 + .7 * E, mezcla(HAIRL, '#d8d2ce', E));}
   for (const r of C) {if (!sil) tubo(c, r.p, r.f, 6.5, INK); tubo(c, r.p, r.f, 0, sil ? o.silr || RED : r.s);}
   // lazo
   const kn = sil ? o.silr || RED : far ? '#b5261f' : RED;
@@ -101,12 +106,12 @@ const limb = (c, pts, w, col, sil) => {if (!sil) line(c, pts, w + 9, INK); line(
 const zapato = (c, f, a, col, sil, suela) => {const k = 1, h = [f[0] - Math.sin(a) * 4, f[1] - Math.cos(a) * 4], t = add(f, a, 22 * k); if (!sil) line(c, [h, t], 25, INK); line(c, [h, t], 16, sil || col); if (!sil && suela) {const n = [Math.cos(a), -Math.sin(a)]; line(c, [[h[0] - n[0] * 6, h[1] - n[1] * 6], [t[0] - n[0] * 6, t[1] - n[1] * 6]], 3.2, suela);}};
 /** Dibuja la figura. L = vestuario; o = {t, w(viento), front(c,J), mid(c,J)}. */
 const fig = (c, J, L, o = {}) => {
-  const {t = 0, w = () => 0, sil} = o, S = L.skin || '#fdfdff', far = h => shade(h, -.3), top = L.top, sl = L.sleeve || S;
+  if (SECO.on) {if (L.tails) SECO.hd = J.hd; return;} const {t = 0, w = () => 0, sil} = o, S = L.skin || '#fdfdff', far = h => shade(h, -.3), top = L.top, sl = L.sleeve || S;
   const leg = (q, f) => {const lc = f ? far(L.legs) : L.legs; limb(c, [J.hip, q[0], mix2(q[0], q[1], .84)], 23, lc, sil); zapato(c, q[1], q[2], f ? '#b9bac6' : L.shoe || '#ffffff', sil, L.sole || '#d9473a');};
   const arm = (q, f) => {limb(c, [J.s0, q[0], q[1]], 20, f ? far(sl) : sl, sil); circ(c, q[1][0], q[1][1], 11.5, sil || (f ? '#c9cad6' : S), sil ? 0 : 4);};
   const hx = J.hd[0], hy = J.hd[1], hr = 34 * (L.hs || 1), at = (x, y) => {const s = Math.sin(J.ha), k = Math.cos(J.ha), z = L.hs || 1; return [hx + (x * k - y * s) * z, hy + (x * s + y * k) * z];};
   if (o.behind) o.behind(c, J);
-  if (L.tails) coleta(c, ...at(-15, -25), t, w, {ph: 2.7, far: true, up: .15, len: L.len ? L.len * .97 : 128, sil, silr: o.silr, ...o.hair});
+  if (L.tails) coleta(c, ...at(-15, -25), t, w, {ph: 2.7, far: true, up: .15, edad: L.edad, len: L.len ? L.len * .97 : 128, sil, silr: o.silr, ...o.hair});
   arm(J.aF, true); leg(J.lF, true);
   if (o.mid) o.mid(c, J);
   // tronco
@@ -122,13 +127,15 @@ const fig = (c, J, L, o = {}) => {
   if (!sil) {
     c.save(); c.beginPath(); c.arc(hx, hy, hr - 2.2, 0, TAU); c.clip(); c.translate(hx, hy); c.rotate(J.ha); c.scale(L.hs || 1, L.hs || 1);
     c.fillStyle = 'rgba(70,72,120,.13)'; c.beginPath(); c.arc(-9, 5, 40, 0, TAU); c.arc(7, -5, 36, 0, TAU, true); c.fill();
-    c.fillStyle = L.hair || HAIR; c.beginPath();
+    const E = L.tails ? L.edad || 0 : 0, pelo = L.hair || mezcla(HAIR, '#7c706b', .6 * E); c.fillStyle = pelo; c.beginPath();
     if (L.cap) {c.moveTo(-40, -2); c.quadraticCurveTo(0, -11, 40, -7); c.lineTo(40, -44); c.lineTo(-40, -44);} else {c.moveTo(27, -30); c.quadraticCurveTo(12, -13, -10, -12); c.quadraticCurveTo(-17, 8, -25, 26); c.lineTo(-46, 24); c.lineTo(-46, -46); c.lineTo(27, -46);}
-    c.closePath(); c.fill(); c.strokeStyle = shade(L.hair || HAIR, .16); c.lineWidth = 2; c.beginPath(); if (L.cap) {c.arc(2, 8, 33, -2.3, -1.2);} else {c.moveTo(8, -27); c.quadraticCurveTo(-8, -26, -18, -20);} c.stroke(); c.restore();
+    c.closePath(); c.fill(); c.strokeStyle = shade(pelo, .16); c.lineWidth = 2; c.beginPath(); if (L.cap) {c.arc(2, 8, 33, -2.3, -1.2);} else {c.moveTo(8, -27); c.quadraticCurveTo(-8, -26, -18, -20);} c.stroke();
+    if (E > 0) {c.lineCap = 'round'; c.strokeStyle = `rgba(214,208,204,${.85 * E})`; c.lineWidth = 1.8; for (const q of [[22, -26, 2, -19, -20, -13], [12, -31, -8, -25, -22, -18], [-13, -8, -19, 6, -25, 19]]) {c.beginPath(); c.moveTo(q[0], q[1]); c.quadraticCurveTo(q[2], q[3], q[4], q[5]); c.stroke();}}
+    c.restore();
     circ(c, hx, hy, hr, null, 5);
   }
   if (L.gorro) gorro(c, hx, hy, hr, J.ha, L.gorro);
-  if (L.tails) coleta(c, ...at(-26, -10), t, w, {ph: 0, up: -.1, len: L.len || 134, sil, silr: o.silr, ...o.hair});
+  if (L.tails) coleta(c, ...at(-26, -10), t, w, {ph: 0, up: -.1, edad: L.edad, len: L.len || 134, sil, silr: o.silr, ...o.hair});
   if (o.front) o.front(c, J);
   arm(J.aN, false);
   if (o.over) o.over(c, J);
@@ -146,4 +153,4 @@ const alaespalda = (c, J, t, k = 0) => {
   limb(c, [[-28, 30], [0, 22], [16, 26]], 12, '#f5b02e'); circ(c, 19, 27, 7, '#fff', 3.5);
   c.restore();
 };
-module.exports = {createCanvas, W, H, TAU, INK, B, D, beat, cl, lerp, ss, out, inn, back, mod, hash, kick, rad, dir, add, mix2, layer, tile, lg, rg, glow, rr, box, poly, line, circ, ell, txt, shade, ik, solve, mixJ, run, hipH, VEL, fase, mechon, tubo, coleta, limb, zapato, fig, gorro, alaespalda, RED, REDD, HAIR, HAIRL, TOR, NK};
+module.exports = {SECO, nada, mezcla, createCanvas, W, H, TAU, INK, B, D, beat, cl, lerp, ss, out, inn, back, mod, hash, kick, rad, dir, add, mix2, layer, tile, lg, rg, glow, rr, box, poly, line, circ, ell, txt, shade, ik, solve, mixJ, run, hipH, VEL, fase, mechon, tubo, coleta, limb, zapato, fig, gorro, alaespalda, RED, REDD, HAIR, HAIRL, TOR, NK};
