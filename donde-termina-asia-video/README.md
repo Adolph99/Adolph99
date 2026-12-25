@@ -18,5 +18,5 @@ Bósforo en su punto más angosto 693 m · Kazajistán europeo 148.683 km² · G
 ## Licencias que se toma el dibujo
 - El límite antiguo solo es firme en el Don. Desde sus fuentes hasta el mar Blanco variaba según el autor: por eso va a trazos.
 - El avance del Don a los Urales es una animación, no una sucesión de límites históricos.
-- Las figuras de Rusia (3 de cada 4 en Europa) redondean. El 65 % de Estambul es un dato de 2014.
+- Las figuras de Rusia (3 de cada 4 en Europa) redondean. El 65 % de Estambul sale de datos de 2014 y 2021.
 - La división del Cáucaso y la de Nueva Guinea son convenciones; el guion lo dice.
