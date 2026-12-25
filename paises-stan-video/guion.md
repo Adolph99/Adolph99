@@ -56,15 +56,17 @@ Guion para @ge0mad_. Duración estimada: 1:30, según la voz. Un solo mapa visto
 
 ## Datos y fuentes
 
-Contrastados con resúmenes de búsqueda, sin abrir las páginas completas.
+Comprobado el 25-12-2026 abriendo las páginas, salvo donde se indica.
 
-- «-stán», del persa «lugar de», y raíz indoeuropea «estar de pie». [Dictionary.com](https://www.dictionary.com/articles/afghanistan-kyrgyzstan), [Etymonline](https://www.etymonline.com/word/-stan)
-- «Estar», del latín *stare* y de la misma raíz. [Wiktionary](https://en.wiktionary.com/wiki/estar)
-- Golestán y bimarestán. [Wikipedia: Gulistan](https://en.wikipedia.org/wiki/Gulistan), [Iranica](https://www.iranicaonline.org/?p=7046)
-- El persa como lengua de cultura y gobierno. [Persianate society](https://en.wikipedia.org/wiki/Persianate_society)
-- Repúblicas soviéticas: el reparto empezó en 1924; Kazajistán y Kirguistán pasaron a repúblicas de la Unión en diciembre de 1936. [Wikipedia](https://en.wikipedia.org/wiki/National_delimitation_in_the_Soviet_Union)
-- Pakistán: Choudhry Rahmat Ali, folleto del 28 de enero de 1933, escrito al principio «Pakstan», sin la «i». [Wikipedia](https://en.wikipedia.org/wiki/Pakistan_Declaration). Estudiaba en Cambridge. [Wikipedia](https://en.wikipedia.org/wiki/Choudhry_Rahmat_Ali). El sentido «tierra de los puros» solo apareció en una fuente floja: conviene confirmarlo antes de grabar.
-- Kazajistán: propuesta de Nazarbáyev en febrero de 2014; dijo que antes había que consultarlo con la gente. [RFE/RL](https://www.rferl.org/a/kazakhstan-name-change-nazarbaev/25256403.html), [Time](https://time.com/5483/kazakhstan-name-change/)
+- «-stán»: sufijo persa, «lugar donde abunda algo»; en nombres de país, «tierra de». [Wikipedia: -stan](https://en.wikipedia.org/wiki/-stan)
+- «Estar»: del latín *stare*, «estar de pie» ([RAE](https://dle.rae.es/estar)), de la raíz indoeuropea *\*steh₂-* ([Wiktionary](https://en.wiktionary.org/wiki/estar)). Que «-stán» sale de esa misma raíz se leyó solo en resúmenes de búsqueda: [Etymonline](https://www.etymonline.com/word/-stan) no deja abrirse desde aquí.
+- Golestán, «jardín de rosas». [Wiktionary](https://en.wiktionary.org/wiki/گلستان). Bimarestán, hospital: *bīmār*, «enfermo», más *-stān*, «lugar». [Encyclopaedia Iranica](https://www.iranicaonline.org/articles/bimarestan-hospital-)
+- El persa, lengua «de los asuntos de Estado, el saber y la literatura», también con gobernantes de origen túrquico. [Persianate society](https://en.wikipedia.org/wiki/Persianate_society)
+- El reparto soviético se anunció el 25 de febrero de 1924 y acabó el 5 de diciembre de 1936, con las repúblicas kazaja y kirguisa. [Delimitación nacional](https://en.wikipedia.org/wiki/National_delimitation_in_the_Soviet_Union), [Asia Central soviética](https://en.wikipedia.org/wiki/Soviet_Central_Asia). Las independencias son de 1991.
+- Pakistán: [folleto original del 28 de enero de 1933](https://franpritchett.com/00islamlinks/txt_rahmatali_1933.html), que enumera las cinco regiones. Decía «PAKSTAN», sin «i» ([Wikipedia](https://en.wikipedia.org/wiki/Pakistan_Declaration)). Su autor, Rahmat Ali, estudiaba Derecho en Cambridge ([Wikipedia](https://en.wikipedia.org/wiki/Choudhry_Rahmat_Ali)).
+- «Tierra de los puros»: lo escribió el propio Rahmat Ali: «It means the land of the Paks, the spiritually pure and clean». [Wikipedia: Pakistan](https://en.wikipedia.org/wiki/Pakistan)
+- **Matiz:** el historiador Aqeel Abbas Jafari sostiene que un periodista de Cachemira, Ghulam Hassan Shah Kazmi, ya usó «Pakistan» en 1928. La atribución habitual es a Rahmat Ali, y por eso el rótulo dice «RAHMAT ALI, 1933».
+- Kazajistán: Nazarbáyev lo planteó en febrero de 2014 («quite possibly we should consider…»); fue una idea, no una ley. [RFE/RL](https://www.rferl.org/a/kazakhstan-name-change-nazarbaev/25256403.html), [Time](https://time.com/5483/kazakhstan-name-change/). El motivo, no confundirse con los otros «-stán» y atraer inversión: [Wikipedia](https://en.wikipedia.org/wiki/Nursultan_Nazarbayev)
 - Hayastan, Yunanistan y Bulgaristan. [Wikipedia: -stan](https://en.wikipedia.org/wiki/-stan)
 
 En el texto de la voz, «Yelí», «Yunanistán» y «Bulgaristán» llevan tilde solo para guiar la pronunciación.
