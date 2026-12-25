@@ -100,7 +100,7 @@ def pinta(f, t):
         u = punta(t); lo, la = lugar(u); a = 1 - L(47.4, 48.3, t); f.dim = .90
         if t >= 38.4: pon("EUR", .50 * L(38.6, 39.6, t) * a, 0, AZUL, edge=0); pon("ASI", .30 * L(38.6, 39.6, t) * a, 0, NARA, edge=0)
         raya("hoy", HOY, a, 0, max(u, .004), 9); t < 46.7 and brillo(lo, la, L(38.7, 39.0, t) * (1 - L(46.0, 46.6, t)), 170)
-        for st, x, y, i, j in (("URALES", 66.8, 60.2, 39.3, 41.0), ("RÍO URAL", 59.8, 49.3, 40.8, 42.2), ("MAR CASPIO", 45.6, 44.2, 41.6, 43.0), ("CÁUCASO", 45.8, 40.2, 42.9, 44.5), ("MAR NEGRO", 34.6, 45.3, 44.2, 45.6), ("ESTAMBUL", 29.8, 39.4, 45.4, 46.9)): pill(st, x, y, 62, i, j, (.08, .13, .20), d=.35)
+        for st, x, y, i, j in (("URALES", 65.6, 60.2, 39.3, 40.6), ("RÍO URAL", 57.4, 49.3, 40.85, 42.05), ("MAR CASPIO", 45.6, 44.2, 41.6, 43.0), ("CÁUCASO", 43.4, 40.1, 42.75, 43.8), ("MAR NEGRO", 34.6, 45.3, 44.2, 45.6), ("ESTAMBUL", 29.8, 39.4, 45.4, 46.9)): pill(st, x, y, 62, i, j, (.08, .13, .20), d=.35)
 
     # ---------- 5 · países partidos ----------
     if 46.0 < t < 65.4:
@@ -132,7 +132,7 @@ def pinta(f, t):
         a = L(79.1, 79.4, t) * (1 - L(81.3, 82.0, t)); raya("man", np.vstack([LI["azov"][::-1], LI["manych"]]), a, 0, 1, 7)
         az = 1 - L(78.2, 78.6, t); x, y = 42.44, 43.35; NEG = (.08, .13, .20); pill("ELBRÚS · 5.642 m", x, y, 60, 74.3, 76.7, NEG, dy=1.25); pill("ELBRÚS · 5.642 m ", x, y, 60, 76.45, 78.3, PAZ, dy=1.25); pill("ELBRÚS", x, y, 56, 78.95, 80.1, NARA, dy=1.25)
         f.spr(e.img("punto", punto), x, y, 32, vis(t, 74.2, 80.2, .4), 1); alto_("LA MÁS ALTA DE EUROPA", 76.6, 78.3, (.55, .76, 1.), px=58)
-        f.spr(e.img("punto", punto), 6.865, 45.833, 32, vis(t, 80.05, 81.5, .4), 1); pill("MONT BLANC", 6.865, 45.833, 62, 80.1, 81.5, PAZ, dy=1.25)
+        f.spr(e.img("punto", punto), 6.865, 45.833, 32, vis(t, 80.05, 81.5, .4), 1); pill("MONT BLANC", 6.865, 45.833, 62, 80.36, 81.5, PAZ, dy=1.25)
 
     # ---------- 7 · los otros bordes ----------
     if 81.2 < t < 93.4:
