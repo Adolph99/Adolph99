@@ -4,14 +4,14 @@ Guion para @ge0mad_. Duración estimada: 1:30, según la voz. Un solo mapa visto
 
 ## 1. Gancho
 
-> El presidente de este país quiso cambiarle el nombre por culpa de cuatro letras: «stán». Son las mismas con las que terminan otros seis países. ¿Qué significan, y por qué las llevan tantos?
+> Pakistán no es una palabra. Son siglas. Cada letra es un lugar distinto. Y hay otros seis países que terminan igual, en «stán». Pero ese final esconde otra cosa: una palabra que seguro ya dijiste hoy.
 
-**Mapa:** Desde el primer fotograma, Kazajistán encendido y el resto a oscuras, sin decir cuál es. Aparece «____STÁN» y las cuatro letras parpadean. Al decir «otros seis», alejamiento rápido y se encienden los demás con sus nombres, todos con el final «STÁN» resaltado.
+**Mapa:** Desde el primer fotograma, Pakistán encendido y el resto a oscuras, con «PAKISTÁN» encima. Al decir «son siglas», el nombre se parte en «P·A·K·I·S·TÁN» y las piezas se separan sobre el mapa, sin explicar todavía qué es cada una. Al decir «otros seis», alejamiento rápido y se encienden los demás, con el final «STÁN» resaltado.
 
 ## 2. Qué significa
 
 > «Stán» viene del persa, y significa «lugar de», o «tierra de». Kazajistán: la tierra de los kazajos. Uzbekistán: la tierra de los uzbekos.  
-> Y viene de una raíz antiquísima, que significaba «estar de pie». De esa misma raíz sale un verbo que tú usas todos los días: «estar».
+> Y viene de una raíz antiquísima, que significaba «estar de pie». De esa misma raíz sale la palabra que ya dijiste hoy: «estar».
 
 **Mapa:** Acercamiento a Kazajistán y después a Uzbekistán. Rótulos: «-STÁN = TIERRA DE», «ESTAR».
 
@@ -30,15 +30,15 @@ Guion para @ge0mad_. Duración estimada: 1:30, según la voz. Un solo mapa visto
 
 ## 5. Pakistán
 
-> Pero hay uno que no lleva el nombre de ningún pueblo: Pakistán.  
+> ¿Y las siglas? Pakistán es el único de los siete que no lleva el nombre de ningún pueblo.  
 > Lo inventó un estudiante en mil novecientos treinta y tres, juntando letras de varias regiones. La pe, de Punyab. La a, de Afgania, en la frontera noroeste. La ka, de Kashmir, que es Cachemira. La ese, de Sind. Y el final, de Baluchistán.  
 > Y además, «pak» significa «puro». Pakistán: la tierra de los puros.
 
-**Mapa:** Acercamiento. Cada región se enciende al nombrarla y suelta su letra: P, A, K, S, TAN; las letras se juntan en «PAKISTÁN». Cachemira, con línea discontinua por estar en disputa.
+**Mapa:** Acercamiento. Cada región se enciende al nombrarla y suelta su letra: P, A, K, S, TAN; las letras se juntan en «PAKISTÁN» (la «I» entra al final: se añadió después para poder pronunciarlo). Cachemira, con línea discontinua por estar en disputa.
 
 ## 6. El que quiso quitárselo
 
-> ¿Y el presidente que quería quitárselo? Era el de Kazajistán. En dos mil catorce propuso llamarlo Kazak Yelí, para distinguirlo de sus vecinos. Pero el cambio nunca se hizo.
+> Y hubo quien quiso quitárselo. En dos mil catorce, el presidente de Kazajistán propuso llamarlo Kazak Yelí, para distinguirlo de sus vecinos. Pero el cambio nunca se hizo.
 
 **Mapa:** Alejamiento hasta Kazajistán. El rótulo «KAZAJISTÁN» pierde el final y pasa a «KAZAK YELI»; luego vuelve. Rótulo: «2014».
 
