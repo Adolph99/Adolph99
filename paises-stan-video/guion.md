@@ -63,7 +63,7 @@ Contrastados con resúmenes de búsqueda, sin abrir las páginas completas.
 - Golestán y bimarestán. [Wikipedia: Gulistan](https://en.wikipedia.org/wiki/Gulistan), [Iranica](https://www.iranicaonline.org/?p=7046)
 - El persa como lengua de cultura y gobierno. [Persianate society](https://en.wikipedia.org/wiki/Persianate_society)
 - Repúblicas soviéticas: el reparto empezó en 1924; Kazajistán y Kirguistán pasaron a repúblicas de la Unión en diciembre de 1936. [Wikipedia](https://en.wikipedia.org/wiki/National_delimitation_in_the_Soviet_Union)
-- Pakistán: Choudhry Rahmat Ali, folleto del 28 de enero de 1933, escrito al principio «Pakstan», sin la «i». [Wikipedia](https://en.wikipedia.org/wiki/Pakistan_Declaration). El sentido «tierra de los puros» es el dato con la fuente más floja de las encontradas; que era estudiante en Cambridge está puesto de memoria.
+- Pakistán: Choudhry Rahmat Ali, folleto del 28 de enero de 1933, escrito al principio «Pakstan», sin la «i». [Wikipedia](https://en.wikipedia.org/wiki/Pakistan_Declaration). Estudiaba en Cambridge. [Wikipedia](https://en.wikipedia.org/wiki/Choudhry_Rahmat_Ali). El sentido «tierra de los puros» solo apareció en una fuente floja: conviene confirmarlo antes de grabar.
 - Kazajistán: propuesta de Nazarbáyev en febrero de 2014; dijo que antes había que consultarlo con la gente. [RFE/RL](https://www.rferl.org/a/kazakhstan-name-change-nazarbaev/25256403.html), [Time](https://time.com/5483/kazakhstan-name-change/)
 - Hayastan, Yunanistan y Bulgaristan. [Wikipedia: -stan](https://en.wikipedia.org/wiki/-stan)
 
