@@ -174,7 +174,7 @@ def pinta(f, t):
         q = vis(t, 91.25, 94.55, .4); duo([("KAZAK YELI", BL)], 67.5, 48.3, 86, q, up + .003)
         for n, c in enumerate(("UZB", "TKM", "KGZ", "TJK", "AFG", "PAK")):
             q = v_(t, 92.45 + .1 * n, 96.2, .5, .7); pon(c, .55 * q, 0, ORO, edge=.8 * q, w=2.2); pais_(c, vis(t, 92.5 + .1 * n, 96.0, .4), 34)
-        f.linea("tacha", [(55.5, 48.2), (79.5, 48.2)], (1., .28, .22), vis(t, 94.0, 94.7, .3), w=7, dash=None, fin=L(94.05, 94.4, t), halo=0); pais_("KAZ", vis(t, 94.75, 96.6, .4), 60)
+        f.linea("tacha", [(55.5, 48.2), (79.5, 48.2)], (1., .28, .22), vis(t, 94.0, 94.5, .3), w=7, dash=None, fin=L(94.05, 94.4, t), halo=0); pais_("KAZ", vis(t, 94.75, 96.6, .4), 60)
 
     # ---------- 7 · hay más ----------
     if 95.4 < t < 105.6:
