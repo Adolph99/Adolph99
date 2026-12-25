@@ -1,6 +1,6 @@
 # Los tres estrechos que mueven Asia
 
-Guion para @ge0mad_, con enfoque geopolítico. Duración estimada: unos 2:55 (según la voz). Un solo mapa visto desde arriba, con relieve; la cámara va de un estrecho a otro sin cortes. Texto para la voz: `guion_tts.txt`.
+Guion para @ge0mad_, con enfoque geopolítico. Duración estimada: entre 2:45 y 2:55 (según la voz). Un solo mapa visto desde arriba, con relieve; la cámara va de un estrecho a otro sin cortes. Texto para la voz: `guion_tts.txt`.
 
 Idea central: quien puede cerrar un estrecho tiene poder sobre países mucho más grandes. Ormuz es el arma de Irán; Bab el-Mandeb, la de un grupo armado; Malaca, el miedo de China.
 
@@ -15,7 +15,7 @@ Colores: un color fijo por actor en todo el vídeo (Irán y hutíes, rojo tenue;
 
 ## 2. Ormuz: el arma de Irán
 
-> Empecemos por Ormuz. El golfo Pérsico es un saco, y esta es su única salida: menos de cuarenta kilómetros, con Irán en la orilla norte.
+> El golfo Pérsico es un saco, y Ormuz es su única salida: menos de cuarenta kilómetros, con Irán en la orilla norte.
 > Por aquí salía uno de cada cinco barriles del petróleo que consume el mundo. Y más de ocho de cada diez barriles de ese crudo iban a Asia.
 > En febrero de 2026, Estados Unidos e Israel atacaron Irán. E Irán respondió con su geografía: cerró el paso.
 
@@ -23,7 +23,7 @@ Colores: un color fijo por actor en todo el vídeo (Irán y hutíes, rojo tenue;
 
 ## 3. No se cerró para todos
 
-> Pero no lo cerró para todos. A países como China, India o Pakistán les fue abriendo la puerta. Irán empezó a decidir quién pasa y quién no.
+> Pero no lo cerró para todos. A países como China, India o Pakistán les fue abriendo la puerta. Irán empezó a decidir quién pasa.
 > Estados Unidos contestó bloqueando los puertos iraníes. Dos bloqueos en el mismo estrecho. En diciembre, todavía cruzaban ocho de cada diez barcos menos que antes de la guerra.
 > ¿Quién pierde? Japón, que traía de Medio Oriente más del noventa por ciento de su petróleo. ¿Quién gana? Rusia, con nuevos compradores en Asia.
 
@@ -31,22 +31,22 @@ Colores: un color fijo por actor en todo el vídeo (Irán y hutíes, rojo tenue;
 
 ## 4. La trampa saudí
 
-> Arabia Saudita, rival histórico de Irán, tenía un plan B: un tubo de mil doscientos kilómetros que cruza el desierto hasta el mar Rojo.
-> Pero mira el mapa. Para ir de ahí a Asia, el camino corto pasa por la segunda puerta. Y ahí esperan los hutíes de Yemen, aliados de Irán.
+> Arabia Saudita tenía un plan B: un tubo de mil doscientos kilómetros que cruza el desierto hasta el mar Rojo.
+> Pero de ahí a Asia, el camino corto pasa por la segunda puerta. Y ahí esperan los hutíes de Yemen, aliados de Irán.
 
 **Mapa:** el oleoducto se dibuja sobre el relieve de Arabia, de este a oeste, hasta Yanbu. La cámara baja por el mar Rojo y se detiene en Bab el-Mandeb; Yemen se enciende.
 
 ## 5. Bab el-Mandeb: el poder de un grupo armado
 
 > Bab el-Mandeb, «la puerta de las lágrimas». Unos treinta kilómetros entre Yemen y África, en la ruta de Asia a Europa.
-> Los hutíes no tienen una gran marina. Les bastan misiles y drones para que muchos barcos prefieran rodear África entera. Y en julio de 2026 declararon el paso cerrado a los petroleros saudíes.
+> Los hutíes no tienen una gran marina. Les bastan misiles y drones para que muchos barcos prefieran rodear África entera. Y en julio de 2026 lo declararon cerrado a los petroleros saudíes.
 > Mira la otra orilla. En Yibuti, un país diminuto, tienen bases militares Estados Unidos, China, Francia, Japón e Italia. La china y la estadounidense están a unos once kilómetros.
 
 **Mapa:** la línea Asia–Suez–Europa se corta y otra rodea África, con un gran alejamiento. Vuelta al estrecho: cinco puntos se encienden en Yibuti y una línea corta mide la distancia entre dos de ellos. Rótulos: «≈ 30 km», «5 BASES EXTRANJERAS», «11 km».
 
 ## 6. Malaca: el miedo de China
 
-> Y ahora, la tercera: Malaca. Menos de tres kilómetros en su punto más angosto, y más de cien mil barcos al año.
+> Y queda Malaca. Menos de tres kilómetros en su punto más angosto, y más de cien mil barcos al año.
 > Por aquí llega la mayor parte del petróleo que China compra fuera. Y Pekín teme que, en una guerra, la marina de Estados Unidos le corte el paso. Ese temor tiene nombre: el dilema de Malaca.
 > Por eso trae petróleo por tubo desde Myanmar y Rusia. Pero no alcanza. Y justo en la entrada del estrecho, India, su rival, planea un gran puerto.
 
@@ -55,14 +55,14 @@ Colores: un color fijo por actor en todo el vídeo (Irán y hutíes, rojo tenue;
 ## 7. La carta de Indonesia
 
 > ¿Y si alguien cerrara Malaca? Hay otros dos caminos: Sonda, poco profundo para los petroleros más grandes, y Lombok, con unos tres a cinco días más de viaje. Pero fíjate: los dos están dentro de Indonesia.
-> En abril de 2026, un ministro indonesio habló de cobrar por pasar por Malaca, como Irán en Ormuz. Singapur y Malasia se opusieron, e Indonesia se echó atrás. Pero la idea ya se dijo en voz alta.
+> En abril, un ministro indonesio habló de cobrar por pasar por Malaca, como Irán en Ormuz. Singapur y Malasia se opusieron, y el gobierno se echó atrás.
 
 **Mapa:** Malaca se apaga; Sonda y Lombok se encienden y todo el archipiélago indonesio se levanta en verde alrededor. Rótulos: «SONDA», «LOMBOK», «+3 A 5 DÍAS».
 
 ## 8. Las tres a la vez
 
 > Si se cerraran las tres a la vez, el petróleo del Golfo quedaría casi atrapado, el comercio con Europa rodearía África, y China, Japón y Corea del Sur dependerían de las islas de Indonesia.
-> Sería tan caro para todos, incluso para quien las cerrara, que a veces la amenaza vale más que el cierre.
+> Sería carísimo para todos, incluso para quien las cerrara. Por eso, a veces, la amenaza vale más que el cierre.
 
 **Mapa:** gran alejamiento con los tres puntos a oscuras y los desvíos dibujados a la vez; al final, una sola línea une los tres estrechos.
 
