@@ -1,6 +1,6 @@
 # Los tres estrechos que mueven Asia
 
-Guion para @ge0mad_, con enfoque geopolítico. Duración estimada: unos 3:10 (según la voz). Un solo mapa visto desde arriba, con relieve; la cámara va de un estrecho a otro sin cortes. Texto para la voz: `guion_tts.txt`.
+Guion para @ge0mad_, con enfoque geopolítico. Duración estimada: unos 2:55 (según la voz). Un solo mapa visto desde arriba, con relieve; la cámara va de un estrecho a otro sin cortes. Texto para la voz: `guion_tts.txt`.
 
 Idea central: quien puede cerrar un estrecho tiene poder sobre países mucho más grandes. Ormuz es el arma de Irán; Bab el-Mandeb, la de un grupo armado; Malaca, el miedo de China.
 
@@ -9,7 +9,7 @@ Colores: un color fijo por actor en todo el vídeo (Irán y hutíes, rojo tenue;
 ## 1. Gancho
 
 > Para presionar a media Asia no hace falta invadir a nadie. Basta con controlar tres pasos de agua.
-> Ormuz. Bab el-Mandeb. Malaca. Uno ya es un arma. Otro lo amenaza un grupo que ni siquiera es un país. Y el tercero es la gran pesadilla de China.
+> Ormuz. Bab el-Mandeb. Malaca. Uno ya es un arma. Otro lo amenaza un grupo que ni siquiera es un país. Y el tercero es la pesadilla de China.
 
 **Mapa:** Asia y el Índico a oscuras, desde muy arriba. Los tres puntos se encienden al nombrarlos, cada uno con su rótulo.
 
@@ -23,9 +23,9 @@ Colores: un color fijo por actor en todo el vídeo (Irán y hutíes, rojo tenue;
 
 ## 3. No se cerró para todos
 
-> Pero no lo cerró para todos. A países como China, India o Pakistán les fue abriendo la puerta. Es decir, Irán empezó a decidir quién pasa y quién no.
-> Estados Unidos contestó con otro bloqueo, el de los puertos iraníes. Dos bloqueos en el mismo estrecho. En diciembre, todavía cruzaban ocho de cada diez barcos menos que antes de la guerra.
-> ¿Quién pierde? Japón, aliado de Washington, que traía de Medio Oriente más del noventa por ciento de su petróleo. ¿Y quién gana? Rusia, que encontró en Asia nuevos compradores.
+> Pero no lo cerró para todos. A países como China, India o Pakistán les fue abriendo la puerta. Irán empezó a decidir quién pasa y quién no.
+> Estados Unidos contestó bloqueando los puertos iraníes. Dos bloqueos en el mismo estrecho. En diciembre, todavía cruzaban ocho de cada diez barcos menos que antes de la guerra.
+> ¿Quién pierde? Japón, que traía de Medio Oriente más del noventa por ciento de su petróleo. ¿Quién gana? Rusia, con nuevos compradores en Asia.
 
 **Mapa:** unas pocas líneas pasan hacia China, India y Pakistán; las demás se frenan en la boca. Una segunda barrera azul aparece al sur, frente a los puertos iraníes. Alejamiento: Japón pierde luz y Rusia la gana. Rótulos: «−80 % DE BARCOS», «JAPÓN: +90 %».
 
@@ -40,22 +40,22 @@ Colores: un color fijo por actor en todo el vídeo (Irán y hutíes, rojo tenue;
 
 > Bab el-Mandeb, «la puerta de las lágrimas». Unos treinta kilómetros entre Yemen y África, en la ruta de Asia a Europa.
 > Los hutíes no tienen una gran marina. Les bastan misiles y drones para que muchos barcos prefieran rodear África entera. Y en julio de 2026 declararon el paso cerrado a los petroleros saudíes.
-> Por eso, mira la otra orilla. En Yibuti, un país diminuto, tienen bases militares Estados Unidos, China, Francia, Japón e Italia. La primera base de China en el extranjero está a unos once kilómetros de la estadounidense.
+> Mira la otra orilla. En Yibuti, un país diminuto, tienen bases militares Estados Unidos, China, Francia, Japón e Italia. La china y la estadounidense están a unos once kilómetros.
 
 **Mapa:** la línea Asia–Suez–Europa se corta y otra rodea África, con un gran alejamiento. Vuelta al estrecho: cinco puntos se encienden en Yibuti y una línea corta mide la distancia entre dos de ellos. Rótulos: «≈ 30 km», «5 BASES EXTRANJERAS», «11 km».
 
 ## 6. Malaca: el miedo de China
 
 > Y ahora, la tercera: Malaca. Menos de tres kilómetros en su punto más angosto, y más de cien mil barcos al año.
-> Por aquí llega la mayor parte del petróleo que China compra fuera. Y en Pekín saben que, en una guerra, por ejemplo por Taiwán, la marina de Estados Unidos podría cortarle el paso. Ese temor tiene nombre desde hace unos veinte años: el dilema de Malaca.
-> Por eso China construyó oleoductos por Myanmar y desde Rusia. Pero no alcanzan para reemplazar el estrecho. Y justo en la entrada, India levanta un gran puerto en la isla Gran Nicobar.
+> Por aquí llega la mayor parte del petróleo que China compra fuera. Y Pekín teme que, en una guerra, la marina de Estados Unidos le corte el paso. Ese temor tiene nombre: el dilema de Malaca.
+> Por eso trae petróleo por tubo desde Myanmar y Rusia. Pero no alcanza. Y justo en la entrada del estrecho, India, su rival, planea un gran puerto.
 
 **Mapa:** barrido por el Índico hasta Malaca; acercamiento al canal Phillips, junto a Singapur. Se dibujan los oleoductos de Myanmar y Rusia, finos al lado de la ruta marítima. Se enciende Gran Nicobar. Rótulos: «2,7 km», «EL DILEMA DE MALACA», «GRAN NICOBAR».
 
 ## 7. La carta de Indonesia
 
 > ¿Y si alguien cerrara Malaca? Hay otros dos caminos: Sonda, poco profundo para los petroleros más grandes, y Lombok, con unos tres a cinco días más de viaje. Pero fíjate: los dos están dentro de Indonesia.
-> En abril de 2026, un ministro indonesio habló de cobrar por pasar por Malaca, como Irán en Ormuz. Singapur y Malasia se opusieron, e Indonesia se echó atrás. Pero la idea ya estaba sobre la mesa.
+> En abril de 2026, un ministro indonesio habló de cobrar por pasar por Malaca, como Irán en Ormuz. Singapur y Malasia se opusieron, e Indonesia se echó atrás. Pero la idea ya se dijo en voz alta.
 
 **Mapa:** Malaca se apaga; Sonda y Lombok se encienden y todo el archipiélago indonesio se levanta en verde alrededor. Rótulos: «SONDA», «LOMBOK», «+3 A 5 DÍAS».
 
@@ -69,9 +69,9 @@ Colores: un color fijo por actor en todo el vídeo (Irán y hutíes, rojo tenue;
 ## 9. Cierre
 
 > En geopolítica no siempre manda el país más grande. A veces manda el que está junto a la puerta.
-> ¿Cuál de las tres crees que decidirá el próximo gran conflicto?
+> ¿Quién crees que tiene la llave más poderosa: Irán, los hutíes o Indonesia?
 
-**Mapa:** Asia completa; los tres puntos se encienden muy pequeños. Rótulo: «¿ORMUZ, BAB EL-MANDEB O MALACA?».
+**Mapa:** Asia completa; los tres puntos se encienden muy pequeños. Rótulo: «¿QUIÉN TIENE LA LLAVE?».
 
 ## Datos y fuentes
 
@@ -96,7 +96,7 @@ Contrastados con resúmenes de búsqueda el 25 de diciembre de 2026; las página
 - Yibuti: bases de Estados Unidos, China, Francia, Japón e Italia. [Al Jazeera](https://www.aljazeera.com/news/2026/4/8/our-geography-is-our-oil-why-djibouti-hosts-many-foreign-military-bases). La china, a 7 millas (11 km) de Camp Lemonnier: dato de la misma búsqueda.
 - Malaca: más de 102.500 barcos en 2025 (uno cada 5,1 minutos) y 2,7 km en el canal Phillips, que está en el estrecho de Singapur. [Reuters, en Al-Monitor](https://www.al-monitor.com/originals/2026/04/explainer-hormuz-crisis-throws-spotlight-worlds-largest-chokepoint-malacca-strait)
 - China: entre el 60 y el 85 % del petróleo que importa pasa por Malaca, según el estudio; [Foreign Policy](https://foreignpolicy.com/2026/05/11/china-oil-economy-insurance-hormuz-strait-malacca-dilemma/) da un 80 %. Por eso «la mayor parte».
-- «Dilema de Malaca»: se atribuye a Hu Jintao en 2003; otra fuente dice que lo popularizaron académicos chinos en 2004. Por eso «unos veinte años». [Wikiwand](https://www.wikiwand.com/en/articles/Malacca_dilemma)
+- «Dilema de Malaca»: se atribuye a Hu Jintao en 2003; otra fuente dice que lo popularizaron académicos chinos en 2004.  [Wikiwand](https://www.wikiwand.com/en/articles/Malacca_dilemma)
 - Los oleoductos no reemplazan a Malaca. [Wilson Center](https://wilsoncenter.org/blog-post/internal-politics-instability-and-chinas-frustrated-efforts-escape-malacca-dilemma)
 - Gran Nicobar: proyecto de unos 10.000 millones de dólares a 30 años; críticas por su impacto en el bosque y los pueblos indígenas. [NPR](https://www.npr.org/2026/06/07/g-s1-125586/island-isolated-india-great-nicobar-china-development), [Business Today](https://www.businesstoday.in/india/story/the-pearl-of-malacca-why-the-great-nicobar-project-is-important-for-india-516521-2026-02-17)
 - Sonda y Lombok: Sonda no sirve para grandes petroleros. [S&P Global](https://www.spglobal.com/energy/en/news-research/latest-news/refined-products/042326-indonesias-toll-remarks-for-malacca-strait-draws-attention-to-choke-point-risks). De tres a cinco días más. [Asia Times](https://asiatimes.com/2026/04/strait-of-malacca-could-be-next-hormuz-like-flashpoint/) y otros análisis de la misma búsqueda; la agencia alemana [GTAI](https://www.gtai.de/de/trade/specials/meerengen-alternative-handelsrouten/strasse-von-malakka) habla de más de una semana.
