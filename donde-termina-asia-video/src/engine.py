@@ -90,6 +90,11 @@ float mval(int g,vec2 u,float l){
  vec4 a=g<4?textureLod(m0,u,l):g<8?textureLod(m1,u,l):textureLod(m2,u,l); return a[g&3];
 #endif
 }
+// sombra que arroja un país levantado a la altura h: barre desde su base, sigue la luz del relieve (arriba a la izquierda) y se difumina con la distancia
+float arroja(int g,vec2 u,float h){
+ vec2 d=vec2(.76,-.65),n=vec2(.65,.76); float L=h*4.6,tx=1./(mk.z*float(textureSize(m0,0).x)),q=0.;
+ for(int j=0;j<12;j++){float e=(float(j)+.6)/12.,r=L*(.018+.17*e*e)+tx,l=max(log2(r/tx),0.); float c=0.; for(int i=-1;i<2;i++) c+=mval(g,u-(d*L*e+n*float(i)*r*1.1)*mk.zw,l)*(i==0?.44:.28); q=max(q,smoothstep(.04,.96,c)*(1.-.42*e*e));}
+ return q;}
 float alto(vec2 q){return texture(hB,q*vec2(uB.z,-uB.w)+uB.xy).r;}
 void main(){
  vec2 u=p*mk.zw+mk.xy; 
@@ -142,6 +147,10 @@ TER_G = """{
 #if CREC_
  {vec2 fr=frente(crec[I_],p); float q=smoothstep(-.002,.002,fr.x-fr.y); o_*=crec[I_]<0.?1.-q:q;}
 #endif
+
+#if LIFT_
+ {float h=lifts[I_]-lifts[GP]; if(h>.004) sh*=1.-.74*arroja(I_,u,h)*smoothstep(.004,.010,h);}
+#endif
  tn=mix(tn,tint[I_].rgb,o_*glow[I_]*.62/(glow[I_]*.62+tk+1e-5)); tk=max(tk,o_*glow[I_]*.62);}
 #else
  
@@ -162,7 +171,7 @@ TER_G = """{
   tn=mix(tn,tint[I_].rgb,m*glow[I_]*.62/(glow[I_]*.62+tk+1e-5)); tk=max(tk,m*glow[I_]*.62); ad+=tint[I_].rgb*glow[I_]*(m*pow(1.-b3,1.4)*.16+(1.-m)*(b5*.13+b3*.05));
   
 #if GP<0 && LIFT_
-{float q=0.; for(int j=1;j<7;j++){float e=float(j)/6.; q=max(q,mval(I_,u-vec2(.86,-.42)*lifts[I_]*mk.zw*1.75*e,.8+2.6*e)*(1.-.35*e));} sh*=(1.-.80*q*(1.-m)*min(1.,lifts[I_]*60.))*(1.-.75*max(b5,b3)*(1.-m)*min(1.,lifts[I_]*70.)); bajo=max(bajo,smoothstep(.08,.5,mval(I_,u,1.2))*min(1.,lifts[I_]*120.));}
+{float h=lifts[I_],q=arroja(I_,u,h); sh*=(1.-.84*q*(1.-m)*smoothstep(0.,.006,h))*(1.-.50*smoothstep(.0,.75,max(b5*.8,b3))*(1.-m)*min(1.,h*90.)); bajo=max(bajo,smoothstep(.08,.5,mval(I_,u,1.2))*min(1.,lifts[I_]*120.));}
 #endif
 #endif
 }
