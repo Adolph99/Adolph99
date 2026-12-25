@@ -136,7 +136,7 @@ def pinta(f, t):
         if t > 50.4:
             u = v_(t, 51.0, 56.0, .8, .9)
             for c in ("RUS", "UKR", "BLR", "GEO", "ARM", "AZE"): pon(c, .55 * u, 0, ROJ, edge=0)
-            alto_("UNIÓN SOVIÉTICA", 51.6, 53.6, (1., .62, .55), px=68); alto_("1924 – 1936", 52.95, 58.3, BLANCO, px=92, y=440 if t > 53.4 else 540)
+            alto_("UNIÓN SOVIÉTICA", 51.6, 53.6, (1., .62, .55), px=68); alto_("1924 – 1936", 52.95, 58.3, BLANCO, px=92, y=540 - 100 * L(53.5, 54.15, t))
             for n, c in enumerate(("KAZ", "UZB", "TKM", "KGZ", "TJK")):
                 a = 55.6 + .32 * n; s = L(a, a + .5, t); z = 1 - L(62.0, 63.0, t); col = tuple(li(p, q, s) for p, q in zip(ROJ, COL[c])); up = (.011 * pop(t, a, .7) + .006 * pop(t, 59.9 + .12 * n, .6)) * baja(t, 61.4)
                 pon(c, li(.55, .88, s) * L(51.0, 51.9, t) * z, up, col, edge=s * z, ecol=(1, 1, 1), w=2.8); pais_(c, vis(t, a + .15, 62.4, .4), 38, up + .003, lo=dict(TKM=58.6, KGZ=76.6, TJK=72.6).get(c), la=dict(TJK=37.6, KGZ=42.2).get(c))
@@ -162,24 +162,25 @@ def pinta(f, t):
             if b > .01: f.spr(e.img(("raya", int(q)), lambda q=q: guion(q)), 0, 0, 6, b * .9, 2, px=(cx, Y0 + 66))
             if r is None: duo([("I", BL)], cx, Y0, T, out(t, 80.0, .4) * viva * .85, geo_=False); continue
             a = IN[r]; u = float(ss(t, a + .25, a + 1.0)); X, Y = pantalla(REG[r][1], REG[r][2] + 1.0, .01); letra(r, li(X, cx, u), li(Y, Y0, u), li(104, T, u), out(t, a, .3) * viva)
-        q = jun * (1 - ss(t, 85.5, 86.1)); pk = L(81.2, 81.6, t); st = L(83.5, 84.0, t); duo([("PAK", tuple(li(1., c, round(pk)) for c in (.62, .93, .70))), ("I", BL), ("STÁN", OR if st > .5 else BL)], 502, Y0, 128, q, geo_=False)
+        q = jun * (1 - ss(t, 85.5, 86.1)); pk = L(81.2, 81.6, t); st = L(83.5, 84.0, t); duo([("PAK", tuple(li(b, c, round(pk * 8) / 8) for b, c in zip(BL, (.62, .93, .70)))), ("I", BL), ("STÁN", tuple(li(b, c, round(st * 8) / 8) for b, c in zip(BL, OR)))], 502, Y0, 128, q, geo_=False)
         alto_("«PAK» = PURO", 82.0, 84.3, (.62, .93, .70), px=60, y=540); alto_("TIERRA DE LOS PUROS", 84.3, 86.1, OR, px=56, y=540)
 
     # ---------- 6 · Kazajistán ----------
     if 85.8 < t < 97.4:
-        z = 1 - L(95.4, 96.4, t); k = L(86.3, 87.3, t) * z; up = .012 * pop(t, 86.6, .8) * baja(t, 90.9); pon("KAZ", .88 * k, up, COL["KAZ"], ecol=(1, 1, 1))
+        z = L(95.4, 96.4, t); k = L(86.3, 87.3, t); up = .012 * pop(t, 86.6, .8) * baja(t, 90.9); mez = lambda a, b: tuple(li(p, q, z) for p, q in zip(a, b))   # de turquesa pasa a oro sin apagarse
+        pon("KAZ", li(.88, .55, z) * k, up, mez(COL["KAZ"], ORO), edge=li(.88, .8, z) * k, ecol=mez((1, 1, 1), tuple(li(q, 1., .45) for q in ORO)), w=li(3.2, 2.2, z))
         a = vis(t, 86.7, 90.9, .4); cae = float(ss(t, 87.65, 88.4)); X, Y = pantalla(67.5, 48.3, up + .003); T = 86; w1, w2 = an("KAZAJI") * T, an("STÁN") * T; x0 = X - (w1 + w2) / 2
         duo([("KAZAJI", BL)], x0 + w1 / 2, Y, T, a, geo_=False); duo([("STÁN", OR)], x0 + w1 + w2 / 2, Y + 150 * cae ** 2, T, a * (1 - cae), geo_=False)
         alto_("2014", 88.35, 91.0, OR, px=104, y=440)
         q = vis(t, 91.25, 95.05, .3) * (1 - .35 * L(94.15, 94.45, t)); duo([("KAZAK YELI", BL)], 67.5, 48.3, 86, q, up + .003)
         for n, c in enumerate(("UZB", "TKM", "KGZ", "TJK", "AFG", "PAK")):
-            q = v_(t, 92.45 + .1 * n, 96.2, .5, .7); pon(c, .55 * q, 0, ORO, edge=.8 * q, w=2.2); pais_(c, vis(t, 92.5 + .1 * n, 96.0, .4), 34)
+            q = L(92.45 + .1 * n, 92.95 + .1 * n, t); pon(c, .55 * q, 0, ORO, edge=.8 * q, w=2.2); pais_(c, vis(t, 92.5 + .1 * n, 96.0, .4), 34)
         f.linea("tacha", [(55.5, 48.2), (79.5, 48.2)], (1., .28, .22), vis(t, 94.0, 95.05, .3), w=10, dash=None, fin=L(94.05, 94.4, t), halo=0); pais_("KAZ", vis(t, 95.0, 96.6, .35), 66)
 
     # ---------- 7 · hay más ----------
     if 95.4 < t < 105.6:
-        k = v_(t, 96.0, 98.8, .6, .9)
-        if t > 96.3:
+        k = 1 - L(97.9, 98.8, t)
+        if t > 96.45:
             for c in STAN: pon(c, .55 * k, 0, ORO, edge=.8 * k, w=2.2)
         for c, a, b, col, es, st, x, y, px, a0 in (("ARM", 97.95, 101.0, NARA, "ARMENIA", "HAYA", 44.9, 40.25, 82, 99.3), ("GRC", 100.7, 104.7, AZUL, "GRECIA", "YUNANI", 23.4, 38.6, 60, 101.4), ("BGR", 102.2, 104.7, VERD, "BULGARIA", "BULGARI", 25.1, 42.8, 56, 103.05)):
             k = v_(t, a, b, .6, .7); up = .012 * pop(t, a + .2, .7) * baja(t, 100.0 if c == "ARM" else 103.65); pon(c, .9 * k, up, col, edge=k * (1 - .62 * L(a0 - .2, a0 + .3, t) * (c == "GRC")), ecol=(1, 1, 1)); fin = "STÁN" if c == "ARM" else "STAN"
