@@ -8,14 +8,15 @@ Colores: un color fijo por actor en todo el vídeo (Irán y hutíes, rojo tenue;
 
 ## 1. Gancho
 
-> China tiene el ejército más grande del mundo. Y le tiene miedo a esto: un pedazo de agua de menos de tres kilómetros.
-> Hay otros dos pasos como este. Y uno ya se cerró.
+> Eran tres. Uno ya cayó. El segundo está bajo amenaza. Y el tercero… es el que aterra a China.
 
-**Mapa:** China entera encendida en ámbar, vista desde arriba. En «esto», la cámara cae de golpe hasta el paso junto a Singapur, sin nombre, y el resto del mapa se oscurece. Después se aleja, aparecen otros dos puntos sin nombre y uno se apaga en «se cerró». Rótulo: «2,7 km».
+**Voz:** frases cortas, con una pausa después de cada una. Sin decir todavía de qué se habla.
+
+**Mapa:** Asia a oscuras con tres puntos de luz sin nombre. El primero se apaga en «cayó», con un golpe seco de sonido. El segundo parpadea. La cámara cae hacia el tercero mientras China se enciende en ámbar. Sin rótulos.
 
 ## 2. Ormuz: el arma de Irán
 
-> Fue aquí: Ormuz. El golfo Pérsico es un saco, y esta es su única salida: menos de cuarenta kilómetros, con Irán en la orilla norte.
+> Son tres pasos de agua, y el que cayó es este: Ormuz. El golfo Pérsico es un saco, y esta es su única salida: menos de cuarenta kilómetros, con Irán en la orilla norte.
 > Por aquí salía uno de cada cinco barriles del petróleo que consume el mundo. Y más de ocho de cada diez barriles de ese crudo iban a Asia.
 > En febrero de 2026, Estados Unidos e Israel atacaron Irán. E Irán respondió con su geografía: cerró el paso.
 
@@ -97,7 +98,6 @@ Contrastados con resúmenes de búsqueda el 25 de diciembre de 2026; las página
 - Yibuti: bases de Estados Unidos, China, Francia, Japón e Italia. [Al Jazeera](https://www.aljazeera.com/news/2026/4/8/our-geography-is-our-oil-why-djibouti-hosts-many-foreign-military-bases). La china, a 7 millas (11 km) de Camp Lemonnier: dato de la misma búsqueda.
 - Malaca: más de 102.500 barcos en 2025 (uno cada 5,1 minutos) y 2,7 km en el canal Phillips, que está en el estrecho de Singapur. [Reuters, en Al-Monitor](https://www.al-monitor.com/originals/2026/04/explainer-hormuz-crisis-throws-spotlight-worlds-largest-chokepoint-malacca-strait)
 - China: entre el 60 y el 85 % del petróleo que importa pasa por Malaca, según el estudio; [Foreign Policy](https://foreignpolicy.com/2026/05/11/china-oil-economy-insurance-hormuz-strait-malacca-dilemma/) da un 80 %. Por eso «la mayor parte».
-- «El ejército más grande del mundo»: por número de militares en activo, unos dos millones; dato de conocimiento general, sin búsqueda propia.
 - «Dilema de Malaca»: se atribuye a Hu Jintao en 2003; otra fuente dice que lo popularizaron académicos chinos en 2004.  [Wikiwand](https://www.wikiwand.com/en/articles/Malacca_dilemma)
 - Los oleoductos no reemplazan a Malaca. [Wilson Center](https://wilsoncenter.org/blog-post/internal-politics-instability-and-chinas-frustrated-efforts-escape-malacca-dilemma)
 - Gran Nicobar: proyecto de unos 10.000 millones de dólares a 30 años; críticas por su impacto en el bosque y los pueblos indígenas. [NPR](https://www.npr.org/2026/06/07/g-s1-125586/island-isolated-india-great-nicobar-china-development), [Business Today](https://www.businesstoday.in/india/story/the-pearl-of-malacca-why-the-great-nicobar-project-is-important-for-india-516521-2026-02-17)
