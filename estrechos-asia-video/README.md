@@ -8,6 +8,7 @@ python3 tools/mezcla.py                                                   # voz 
 python3 tools/revisa.py                                                   # rótulos: solapes y zona segura
 P=4 ESC=.5 FPS=30 tools/render_todo.sh out/estrechos_ligera.mp4           # revisión
 P=4 CRF=20 ESC=1 FPS=60 tools/render_todo.sh out/estrechos.mp4            # final (LISTO=1 si el mapa ya está descargado)
+tools/peso_menor.sh out/estrechos_hevc.mp4   # copia H.265: igual resolución y fps, menos peso
 ```
 - `src/escenas.py`: cámara, colores y rótulos segundo a segundo. `src/rutas.py`: rutas de barcos y oleoductos (`python3 src/rutas.py` comprueba que no pisan tierra). `src/nave.py`: petrolero y portacontenedores.
 - `src/engine.py`: motor. `src/geo.py`: imágenes y fronteras. `publicar/palabras.json`: segundo exacto de cada palabra.
