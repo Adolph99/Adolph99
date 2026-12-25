@@ -1,8 +1,8 @@
 """publicar/palabras.json (palabra, segundo) → publicar/subtitulos.ass (incrustados, palabra a palabra) y subtitulos.srt. Uso: python3 tools/subtitulos.py"""
 import json, re
 from PIL import ImageFont
-EM = 66; FU = ImageFont.truetype("public/fonts/montserrat-800.ttf", EM); ancho = lambda s: FU.getlength(s) / 32.5      # la línea nunca pasa de 800 px: cabe en la zona segura
-W = json.load(open("publicar/palabras.json")); FIN = 108.5; MAX = 24.6; X, Y = 502, 1246      # posición fija, algo por debajo del centro
+EM = 78; FU = ImageFont.truetype("public/fonts/barlow-condensed-latin-600-normal.ttf", EM); ancho = lambda s: FU.getlength(s) / 32.5      # la línea nunca pasa de 800 px: cabe en la zona segura
+W = json.load(open("publicar/palabras.json")); FIN = 108.5; MAX = 23; X, Y = 502, 1246      # posición fija, algo por debajo del centro
 FLOJAS = set("a al con contra de del desde el en ese esa es está están la las lo los más muy ni no o para pero por que qué se si sin su tan te tu un una unos y ¿quién entonces, unas dos hay ¿y ¿has casi cada todos todo donde porque hasta hacia cerca otra san su sus treinta catorce más ese grandes agua así seis diez grandes son tiene va".split())
 # ---------- trozos de una línea ----------
 F = []; f = []
@@ -27,10 +27,10 @@ T = [p for f in F for p in parte(f)]
 h = lambda t: "%d:%02d:%05.2f" % (t // 3600, t // 60 % 60, t % 60); s = lambda t: "%02d:%02d:%02d,%03d" % (t // 3600, t // 60 % 60, t % 60, round(t % 1 * 1000) % 1000)
 A = ["[Script Info]", "ScriptType: v4.00+", "PlayResX: 1080", "PlayResY: 1920", "ScaledBorderAndShadow: yes", "YCbCr Matrix: TV.709", "", "[V4+ Styles]",
      "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
-     "Style: S,Montserrat Thin ExtraBold,%d,&H00FFFFFF,&H00FFFFFF,&H00140E0A,&H70000000,0,0,0,0,100,100,0,0,1,5,3,5,20,20,40,1", "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
+     "Style: S,Barlow Condensed SemiBold,%d,&H00FFFFFF,&H00FFFFFF,&H00140E0A,&H70000000,0,0,0,0,100,100,0.8,0,1,2.4,2,5,20,20,40,1", "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
 R = []
 def tono(w, viva):
-    n = re.sub(r"\W", "", w).lower(); c = "5ACBFF" if n.endswith(("stán", "stan")) else None or ("4CCBFF" if viva else None); return w if c is None else "{\\1c&H" + c + "&}" + w + "{\\1c&HFFFFFF&}"
+    n = re.sub(r"\W", "", w).lower(); c = "66CCFF" if n.endswith(("stán", "stan")) else None; return w if c is None else "{\\1c&H" + c + "&}" + w + "{\\1c&HFFFFFF&}"
 for k, p in enumerate(T):
     a = W[p[0]][1]; sig = W[T[k + 1][0]][1] if k + 1 < len(T) else FIN; dur = .28 + .055 * len(W[p[-1]][0]); b = sig if sig - W[p[-1]][1] < dur + .45 else W[p[-1]][1] + dur + .15
     R.append((a, b, " ".join(W[j][0] for j in p))); y = Y
@@ -38,5 +38,5 @@ for k, p in enumerate(T):
         u = W[j][1]; v = W[p[n + 1]][1] if n + 1 < len(p) else b
         x = " ".join(tono(W[q][0], q == j) for q in p); e = ("\\fad(70,0)" if n == 0 else "") + ("\\fad(0,90)" if n == len(p) - 1 and b < sig and n else "")
         A.append(f"Dialogue: 0,{h(u)},{h(v)},S,,0,0,0,,{{\\pos({X},{y}){e}}}{x}")
-open("publicar/subtitulos.ass", "w").write("\n".join(A).replace("ExtraBold,%d", f"ExtraBold,{round(EM * 1.219)}") + "\n"); open("publicar/subtitulos.srt", "w").write("\n".join(f"{i}\n{s(a)} --> {s(b)}\n{x}\n" for i, (a, b, x) in enumerate(R, 1)))
+open("publicar/subtitulos.ass", "w").write("\n".join(A).replace("SemiBold,%d", f"SemiBold,{round(EM * 1.2)}") + "\n"); open("publicar/subtitulos.srt", "w").write("\n".join(f"{i}\n{s(a)} --> {s(b)}\n{x}\n" for i, (a, b, x) in enumerate(R, 1)))
 print(len(R), "líneas; la más larga:", max((len(x), x) for *_, x in R)); print(" | ".join(x for *_, x in R)); print("más breves:", sorted((round(b - a, 2), x) for a, b, x in R)[:6])

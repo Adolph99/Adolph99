@@ -1,5 +1,6 @@
 """Mezcla voz + música + golpes suaves -> public/mezcla.wav (109,4 s, -14 LUFS). Sin olas ni soplidos de cámara."""
-import numpy as np, subprocess, os, wave
+import numpy as np, subprocess, os, sys, wave
+sys.path.insert(0, "src"); from caida import CAIDAS
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "public", ""); SR = 48000; D = 109.4; N = int(SR * D); db = lambda d: 10 ** (d / 20)
 def L(f): return np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", R + f, "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"], capture_output=True, check=True).stdout, np.float32).reshape(-1, 2).astype(np.float64)
 rms = lambda x: np.sqrt((x ** 2).mean())
@@ -13,7 +14,7 @@ k = SR // 20; e = np.abs(voz)[:N // k * k].reshape(-1, k * 2).max(1); q = np.whe
 for x in q[1:]: s.append(s[-1] + (x - s[-1]) * (.35 if x < s[-1] else .06))
 mus *= np.interp(np.arange(N) / k, np.arange(len(s)), s)[:, None]
 fx = np.zeros((N, 2)); G = L("sfx/golpe.ogg"); G = G / np.abs(G).max()
-for t, d in ((2.05, -22), (30.5, -23), (55.65, -24), (81.0, -22), (94.4, -24)): pon(fx, G * db(d), t)     # golpes suaves solo cuando una palabra se parte o encaja
+for t, d in ((2.05, -22), (30.5, -23), (55.65, -24), (81.0, -22), (94.4, -24), *((c[0], -25) for c in CAIDAS)): pon(fx, G * db(d), t)     # golpes suaves solo cuando una palabra se parte o encaja, y al caer un país
 Y = voz + mus + fx; Y = Y / np.abs(Y).max() * .9
 for n, x in (("voz", voz), ("música", mus), ("golpes", fx)): print(n, round(20 * np.log10(rms(x) + 1e-9), 1))
 w = wave.open(R + "_t.wav", "wb"); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((Y * 32767).astype(np.int16).tobytes()); w.close()

@@ -8,9 +8,11 @@ P=4 ESC=.5 FPS=30 CRF=24 tools/render_todo.sh out/paises_stan_ligera.mp4   # rev
 P=3 ESC=1 FPS=60 tools/render_todo.sh out/paises_stan.mp4                  # final
 ```
 - `src/escenas.py`: cámara, colores y rótulos segundo a segundo. `src/capas.py`: regiones de Pakistán y Cachemira.
+- `src/caida.py`: polvo y temblor cuando un país levantado cae.
+- Letra única: Barlow Condensed SemiBold, sin cajas ni iconos y con pocos rótulos en pantalla.
 - `src/engine.py`, `src/geo.py`: el motor de `donde-termina-asia-video`, sin cambios.
 - `publicar/palabras.json`: segundo exacto de cada palabra (`tools/reconocer.py` + `tools/sincronizar.py`).
-- `tools/guias.py`: pinta la zona segura sobre una hoja de fotogramas.
+- `tools/revisa.sh nombre t t …`: hojas de control con la zona segura encima.
 - Hace falta: `moderngl opencv-python-headless shapely scipy scikit-image rasterio sherpa-onnx` y los paquetes `libegl1 libgl1-mesa-dri`.
 
 ## Licencias que se toma el dibujo
