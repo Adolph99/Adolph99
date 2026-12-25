@@ -17,7 +17,7 @@ Guion para @ge0mad_. Continúa el reel DghvCy3tm67 («Así está dividida Asia»
 
 ## 3. La línea que se movió
 
-> Durante siglos estuvo aquí, en el río Don. Pero eso dejaba en Asia a buena parte de Rusia, y el zar Pedro el Grande quería un país europeo. Así que, en el siglo dieciocho, un geógrafo a su servicio propuso mover la línea hasta aquí: los montes Urales.
+> Durante siglos estuvo aquí, en el río Don. Pero eso dejaba en Asia a buena parte de Rusia. Así que, en el siglo dieciocho, el sueco Strahlenberg y el ruso Tatíshchev propusieron mover la línea hasta aquí: los montes Urales.
 
 **Mapa:** la línea antigua se dibuja por el río Don; después se desliza hacia el este hasta los Urales. Rótulos: «RÍO DON», «SIGLO XVIII», «URALES».
 
@@ -60,7 +60,7 @@ Guion para @ge0mad_. Continúa el reel DghvCy3tm67 («Así está dividida Asia»
 
 Leídos en el original: el libro de Strahlenberg (archive.org) y la ficha del Elbrús de la NASA. Medidos sobre el mapa: Bósforo, superficies de Rusia, Turquía, Kazajistán y Grecia. Lo demás está contrastado con resúmenes de búsqueda, porque esas páginas no se pueden abrir desde el entorno.
 
-**Frase floja:** «el zar Pedro el Grande quería un país europeo. Así que […] un geógrafo a su servicio propuso mover la línea». Tatíshchev trabajó para Pedro y dijo haber tenido la idea en 1720, pero la escribió hacia 1736, con el zar ya muerto (1725). Quien la publicó primero fue el sueco Strahlenberg, en 1730. No consta que Pedro lo encargara.
+**Frase corregida.** La primera voz decía: «el zar Pedro el Grande quería un país europeo. Así que […] un geógrafo a su servicio propuso mover la línea». Tatíshchev trabajó para Pedro y dijo haber tenido la idea en 1720, pero la escribió hacia 1736, con el zar ya muerto (1725). Quien la publicó primero fue el sueco Strahlenberg, en 1730. No consta que Pedro lo encargara.
 
 - Bósforo: 700 m de ancho mínimo (Kandilli–Aşiyan). [WorldAtlas](https://worldatlas.com/straits/bosporus-strait.html)
 - Límite en el Don, Pedro el Grande y Tatíshchev. [Pulitzer Center](https://pulitzercenter.org/node/15623). El sueco Strahlenberg la publicó en 1730: cuenta que los antiguos ponían el límite en el Don y propone los montes «Rifeos» (Urales). [Edición inglesa, introducción, pp. 106-122](https://archive.org/details/bim_eighteenth-century_das-nord-und-ostliche-t_strahlenberg-philip-joh_1736). [Wikipedia](https://en.wikipedia.org/wiki/Philip_Johan_von_Strahlenberg)
