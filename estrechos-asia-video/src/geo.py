@@ -147,13 +147,16 @@ def mar_abierto(z, x0, y0, x1, y1):
         if g.intersects(c):
             for q in getattr(g, "geoms", [g]):
                 if q.intersects(c): cv2.fillPoly(m, [np.round((np.array(r.coords)[:, :2] * N - [x0, y0]) * 16).astype(np.int32) for r in (q.exterior, *q.interiors)], 0, cv2.LINE_AA, 4)
+    for lo, la, r in ((103.7015, 1.1256, 330), (103.7143, 1.1165, 380), (103.7180, 1.1055, 260), (103.7408, 1.1603, 260)):     # islotes del canal Phillips que no están en la costa vectorial
+        x, y = float(mx(lo)) * N - x0, float(my(la)) * N - y0
+        if z > 11 and 0 < x < x1 - x0 and 0 < y < y1 - y0: cv2.circle(m, (int(x), int(y)), int(r * N / 40075016), 0, -1, cv2.LINE_AA)
     return m.astype(np.float32) / 255
 def _paises(u=[]):
     if not u: u += [g[0] for g in countries().values()]
     return u
 def _level(z, x0, y0, x1, y1):
     """textura RGBA (color + sombreado) y alturas a media resolución del nivel z"""
-    key = hashlib.md5(f"v{12 if z > 8 else 7} {z} {x0} {y0} {x1} {y1}".encode()).hexdigest()[:16]; p = f"{CACHE}/lev/{key}.npz"
+    key = hashlib.md5(f"v{(13 if z > 11 else 12) if z > 8 else 7} {z} {x0} {y0} {x1} {y1}".encode()).hexdigest()[:16]; p = f"{CACHE}/lev/{key}.npz"
     if os.path.exists(p): d = np.load(p); return d["c"], d["h"]
     N = 256 << z; W, H = x1 - x0, y1 - y0; hz = min(z, 13); k = 1 << (z - hz); wm = 1080 / N
     h = mosaic("te", hz, x0 // k, y0 // k, -(-x1 // k), -(-y1 // k))
