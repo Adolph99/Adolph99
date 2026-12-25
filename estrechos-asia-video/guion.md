@@ -32,7 +32,7 @@ Colores: un color fijo por actor en todo el vídeo (Irán y hutíes, rojo tenue;
 ## 4. La trampa saudí
 
 > Arabia Saudita tenía un plan B: un tubo de mil doscientos kilómetros que cruza el desierto hasta el mar Rojo.
-> Pero de ahí a Asia, el camino corto pasa por la segunda puerta. Y ahí esperan los hutíes de Yemen, aliados de Irán.
+> Pero de ahí a Asia, el camino corto cruza el segundo paso. Y ahí esperan los hutíes de Yemen, aliados de Irán.
 
 **Mapa:** el oleoducto se dibuja sobre el relieve de Arabia, de este a oeste, hasta Yanbu. La cámara baja por el mar Rojo y se detiene en Bab el-Mandeb; Yemen se enciende.
 
@@ -59,10 +59,10 @@ Colores: un color fijo por actor en todo el vídeo (Irán y hutíes, rojo tenue;
 
 **Mapa:** Malaca se apaga; Sonda y Lombok se encienden y todo el archipiélago indonesio se levanta en verde alrededor. Rótulos: «SONDA», «LOMBOK», «+3 A 5 DÍAS».
 
-## 8. Las tres a la vez
+## 8. Los tres a la vez
 
-> Si se cerraran las tres a la vez, el petróleo del Golfo quedaría casi atrapado, el comercio con Europa rodearía África, y China, Japón y Corea del Sur dependerían de las islas de Indonesia.
-> Sería carísimo para todos, incluso para quien las cerrara. Por eso, a veces, la amenaza vale más que el cierre.
+> Si se cerraran los tres a la vez, el petróleo del Golfo quedaría casi atrapado, el comercio con Europa rodearía África, y China, Japón y Corea del Sur dependerían de las islas de Indonesia.
+> Sería carísimo para todos, incluso para quien los cerrara. Por eso, a veces, la amenaza vale más que el cierre.
 
 **Mapa:** gran alejamiento con los tres puntos a oscuras y los desvíos dibujados a la vez; al final, una sola línea une los tres estrechos.
 
