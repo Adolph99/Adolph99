@@ -7,7 +7,7 @@ Recorrido: Petén (gancho) → Atacama (respuesta de la parte 2) → Darién →
 Las luces citadas se comprobaron en el mapa que usará el vídeo (NASA Black Marble 2016).
 
 ## Mapa, escena por escena
-1. Petén a oscuras, sin nombre; luego se abre a toda Centroamérica.
+1. Gancho: toda Centroamérica encendida; las luces se atenúan y la cámara pasa por las tres zonas oscuras (lago Cocibolca, Darién, Petén con sus ciudades mayas); luego se abre otra vez.
 2. Vuelo hasta la luz de Escondida y regreso hacia el norte.
 3. Colombia → Darién: la Panamericana se dibuja y se corta entre Yaviza y Turbo.
 4. Ciudad de Panamá y Colón; el canal se traza de noroeste a sureste.

@@ -1,9 +1,27 @@
 """Cámara, tiempos y contenido de la parte 3. t = segundo de la voz (el vídeo empieza OFF segundos antes).
 Los países no se iluminan: solo se dibuja su límite. Todo lo importante va entre x 86-918 e y 346-1344 (de 1080x1920)."""
 from motor import *
-OFF, DUR = .7, 176.; DT = json.load(open(f"{RAIZ}/datos/trazos.json")); MAYAS, VOLC = DT["mayas"], DT["volcanes"]
+OFF = .7; DT = json.load(open(f"{RAIZ}/datos/trazos.json")); MAYAS, VOLC = DT["mayas"], DT["volcanes"]
 CA = "GTM BLZ SLV HND NIC CRI PAN".split(); PALIDO = (.74, .80, .95); VERDE = (.62, .95, .66)
-CAM = Cam([(-2, -89.9, 16.6, 9.6), (3.2, -89.9, 16.6, 8.4), (9.4, -89.9, 16.7, 6.6), (12.6, -84.1, 11.7, 20), (13.8, -84.1, 11.7, 19.6),
+# ---------- ritmo ----------
+def _ritmo():
+    """cámara y escenas se marcaron sobre una primera toma de la voz (datos/tiempos_guia.json); esta curva suave las lleva al ritmo de la toma definitiva"""
+    import difflib; from scipy.interpolate import UnivariateSpline
+    A, B = (json.load(open(f"{RAIZ}/{q}")) for q in ("datos/tiempos_guia.json", "datos/palabras_cuerpo.json")); n = lambda P: [q["p"].strip(".,;:¿?").lower() for q in P]; g, v = [], []
+    for a, b, l in difflib.SequenceMatcher(None, n(A), n(B), autojunk=False).get_matching_blocks():
+        for i in range(l): g.append(A[a + i]["a"]); v.append(B[b + i]["a"])
+    v, g = np.array(v), np.array(g); k = np.r_[True, np.diff(v) > .02]; v, g = v[k], g[k]; f = UnivariateSpline(v, g - v, k=3, s=len(v) * .075 ** 2); x = np.arange(v[0], v[-1], .05); return x, x + f(x), v, g
+RX, RY, _RV, _RG = _ritmo()
+def _g(t): return RY[0] + t - RX[0] if t < RX[0] else RY[-1] + t - RX[-1] if t > RX[-1] else float(np.interp(t, RX, RY))
+def _pero(P): return next(i for i in range(len(P)) if P[i]["p"] == "Pero" and P[i + 1]["p"] == "antes")
+VOZ, CUERPO = (json.load(open(f"{RAIZ}/{q}")) for q in ("publicar/palabras.json", "datos/palabras_cuerpo.json")); IG = _pero(VOZ)
+DELTA = round((VOZ[IG]["a"] - CUERPO[_pero(CUERPO)]["a"]) * 60) / 60; DUR = round((176. + DELTA) * 10) / 10      # cuánto se retrasa el cuerpo del vídeo por el gancho nuevo
+def guia(t): return _g(t - DELTA)
+def dice(frase, fin=False):
+    """segundo (en tiempo de guía) en que el gancho dice esa frase, o en que la termina"""
+    F = frase.split(); n = [q["p"].strip(".,;:¿?…") for q in VOZ[:IG]]; i = next(i for i in range(len(n)) if n[i:i + len(F)] == F); return guia(VOZ[i + len(F) - 1]["b"] if fin else VOZ[i]["a"])
+Z1, Z2, Z3, Z4 = dice("En esta zona"), dice("En esta se"), dice("Y en esta"), dice("Qué les")
+CAM = Cam([(dice("No mires") - 2, -83.2, 12.6, 21.5), (dice("está en lo"), -83.3, 12.4, 19.6), (Z1 + .75, -85.3, 11.75, 6.6), (Z2 - .1, -85.3, 11.7, 5.8), (Z2 + 1.0, -77.35, 8.1, 6.8), (Z3 - .1, -77.3, 8.05, 6.0), (Z3 + 1.2, -89.7, 18.1, 9.6), (Z4 + .5, -89.8, 17.9, 8.4), (12.6, -84.1, 11.7, 20), (13.8, -84.1, 11.7, 19.6),
  (17.3, -69.07, -24.35, 3.2), (20.8, -69.07, -24.245, .62), (22.7, -69.07, -24.26, .72), (25.9, -76.0, 6.6, 11.5), (28.6, -77.5, 7.9, 5.6), (30.6, -77.4, 7.75, 5.4), (35.9, -77.25, 7.95, 3.6),
  (37.5, -79.7, 8.1, 8.6), (39.0, -79.75, 9.0, 1.75), (47.2, -79.72, 9.0, 1.5), (48.9, -84.0, 9.35, 5.4), (50.2, -84.0, 9.35, 5.2), (52.0, -84.03, 9.95, 1.9), (54.5, -84.03, 9.97, 1.65),
  (56.4, -85.2, 12.3, 7.4), (58.0, -85.1, 11.3, 4.0), (62.5, -84.55, 11.1, 3.4), (64.2, -85.57, 11.47, 1.05), (67.3, -85.57, 11.47, .82), (69.3, -84.1, 11.7, 20), (79.9, -84.1, 11.9, 18.6),
@@ -36,11 +54,28 @@ def sprite_avion(ang, k):
 def avion(f, c, ang, a, k=1.): im = sprite_avion(round(ang / 3) * 3, k); f.sprite(im, c[0], c[1], a)
 def txt(f, s, lon, lat, a, tam=40, col=BLANCO, dy=0, peso=800):
     if a > .003: f.sprite(sprite_txt(s, tam * 1.18, col, peso), *(f.v.ll(lon, lat)[0] + [0, dy * ESC]), a)
+TRES = ((-85.35, 11.55), (-77.3, 8.0), (-89.9, 17.15))
+def gancho(f, t, L):
+    """«No mires las luces»: se atenúan y quedan marcadas las tres zonas oscuras que el vídeo explica después"""
+    ini = dice("No mires"); a = vis(t, ini - 1.2, dice("Lo más") + .5, .5); f.sprite(sprite_txt("Centroamérica de noche", 66, BLANCO), W / 2, H * .205, a); f.sprite(sprite_txt("Parte 3", 54, ORO), W / 2, H * .205 + 66 * ESC, a)
+    x = dice("luces"); f.gana = 1 - .72 * ss(t, x + .1, x + .9) * (1 - ss(t, dice("recorriendo") - .4, dice("recorriendo") + .8)); m = dice("inquietante")
+    for i, (lo, la) in enumerate(TRES): f.aro(lo, la, 62, vis(t, m + .22 * i, Z1 + .25, .4), pulso=m + .22 * i)
+    # el lago
+    f.aro(-85.35, 11.5, 235, vis(t, Z1 + .25, Z2 + .35, .4), pulso=Z1 + .3); k = dice("tiburones"); a = vis(t, k - .3, Z2 + .3, .4); f.trazo(np.vstack([LAGO[0], LAGO[0][:1]]), a * .7, 1.8, CIAN, ss(t, k - .3, k + .7), brillo=.6)
+    # la carretera
+    if Z2 - .2 < t < Z3 + .8:
+        k = dice("corta"); L("PAN", Z2 + .1, Z3 + .4, .5, col=PALIDO, k=.55); L("COL", Z2 + .1, Z3 + .4, .5, col=PALIDO, k=.55); a = vis(t, Z2 + .3, Z3 + .4, .4)
+        f.trazo(SUR_[::-1], a, 5., ORO, ss(t, Z2 + .3, k + .7), brillo=1.); f.trazo(NORTE, a, 5., ORO, ss(t, Z2 + .3, k + .7), brillo=1.) if NORTE[0][0] < NORTE[-1][0] else f.trazo(NORTE[::-1], a, 5., ORO, ss(t, Z2 + .3, k + .7), brillo=1.)
+        f.trazo([SUR_[0], NORTE[-1]], a, 4.5, ROJO, ss(t, k + .6, k + 1.4), guion=13, brillo=.9)
+    # las ciudades mayas se encienden y se apagan
+    k, q = dice("vivían"), dice("hasta"); e = dice("apagaron", True)
+    for i, c in enumerate(MAYAS):
+        n = i * 7 % 25 / 25; a = ss(t, k - .1 + 1.0 * n, k + .3 + 1.0 * n) * (1 - ss(t, q + .3 + (e - q - .5) * n, q + .7 + (e - q - .5) * n))
+        if a > .003: p = f.v.ll(*MAYAS[c])[0]; f.disco(p, 30, a * .10, ORO); f.disco(p, 17, a * .25, ORO); f.disco(p, 8, a, (1., .88, .50))
+    f.aro(-90.0, 17.15, 190, vis(t, Z4 - .3, dice("recorriendo") + .3, .5), pulso=Z4 - .2)
 def pinta(f, t):
     v = f.v; g = v.w * 360; L = lambda c, a, b, d=.8, tz=None, col=ORO, k=1.: f.limite(c, vis(t, a, b, d) * k, 1. if tz is None else ss(t, a, a + tz), col)
-    if t < 2.4: a = vis(t, -1.2, 2.2, .5); f.sprite(sprite_txt("Centroamérica de noche", 66, BLANCO), W / 2, H * .205, a); f.sprite(sprite_txt("Parte 3", 54, ORO), W / 2, H * .205 + 66 * ESC, a)
-    # Petén, sin nombre todavía
-    if t < 11: f.aro(-90.0, 17.15, 178 * 8.4 / max(g, 5), vis(t, .5, 9.9, .7) * .9, pulso=.7)
+    if t < 13: gancho(f, t, L)
     if 10.5 < t < 15.2: [L(c, 11.2 + .16 * i, 14.4, .7, 1.4) for i, c in enumerate(CA)]
     # Atacama
     if 15 < t < 24.5:
@@ -136,16 +171,6 @@ def pinta(f, t):
     if t > 158.6:
         L("HTI", 160.8, 190, .8, 1.6); L("DOM", 160.8, 190, .8, 1.6); f.sprite(sprite_txt("Sígueme para la parte 4", 72, ORO), W / 2, H * .545, ss(t, 165.3, 165.9))
 
-# ---------- ritmo ----------
-def _ritmo():
-    """cámara y escenas se marcaron sobre una primera toma de la voz (datos/tiempos_guia.json); esta curva suave las lleva al ritmo de la toma definitiva"""
-    import difflib; from scipy.interpolate import UnivariateSpline
-    A, B = (json.load(open(f"{RAIZ}/{q}")) for q in ("datos/tiempos_guia.json", "publicar/palabras.json")); n = lambda P: [q["p"].strip(".,;:¿?").lower() for q in P]; g, v = [], []
-    for a, b, l in difflib.SequenceMatcher(None, n(A), n(B), autojunk=False).get_matching_blocks():
-        for i in range(l): g.append(A[a + i]["a"]); v.append(B[b + i]["a"])
-    v, g = np.array(v), np.array(g); k = np.r_[True, np.diff(v) > .02]; v, g = v[k], g[k]; f = UnivariateSpline(v, g - v, k=3, s=len(v) * .075 ** 2); x = np.arange(v[0], v[-1], .05); return x, x + f(x), v, g
-RX, RY, _RV, _RG = _ritmo()
-def guia(t): return RY[0] + t - RX[0] if t < RX[0] else RY[-1] + t - RX[-1] if t > RX[-1] else float(np.interp(t, RX, RY))
 # ---------- subtítulos ----------
 def _grupos():
     P = json.load(open(f"{RAIZ}/publicar/palabras.json")); g = [[]]
@@ -154,7 +179,7 @@ def _grupos():
         if g[-1] and (len(g[-1]) >= 4 or len(n) > 22 or g[-1][-1]["p"][-1] in ".,:;?"): g.append([])
         g[-1].append(p)
     r = []
-    for i, q in enumerate(g): fin = q[-1]["b"] + .30; r.append((q[0]["a"], min(fin, g[i + 1][0]["a"]) if i + 1 < len(g) else fin, [(w["p"].strip(".,;:"), w["a"]) for w in q]))
+    for i, q in enumerate(g): fin = q[-1]["b"] + .30; r.append((q[0]["a"], min(fin, g[i + 1][0]["a"]) if i + 1 < len(g) else fin, [(w["p"].strip(".,;:…"), w["a"]) for w in q]))
     return r
 GRUPOS = _grupos(); YSUB = .625
 def subtitulo(f, t):
