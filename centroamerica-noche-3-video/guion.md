@@ -1,0 +1,34 @@
+# Centroamérica de noche · Parte 3
+
+Guion para @ge0mad_. Continúa `sudamerica-noche-2-video/`. El texto para la voz está en `guion_tts.txt`.
+
+Recorrido: Petén (gancho) → Atacama (respuesta de la parte 2) → Darién → Panamá → Costa Rica → Nicaragua → patrón Pacífico/Caribe → Mosquitia y Honduras → El Salvador → Guatemala y Petén (respuesta del gancho) → Belice → La Española (avance de la parte 4).
+
+Las luces citadas se comprobaron en el mapa que usará el vídeo (NASA Black Marble 2016).
+
+## Mapa, escena por escena
+1. Petén a oscuras, sin nombre; luego se abre a toda Centroamérica.
+2. Vuelo hasta la luz de Escondida y regreso hacia el norte.
+3. Colombia → Darién: la Panamericana se dibuja y se corta entre Yaviza y Turbo.
+4. Ciudad de Panamá y Colón; el canal se traza de noroeste a sureste.
+5. Valle Central de Costa Rica.
+6. Lago Cocibolca y Ometepe.
+7. Toda Centroamérica: volcanes del lado del Pacífico, selva del lado del Caribe (de día, difuminado).
+8. La Mosquitia; Tegucigalpa; San Pedro Sula.
+9. El Salvador: solo su límite.
+10. Ciudad de Guatemala; sube al Petén; Tikal; vuelve a las montañas del oeste.
+11. Belice: de Ciudad de Belice a Belmopán.
+12. La Española; rótulo «Sígueme para la parte 4».
+
+## Datos y fuentes
+- Mayas: 61 480 estructuras en 2 144 km² del Petén (Canuto et al., Science 2018). Entre 9,5 y 16 millones en las tierras bajas mayas, 95 000 km², años 600-900 (Tulane, 2025). El área incluye partes de México y Belice; por eso se dice «en toda esa región».
+- 6,2 millones de mayas en Guatemala: censo de 2018.
+- Escondida: mayor productora de cobre, cerca del 5 % mundial (Mining.com, CNES).
+- Darién: 106 km entre Yaviza y Turbo; otras fuentes dan 130.
+- Canal: Atlántico 79,9° O, Pacífico 79,6° O; corre de noroeste a sureste (NASA).
+- Costa Rica: el Área Metropolitana reúne entre el 52 y el 67 % según el límite usado; unos 2 044 km².
+- Nicaragua: tiburón toro, que sube por el río San Juan; hoy es raro.
+- El Salvador: unas 305 personas por km² (Banco Mundial).
+- Mosquitia hondureña: Puerto Lempira solo tiene acceso aéreo o marítimo (La Prensa, 2026).
+- Belice: huracán Hattie, 1961; gobierno en Belmopán desde 1970; 20 754 habitantes en 2022.
+- La luz al lado del canal es de ciudades y carretera, no del canal: por eso «acompaña».
