@@ -72,7 +72,7 @@ def ancho(a, r):
     k = 4 if r < 25 else 8; h, w = a.shape[:2]; q = cv2.resize(a, (-(-w // k), -(-h // k)), interpolation=cv2.INTER_AREA); return cv2.resize(cv2.GaussianBlur(q, (0, 0), r / k), (w, h), interpolation=cv2.INTER_CUBIC)
 def exag(wm):
     """exageración vertical según el ancho del encuadre (en unidades mercator)"""
-    km = wm * 40075; return .95 * (max(km, 20) / 60) ** .70
+    km = wm * 40075; return max(1.55, .95 * (km / 60) ** .70)      # de cerca, el relieve no baja de 1,55 veces
 
 def shade(h, z, lat, wm):
     px = 40075016 * math.cos(math.radians(lat)) / (256 << z); hh = np.maximum(h, 0) * exag(wm) * .62
