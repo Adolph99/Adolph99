@@ -2,7 +2,7 @@
 import math, numpy as np, cv2
 from PIL import Image
 import geo
-CAIDAS = [(4.15, "SOL"), (38.45, "SOL"), (92.55, "SOL")]      # solo en los tres momentos clave: si se repite, pierde la magia
+CAIDAS = [(4.15, "SOL"), (37.7, "SOL"), (92.55, "SOL")]      # solo en los tres momentos clave: si se repite, pierde la magia
 DUR = 1.5; TAR = .36
 def baja(t, t0):
     """1 mientras está arriba; cae acelerando y llega a 0 en t0"""

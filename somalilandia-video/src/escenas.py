@@ -122,8 +122,8 @@ def pinta(f, t):
             t0 = 30.3 + d; q = math.exp(-max(0, t - t0) * 2.1) * L(t0, t0 + .05, t); luz(HARG[0] + dx, HARG[1] + dy, min(1, q * 1.2), 330, (1., .55, .28)); aro(HARG[0] + dx, HARG[1] + dy, t0, 420, (1., .48, .32), .9)
         luz(*HARG, .75 * fu * (.8 + .2 * math.sin(t * 17) * math.sin(t * 7.3)), 560, (1., .32, .16))
         # 1991: vuelve a separarse
-        k = L(33.0, 34.0, t) * (1 - L(38.6, 39.5, t)); s = L(35.4, 36.1, t); pon("SOMR", 1.05 * k, 0, AZUL, edge=.8 * k, w=2.4); pon("SOL", li(1.05, .85, s) * L(33.0, 34.0, t) * (1 - .1 * L(38.6, 39.5, t)), .013 * pop(t, 35.5, .7) * baja(t, 38.45), mez(AZUL, ORO, s), edge=k, w=3.2)
-        alto_("1991", 33.05, 35.6, y=440, px=150); pill("SOMALILANDIA", 45.95, 9.45, 86, 35.75, 38.35, lift=.013 * baja(t, 38.45))
+        k = L(33.0, 34.0, t) * (1 - L(38.6, 39.5, t)); s = L(35.4, 36.1, t); pon("SOMR", 1.05 * k, 0, AZUL, edge=.8 * k, w=2.4); pon("SOL", li(1.05, .85, s) * L(33.0, 34.0, t) * (1 - .1 * L(38.6, 39.5, t)), .013 * pop(t, 35.5, .7) * baja(t, 37.7), mez(AZUL, ORO, s), edge=k, w=3.2)
+        alto_("1991", 33.05, 35.6, y=440, px=150); pill("SOMALILANDIA", 45.95, 9.45, 86, 35.75, 38.35, lift=.013 * baja(t, 37.7))
     # ---------- 5 · treinta y cuatro años ----------
     if 38.5 < t < 47.6:
         z = 1 - L(45.9, 47.0, t); k = L(38.7, 39.9, t) * z; pon(MUNDO + ["SOMR"], .22 * k, 0, PIZ, edge=.42 * k, w=1.5); lat = .5 + .5 * math.sin((t - 39) * 3.4); i = L(44.0, 44.35, t); pon("SOL", li(.60 + .28 * lat, .95, i) * li(1, .8, L(45.9, 47.0, t)), 0, ORO, edge=.9, w=2.4); luz(46, 9.6, k * li(.25 + .30 * lat, .6, i), 200)
