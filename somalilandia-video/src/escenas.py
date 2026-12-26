@@ -73,7 +73,7 @@ ROJO = _spl(ROJO)
 _c = {c: geo.countries()[c][3].representative_point() for c in AFR}; _s = (float(geo.mx(46)), float(geo.my(9.7))); DIST_ = {c: math.hypot(p.x - _s[0], p.y - _s[1]) for c, p in _c.items()}; _o = sorted(AFR, key=DIST_.get); ONDA = {c: i * 8 // len(_o) for i, c in enumerate(_o)}      # ocho oleadas, de cerca a lejos
 
 def pinta(f, t):
-    e = f.e; f.borders = 0.; f.dim, f.desat = .80, .12; f.fade = L(-.2, .0, t) * (1 - L(93.5, 94.1, t)); G = {}; CAJAS.clear(); polvo(f, t, CAM); v = f.v
+    e = f.e; f.borders = 0.; f.dim, f.desat = .80, .12; f.fade = L(-.2, .0, t) * (1 - L(93.65, 94.15, t)); G = {}; CAJAS.clear(); polvo(f, t, CAM); v = f.v
     def pon(who, k, lift=0., col=ORO, edge=None, ecol=None, w=3.2):
         for c in (who.split() if isinstance(who, str) else who):
             if k > .004 or (edge or 0) > .01:
@@ -98,9 +98,9 @@ def pinta(f, t):
     if t < 9.9:
         z = 1 - L(2.0, 3.2, t); pon(MUNDO, .30 * z * L(-.2, .6, t), 0, PIZ, edge=.75 * z, w=1.7); u = L(2.45, 3.2, t); q = 1 - L(4.7, 5.4, t)
         pon("SOMR", li(.30 * z, 1., u) * q, 0, mez(PIZ, AZUL, u), edge=li(.75 * z, .9, u) * q, w=li(1.7, 2.8, u)); s = L(2.75, 3.1, t); no = L(3.95, 4.3, t); si = L(4.75, 5.3, t); m = max(s * (1 - no), si)
-        up = .016 * pop(t, 2.8, .55) * baja(t, 4.15) + .010 * pop(t, 4.85, .8) * baja(t, 8.8) * (t > 4.6); pon("SOL", max(li(.30 * z, .62, u) * q, .82 * m) * (1 - L(9.0, 9.9, t)), up, mez(mez(PIZ, AZUL, u), ORO, m), edge=li(.75 * z, .9, u) * (1 - L(9.0, 9.9, t)), w=li(1.7, 3.4, u))
+        up = .016 * pop(t, 2.8, .55) * baja(t, 4.15); pon("SOL", max(li(.30 * z, .62, u) * q, .82 * m) * (1 - L(9.0, 9.9, t)), up, mez(mez(PIZ, AZUL, u), ORO, m), edge=li(.75 * z, .9, u) * (1 - L(9.0, 9.9, t)), w=li(1.7, 3.4, u))
         a = 1 - L(4.25, 4.6, t); duo([("195", BL)], 502, 470, 210, out(t, .75, .4) * (1 - L(2.75, 2.95, t)), geo_=False); duo([("196", OR)], 502, 470, 210 * li(1.12, 1, out(t, 2.9, .4)), L(2.85, 3.05, t) * (1 - L(3.5, 3.6, t)), geo_=False); duo([("¿196?", OR)], 502, 470, 210, L(3.5, 3.6, t) * a, geo_=False)
-        pill("SOMALILANDIA", 45.95, 9.45, 92, 4.95, 8.75, lift=.011 * baja(t, 8.8))
+        pill("SOMALILANDIA", 45.95, 9.45, 92, 4.95, 8.75)
         punto_(HARG, vis(t, 6.2, 8.8, .5), OR, 20)
     # ---------- 2 · 193 y solo uno ----------
     if 8.7 < t < 14.9:
@@ -108,9 +108,9 @@ def pinta(f, t):
         duo([("193", BL)], 502, 470, 190, vis(t, 9.45, 11.6, .4), geo_=False); luz(*JERU, i * k * .9, 210); aro(*JERU, 12.85, 300, OR); aro(*JERU, 13.25, 300, OR); raya("lazo", LAZO, i * k, 0, L(12.95, 13.6, t), 5, ORO); pill("ISRAEL", 35.0, 38.2, 62, 12.8, 14.1)
     # ---------- 3 · cinco días de 1960 ----------
     if 13.9 < t < 27.6:
-        z = 1 - L(26.5, 27.4, t); k = L(14.2, 15.2, t) * z; ind = L(20.65, 21.3, t); un = L(25.3, 26.0, t); col = mez(mez(ORO, BRIT, L(18.0, 18.9, t)), ORO, ind); up = .011 * pop(t, 20.7, .7); sr = L(22.4, 23.3, t); top = baja(t, 26.1)
-        up2 = .011 * pop(t, 23.95, .7) * top; pon("SOL", li(.82, 1.1, un) * k, up * top, mez(col, AZUL, un), edge=k * li(1, .45, un), w=3.2); pon("SOMR", li(.82, 1.1, un) * sr * z, up2, mez(VERD, AZUL, un), edge=sr * z * .9, w=2.8)
-        pill("PROTECTORADO BRITÁNICO", 45.95, 9.5, 62, 18.9, 20.75, dy=0.); pill("SOMALIA ITALIANA", 45.3, 4.3, 58, 24.6, 26.2, lift=.011 * top)
+        z = 1 - L(26.5, 27.4, t); k = L(14.2, 15.2, t) * z; ind = L(20.65, 21.3, t); un = L(25.3, 26.0, t); col = mez(mez(ORO, BRIT, L(18.0, 18.9, t)), ORO, ind); sr = L(22.4, 23.3, t)
+        pon("SOL", li(.82, 1.1, un) * k, 0, mez(col, AZUL, un), edge=k * li(1, .45, un), w=3.2); pon("SOMR", li(.82, 1.1, un) * sr * z, 0, mez(VERD, AZUL, un), edge=sr * z * .9, w=2.8)
+        pill("PROTECTORADO BRITÁNICO", 45.95, 9.5, 62, 18.9, 20.75, dy=0.); pill("SOMALIA ITALIANA", 45.3, 4.3, 58, 24.6, 26.2)
         for n, d in enumerate(("26", "27", "28", "29", "30")):      # los cinco días, uno a uno
             q = vis(t, 16.7 + .05 * n, 23.3, .35); on = L(16.95 + .19 * n, 17.15 + .19 * n, t); x = 502 + (n - 2) * 136; q > .01 and duo([(d, mez((.55, .60, .66), OR, round(on * 6) / 6))], x, 500, 104 * (1 + .10 * math.sin(math.pi * on)), q, geo_=False)
         alto_("JUNIO DE 1960", 16.7, 23.3, y=400, px=62); alto_("1 DE JULIO", 23.4, 26.3, CEL, y=430, px=92)
@@ -132,22 +132,22 @@ def pinta(f, t):
         for n, c in enumerate(str(an_)): duo([(c, OR if an_ == 2025 else BL)], 502 + (n - 1.5) * 86 * kk, 470, 170 * kk, vis(t, 38.95, 46.0, .4), geo_=False, caja=False)      # cada cifra en su sitio: el número no baila
     # ---------- 6 · lo que tiene enfrente ----------
     if 45.9 < t < 54.2:
-        z = 1 - L(52.9, 53.9, t); pon("SOL", .85 * L(46.0, 46.8, t) * (1 - L(53.6, 54.15, t)), 0, ORO, w=2.8); up = .013 * pop(t, 48.45, .7) * baja(t, 50.65); y = L(48.3, 48.9, t) * z; pon("YEM", .80 * y, up, ROJ, edge=y, w=3.); pill("YEMEN", 47.3, 15.7, 104, 48.55, 51.0, lift=up); pill("SOMALILANDIA", 46.0, 9.45, 52, 47.2, 50.9)
+        z = 1 - L(52.9, 53.9, t); pon("SOL", .85 * L(46.0, 46.8, t) * (1 - L(53.6, 54.15, t)), 0, ORO, w=2.8); y = L(48.3, 48.9, t) * z; pon("YEM", .80 * y, 0, ROJ, edge=y, w=3.); pill("YEMEN", 47.3, 15.7, 104, 48.55, 51.0); pill("SOMALILANDIA", 46.0, 9.45, 52, 47.2, 50.9)
         r = L(50.9, 51.7, t) * z; raya("rojo", ROJO, .55 * r, 0, 1, 4, CEL, .020, halo=False)
         for n in range(16):
             u = (n / 16 + t * .035) % 1; P = ROJO[int(u * (len(ROJO) - 1))]; Q = ROJO[min(len(ROJO) - 1, int(u * (len(ROJO) - 1)) + 1)]; w_ = u * (len(ROJO) - 1) % 1; luz(li(P[0], Q[0], w_), li(P[1], Q[1], w_), r * min(1, u * 12, (1 - u) * 12), 52, (.85, .95, 1.))
         aro(*BAB, 51.4, 420); aro(*BAB, 51.9, 420); luz(*BAB, .7 * r, 260, (1., .93, .72)); pill("BAB EL-MANDEB", 43.33, 12.57, 60, 51.55, 53.7, dy=1.6); pill("MAR ROJO", 41.6, 14.75, 58, 52.3, 53.7, CEL)
     # ---------- 7 · Somalia y la Unión Africana ----------
     if 53.0 < t < 62.6:
-        k = L(53.2, 54.0, t); q = L(53.9, 54.7, t); z = 1 - L(55.9, 56.6, t); up = .013 * pop(t, 53.9, .7) * baja(t, 55.75); w1 = L(60.6, 61.6, t); af = L(55.9, 56.7, t) * (1 - w1); no = L(56.75, 57.2, t)
-        pon("SOMR", li(1.15, .30, af) * k * (1 - .9 * w1), up, mez(AZUL, VERD, af), edge=k * (1 - .9 * w1), w=2.8); pon("SOL", li(.85, 1.15, q) * li(1, li(.55, .75, w1), af) * (1 - L(61.6, 62.5, t)), up, mez(mez(ORO, AZUL, q), ORO, L(56.2, 56.9, t)), edge=li(1, .3, q * (1 - L(56.2, 56.9, t))) * (1 - L(61.6, 62.5, t)), w=2.8); pill("SOMALIA", 45.4, 4.6, 104, 54.0, 55.9, lift=up)
+        k = L(53.2, 54.0, t); q = L(53.9, 54.7, t); z = 1 - L(55.9, 56.6, t); w1 = L(60.6, 61.6, t); af = L(55.9, 56.7, t) * (1 - w1); no = L(56.75, 57.2, t)
+        pon("SOMR", li(1.15, .30, af) * k * (1 - .9 * w1), 0, mez(AZUL, VERD, af), edge=k * (1 - .9 * w1), w=2.8); pon("SOL", li(.85, 1.15, q) * li(1, li(.55, .75, w1), af) * (1 - L(61.6, 62.5, t)), 0, mez(mez(ORO, AZUL, q), ORO, L(56.2, 56.9, t)), edge=li(1, .3, q * (1 - L(56.2, 56.9, t))) * (1 - L(61.6, 62.5, t)), w=2.8); pill("SOMALIA", 45.4, 4.6, 104, 54.0, 55.9)
         for c in AFR:      # la inquietud corre de frontera en frontera
             b = 58.45 + .24 * ONDA[c]; o = v_(t, b, b + 1.5, .3, 1.0); pon([c], li(.40, .14, no) * af + .42 * o * af, 0, mez(VERD, ROJ, round(o, 1)), edge=af * li(.75, 1, o), ecol=mez((.75, .92, .80), (1., .62, .50), round(o, 1)), w=round(li(1.8, 4.6, o), 1))
         alto_("UNIÓN AFRICANA", 56.1, 58.2, (.72, .94, .78), y=420, px=80)
     # ---------- 8 · la misma frontera ----------
     if 60.8 < t < 68.4:
-        k = L(61.0, 61.8, t); z = 1 - L(66.6, 67.8, t); u = L(63.0, 65.3, t); up = .012 * pop(t, 61.5, .8) * baja(t, 66.1); pon("SOL", .80 * k, up, ORO, edge=.45 * k, w=2.4); pon("SOMR", .55 * k, 0, AZUL, edge=.4 * k, w=2.2)
-        raya("borde", BORDE, k * z, 0, max(.001, u), 7, (1., .86, .50), lift=up * 1.004); alto_("1960", 64.75, 66.7, OR, y=430, px=150); pill("SOMALILANDIA", 45.95, 9.45, 82, 61.6, 64.6, lift=up)
+        k = L(61.0, 61.8, t); z = 1 - L(66.6, 67.8, t); u = L(63.0, 65.3, t); pon("SOL", .80 * k, 0, ORO, edge=.45 * k, w=2.4); pon("SOMR", .55 * k, 0, AZUL, edge=.4 * k, w=2.2)
+        raya("borde", BORDE, k * z, 0, max(.001, u), 7, (1., .86, .50)); alto_("1960", 64.75, 66.7, OR, y=430, px=150); pill("SOMALILANDIA", 45.95, 9.45, 82, 61.6, 64.6)
     # ---------- 9 · el este ----------
     if 66.4 < t < 76.6:
         z = 1 - L(74.3, 75.4, t); m = L(69.0, 69.9, t); s = L(73.2, 73.9, t); d = L(72.6, 73.6, t); a = L(66.4, 67.2, t) * z; pon("SOL", .80 * a, 0, ORO, edge=.9 * a, w=2.8); pon("SOMR", li(.55, 1.05, s) * z, 0, AZUL, edge=.6 * z, w=2.4); H_ = (float(geo.my(EY0)) - float(geo.my(EY1))) / v.w
@@ -155,18 +155,18 @@ def pinta(f, t):
         a = vis(t, 71.2, 74.6, .4); punto_(ANOD, a, (1., .62, .50), 24); aro(*ANOD, 71.3, 320, SAL); pill("LAS ANOD", *ANOD, 66, 71.35, 74.5, dy=-1.0)
     # ---------- 10 · un año después ----------
     if 74.6 < t < 81.6:
-        k = v_(t, 74.9, 78.2, .7, .7); up = .013 * pop(t, 75.7, .7) * baja(t, 77.15); pon("ISR", .80 * k, up, (.80, .84, .90), edge=k, ecol=(1, 1, 1), w=3.); a = vis(t, 76.45, 78.1, .35); punto_(JERU, a, OR, 28); aro(*JERU, 76.7, 340, OR); pill("JERUSALÉN", 33.75, 32.75, 66, 76.55, 77.8)
+        k = v_(t, 74.9, 78.2, .7, .7); pon("ISR", .80 * k, 0, (.80, .84, .90), edge=k, ecol=(1, 1, 1), w=3.); a = vis(t, 76.45, 78.1, .35); punto_(JERU, a, OR, 28); aro(*JERU, 76.7, 340, OR); pill("JERUSALÉN", 33.75, 32.75, 66, 76.55, 77.8)
         k = L(77.3, 78.3, t); q = 1 - L(80.7, 81.6, t); lat = .5 + .5 * math.sin((t - 78) * 5); pon("SOL", .85 * k, 0, ORO, w=3.); punto_(HARG, k * q * vis(t, 77.9, 80.9, .4), OR, 26); [aro(*HARG, b, 520, OR, 1.4) for b in (78.4, 78.95, 79.5, 80.05)]; luz(*HARG, k * q * (.45 + .25 * lat), 420, (1., .80, .42))
         alto_("26 DIC", 78.35, 80.8, OR, y=430, px=140); alto_("DÍA DEL RECONOCIMIENTO", 78.9, 80.8, y=545, px=62)
     # ---------- 11 · Estados Unidos ----------
     if 80.4 < t < 87.4:
-        k = L(80.8, 81.7, t) * (1 - L(86.1, 87.0, t)); n = L(83.5, 84.4, t); up = .012 * pop(t, 81.6, .7) * baja(t, 83.3); pon([c for c in MUNDO if c != "USA"] + ["SOMR", "ISR"], .20 * k, 0, PIZ, edge=.40 * k, w=1.5); pon("USA", li(1.0, .60, n) * k, up, mez(AZUL, PIZ, n * .8), edge=k, w=2.6); q = 1 - L(86.6, 87.35, t); pon("SOL", .95 * q, 0, ORO, edge=.95 * q, w=2.4); luz(46, 9.6, L(83.6, 84.4, t) * k * .6, 190)
-        pill("EE. UU.", -97.5, 39, 104, 81.75, 83.75, lift=up); g = L(83.75, 84.8, t); r = L(84.85, 85.15, t); raya("atl", ATL, k * (1 - .35 * r * (.5 + .5 * math.sin((t - 85) * 9))), 0, max(.001, .47 * g), 6, mez((.55, .76, 1.), (1., .36, .28), r))      # la línea no llega
+        k = L(80.8, 81.7, t) * (1 - L(86.1, 87.0, t)); n = L(83.5, 84.4, t); pon([c for c in MUNDO if c != "USA"] + ["SOMR", "ISR"], .20 * k, 0, PIZ, edge=.40 * k, w=1.5); pon("USA", li(1.0, .60, n) * k, 0, mez(AZUL, PIZ, n * .8), edge=k, w=2.6); q = 1 - L(86.6, 87.35, t); pon("SOL", .95 * q, 0, ORO, edge=.95 * q, w=2.4); luz(46, 9.6, L(83.6, 84.4, t) * k * .6, 190)
+        pill("EE. UU.", -97.5, 39, 104, 81.75, 83.75); g = L(83.75, 84.8, t); r = L(84.85, 85.15, t); raya("atl", ATL, k * (1 - .35 * r * (.5 + .5 * math.sin((t - 85) * 9))), 0, max(.001, .47 * g), 6, mez((.55, .76, 1.), (1., .36, .28), r))      # la línea no llega
     # ---------- 12 · depende de a quién le preguntes ----------
     if 86.0 < t < 92.2:
         k = L(86.1, 87.0, t) * (1 - L(90.7, 91.7, t)); lat = .5 + .5 * math.sin((t - 86) * 3.2); pon(MUNDO + ["SOMR", "ISR"], .34 * k, 0, (.42, .56, .74), edge=.8 * k, w=1.6); q = 1 - L(91.4, 92.1, t); pon("SOL", (.55 + .40 * lat) * q, 0, ORO, edge=q, w=2.2); luz(46, 9.6, k * (.25 + .3 * lat), 180)
         for st, a, b, c in (("193", 87.0, 88.95, BL), ("195", 88.95, 89.8, BL), ("196", 89.8, 91.3, OR)): duo([(st, c)], 502, 470, 190 * li(1.08, 1, out(t, a, .3)), L(a - .06, a + .10, t) * (1 - L(b - .06, b + .06, t) if b < 91 else 1 - L(90.9, 91.3, t)), geo_=False)
     # ---------- 13 · ¿tú? ----------
     if t > 90.7:
-        k = L(90.9, 91.8, t); lat = .5 + .5 * math.sin((t - 91.7) * 3.0); pon("SOMR", .60 * k, 0, AZUL, edge=.7 * k, w=2.4); pon("SOL", li(.95, .18 + .42 * lat, k), 0, ORO, edge=1 - .999 * k, w=2.6); raya("borde", BORDE, k, 0, 1, 6, ORO, .030); duo([("?", OR)], 45.9, 9.55, 190, vis(t, 91.6, 95, .5))
+        k = L(90.9, 91.8, t); up = .016 * pop(t, 91.35, .7) * baja(t, 92.55); pon("SOMR", .60 * k, 0, AZUL, edge=.7 * k, w=2.4); pon("SOL", .90 * k, up, ORO, edge=k * (1 - L(92.5, 92.9, t)), w=3.2); raya("borde", BORDE, k, 0, 1, 6, ORO, .030, lift=up * 1.004); duo([("?", OR)], 45.9, 9.55, 200 * li(1.15, 1, out(t, 92.5, .35)), vis(t, 92.5, 96, .3))
     f.groups = _agrupa(G)
