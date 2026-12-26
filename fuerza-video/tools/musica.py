@@ -1,58 +1,37 @@
-"""Banda sonora: piano propio → la canción phonk que eligió el usuario → piano. python3 tools/musica.py audio/cancion.wav audio/musica.wav
-122,45 ppm; compás = 1,96 s. Piano 0-5, canción 5-22,25 (filtrada bajo la lluvia, 11-13; su golpe fuerte cae en 20,25), piano 22,25-31,75."""
-import sys, os, subprocess, tempfile, numpy as np, mido, soundfile as sf
+"""Banda sonora: la canción phonk que eligió el usuario, de principio a fin, con refuerzo grave en los golpes.
+python3 tools/musica.py audio/cancion.wav audio/musica.wav
+122,45 ppm. La canción se repite cada 8 compases, así que saltar del compás 6 al 14 (o al revés) no se nota. El beat rompe en D (15,3 s) y sigue
+fuerte hasta que levanta la barra en Q (32,5 s); después cae, más suave, y el último golpe Z cierra el vídeo."""
+import sys, numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt, fftconvolve
-SR = 44100; B = 60/122.45; C = 4*B; S16 = B/4; FIN = 31.75*C; N = int((FIN+.05)*SR); rng = np.random.default_rng(7); t_ = lambda s: np.arange(int(s*SR))/SR
-SF2 = '/usr/share/sounds/sf2/FluidR3_GM.sf2'
+SR = 44100; B = 60/122.45; C = 4*B; T0 = 1.672; I0 = .55; bar = lambda k: T0+k*C; S = lambda k: bar(k)-I0
+D = S(6)+5*B; P = D+11*B; Q = P+24*B; Z = Q+37*B; FIN = Z+1.45; N = int(FIN*SR); rng = np.random.default_rng(3); t_ = lambda s: np.arange(int(s*SR))/SR
 def filt(x, f, k, o=2): return sosfilt(butter(o, f, k, fs=SR, output='sos'), x, axis=0)
-# ---------- instrumentos sampleados ----------
-def midi(prog, notas, gan=1.0, exprs=(), tr_=-1):
-    m = mido.MidiFile(ticks_per_beat=960); tr = mido.MidiTrack(); m.tracks.append(tr); tr.append(mido.MetaMessage('set_tempo', tempo=mido.bpm2tempo(122.45))); ev = [(0, 0, mido.Message('program_change', program=prog))]
-    for t, d, n, v in notas: ev += [(t, 2, mido.Message('note_on', note=n+tr_, velocity=int(v))), (t+d, 1, mido.Message('note_off', note=n+tr_, velocity=0))]
-    for t, cc, v in exprs: ev.append((t, 0, mido.Message('control_change', control=cc, value=int(v))))
-    ev.sort(key=lambda e: (e[0], e[1])); last = 0
-    for t, _, msg in ev: k = int(round(t/B*960)); tr.append(msg.copy(time=k-last)); last = k
-    with tempfile.TemporaryDirectory() as d: m.save(d+'/a.mid'); subprocess.run(['fluidsynth', '-ni', '-g', '0.7', '-R', '0', '-C', '0', '-r', str(SR), '-F', d+'/a.wav', SF2, d+'/a.mid'], check=True, capture_output=True); x, _ = sf.read(d+'/a.wav')
-    y = np.zeros((N, 2)); L = min(N, len(x)); y[:L] = x[:L]; return y*gan
-# ---------- efectos ----------
-def pon(y, s, t, g=1.0, pan=0.0):
-    i = int(t*SR); L = min(len(s), N-i)
-    if L > 0: y[i:i+L, 0] += s[:L]*g*np.sqrt((1-pan)/2)*1.414; y[i:i+L, 1] += s[:L]*g*np.sqrt((1+pan)/2)*1.414
-def sube(d): t = t_(d); u = t/d; s = rng.normal(size=len(t)); a = filt(s, 900, 'highpass'); b = filt(s, 5000, 'highpass'); return (a*(1-u)*.5+b*u)*u**2.2+.25*np.sin(2*np.pi*np.cumsum(180*2**(u*3))/SR)*u**2
-def golpe(): t = t_(2.2); return np.tanh(2.2*np.sin(2*np.pi*np.cumsum(33+70*np.exp(-t*9))/SR)*np.exp(-t*2.1))+.25*filt(rng.normal(size=len(t)), 700, 'lowpass')*np.exp(-t*9)
-def aire(d=.42): t = t_(d); u = t/d; s = rng.normal(size=len(t)); return filt(s, [500, 3800], 'bandpass')*np.sin(np.pi*u)**2*(.4+.6*u)
-O0 = 22.25*C; ACO = [[57, 60, 64], [55, 59, 64], [57, 60, 65], [55, 59, 62]]
-pn, cu, co = [], [], []
-# intro: piano solo; entran las cuerdas; tres golpes antes de estallar
-INT = [([45, 52, 57, 60, 64, 60, 57, 52], [(0, 4, 76), (5, 1, 74), (6, 2, 72)]), ([41, 48, 53, 57, 60, 57, 53, 48], [(0, 3, 69), (3, 1, 72), (4, 4, 77)]), ([48, 55, 60, 64, 67, 64, 60, 55], [(0, 4, 76), (5, 1, 74), (6, 2, 72)]), ([43, 50, 55, 59, 62, 59, 55, 50], [(0, 3, 74), (3, 1, 72), (4, 4, 71)]), ([45, 52, 57, 60], [])]
-for i, (ar, ml) in enumerate(INT):
-    for j, n in enumerate(ar): pn.append((i*C+j*B/2, 1.0, n, 46+4*i+(6 if j == 0 else 0)))
-    for a, d, n in ml: pn.append((i*C+a*B/2, d*B/2*1.05, n, 74+4*i))
-    if i > 1: cu += [(i*C, C*1.02, n, 52+8*i) for n in (ACO[[0, 0, 0, 3, 0][i]] if i != 2 else [55, 60, 64])]
-# final
-OUT = [([41, 48, 53, 57], [60, 65, 69], [(0, 4, 69), (4, 4, 72)]), ([48, 55, 60, 64], [60, 64, 67], [(0, 6, 76), (6, 2, 74)]), ([43, 50, 55, 59], [59, 62, 67], [(0, 4, 74), (4, 4, 71)]), ([45, 52, 57, 60], [57, 60, 64], [(0, 3, 69), (3, 3, 72), (6, 2, 71)]), ([41, 48, 53, 57], [57, 60, 65], [(0, 3, 69), (3, 3, 69), (6, 2, 72)]), ([43, 50, 55, 59], [59, 62, 67], [(0, 2, 71), (2, 2, 74), (4, 4, 79)]), ([48, 55, 60, 64], [60, 64, 67], [(0, 4, 76), (4, 2, 74), (6, 2, 72)]), ([41, 48, 53, 60], [57, 60, 65], [(0, 4, 72), (4, 2, 69), (6, 2, 71)]), ([36, 48, 55, 64], [55, 60, 64], [(0, 10, 72)])]
-for i, (ar, ch, ml) in enumerate(OUT):
-    seq = ar+ar[-2:0:-1]+[ar[1]] if i < 8 else ar
-    for j, n in enumerate((seq*2)[:8] if i < 8 else ar): pn.append((O0+i*C+j*(B/2 if i < 8 else B*.3), 1.4 if i < 8 else 3, n, (48 if i < 4 else 58)+(6 if j == 0 else 0)))
-    for a, d, n in ml: pn.append((O0+i*C+a*B/2, d*B/2*1.08, n, 72 if i < 4 else 88))
-    if i > 1: cu += [(O0+i*C, C*(1.03 if i < 8 else 1.5), n, 44+4*i) for n in ch]
-    if i > 4: co += [(O0+i*C, C*(1.03 if i < 8 else 1.5), n, 58) for n in ch]
-piano = midi(0, pn, 1.5); cuerda = midi(48, cu, .85); coro = midi(52, co, 1.15); timb = midi(47, [(4*C+i*B, B, 33, 96+10*i) for i in range(3)], 1.5); tai = midi(116, [(4*C+i*B, B, 45, 110) for i in range(3)], 1.0, (), 0); amb = np.zeros((N, 2))
-pon(amb, sube(C*.98), 4*C, .30); pon(amb, sube(C*1.1), 11.9*C, .30); pon(amb, golpe(), 5*C, .5); pon(amb, golpe(), 13*C, .5); pon(amb, golpe(), 20.25*C, .6); pon(amb, golpe(), O0, .7)
-for a in (2*C, 3*C): pon(amb, aire(), a-.3, .10, rng.uniform(-.5, .5))
-ll = filt(rng.normal(size=int(2.4*C*SR)), [900, 7000], 'bandpass'); u = np.linspace(0, 1, len(ll)); lluvia = np.zeros((N, 2)); pon(lluvia, ll*np.minimum(1, np.minimum(u*8, (1-u)*6)), 10.9*C, .05)
-# ---------- la canción, colocada sobre los compases ----------
-c, sr = sf.read(sys.argv[1]); assert sr == SR; c = c if c.ndim > 1 else np.stack([c, c], 1); T0 = 5*C-1.672; can = np.zeros((N, 2)); i0 = int(T0*SR); L = min(len(c), N-i0); can[i0:i0+L] = c[:L]; tt = np.arange(N)/SR/C
-can += .45*filt(can, 4500, 'highpass')  # un poco de brillo: el audio del reel viene apagado
-osc = filt(can, 420, 'lowpass', 3)*1.25; m = np.interp(tt, [0, 10.95, 11.15, 12.4, 13, 21.3, 22, 40], [0, 0, 1, .85, 0, 0, 1, 1])[:, None]; g = np.interp(tt, [0, 4.1, 5, 10.95, 11.2, 12.4, 13, 21.4, 22.2, 22.9, 40], [0, 0, 1, 1, .62, .72, 1, 1, .5, 0, 0])[:, None]; can = (can*(1-m)+osc*m)*g
-# ---------- mezcla ----------
-def sala(x, d, lp, seed): r = np.random.default_rng(seed); L = int(d*SR); ir = r.normal(size=(L, 2))*np.exp(-np.arange(L)/SR*6.9/d)[:, None]; ir = filt(filt(ir, lp, 'lowpass'), 180, 'highpass'); ir /= np.sqrt((ir**2).sum(0)); return np.stack([fftconvolve(x[:, c], ir[:, c])[:N] for c in (0, 1)], 1)
-mel = filt(piano, 70, 'highpass'); mel = mel+.34*sala(mel, 2.6, 4500, 1); cz = cuerda+coro*.6; cz = cz+.5*sala(cz, 3, 5000, 2); per = timb+tai; per = per+.3*sala(per, 2, 3000, 8)
-def rms(x, a, b): return np.sqrt((x[int(a*SR):int(b*SR)]**2).mean())+1e-9
-niv = lambda x, a, b, db: x*(10**(db/20)/rms(x, a, b))
-piv = niv(mel, O0, O0+8*C, -19.5); cd = niv(cz, O0+4*C, O0+8*C, -24); pr = niv(per, 4*C, 5*C, -19); am = niv(amb, 5*C, 5.5*C, -21); ph = niv(can, 13*C, 20*C, -13.2)
-tt = np.arange(N)/SR; vv = np.interp(tt, [0, 4*C, 4.9*C, O0, O0+3*C, O0+8*C], [.5, .56, .8, .56, .62, .76])[:, None]
-y = (piv+cd)*vv+ph+pr*.8+am+lluvia; y = filt(y, 28, 'highpass')
-y *= np.interp(tt, [0, .03, FIN-2.6, FIN-.05, FIN], [0, 1, 1, 0, 0])[:, None]
-y = np.tanh(y*1.75)/1.03; y *= .93/np.abs(y).max(); sf.write(sys.argv[2], y, SR)
-for a, b, k in ((0, 4, 'piano'), (4, 5, 'golpes'), (5, 11, 'canción'), (11, 12.8, 'lluvia'), (13, 20, 'canción'), (20.25, 21.25, 'golpe fuerte'), (21.5, 22.2, 'baja'), (22.25, 26, 'final'), (26, 30, 'final')): print(f'{k:12s} {a*C:5.2f}-{b*C:5.2f} rms {20*np.log10(rms(y, a*C, b*C)):6.1f} dB')
+c, sr = sf.read(sys.argv[1]); assert sr == SR
+y = np.zeros((N, 2)); X = .012; AD = .014  # fundido y adelanto: el corte cae justo antes del golpe
+def pega(a, b, v, e=True, s=True):
+    a -= AD*e; v -= AD*e; b += (X-AD)*s; n = int((b-a)*SR); i = int(v*SR); z = c[int(a*SR):int(a*SR)+n].copy(); k = int(X*SR)
+    if e: z[:k] *= np.linspace(0, 1, k)[:, None]
+    if s: z[-k:] *= np.linspace(1, 0, k)[:, None]
+    L = min(len(z), N-i); y[i:i+L] += z[:L]
+pega(I0, bar(6), 0, e=False); pega(bar(14), bar(14)+16*B, S(6)); pega(bar(6), bar(12), P)
+G = bar(14)+5*B; pega(G, G+4*B, Q); pega(bar(13), bar(14), Q+4*B); pega(bar(6), bar(13)+B, Q+8*B); pega(G, G+1.5*B, Z)
+y += .45*filt(y, 4500, 'highpass'); tv = np.arange(N)/SR; ip = lambda *p: np.interp(tv, [q[0] for q in p], [q[1] for q in p])[:, None]
+# bajo la lluvia la música se hunde y se abre hacia el golpe fuerte
+osc = filt(y, 480, 'lowpass', 3)*1.15; m = ip((S(5)+.7*B, 0), (S(5)+1.2*B, .85), (S(6)+2.5*B, .75), (D-.12, .25), (D-.01, 0)); y = y*(1-m)+osc*m
+sua = filt(y, 1500, 'lowpass')*1.05; m = ip((Q+3*B, 0), (Q+6*B, .55), (Q+22*B, .55), (Q+24*B, .2), (Z-.02, .1), (Z, 0)); y = y*(1-m)+sua*m
+y *= ip((0, 1.5), (S(0)-.05, 1.2), (S(0), 1), (S(5)+B, 1), (S(5)+2*B, .8), (D-.02, .85), (D, 1.12), (Q+3*B, 1.12), (Q+6*B, .74), (Q+22*B, .76), (Q+24*B, .86), (Z-.02, .92), (Z, 1.1))
+# último golpe: suena entero y se apaga con su propia sala
+w = np.zeros((N, 2)); i = int((Z-AD)*SR); w[i:] = y[i:]; ir = rng.normal(size=(int(1.8*SR), 2))*np.exp(-np.arange(int(1.8*SR))/SR*3.6)[:, None]; ir = filt(filt(ir, 5200, 'lowpass'), 90, 'highpass'); ir /= np.sqrt((ir**2).sum(0)); w *= ip((Z, 1), (Z+.40, 1), (Z+.48, 0)); y *= ip((Z-.001, 1), (Z+.40, 1), (Z+.48, 0)); y += .55*np.stack([fftconvolve(w[:, q], ir[:, q])[:N] for q in (0, 1)], 1)
+# refuerzo: un golpe grave corto debajo de los momentos fuertes, y aire que sube hacia ellos
+def pon(s, t, g):
+    i = int(t*SR); L = min(len(s), N-i); y[i:i+L] += (s[:L]*g)[:, None]
+def grave(d=1.1): t = t_(d); return np.sin(2*np.pi*np.cumsum(38+80*np.exp(-t*16))/SR)*np.exp(-t*4.2)*np.minimum(1, (d-t)*20)
+def sube(d): t = t_(d); u = t/d; return filt(rng.normal(size=len(t)), 2200, 'highpass')*u**2.6
+R = np.sqrt((y[int(D*SR):int(P*SR)]**2).mean())
+for t, g in ((S(0), .5), (S(4), .5), (D, 1.5), (D+6*B, .8), (P, 1.2), (P+2*B, .9), (P+12*B, .7), (Q, 1.6), (Q+20*B, .7), (Z, 1.3)): pon(grave(), t, g*R)
+def seco(): t = t_(.16); return (filt(rng.normal(size=len(t)), (500, 5000), 'bandpass')*np.exp(-t*55)*2.2+np.sin(2*np.pi*170*t)*np.exp(-t*30))  # hachazo / arranque de la barra
+for t, g in ((P, .9), (P+2*B, 1.5), (P+20*B, 1.0)): pon(seco(), t, g*R)
+pon(sube(1.9), D-1.92, 1.0*R); pon(sube(1.9), Q-1.92, .9*R); pon(sube(1.9), Z-1.92, .4*R)
+y = filt(y, 28, 'highpass'); y *= .235/np.sqrt((y[int(D*SR):int(P*SR)]**2).mean()); y = np.tanh(y*1.15)/1.02; y *= ip((0, 0), (.02, 1), (FIN-.5, 1), (FIN-.02, 0)); y *= min(1, .93/np.abs(y).max()); sf.write(sys.argv[2], y, SR)
+print('hitos', dict(D=round(D, 2), P=round(P, 2), Q=round(Q, 2), Z=round(Z, 2), FIN=round(FIN, 2))); print('dB por segundo', ' '.join(f'{i}:{20*np.log10(1e-6+np.sqrt((y[i*SR:(i+1)*SR]**2).mean())):.0f}' for i in range(int(FIN))))
