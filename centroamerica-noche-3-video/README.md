@@ -1,6 +1,6 @@
 # Centroamérica de noche · Parte 3
 
-Vídeo vertical 1080×1920, 3:01, para @ge0mad_. Continúa `sudamerica-noche-2-video/`: un solo mapa nocturno real y la cámara va de un lugar a otro.
+Vídeo vertical 1080×1920, 2:59, para @ge0mad_. Continúa `sudamerica-noche-2-video/`: un solo mapa nocturno real y la cámara va de un lugar a otro.
 
 Decisiones: el país **no se ilumina** al nombrarlo, solo se dibuja su límite; con acercamientos; terreno muy oscuro (`OSC=.3 RAMPA=1.6`); letra Barlow Condensed sin cajas; todo lo importante dentro de la zona segura (`tools/hoja_zona.py`).
 

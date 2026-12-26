@@ -15,7 +15,7 @@ RX, RY, _RV, _RG = _ritmo()
 def _g(t): return RY[0] + t - RX[0] if t < RX[0] else RY[-1] + t - RX[-1] if t > RX[-1] else float(np.interp(t, RX, RY))
 def _pero(P): return next(i for i in range(len(P)) if P[i]["p"] == "Pero" and P[i + 1]["p"] == "antes")
 VOZ, CUERPO = (json.load(open(f"{RAIZ}/{q}")) for q in ("publicar/palabras.json", "datos/palabras_cuerpo.json")); IG = _pero(VOZ)
-DELTA = round((VOZ[IG]["a"] - CUERPO[_pero(CUERPO)]["a"]) * 60) / 60; DUR = 176. + DELTA      # cuánto se retrasa el cuerpo del vídeo por el gancho nuevo
+DELTA = round((VOZ[IG]["a"] - CUERPO[_pero(CUERPO)]["a"]) * 60) / 60; DUR = 174.65 + DELTA      # cuánto se retrasa el cuerpo del vídeo por el gancho nuevo
 def guia(t): return _g(t - DELTA)
 def dice(frase, fin=False):
     """segundo (en tiempo de guía) en que el gancho dice esa frase, o en que la termina"""
