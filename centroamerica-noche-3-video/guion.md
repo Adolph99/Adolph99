@@ -2,7 +2,7 @@
 
 Guion para @ge0mad_. Continúa `sudamerica-noche-2-video/`. El texto para la voz está en `guion_tts.txt`.
 
-Recorrido: Petén (gancho) → Atacama (respuesta de la parte 2) → Darién → Panamá → Costa Rica → Nicaragua → patrón Pacífico/Caribe → Mosquitia y Honduras → El Salvador → Guatemala y Petén (respuesta del gancho) → Belice → La Española (avance de la parte 4).
+Recorrido: lago Cocibolca, Darién y Petén (gancho) → Atacama (respuesta de la parte 2) → Darién → Panamá → Costa Rica → Nicaragua → patrón Pacífico/Caribe → Mosquitia y Honduras → El Salvador → Guatemala y Petén (respuesta del gancho) → Belice → La Española (avance de la parte 4).
 
 Las luces citadas se comprobaron en el mapa que usará el vídeo (NASA Black Marble 2016).
 
@@ -22,7 +22,7 @@ Las luces citadas se comprobaron en el mapa que usará el vídeo (NASA Black Mar
 
 ## Datos y fuentes
 - Mayas: 61 480 estructuras en 2 144 km² del Petén (Canuto et al., Science 2018). Entre 9,5 y 16 millones en las tierras bajas mayas, 95 000 km², años 600-900 (Tulane, 2025). El área incluye partes de México y Belice; por eso se dice «en toda esa región».
-- Gancho «más gente hace mil doscientos años que hoy»: 80-120 habitantes por km² en la zona del Petén medida con láser, años 650-800 (Canuto et al., 2018), frente a unos 17-18 por km² hoy en el departamento (640 151 habitantes en 2023, proyección del INE).
+- Gancho: la Panamericana es la carretera más larga del mundo (Guinness World Records); los tiburones del lago son hoy raros, por eso el cuerpo dice «se han visto»; «sus ciudades se apagaron» se refiere a las grandes ciudades, y el vídeo aclara que los mayas siguen ahí.
 - 6,2 millones de mayas en Guatemala: censo de 2018.
 - Escondida: mayor productora de cobre, cerca del 5 % mundial (Mining.com, CNES).
 - Darién: 106 km entre Yaviza y Turbo; otras fuentes dan 130.
