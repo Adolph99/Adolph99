@@ -14,11 +14,11 @@ for a,b in zip(cor,cor[1:]):
         for j,c in enumerate(tk.replace('▁',' ')): L.append((c,a+tt+.0*j))
 n=lambda x:''.join(c for c in unicodedata.normalize('NFD',x.lower()) if c.isalnum())
 print(''.join(c for c,_ in L))
-rec=[(n(c),t) for c,t in L if n(c)];txt=open(R+'/guion_tts.txt').read();i=txt.index('Mira justo');W=txt[i:].split();car=[(c,k) for k,w in enumerate(W) for c in n(w)]
+rec=[(n(c),t) for c,t in L if n(c)];txt=open(R+'/guion_tts.txt').read();W=txt.split();car=[(c,k) for k,w in enumerate(W) for c in n(w)]
 sm=difflib.SequenceMatcher(None,''.join(c for c,_ in car),''.join(c for c,_ in rec),autojunk=False);T={}
 for a,b,l in sm.get_matching_blocks():
     for j in range(l): T.setdefault(car[a+j][1],[]).append(rec[b+j][1])
 x=[(k,min(v)) for k,v in T.items()];ini=np.interp(range(len(W)),[k for k,_ in x],[v for _,v in x]);falta=[W[k] for k in range(len(W)) if k not in T]
 fin=[min(ini[k+1] if k+1<len(W) else 1e9,max(T.get(k,[ini[k]]))+.28) for k in range(len(W))];fin[-1]=min(fin[-1],len(s)/16000)
-json.dump([dict(p={'Kurú,':'Kourou,'}.get(w,w),a=round(float(a),2),b=round(float(b),2)) for w,a,b in zip(W,ini,fin)],open(R+'/publicar/palabras.json','w'),ensure_ascii=False,indent=0)
+json.dump([dict(p=w,a=round(float(a),2),b=round(float(b),2)) for w,a,b in zip(W,ini,fin)],open(R+'/publicar/palabras.json','w'),ensure_ascii=False,indent=0)
 print('sin casar:',falta);print(' '.join(f'{w}@{a:.1f}' for w,a in zip(W,ini)))

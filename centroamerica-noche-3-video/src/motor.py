@@ -68,21 +68,21 @@ def en_vista(k, v):
     z, lo0, la1, lo1, la0 = PARCHES[k]; a, b, c, d = v.caja(); return not (geo.mx(lo1) < a or geo.mx(lo0) > c or geo.my(la0) < b or geo.my(la1) > d)
 
 # ---------- fronteras ----------
-SUR = "ARG BOL BRA CHL COL ECU GUF GUY PER PRY SUR URY VEN PAN TTO CRI NIC".split()
+SUR = "MEX GTM BLZ SLV HND NIC CRI PAN COL CUB JAM HTI DOM VEN ECU PER BOL CHL ARG BRA".split()
 @functools.lru_cache(None)
 def pais(c, n, suave=True):
-    import shapely, pickle; p = f"{geo.CACHE}/ne/lim_{c}_{n}_{int(suave)}.pkl"
+    import shapely, pickle; p = f"{geo.CACHE}/ne/lim4_{c}_{n}_{int(suave)}.pkl"
     if os.path.exists(p): return pickle.load(open(p, "rb"))
-    g = shapely.make_valid(geo.countries()[c][n]); k = (.25, 1.4, 4, 9)[n] / 40000; g = g.buffer(k, 4).buffer(-k, 4) if suave else g; r = []      # cierra esteros y bocas para que el trazo no se empaste
+    g = shapely.make_valid(geo.countries()[c][n]); k = (.2, .3, .9, 3)[n] / 40000; g = g.buffer(k, 4).buffer(-k, 4) if suave else g; r = []      # cierra esteros y bocas para que el trazo no se empaste
     for q in getattr(g, "geoms", [g]):
         a = np.array(q.exterior.coords)[:, :2]; e = np.ptp(a, 0).max()
         if e * 40000 > (.5, 2, 5, 20)[n]: r.append(a)
     pickle.dump(r, open(p + str(os.getpid()), "wb")); os.replace(p + str(os.getpid()), p); return r
-def nivel(gr): return 0 if gr < 2.2 else 1 if gr < 12 else 2 if gr < 40 else 3
+def nivel(gr): return 0 if gr < 5 else 1 if gr < 24 else 2 if gr < 60 else 3
 
 # ---------- rótulos ----------
 @functools.lru_cache(None)
-def fuente(p, s): return ImageFont.truetype(f"{RAIZ}/public/fonts/montserrat-{p}.ttf", s)
+def fuente(p, s): return ImageFont.truetype(f"{RAIZ}/public/fonts/barlow-{600 if p == 800 else 500}.ttf", s)
 def ancho_txt(t, f, tr): return sum(f.getlength(c) + tr for c in t) - tr
 def pon_txt(d, x, y, t, f, col, tr=0):
     for c in t: d.text((x, y), c, font=f, fill=col, anchor="ls"); x += f.getlength(c) + tr
@@ -90,29 +90,9 @@ def pon_txt(d, x, y, t, f, col, tr=0):
 def sprite_txt(t, tam, col, peso=800, tr=1.5, sombra=1.):
     f = fuente(peso, max(6, round(tam * ESC))); tr *= ESC; w = ancho_txt(t, f, tr); m = int(tam * ESC * .7) + 2; w_, h_ = int(w + 2 * m), int(tam * ESC * 1.1 + 2 * m); y = int(m + tam * ESC * .90); a = Image.new("L", (w_, h_)); pon_txt(ImageDraw.Draw(a), m, y, t, f, 255, tr); A = np.asarray(a, np.float32) / 255
     s = np.clip(G(A, tam * ESC * .16) * 1.5 + G(A, tam * ESC * .05) * .9, 0, 1) * .80 * sombra; al = A + s * (1 - A); rgb = np.array(col, np.float32) * A[..., None]; return np.dstack([rgb, al]).astype(np.float32)    # premultiplicado
-@functools.lru_cache(None)
-def sprite_pais(txt, banderas):
-    """cápsula con bandera, como en la parte 1"""
-    K = 2; e = ESC * K; f = fuente(800, round(35 * e)); tr = 1.6 * e; h = int(58 * e); bw, bh = int(50 * e), int(35 * e); w = int(ancho_txt(txt, f, tr) + (bw + 14 * e) * len(banderas) + 40 * e); im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im); d.rounded_rectangle((0, 0, w - 1, h - 1), h // 2, fill=(9, 12, 24, 205), outline=(255, 255, 255, 38), width=max(1, int(1.6 * e))); x = 20 * e
-    for b in banderas:
-        q = Image.open(f"{RAIZ}/public/banderas/{b}.png").convert("RGB").resize((bw, bh), Image.LANCZOS); mk = Image.new("L", (bw, bh)); ImageDraw.Draw(mk).rounded_rectangle((0, 0, bw - 1, bh - 1), int(5 * e), fill=255); im.paste(q, (int(x), (h - bh) // 2), mk); x += bw + 14 * e
-    pon_txt(d, x, h / 2 + 12.6 * e, txt, f, (255, 204, 68, 255), tr); im = im.resize((w // K, h // K), Image.LANCZOS); a = np.asarray(im, np.float32) / 255; return np.dstack([a[..., :3] * a[..., 3:], a[..., 3]])
-@functools.lru_cache(None)
-def sprite_boton(txt):
-    K = 2; e = ESC * K; f = fuente(800, round(42 * e)); tr = 2.4 * e; h = int(98 * e); m = int(26 * e); w = int(ancho_txt(txt, f, tr) + 92 * e); im = Image.new("RGBA", (w + 2 * m, h + 2 * m), (0, 0, 0, 0)); gl = Image.new("RGBA", im.size, (255, 201, 64, 0)); ImageDraw.Draw(gl).rounded_rectangle((m, m, m + w, m + h), h // 2, outline=(255, 201, 64, 200), width=int(6 * e)); im = Image.alpha_composite(im, gl.filter(ImageFilter.GaussianBlur(9 * e))); d = ImageDraw.Draw(im); d.rounded_rectangle((m, m, m + w, m + h), h // 2, fill=(8, 11, 24, 225), outline=(255, 201, 64, 255), width=int(3.2 * e)); pon_txt(d, m + 46 * e, m + h / 2 + 15 * e, txt, f, (255, 255, 255, 255), tr); im = im.resize((im.width // K, im.height // K), Image.LANCZOS); a = np.asarray(im, np.float32) / 255; return np.dstack([a[..., :3] * a[..., 3:], a[..., 3]])
-@functools.lru_cache(None)
-def sprite_satelite():
-    K = 4; e = ESC * K; im = Image.new("RGBA", (int(230 * e), int(110 * e)), (0, 0, 0, 0)); d = ImageDraw.Draw(im); r = lambda a, b, c, q, **k: d.rectangle((a * e, b * e, c * e, q * e), **k)
-    for x0 in (8, 146):
-        r(x0, 32, x0 + 76, 74, fill=(24, 48, 104, 255), outline=(150, 172, 210, 255), width=int(1.6 * e))
-        for i in range(1, 5): r(x0 + i * 15.2 - .5, 33, x0 + i * 15.2 + .5, 73, fill=(104, 134, 190, 255))
-        r(x0, 52.5, x0 + 76, 53.5, fill=(104, 134, 190, 255)); r(x0 + 2, 34, x0 + 74, 41, fill=(66, 104, 176, 110))
-    r(84, 50, 146, 56, fill=(178, 184, 196, 255)); r(95, 24, 135, 82, fill=(206, 160, 70, 255)); r(95, 24, 107, 82, fill=(238, 200, 118, 255)); r(124, 24, 135, 82, fill=(150, 108, 42, 255)); r(103, 82, 127, 90, fill=(70, 76, 90, 255)); d.ellipse((101 * e, 12 * e, 129 * e, 32 * e), fill=(226, 230, 238, 255)); d.ellipse((106 * e, 15 * e, 124 * e, 27 * e), fill=(170, 178, 194, 255))
-    im = im.resize((im.width // K, im.height // K), Image.LANCZOS); a = np.asarray(im, np.float32) / 255; return np.dstack([a[..., :3] * a[..., 3:], a[..., 3]])
-
 class Cuadro:
     """lo que se pinta encima del mapa en un instante"""
-    def __init__(s, v, t): s.v, s.t = v, t; s.lineas = []; s.brillos = []; s.sp = []; s.dia = None; s.luz = None; s.gana = 1.
+    def __init__(s, v, t): s.v, s.t = v, t; s.lineas = []; s.limites = []; s.brillos = []; s.sp = []; s.dia = None; s.luz = None; s.gana = 1.
     # --- mapa ---
     def mancha(s, pts, rad, dur=1.):
         """campo suave 0..1 alrededor de unos puntos (lon, lat), radio en grados; sin bordes"""
@@ -129,11 +109,11 @@ class Cuadro:
         if a > .003:
             for q in pais(c, nivel(s.v.w * 360)):
                 q = s.v.px(q); d = np.ptp(q, 0).max() / ESC      # sin islotes que ensucien el trazo (salvo Galápagos)
-                if d > 70 or c == "ECU": s.trazo(q, a, 2.5 if d > 200 else 1.5, col, traza, px=True, brillo=.8 if d > 200 else .4)
+                if d > 70 : s.limites.append((corta(q, 0, traza), a * (1 if d > 200 else .6), col)) if traza > 0 else None
     def trazo(s, pts, a, ancho=4., col=ORO, hasta=1., desde=0., px=False, brillo=1., guion=None, fase=0.):
         if a <= .003 or hasta <= desde: return
         q = np.asarray(pts, float) if px else s.v.ll([p[0] for p in pts], [p[1] for p in pts]); s.lineas.append((corta(q, desde, hasta), a, ancho, col, brillo, guion, fase))
-    def aro(s, lon, lat, r, a, col=ORO, ancho=3.2, pulso=None):
+    def aro(s, lon, lat, r, a, col=ORO, ancho=2.2, pulso=None):
         """aro fijo + dos ondas que se abren y se apagan"""
         c = s.v.ll(lon, lat)[0]; s.circ(c, r, a, col, ancho, 1.)
         if pulso is not None:
@@ -152,12 +132,15 @@ class Cuadro:
     def rotulo(s, txt, lon, lat, dx, dy, a, sub=None, tam=34, punto=True, col=BLANCO):
         """nombre con punto dorado y línea fina; dx, dy en píxeles de 1080"""
         if a <= .003: return
-        c = s.v.ll(lon, lat)[0]; d = np.array([dx, dy]) * ESC; f = fuente(800, max(6, round(tam * ESC))); w = ancho_txt(txt, f, 1.5 * ESC)
+        tam *= 1.18; c = s.v.ll(lon, lat)[0]; d = np.array([dx, dy]) * ESC; f = fuente(800, max(6, round(tam * ESC))); w = ancho_txt(txt, f, 1.5 * ESC)
         if punto:
             u = d / (np.linalg.norm(d) + 1e-6); fin = d - np.array([np.sign(dx) * 4 * ESC if abs(dx) > abs(dy) else 0, -np.sign(-dy) * 0]); l = max(0, np.linalg.norm(fin) - (6 if abs(dx) > abs(dy) else tam * .75) * ESC); s.lineas.append((np.array([c + u * 11 * ESC, c + u * max(11 * ESC, l)]), a * .75, 1.8, BLANCO, 0., None, 0)); s.punto(lon, lat, a)
         x = c[0] + d[0] + (w / 2 if dx > 30 else -w / 2 if dx < -30 else 0); y = c[1] + d[1]; s.sprite(sprite_txt(txt, tam, col), x, y, a)
         if sub: s.sprite(sprite_txt(sub, tam * .82, ORO, 700), x if abs(dx) <= 30 else c[0] + d[0] + np.sign(dx) * ancho_txt(sub, fuente(700, max(6, round(tam * .82 * ESC))), 1.5 * ESC) / 2, y + tam * 1.12 * ESC, a)
-    def capsula(s, txt, bs, a): s.sprite(sprite_pais(txt, tuple(bs)), W / 2, H * .118 - (1 - a) * 14 * ESC, a)
+    def volcan(s, lon, lat, a, r=17, col=(1., .47, .16)):
+        """marca de volcán: triángulo pequeño relleno, con la base en su sitio"""
+        if a <= .003: return
+        x, y = s.v.ll(lon, lat)[0]; r *= ESC * (.6 + .4 * a); q = np.array([[x - r, y + r * .55], [x, y - r * 1.05], [x + r, y + r * .55], [x - r, y + r * .55]]); m = int(r * 2 + 6); ox, oy = int(x) - m, int(y) - m; k = np.zeros((2 * m, 2 * m), np.uint8); cv2.fillPoly(k, [np.round((q[:3] - [ox, oy]) * 16).astype(np.int32)], 255, cv2.LINE_AA, 4); k = k.astype(np.float32) / 255; b = np.clip(G(k, 4 * ESC) * .8, 0, 1); al = k + b * .7 * (1 - k); s.sp.append((np.dstack([k[..., None] * np.array(col, np.float32), al]).astype(np.float32), ox, oy, a))
 def corta(q, a, b):
     if a <= 0 and b >= 1: return q
     d = np.r_[0, np.cumsum(np.hypot(*np.diff(q, axis=0).T))]; L = d[-1]; u, v = a * L, b * L; k = (d > u) & (d < v); return np.vstack([[np.interp(u, d, q[:, i]) for i in (0, 1)], q[k], [np.interp(v, d, q[:, i]) for i in (0, 1)]])
@@ -185,8 +168,6 @@ def compone(f, n=0):
                 if q is None or al is None: continue
                 al = al[..., :1] / 255 * b8; m = m * (1 - al) + q * al
                 if hay: dd = dd * (1 - al) + pd.pinta(v) * al
-    y0, y1 = v.ll(-75, 15.6)[0][1], v.ll(-75, 12.6)[0][1]
-    if y1 > 0: r = np.clip((np.arange(H, dtype=np.float32) - y0) / (y1 - y0), 0, 1); m = m * (r * r * (3 - 2 * r))[:, None, None]
     o = np.clip(m[..., :3], 0, 255) / 255; o = o * o; o = o * (OSC + (1 - OSC) * np.clip(o.max(2, keepdims=True) / RAMPA, 0, 1)); L = np.clip(m[..., 3], 0, 255) / 255; L = L * L * f.gana
     if f.luz is not None: L = L * f.luz; o = o * (.72 + .28 * f.luz[..., None])
     if hay: k = f.dia[..., None]; d = np.clip(dd, 0, 255) / 255; o = o * (1 - k) + d * k; L = L * (1 - .93 * f.dia)
@@ -196,6 +177,11 @@ def compone(f, n=0):
     g = v.w * 360; a = clamp((g - 5) / 5) * clamp((60 - g) / 14) * .15
     if a > .01 and n is not None:
         z = np.zeros((H, W), np.uint8); cv2.polylines(z, [np.round(v.px(q) * 16).astype(np.int32) for c in SUR for q in pais(c, nivel(g))], True, 255, 1, cv2.LINE_AA, 4); z = (z.astype(np.float32) / 255 * a)[..., None]; o = o * (1 - z) + np.array([.62, .68, .90], np.float32) * z
+    # límites de país: línea fina, por debajo de las luces para no tapar ninguna ciudad
+    if f.limites:
+        tapa = np.clip(cv2.dilate(L, np.ones((3, 3), np.uint8)) * 5 + cv2.resize(cv2.resize(b, (W // 2, H // 2)), (W, H)) * .9, 0, 1); por = {}
+        for q, a, col in f.limites: por.setdefault((round(a, 2), col), []).append(q)
+        for (a, col), Q in por.items(): z = np.zeros((H, W), np.uint8); cv2.polylines(z, [np.round(np.clip(q, -4e6, 4e6) * 16).astype(np.int32) for q in Q], False, 255, 1, cv2.LINE_AA, 4); z = z.astype(np.float32) / 255 * a * (1 - tapa) * (.95 if ESC >= 1 else .70); o = o * (1 - z[..., None]) + np.array(col, np.float32) * z[..., None]
     # trazos: núcleo nítido + resplandor
     por = {}
     for q, a, an, col, br, gu, fa in f.lineas: por.setdefault((round(a, 2), an, col, br), []).extend(guiones(q, gu, fa) if gu else [q])

@@ -1,7 +1,6 @@
 """render.py hoja salida.jpg t1 t2 …  (t = segundo de la voz) | tramo salida.mp4 f0 f1   (ESC=.5 FPS=30 ligera; ESC=1 FPS=60 final)"""
 import sys, os, subprocess, time; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-if os.environ.get("VISTA") == "cerca": from escenas_cerca import *      # versión con acercamientos
-else: from escenas import *
+from escenas import *
 cv2.setNumThreads(1)
 if __name__ == "__main__":
     m, p, *a = sys.argv[1:]; t0 = time.time()

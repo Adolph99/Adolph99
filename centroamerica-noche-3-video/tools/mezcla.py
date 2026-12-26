@@ -1,6 +1,6 @@
 """Voz + música -> public/mezcla.wav (sin efectos de cámara ni olas). El vídeo empieza OFF s antes que la voz."""
 import numpy as np, subprocess, os
-R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'public', ''); SR = 48000; D, OFF = 170., .7; N = int(SR * D)
+R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'public', ''); SR = 48000; D, OFF = 169., .7; N = int(SR * D)
 def L(f, af='anull'): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', R + f, '-af', af, '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-'], capture_output=True).stdout, np.float32).reshape(-1, 2).astype(np.float64)
 rms = lambda x: np.sqrt((x ** 2).mean()); db = lambda d: 10 ** (d / 20)
 v = L('voz.wav', 'highpass=f=70,acompressor=threshold=-20dB:ratio=2.2:attack=8:release=140'); voz = np.zeros((N, 2)); i = int(OFF * SR); n = min(len(v), N - i); voz[i:i + n] = v[:n]; f = int(.02 * SR); voz[i:i + f] *= np.linspace(0, 1, f)[:, None]; voz *= db(-18) / rms(voz)
