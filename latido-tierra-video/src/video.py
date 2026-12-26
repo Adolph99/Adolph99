@@ -13,14 +13,15 @@ c = cue; S = {f"S{i}": c(f"S{i}") for i in range(1, 11)}
 INI = (-91, 27, 14900, 0, 640)
 # ---------- cámara: lon, lat, ancho en km, inclinación, altura en pantalla ----------
 CAM = pista([(0, *INI), (S["S2"], -89, 25, 15600, 0, 690), (c("S2", "algunos"), -84, 20, 15000, 0, 690), (S["S3"] - .2, -64, -3, 9800, 10, 740), (c("S3", "noche"), -62, -6, 7600, 16, 760), (c("S3", "golpe"), -61, -6, 7000, 18, 770), (c("S4", "hacen"), -61, -6, 5400, 25, 800), (c("S4", "tus") + .6, -59, -5, 4700, 30, 800), (S["S5"] + .9, -66, 6, 15600, 0, 690), (c("S5", "fuerte"), -72, 10, 15600, 0, 690),
-    (c("S6", "enero"), 62, 40, 15600, 0, 690), (c("S6", "siberia"), 74, 44, 15600, 0, 690), (c("S6", "europa"), 34, 42, 15600, 0, 690), (c("S6", "norteamérica"), -28, 40, 15600, 0, 690), (c("S6", "pico"), -82, 34, 15600, 0, 690), (c("S7", "maíz"), -80, 20, 13600, 0, 690), (c("S7", "amazonía", fin=True), -78, 17, 13600, 0, 690),
-    (c("S8", "apaga"), -70, 18, 15600, 0, 690), (c("S8", "despierta"), -32, -18, 15600, 0, 690), (c("S8", "tierra"), -16, -20, 15600, 0, 690), (S["S9"] + 1.2, -20, 34, 15600, 0, 690), (c("S9", "enciende"), 4, 42, 14800, 0, 700), (c("S9", "apaga"), 34, 42, 14800, 0, 700), (c("S9", fin=True), 44, 40, 14800, 0, 700), (c("S10", "acabas"), -58, 8, 15600, 0, 690), (FIN - .8, *INI)], .5)
+    (c("S6", "enero"), 62, 40, 15600, 0, 690), (c("S6", "enciende"), 74, 44, 15600, 0, 690), (c("S6", "europa"), 40, 43, 15600, 0, 690), (c("S6", "norteamérica"), 8, 42, 15600, 0, 690), (c("S6", "pico"), -62, 37, 15600, 0, 690), (c("S6", "planeta"), -84, 33, 15600, 0, 690), (c("S7", "maíz"), -80, 20, 13600, 0, 690), (c("S7", "amazonía", fin=True), -78, 17, 13600, 0, 690),
+    (c("S8", "apaga"), -70, 18, 15600, 0, 690), (c("S8", "despierta"), -32, -18, 15600, 0, 690), (c("S8", "tierra"), -16, -20, 15600, 0, 690), (S["S9"] + .35, -14, 26, 15600, 0, 690), (c("S9", "dióxido"), 6, 42, 14800, 0, 700), (c("S9", "apaga"), 34, 42, 14800, 0, 700), (c("S9", fin=True), 44, 40, 14800, 0, 700), (c("S10", "acabas"), -58, 8, 15600, 0, 690), (FIN - .8, *INI)], .5)
 # ---------- semana del año (46 por vuelta); el final enlaza con el principio ----------
 SEM = pista([(0, 23), (S["S5"], 23), (c("S5", "fuerte"), 25), (S["S6"] + .8, 27), (c("S6", "enero") - .1, 46), (c("S6", "apagado"), 50), (c("S6", "siberia"), 61), (c("S6", "norteamérica"), 66), (c("S6", "pico"), 69), (c("S7", "amazonía", fin=True), 70.5), (c("S8", "apaga"), 82), (c("S8", "despierta") + .3, 93), (c("S8", "tierra"), 95.5), (S["S9"], 102), (c("S9", "enciende"), 112), (c("S9", "baja"), 121), (c("S9", "apaga"), 133), (c("S9", fin=True), 147), (c("S10", "terminar"), 160), (FIN, 163)], .22)
-DIA = pista([(0, 0), (S["S3"] + .2, 0), (c("S3", "noche"), .95), (c("S4", "mínima"), 1), (c("S4", "brillo") + .1, .30), (c("S4", "débil"), .35), (c("S4", "ojos"), 1), (S["S5"] - .35, 1), (S["S5"] + .75, 0)], .15); LUZ = pista([(0, 0), (c("S4", "sol"), 0), (c("S4", "brillo") + .2, .34), (c("S4", "débil"), .22), (c("S4", "tus") + .1, 0), (S["S5"] + .3, 0), (S["S5"] + .5, 1), (FIN - 2.0, 1), (FIN - .9, 0)], .12)
+DIA = pista([(0, 0), (S["S3"] + .2, 0), (c("S3", "noche"), .95), (c("S4", "mínima"), 1), (c("S4", "brillo") + .1, .10), (c("S4", "débil"), .20), (c("S4", "ojos"), 1), (S["S5"] - .35, 1), (S["S5"] + .75, 0)], .15); LUZ = pista([(0, 0), (c("S4", "sol"), 0), (c("S4", "brillo") + .2, .24), (c("S4", "débil"), .15), (c("S4", "tus") + .1, 0), (S["S5"] + .3, 0), (S["S5"] + .5, 1), (FIN - 2.0, 1), (FIN - .9, 0)], .12)
 # ---------- horas del CO₂: máximo del día en 14 (mod 24), justo antes de amanecer en la Amazonía; UTC = hora + 21 ----------
-TX = c("S2", "es"); HORA = pista([(0, 36), (TX, 197), (S["S3"], 228), (c("S3", "carbono", fin=True), 231), (c("S3", "noche"), 243), (c("S3", "acumula", fin=True), 253.4), (c("S3", "sale"), 254.2), (c("S3", "golpe"), 260), (c("S3", "un"), 263), (S["S4"], 306), (S["S4"] + 1.2, 324), (FIN, 324)], .10)
-KG = pista([(0, 1), (S["S4"] + .1, 1), (S["S4"] + .9, 0), (FIN - 1.9, 0), (FIN - .7, 1)], .1); TER = pista([(0, 0), (S["S3"] + .2, 0), (c("S3", "noche"), 1), (c("S3", "golpe", fin=True), 1), (c("S3", "un") + .3, .45), (S["S4"] + .8, .45), (c("S4", "mínima"), 0)], .15); PD = json.load(open(R + "/datos/amazonia.json"))
+TX = c("S2", "es"); HORA = pista([(0, 36), (TX, 197), (S["S3"], 228), (c("S3", "carbono"), 231), (c("S3", "noche") + .45, 242.6), (c("S3", "acumula", fin=True), 253.4), (c("S3", "sale"), 254.2), (c("S3", "golpe"), 260), (c("S3", "un"), 263), (S["S4"], 306), (S["S4"] + 1.2, 331), (FIN, 331)], .10)
+# TER: 0 = luz de estudio, 1 = sol a su hora real; se funden, el sol nunca salta
+KG = pista([(0, 1), (S["S4"] + .1, 1), (S["S4"] + .9, 0), (FIN - 1.9, 0), (FIN - .7, 1)], .1); TER = pista([(0, 0), (c("S3", "carbono"), 0), (c("S3", "noche") + .35, 1), (c("S3", "golpe"), 1), (c("S3", "golpe", fin=True) + .7, 0)], .12); PD = json.load(open(R + "/datos/amazonia.json"))
 _G = {}
 def hora(t): return float(HORA(t)[0]) if t < FIN - 2.2 else 36 - (FIN - t) * 17.5
 def campo(v, i):
@@ -85,7 +86,7 @@ def rotulo(im, v, s, lon, lat, dx, dy, al, sub=None):
 N = 260; RL = np.c_[AZ.uniform(-72, -50, N), AZ.uniform(-13, 2, N)]; RF = AZ.random(N); RV = AZ.uniform(.75, 1.25, N); RD = np.array([vec(*q) for q in RL])
 def rayos(im, v, t):
     a = sm(c("S4", "trabajan") - .5, c("S4", "trabajan") + .3, t) * (1 - sm(c("S4", "sol"), c("S4", "sol") + .5, t)); b = sm(c("S4", "sol") - .1, c("S4", "brillo") + .1, t) * (1 - sm(c("S4", "tus") - .2, c("S4", "ven") + .1, t))
-    sol = norm(v.arr * .75 - v.der * .55 + v.c * .8)
+    sol = Globo.foco(None, v)
     for al, col, sube, n in ((a, (1., .84, .50), 0, 90), (b, (1., .30, .22), 1, 110)):
         if al < .01: continue
         m = np.zeros((H, W), np.uint8); f = (RF[:n] + t * RV[:n] * (.42 if sube else .55)) % 1
@@ -102,7 +103,7 @@ def satelite(im, v, t):
     suma(im, m, (.75, .88, 1), al * .7)
     if not v.pantalla(p)[1][0]: return
     e = [norm(ar + la * z) for z in np.linspace(-.225, .225, 9)]; pp, vv = v.pantalla(np.array([p] + e)); m = capa(); cv2.fillPoly(m, [P4(pp)], 255, cv2.LINE_AA, 4); im += (m.astype(np.float32) / 255 * .10 * al)[..., None] * np.array([1, .55, .45], np.float32); m = capa(); linea(m, pp[1:], 3.4); suma(im, m, (1, .72, .60), al * .9, 8)
-    z = .050 * v.ancho / 15000; caras = []; luz = norm(v.c * .5 - v.der * .5 + v.arr * .7)
+    z = .050 * v.ancho / 15000; caras = []; luz = Globo.foco(None, v)
     def caja(o, x, y, w, col):
         X, Y, Z = av * x, la * y, ar * w
         for s1, (A, B, C) in ((g, q) for g in (-1, 1) for q in ((X, Y, Z), (Y, Z, X), (Z, X, Y))):
@@ -126,8 +127,9 @@ def co(im, q, al):
 def co2(im, v, t, s):
     al = sm(S["S9"] - .4, S["S9"] + .5, t) * (1 - sm(S["S10"] - .5, S["S10"] + .3, t))
     if al < .01: return
-    p, h, th, de = semillas(); w = s % 46; w += 46 if w < 12 else 0; f = sm(16, 35, w) * (1 - sm(37, 54, w)); e = np.clip((f * 1.35 - th) / .35, 0, 1); e = e * e * (3 - 2 * e); r = 1 + h * (1 - e) + .003; a = de * .22 * (1 - e) + .02 * np.sin(t * .7 + th * 9); q = np.stack([p[:, 0] * np.cos(a) - p[:, 1] * np.sin(a), p[:, 0] * np.sin(a) + p[:, 1] * np.cos(a), p[:, 2]], 1); x, vis = v.pantalla(q * r[:, None]); m = capa(); g = np.clip((1 - e) * 5, 0, 1)
-    for i in np.flatnonzero(vis & (g > .02)): punto(m, x[i], 4.2, 235 * g[i])
+    p, h, th, de = semillas(); w = s % 46; w += 46 if w < 12 else 0; f = sm(16, 35, w) * (1 - sm(37, 54, w)); e = np.clip((f * 1.35 - th) / .35, 0, 1); e = e * e * (3 - 2 * e); r = 1 + h * (1 - e) + .003; a = de * .22 * (1 - e) + .02 * np.sin(t * .7 + th * 9); q = np.stack([p[:, 0] * np.cos(a) - p[:, 1] * np.sin(a), p[:, 0] * np.sin(a) + p[:, 1] * np.cos(a), p[:, 2]], 1); x, vis = v.pantalla(q * r[:, None]); m = capa(); z = (v.ojo - q * r[:, None]) @ v.c; z = (z.max() - z) / np.ptp(z); g = np.clip((1 - e) * 5, 0, 1) * (.42 + .58 * np.clip(q @ Globo.foco(None, v) * 1.6 + .45, 0, 1))      # los de la sombra, más apagados
+    for i in np.flatnonzero(vis & (g > .02)): punto(m, x[i], 4.2 + 2.6 * z[i], 255 * g[i])
+    m = cv2.GaussianBlur(m, (0, 0), 1.5 * ESC)
     suma(im, m, (1., .42, .36), al * .95, 7); n = 0
     for i in np.argsort(th)[::-1]:
         if n < 7 and i % 9 == 0: n += 1; vis[i] and 110 < x[i, 0] < 850 and x[i, 1] > 380 and co(im, x[i], al * g[i])
@@ -152,9 +154,11 @@ def titulo(im, t):
         tam = 800 / (ImageFont.truetype(f"{R}/public/fonts/barlow-condensed-latin-600-normal.ttf", 200).getlength(x) / 200); tam = min(tam, 112); y += tam * .84; pon(im, x, 502, y, tam, 600, al); y += 12
 def cuadro(G, t):
     lon, lat, an, inc, cy = CAM(t); v = Vista(lon, lat, an, inc, cy=cy); s = float(SEM(t)[0]); pas = [(ORB[k][0], ORB[k][1], ang(t, k)) for k in range(3)]; fin = T0 + 3 * DP
-    b, e = G.dibuja(v, s, float(DIA(t)[0]), float(LUZ(t)[0]), float(pul(s)), pas if S["S5"] - .2 < t < fin + 1.2 else None, sm(fin - .7, fin + .7, t), gas(t) if KG(t)[0] > .004 else None, float(KG(t)[0]), vec((12 - (hora(t) + 21) % 24) * 15, -11), float(TER(t)[0]), sm(S["S5"] - .2, S["S5"], t)); f = ESC / .5
-    pe = cv2.resize(e, (W // 4, H // 4), interpolation=cv2.INTER_AREA); hal = cv2.resize(cv2.GaussianBlur(pe, (0, 0), 1.8 * f) * .34 + cv2.GaussianBlur(pe, (0, 0), 7 * f) * .26, (W, H), interpolation=cv2.INTER_CUBIC)
-    im = np.clip(1 - np.exp(-1.45 * np.clip(b + e + hal, 0, None)), 0, 1) ** .93; y = np.arange(H) / H; ce = float(np.clip((9000 - an) / 3000, 0, 1)); im *= (1 - ce * .55 * np.clip((y - .58) / .12, 0, 1))[:, None, None].astype(np.float32); im = im.astype(np.float32); CAJAS.clear()
+    te = float(TER(t)[0]); te = 0 if te < .004 else 1 if te > .996 else te; g = gas(t) if KG(t)[0] > .004 else None
+    dib = lambda z: G.dibuja(v, s, float(DIA(t)[0]), float(LUZ(t)[0]), float(pul(s)), pas if S["S5"] - .2 < t < fin + 1.2 else None, sm(fin - .7, fin + .7, t), g, float(KG(t)[0]), vec((12 - (hora(t) + 21) % 24) * 15, -11), z, sm(S["S5"] - .2, S["S5"], t)); f = ESC / .5
+    b, e = dib(te) if te in (0, 1) else [x * (1 - te) + y * te for x, y in zip(dib(0.), dib(1.))]
+    pe = cv2.resize(e, (W // 4, H // 4), interpolation=cv2.INTER_AREA); bl = lambda q, z: cv2.GaussianBlur(q, (0, 0), z * f); hal = cv2.resize(bl(pe, 1.5) * .26 + bl(pe, 5) * .20 + bl(pe, 16) * .16, (W, H), interpolation=cv2.INTER_CUBIC)
+    x = np.clip(b + e + hal, 0, None) * 1.12; im = np.clip(x * (2.51 * x + .03) / (x * (2.43 * x + .59) + .14), 0, 1) ** .80; gr = im.mean(2, keepdims=True); im = np.clip(gr + (im - gr) * 1.05, 0, 1); y = np.arange(H) / H; ce = float(np.clip((9000 - an) / 3000, 0, 1)); im *= (1 - ce * .55 * np.clip((y - .58) / .12, 0, 1))[:, None, None].astype(np.float32); im = im.astype(np.float32); CAJAS.clear()
     rayos(im, v, t); satelite(im, v, t); co2(im, v, t, s)
     ver = sm(S["S6"] + .1, S["S6"] + .8, t) * (1 - sm(S["S10"] - .4, S["S10"] + .4, t)); mes = sm(S["S6"] + .2, S["S6"] + .9, t) * (1 - sm(c("S9", fin=True) - .1, S["S10"] + .5, t)); monitor(im, t, s, ver, mes, col=(.55, 1., .45))
     h = hora(t); d = sm(TIT - .1, TIT + .4, t) * (1 - sm(S["S4"] - .1, S["S4"] + .5, t)); monitor(im, t, h, d, sm(c("S3", "noche") - .4, c("S3", "noche"), t) * (1 - sm(c("S3", "un") - .2, c("S3", "un") + .1, t)), puld, 100, 84, rot=f"{int(h + 17) % 24:02d}:00")

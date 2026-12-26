@@ -6,8 +6,9 @@ def base():
     out = np.lib.format.open_memmap(C + "/base.npy", "w+", np.uint8, (8192, 16384, 4))
     def f(a):
         j, i = a; c = cv2.imread(f"{C}/foto_{j}_{i}.jpeg")[..., ::-1].astype(np.float32); h = cv2.imread(f"{C}/relieve_{j}_{i}.jpeg", 0).astype(np.float32); t = cv2.imread(f"{C}/costa_{j}_{i}.png", -1)[..., 3].astype(np.float32) / 255
+        # solo el detalle fino: la luz grande la pone el sol del motor (relieve3d.npy)
         tt = np.where((t > .5) & (h > 100), h, 146.); d = tt - 146; G = lambda q, s: cv2.GaussianBlur(q, (0, 0), s, borderType=cv2.BORDER_REFLECT)
-        s = np.clip(1 + (.55 * d + 1.5 * G(d, 1.6) + 1.6 * G(d, 4.5)) / 62, .30, 1.75); l = c.mean(2); s *= np.clip(1 + .5 * (l - G(l, 3)) / (l + 24), .7, 1.4)
+        s = np.clip(1 + (.40 * d + .55 * G(d, 1.6) + .35 * G(d, 4.5)) / 62, .45, 1.55); l = c.mean(2); s *= np.clip(1 + .5 * (l - G(l, 3)) / (l + 24), .7, 1.4)
         c = c * (s * t + 1 - t)[..., None]; out[j * 2048:(j + 1) * 2048, i * 2048:(i + 1) * 2048] = np.dstack([np.clip(c, 0, 255), t * 255]).astype(np.uint8)
     with T(4) as p: list(p.map(f, [(j, i) for j in range(4) for i in range(8)]))
 def brillo():

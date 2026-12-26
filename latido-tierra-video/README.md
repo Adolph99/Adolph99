@@ -4,13 +4,15 @@ Vídeo vertical sobre el «latido» del planeta (el diario del CO₂ y el anual 
 ```
 apt-get update && apt-get install -y libegl1 libegl-mesa0 libgl1-mesa-dri libegl-dev
 pip install moderngl scipy pillow opencv-python-headless requests
-python3 src/baja.py && python3 src/hornea.py && python3 src/gas.py   # datos en cache/ (no va en git)
+python3 src/baja.py && python3 src/hornea.py && python3 src/gas.py && python3 src/alturas.py   # datos en cache/ (no va en git)
 python3 src/video.py plan                             # tiempos y subtítulos
 python3 src/video.py hoja out/h.jpg 0 12 25 50        # fotogramas; avisa de textos fuera de la zona segura
 python3 tools/mezcla.py && tools/render.sh publicar/latido_tierra_ligera.mp4
 ESC=1 FPS=60 CRF=17 tools/render.sh publicar/latido_tierra.mp4      # final
 ```
 - `guion.json` / `guion_tts.txt`: texto. Los tiempos se estiman por sílabas hasta que haya voz: entonces, `public/voz.wav` y `datos/palabras.json` (`[escena, palabra, inicio, fin]`).
+- Voz: `python3 tools/palabras.py carpeta` con el modelo `sherpa-onnx-nemo-fast-conformer-ctc-es-1424` (GitHub, k2-fsa/sherpa-onnx, asr-models) saca el segundo de cada palabra.
+- Luz: un solo sol (arriba a la derecha; en la escena de día y noche, el de la hora real), pendientes y sombras del relieve calculadas con alturas reales exageradas, atmósfera que se apaga en el lado nocturno, gas con volumen que se da sombra, y brillo que alumbra las laderas vecinas. La altura del gas es ilustrativa.
 - `src/globo.py`: motor. `src/video.py`: cámara, semana del año, satélite, CO₂ y textos, todo enganchado a palabras.
 
 ## Datos

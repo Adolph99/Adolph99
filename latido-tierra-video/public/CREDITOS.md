@@ -6,3 +6,5 @@
 - Latido: sintetizado en `tools/mezcla.py`
 - Tipografía: Barlow Condensed (OFL)
 - CO₂: NASA Scientific Visualization Studio (SVS 5196), modelo GEOS, simulación DYAMOND (dominio público)
+- Alturas: Terrain Tiles (Mapzen/Tilezen, AWS Open Data; SRTM, GMTED2010, ETOPO1 y otras)
+- Luces de ciudades: VIIRS Black Marble 2016, NASA GIBS (dominio público)
