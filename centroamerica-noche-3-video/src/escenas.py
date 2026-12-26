@@ -45,7 +45,7 @@ def pinta(f, t):
     # Atacama
     if 15 < t < 24.5:
         r = min(1.0, .62 * g) * ss(t, 17.9, 19.2) * (1 - ss(t, 21.4, 22.5))
-        if r > .01: f.amanece(f.onda(-69.07, -24.27, r, .35 + r * .5))
+        if r > .01: f.amanece(f.onda(-69.07, -24.27, r, .35 + r * .5) * ss(r, 0, .30))
         f.aro(-69.07, -24.27, 120, vis(t, 16.6, 18.4, .4), pulso=16.7); txt(f, "Mina Escondida", -69.07, -24.27, vis(t, 18.9, 22.2), 58, dy=-330); txt(f, "Chile", -69.07, -24.27, vis(t, 18.9, 22.2), 42, ORO, -272)
     # Darién: la carretera se dibuja y se corta
     if 24.4 < t < 37.6:
@@ -63,7 +63,7 @@ def pinta(f, t):
         if a > 0:
             for x, y0 in ((p[0], p[1]), (q[0], q[1])): f.lineas.append((np.array([[x, y0 + 14 * ESC], [x, y]]), round(a * .5, 2), 2.2, BLANCO, 0., 7, 0))
             u = ss(t, 45.8, 47.0); x = p[0] + (q[0] - p[0]) * u; f.lineas.append((np.array([[p[0], y], [max(x, p[0] + 1), y]]), a, 5., ORO, .8, None, 0)); f.lineas.append((np.array([[x - 15 * ESC, y - 13 * ESC], [x, y], [x - 15 * ESC, y + 13 * ESC]]), a * min(1, u * 5), 5., ORO, .8, None, 0))
-            f.sprite(sprite_txt("Oeste", 38, PALIDO), p[0] - 62 * ESC, y, a); f.sprite(sprite_txt("Este", 44, ORO), q[0] + 58 * ESC, y, a * ss(t, 46.5, 47.0))
+            f.sprite(sprite_txt("Oeste", 54, PALIDO), p[0] - 82 * ESC, y, a); f.sprite(sprite_txt("Este", 58, ORO), q[0] + 72 * ESC, y, a * ss(t, 46.5, 47.0))
     # Costa Rica
     if 47 < t < 56:
         L("CRI", 47.8, 51.3, .6, 1.3); f.rotulo("San José", -84.08, 9.93, -64, 92, vis(t, 51.2, 54.6), tam=46)
@@ -71,13 +71,13 @@ def pinta(f, t):
     # Nicaragua: el lago
     if 54.5 < t < 69:
         L("NIC", 55.3, 59.0, .7, 1.4); r = 1.55 * ss(t, 57.5, 59.0) * (1 - ss(t, 62.6, 63.6))
-        if r > .02: f.amanece(f.onda(-85.35, 11.5, r, .5 + r * .5) * .95)
+        if r > .02: f.amanece(f.onda(-85.35, 11.5, r, .5 + r * .5) * .95 * ss(r, 0, .6))
         a = vis(t, 56.4, 63.4, .6); [f.trazo(np.vstack([q, q[:1]]), a * .8, 1.8, CIAN, ss(t, 56.4, 57.8), brillo=.8) for q in LAGO[:1]]
         txt(f, "Lago Cocibolca", -85.4, 11.95, vis(t, 58.4, 62.4), 46, dy=-64)
         h = ss(t, 60.6, 62.5); a = vis(t, 60.5, 63.0, .35)
         if h > 0: f.trazo(TIBURON, a, 4.5, BLANCO, h, max(0, h - .5), brillo=1.); f.disco(corta(v.ll(TIBURON[:, 0], TIBURON[:, 1]), 0, max(h, .004))[-1], 9, a, BLANCO); txt(f, "Río San Juan", -84.2, 10.75, vis(t, 60.7, 62.9, .35), 38, CIAN, 34)
         r = .34 * ss(t, 65.4, 66.5) * (1 - ss(t, 67.4, 68.2))
-        if r > .01: f.amanece(f.onda(-85.565, 11.49, r, .12 + r * .6))
+        if r > .01: f.amanece(f.onda(-85.565, 11.49, r, .12 + r * .6) * ss(r, 0, .15))
         for i, (n, k, dy) in enumerate((("Concepción", "Concepción (volcano)", -56), ("Maderas", "Maderas", 62))): a = vis(t, 66.0 + .5 * i, 67.9, .35); f.volcan(*VOLC[k], a, 24); txt(f, n, *VOLC[k], a, 46, dy=dy)
         f.aro(-85.57, 11.49, 235, vis(t, 63.6, 65.6, .4), pulso=63.7); f.gana = 1 + 1.6 * vis(t, 62.9, 66.2, .7)
     # el patrón
