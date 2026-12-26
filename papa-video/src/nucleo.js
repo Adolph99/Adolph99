@@ -59,7 +59,7 @@ const solve = P => {
   const arm = q => {if (q.a) {const h = cl(q.a[0] < -90 ? q.a[0] + 360 : q.a[0], -62, 192), f = h + cl(norm(q.a[1] - q.a[0]), 0, 148), e = add(s0, rad(h), UA); return [e, add(e, rad(f), FA)];} return doblaBien(s0, q.h, UA, FA, 1);};
   return {hip, sh, s0, hd, ha: P.look ?? hl * .7, lN: leg(P.lN), lF: leg(P.lF), aN: arm(P.aN), aF: arm(P.aF)};
 };
-const mixJ = (a, b, k) => {const o = {}; for (const n in a) o[n] = typeof a[n] === 'number' ? lerp(a[n], b[n], k) : a[n].map((v, i) => typeof v === 'number' ? lerp(v, b[n][i], k) : mix2(v, b[n][i], k)); return o;};
+const mixJ = (a, b, k) => {const o = {}; for (const n of ['hip', 'sh', 's0', 'hd', 'ha', 'lN', 'lF', 'aN', 'aF']) o[n] = typeof a[n] === 'number' ? lerp(a[n], b[n], k) : a[n].map((v, i) => typeof v === 'number' ? lerp(v, b[n][i], k) : mix2(v, b[n][i], k)); return o;};
 
 // ciclo de carrera medido sobre el original: 14 claves por zancada completa (un pulso)
 const KT = [2, -10, -22, -26, -18, -10, 8, 34, 54, 61, 62, 52, 36, 17], KS = [-7, -24, -45, -66, -98, -112, -104, -76, -22, 38, 58, 50, 31, 9], KF = [90, 84, 62, 22, -20, -30, -20, 4, 60, 122, 140, 134, 118, 98];
@@ -109,24 +109,23 @@ const coleta = (c, x, y, t, w, o = {}) => {
 };
 
 const limb = (c, pts, w, col, sil) => {if (!sil) line(c, pts, w + 9, INK); line(c, pts, w, sil || shade(col, -.17)); if (!sil) line(c, pts.map(p => [p[0] + 1.6, p[1] - 1.6]), w * .62, col);};
-const zapato = (c, f, a, col, sil, suela) => {const k = 1, h = [f[0] - Math.sin(a) * 4, f[1] - Math.cos(a) * 4], t = add(f, a, 22 * k); if (!sil) line(c, [h, t], 25, INK); line(c, [h, t], 16, sil || col); if (!sil && suela) {const n = [Math.cos(a), -Math.sin(a)]; line(c, [[h[0] - n[0] * 6, h[1] - n[1] * 6], [t[0] - n[0] * 6, t[1] - n[1] * 6]], 3.2, suela);}};
 /** Dibuja la figura. L = vestuario; o = {t, w(viento), front(c,J), mid(c,J)}. */
 const fig = (c, J, L, o = {}) => {
   if (SECO.on) {if (L.heroe) SECO.hd = J.hd; return;} const {t = 0, w = () => 0, sil} = o, S = L.skin || '#fdfdff', far = h => shade(h, -.3), top = L.top, sl = L.sleeve || S;
-  const leg = (q, f) => {const lc = f ? far(L.legs) : L.legs; limb(c, [J.hip, q[0], mix2(q[0], q[1], .84)], 23, lc, sil); zapato(c, q[1], q[2], f ? '#b9bac6' : L.shoe || '#ffffff', sil, L.sole || '#d9473a');};
-  const arm = (q, f) => {limb(c, [J.s0, q[0], q[1]], 20, f ? far(sl) : sl, sil); circ(c, q[1][0], q[1][1], 11.5, sil || (f ? '#c9cad6' : S), sil ? 0 : 4);};
+  const C = module.exports.C, kb = L.br || 1, piel = L.piernas === 'piel', q0 = {gira: .1, m: 1, s: L.ms || 1}; J.mN = C.enMano(J.aN[0], J.aN[1], o.mN, {...q0, col: S}); J.mF = C.enMano(J.aF[0], J.aF[1], o.mF, {...q0, col: '#cfd0dc'});
+  const leg = (q, f) => {const lc = f ? far(L.legs) : L.legs; C.pierna(c, [J.hip, q[0], mix2(q[0], q[1], .97)], lc, {sil, piel, k: L.pk, comba: 1.6}); C.zapato(c, q[1], q[2], f ? shade(L.shoe || '#ffffff', -.26) : L.shoe || '#ffffff', sil, L.sole || '#d9473a');};
+  const arm = (q, f) => {C.brazo(c, J.s0, q[0], f ? J.mF : J.mN, f ? far(sl) : sl, kb, {sil, piel: !L.sleeve}); if (!f && !sil && !L.chaleco) C.funde(c, J.s0[0], J.s0[1] + .5, 14.4 * kb, top);};
   const hx = J.hd[0], hy = J.hd[1], hr = 34 * (L.hs || 1), at = (x, y) => {const s = Math.sin(J.ha), k = Math.cos(J.ha), z = L.hs || 1; return [hx + (x * k - y * s) * z, hy + (x * s + y * k) * z];};
   if (o.behind) o.behind(c, J);
   if (L.tails) coleta(c, ...at(-15, -25), t, w, {ph: 2.7, far: true, up: .15, edad: L.edad, len: L.len ? L.len * .97 : 128, sil, silr: o.silr, ...o.hair});
   arm(J.aF, true); leg(J.lF, true);
   if (o.mid) o.mid(c, J);
-  // tronco
-  const tr = [[J.sh[0], J.sh[1] + 4], J.hip];
-  if (!sil) line(c, tr, 43, INK); line(c, tr, 34, sil || shade(top, -.12)); if (!sil) line(c, tr.map(p => [p[0] + 2.5, p[1]]), 24, top);
+  if (!sil && !o.headless) C.cuello(c, mix2(J.sh, J.hip, .04), mix2(J.sh, J.hd, .75), S, 15 * (L.br || 1));
+  leg(J.lN, false); C.torsoLado(c, J, TOR, top, {sil, panza: L.panza, k: L.tk}); const tr = [[J.sh[0], J.sh[1] + 4], J.hip];
   if (L.jersey && !sil) {const a = Math.atan2(tr[1][0] - tr[0][0], tr[1][1] - tr[0][1]); c.save(); c.translate(...tr[0]); c.rotate(-a); rr(c, -17, -17, 34, 34 + TOR, 17); c.clip(); c.fillStyle = L.jersey; c.fillRect(-20, 14, 40, 13); c.fillRect(-20, 70, 40, 40); circ(c, 1, 48, 14.5, '#fff'); txt(c, L.num || '7', 1, 49, 23, '#1b1b28', {w: 900}); c.restore();}
-  leg(J.lN, false);
   if (L.apron && !sil) {const n = [Math.cos(Math.atan2(J.sh[0] - J.hip[0], J.hip[1] - J.sh[1])), Math.sin(Math.atan2(J.sh[0] - J.hip[0], J.hip[1] - J.sh[1]))], k = mix2(J.lN[0], J.lF[0], .5), fw = Math.max(J.lN[0][0], J.lF[0][0], J.hip[0] + 6), bw = Math.min(J.lN[0][0], J.hip[0] - 4), P = [[J.sh[0] + n[0] * 5, J.sh[1] + 14], [J.sh[0] + n[0] * 18, J.sh[1] + 18], [J.hip[0] + n[0] * 21, J.hip[1] - 4], [fw + 16, k[1] - 4], [bw - 13, k[1] + 2], [J.hip[0] - n[0] * 20, J.hip[1] - 12], [J.hip[0] - n[0] * 13, J.hip[1] - 24]]; poly(c, P, lg(c, P[4][0], 0, P[3][0], 0, [[0, shade(L.apron, -.16)], [.6, L.apron], [1, shade(L.apron, .12)]]), 5);}
   if (o.pre) o.pre(c, J);
+  if (o.brazoBajo) arm(J.aN, false); if (o.melena) o.melena(c, J); // el pelo y la barba caen por encima del hombro
   // cabeza
   if (o.headless) return;
   circ(c, hx, hy, hr, sil || S, sil ? 0 : 5);
@@ -134,7 +133,7 @@ const fig = (c, J, L, o = {}) => {
     c.save(); c.beginPath(); c.arc(hx, hy, hr - 2.2, 0, TAU); c.clip(); c.translate(hx, hy); c.rotate(J.ha); c.scale(L.hs || 1, L.hs || 1);
     c.fillStyle = 'rgba(70,72,120,.13)'; c.beginPath(); c.arc(-9, 5, 40, 0, TAU); c.arc(7, -5, 36, 0, TAU, true); c.fill();
     const ed = L.tails ? L.edad || 0 : 0, E = Math.max(0, ed), Y = Math.max(0, -ed), pelo = L.hair || colorPelo(ed); c.fillStyle = pelo; c.beginPath();
-    if (L.cap) {c.moveTo(40, -12); c.quadraticCurveTo(16, -15, 3, -9); c.lineTo(1, 1); c.quadraticCurveTo(-8, 2, -10, 10); c.quadraticCurveTo(-13, 19, -24, 21); c.lineTo(-46, 24); c.lineTo(-46, -46); c.lineTo(40, -46);} else {c.moveTo(27, -30); c.quadraticCurveTo(12, -13, -10, -12); c.quadraticCurveTo(-17, 8, -25, 26); c.lineTo(-46, 24); c.lineTo(-46, -46); c.lineTo(27, -46);}
+    if (L.cap) {c.moveTo(40, -12); c.quadraticCurveTo(16, -15, 3, -9); c.lineTo(1, 1); c.quadraticCurveTo(-8, 2, -10, 10); c.quadraticCurveTo(-12, 22, -15, 36); c.lineTo(-46, 40); c.lineTo(-46, -46); c.lineTo(40, -46);} else {c.moveTo(27, -30); c.quadraticCurveTo(12, -13, -10, -12); c.quadraticCurveTo(-17, 8, -25, 26); c.lineTo(-46, 24); c.lineTo(-46, -46); c.lineTo(27, -46);}
     c.closePath(); c.fill(); c.strokeStyle = shade(pelo, .16); c.lineWidth = 2; c.beginPath(); if (L.cap) {c.arc(2, 8, 33, -2.3, -1.2);} else {c.moveTo(8, -27); c.quadraticCurveTo(-8, -26, -18, -20);} c.stroke();
     if (Y > 0) {c.fillStyle = pelo; c.beginPath(); c.moveTo(-14, -34); c.lineTo(36, -34); c.lineTo(36, -20); c.quadraticCurveTo(33, lerp(-22, -5, Y), 27, lerp(-22, -3, Y)); c.quadraticCurveTo(26, lerp(-22, -13, Y), 21, -18); c.quadraticCurveTo(20, lerp(-20, -7, Y), 13, lerp(-19, -6, Y)); c.quadraticCurveTo(10, -14, 2, -15); c.lineTo(-14, -14); c.fill();
       c.lineCap = 'round'; c.strokeStyle = `rgba(226,152,88,${.8 * Y})`; c.lineWidth = 2.2; for (const q of [[6, -29, 17, -26, 23, -17], [-4, -27, 6, -25, 13, -16]]) {c.beginPath(); c.moveTo(q[0], q[1]); c.quadraticCurveTo(q[2], q[3], q[4], q[5]); c.stroke();}
@@ -146,7 +145,7 @@ const fig = (c, J, L, o = {}) => {
   if (L.gorro) gorro(c, hx, hy, hr, J.ha, L.gorro);
   if (L.tails) coleta(c, ...at(-26, -10), t, w, {ph: 0, up: -.1, edad: L.edad, len: L.len || 134, sil, silr: o.silr, ...o.hair});
   if (o.front) o.front(c, J);
-  arm(J.aN, false);
+  if (!o.brazoBajo) arm(J.aN, false);
   if (o.over) o.over(c, J);
 };
 const gorro = (c, x, y, r, a, col) => {c.save(); c.translate(x, y); c.rotate(a); c.scale(r / 34, r / 34); circ(c, -2, -40, 7.5, '#fff', 4); c.beginPath(); c.arc(0, 0, 36, Math.PI * 1.02, Math.PI * 1.98); c.closePath(); c.fillStyle = lg(c, -36, 0, 36, 0, [[0, shade(col, -.2)], [.6, col], [1, shade(col, .15)]]); c.fill(); c.lineWidth = 4.5; c.strokeStyle = INK; c.stroke(); rr(c, -39, -13, 78, 13, 6.5); c.fillStyle = col; c.fill(); c.stroke(); c.restore();};
@@ -162,4 +161,5 @@ const alaespalda = (c, J, t, k = 0) => {
   limb(c, [[-28, 30], [0, 22], [16, 26]], 12, '#f5b02e'); circ(c, 19, 27, 7, '#fff', 3.5);
   c.restore();
 };
-module.exports = {SECO, nada, mezcla, createCanvas, W, H, TAU, INK, B, D, beat, cl, lerp, ss, out, inn, back, mod, hash, kick, rad, dir, add, mix2, layer, tile, lg, rg, glow, rr, box, poly, line, circ, ell, txt, shade, ik, ang, norm, solve, mixJ, run, hipH, VEL, fase, mechon, tubo, coleta, limb, zapato, fig, gorro, alaespalda, RED, REDD, HAIR, HAIRL, TOR, NK};
+module.exports = {SECO, nada, mezcla, createCanvas, W, H, TAU, INK, B, D, beat, cl, lerp, ss, out, inn, back, mod, hash, kick, rad, dir, add, mix2, layer, tile, lg, rg, glow, rr, box, poly, line, circ, ell, txt, shade, ik, ang, norm, solve, mixJ, run, hipH, VEL, fase, mechon, tubo, coleta, limb, fig, gorro, alaespalda, RED, REDD, HAIR, HAIRL, TOR, NK};
+module.exports.C = require('./cuerpo')(module.exports);

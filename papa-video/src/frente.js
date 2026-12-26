@@ -1,5 +1,5 @@
 // Los mismos personajes vistos de frente y de espaldas, con las mismas medidas que de perfil.
-const n = require('./nucleo'), G = require('./gente'); const {TAU, INK, cl, lerp, ss, mod, mix2, shade, line, circ, ell, poly, box, limb, ik} = n;
+const n = require('./nucleo'), G = require('./gente'); const {TAU, INK, cl, lerp, ss, mod, mix2, shade, line, circ, ell, poly, box, ik, C} = n;
 const UA = 54, FA = 50, TH = 66, SH = 64;
 /**
  * Pose P: x, y (salto), ld (desplaza hombros), hx, hy, ha (cabeza), baja (0..1 mira al suelo),
@@ -17,19 +17,25 @@ const cuerpo = P => {
   }
   return J;
 };
-const pierna = (c, q, s, L, esp) => {limb(c, [q[0], q[1], mix2(q[1], q[2], .86)], 23, L.legs); const [x, y] = q[2]; ell(c, x + s * 2.5, y + (esp ? 0 : 1), 18, esp ? 12.5 : 14, INK); ell(c, x + s * 2.5, y + (esp ? 0 : 1), 13.5, esp ? 8.5 : 9.8, L.shoe || '#fff'); if (L.sole) line(c, [[x + s * 2.5 - 10, y + 8], [x + s * 2.5 + 10, y + 8]], 3.4, L.sole);};
-const brazoF = (c, q, L, mano = 1) => {limb(c, q, 20, L.sleeve || L.skin || '#fdfdff'); if (mano) circ(c, ...q[2], 11.5, L.skin || '#fdfdff', 4);};
-const tronco = (c, J, L, an) => {const [x, y] = J.hip, [a, b] = J.sh; c.beginPath(); c.moveTo(x - 21 * an, y + 10); c.lineTo(a - 26 * an, b + 24); c.quadraticCurveTo(a - 29 * an, b - 3, a - 12 * an, b - 6); c.lineTo(a + 12 * an, b - 6); c.quadraticCurveTo(a + 29 * an, b - 3, a + 26 * an, b + 24); c.lineTo(x + 21 * an, y + 10); c.closePath(); c.fillStyle = L.top; c.fill(); c.lineWidth = 5; c.lineJoin = 'round'; c.strokeStyle = INK; c.stroke();};
-/** o: esp (de espaldas), t, detras, pre (sobre el tronco), pelo(k) antes del cuerpo, cara(k) dentro de la cabeza, front (sobre la cabeza), over. */
+const pierna = (c, q, s, L, esp) => {C.pierna(c, [q[0], q[1], mix2(q[1], q[2], .95)], L.legs, {piel: L.piernas === 'piel', k: L.pk}); C.zapatoF(c, q[2][0] + s, q[2][1], s, L.shoe || '#fff', esp, L.sole);};
+const AN = L => L.fem ? .9 : 1, KB = L => L.br || 1;
+/** Un brazo (k = 'L' | 'R') de una figura ya colocada; nace del hombro sin costura. Con detras, la espalda o el pecho lo tapan. */
+const brazoDe = (c, J, k, L, detras) => {const q = J['a' + k], s = k === 'L' ? -1 : 1, w = KB(L), sl = L.sleeve || L.skin || '#fdfdff'; C.brazo(c, q[0], q[1], J['m' + k], detras ? shade(sl, -.07) : sl, w, {piel: !L.sleeve}); if (!detras && !L.chaleco) C.funde(c, q[0][0] - s * 2.5, q[0][1] + 3, 11 * w, L.top);};
+/** o: esp (de espaldas), t, detras, pre (sobre el tronco), pelo(k) antes del cuerpo, cara(k) dentro de la cabeza, front (sobre la cabeza), over.
+ * P.mL/mR: tipo de mano ('rel', 'abi', 'jun', 'pu' o {t, a, m}); P.sinBrazos: 'L', 'R' o 'LR' si los pinta la escena. De espaldas los brazos van por delante de él, o sea tapados por la espalda. */
 const frente = (c, P, L, o = {}) => {
-  const J = cuerpo(P), an = P.ancho ?? 1, at = P.atras || '', z = L.hs || 1, cab = f => {c.save(); c.translate(...J.hd); c.rotate(J.ha); c.scale(z, z); f(c); c.restore();};
+  if (P.ancho === undefined && AN(L) !== 1) P = {...P, ancho: AN(L)};
+  const J = cuerpo(P), an = P.ancho ?? 1, at = P.atras ?? (o.esp ? 'LR' : ''), no = P.sinBrazos || '', z = L.hs || 1, cab = f => {c.save(); c.translate(...J.hd); c.rotate(J.ha); c.scale(z, z); f(c); c.restore();};
+  for (const k of 'LR') {const s = k === 'L' ? -1 : 1; J['m' + k] = C.enMano(J['a' + k][1], J['a' + k][2], P['m' + k], {gira: 0, s: L.ms || 1, col: L.skin, m: a => Math.cos(a) > .3 ? -s : Math.cos(a) > -.5 ? Math.sign(Math.sin(a)) || s : s});}
   if (o.detras) o.detras(c, J); if (o.peloAtras && !o.esp) cab(o.peloAtras);
-  for (const k of 'LR') if (at.includes(k) && !P.sinBrazos) brazoF(c, J['a' + k], {...L, sleeve: shade(L.sleeve || L.skin || '#fdfdff', -.12)});
-  if (!P.sent) {pierna(c, J.lL, -1, L, o.esp); pierna(c, J.lR, 1, L, o.esp);} tronco(c, J, L, an); if (P.sent) {pierna(c, J.lL, -1, L); pierna(c, J.lR, 1, L);}
+  for (const k of 'LR') if (at.includes(k) && !no.includes(k)) brazoDe(c, J, k, L, 1);
+  if (!o.esp || !(o.peloAtras)) C.cuello(c, [J.sh[0], J.sh[1] - 2], mix2(J.sh, J.hd, .7), L.skin || '#fdfdff', L.fem ? 13 : 15.5);
+  if (!P.sent) {pierna(c, J.lL, -1, L, o.esp); pierna(c, J.lR, 1, L, o.esp);} C.torsoF(c, J, L.top, an, {fem: L.fem, esp: o.esp, piel: L.skin}); if (P.sent) {pierna(c, J.lL, -1, L); pierna(c, J.lR, 1, L);}
+  if (!L.chaleco) for (const k of 'LR') if (at.includes(k) && !no.includes(k)) C.funde(c, J['a' + k][0][0], J['a' + k][0][1] + .5, 9.6 * KB(L), L.top);
   if (o.pre) o.pre(c, J);
   cab(k => {circ(k, 0, 0, 34, L.skin || '#fdfdff', 5); k.save(); k.beginPath(); k.arc(0, 0, 32, 0, TAU); k.clip(); k.fillStyle = 'rgba(70,72,120,.1)'; k.beginPath(); k.arc(0, 4, 40, 0, TAU); k.arc(2, -6, 37, 0, TAU, true); k.fill(); if (o.cara) o.cara(k); k.restore(); k.beginPath(); k.arc(0, 0, 34, 0, TAU); k.lineWidth = 5; k.strokeStyle = INK; k.stroke(); if (o.esp && o.peloAtras) o.peloAtras(k);});
   if (o.front) o.front(c, J, cab);
-  for (const k of 'LR') if (!at.includes(k)) brazoF(c, J['a' + k], L);
+  for (const k of 'LR') if (!at.includes(k) && !no.includes(k)) brazoDe(c, J, k, L);
   if (o.over) o.over(c, J, cab); return J;
 };
 
@@ -41,7 +47,7 @@ const copeteF = (k, v, col) => {const h = lerp(1, .12, ss(.25, .95, v)); if (h <
 const gorritoF = k => {poly(k, [[-34, -13], [34, -13], [28, -42], [-28, -42]], '#fffdf6', 4.5); line(k, [[-32, -20], [32, -20]], 6.5, '#e2453b');};
 const caraPapa = (v, col, d) => k => {const r = 7 * ss(.4, 1, v); k.fillStyle = col; k.beginPath(); k.moveTo(-42, 6); k.lineTo(-28, 4); k.quadraticCurveTo(-27, -10 - r, -17 - r * .3, -14 - r + d); k.quadraticCurveTo(0, -19 - r * .5 + d, 17 + r * .3, -14 - r + d); k.quadraticCurveTo(27, -10 - r, 28, 4); k.lineTo(42, 6); k.lineTo(42, -46); k.lineTo(-42, -46); k.closePath(); k.fill(); G.arrugas(k, v);};
 const nuca = col => k => {k.fillStyle = col; k.beginPath(); k.moveTo(-42, 42); k.lineTo(42, 42); k.lineTo(42, -46); k.lineTo(-42, -46); k.fill();};
-const mandilF = (c, J, col = '#e2453b') => {const [x, y] = J.hip, [a, b] = J.sh; line(c, [[a - 13, b + 22], [a - 9, b - 4]], 4.5, '#fff'); line(c, [[a + 13, b + 22], [a + 9, b - 4]], 4.5, '#fff'); poly(c, [[a - 15, b + 20], [a + 15, b + 20], [x + 20, y - 26], [x + 25, y + 46], [x - 25, y + 46], [x - 20, y - 26]], col, 4.5); box(c, x - 13, y - 6, 26, 19, 4, shade(col, .14), 3);};
+const mandilF = (c, J, col = '#e2453b') => {const [x, y] = J.hip, [a, b] = J.sh; line(c, [[a - 11, b + 22], [a - 9.5, b - 5]], 4.5, '#fff'); line(c, [[a + 11, b + 22], [a + 9.5, b - 5]], 4.5, '#fff'); poly(c, [[a - 15, b + 20], [a + 15, b + 20], [x + 20, y - 26], [x + 25, y + 46], [x - 25, y + 46], [x - 20, y - 26]], col, 4.5); box(c, x - 13, y - 6, 26, 19, 4, shade(col, .14), 3);};
 /** o: gorro, mandil (color o 0), L, esp, encima(k) */
 const papaF = (c, P, v, t, o = {}) => {const L = {...G.PAPA(v), ...o.L}, d = 9 * (P.baja || 0), gorro = o.gorro === 1; return frente(c, P, L, {...o, t, cara: o.esp ? nuca(L.hair) : caraPapa(v, L.hair, d), pre: (k, J) => {if (o.mandil && !o.esp) mandilF(k, J, o.mandil === 1 ? undefined : o.mandil); if (o.mandil && o.esp) {line(k, [[J.hip[0] - 21, J.hip[1] - 22], [J.hip[0] + 21, J.hip[1] - 22]], 6, o.mandil === 1 ? '#e2453b' : o.mandil);} if (o.pre) o.pre(k, J);}, front: (k, J, cab) => {cab(q => {if (!o.esp) barbaF(q, v, d * .4); if (!gorro) copeteF(q, v, L.hair); else gorritoF(q); if (o.encima) o.encima(q);}); if (o.front) o.front(k, J, cab);}});};
 
@@ -55,7 +61,4 @@ const coletitas = (e, t, vi = 0) => k => {for (const s of [-1, 1]) {k.save(); k.
 const hijaF = (c, P, e, t, o = {}) => {const L = {...G.ROPA(e), hs: G.HS(e), ...o.L}, col = o.faldaCol || (e < 12 ? '#ff9238' : '#2d3f78'), vi = o.vi || 0, mel = (o.pelo || (e < 9 ? 'coletas' : 'melena')) === 'melena', d = 9 * (P.baja || 0); return frente(c, P, L, {...o, t, peloAtras: mel ? melenaF(e, t, o.esp, vi) : coletitas(e, t, vi), cara: o.esp ? k => {k.fillStyle = G.PELO; k.fillRect(-42, -42, 84, 84);} : mejillas(d), pre: (k, J) => {if (o.falda !== 0) {const [x, y] = J.hip, l = P.sent ? 24 : e < 12 ? 34 : 44, w = P.sent ? 30 : 34; poly(k, [[x - 20, y - 14], [x + 20, y - 14], [x + w + vi * .3, y + l], [x - w + vi * .3, y + l]], col, 5);} if (o.pre) o.pre(k, J);}, front: (k, J, cab) => {cab(q => {if (!o.esp) flequilloF(q, e, d, mel); if (e >= 12 && !o.gorro) {q.beginPath(); q.moveTo(-38, -20); q.bezierCurveTo(-26, -50, 26, -50, 38, -20); q.lineWidth = 9.5; q.lineCap = 'round'; q.strokeStyle = INK; q.stroke(); q.lineWidth = 5; q.strokeStyle = '#ffd23f'; q.stroke();} if (o.gorro) gorritoF(q); if (o.encima) o.encima(q);}); if (o.front) o.front(k, J, cab);}});};
 /** Cualquier otra persona. pelo: 'corto' | 'largo' | 'mono' */
 const gente = (c, P, L, t, o = {}) => frente(c, P, L, {...o, t, peloAtras: L.pelo === 'largo' ? k => {k.beginPath(); k.moveTo(-35, -6); k.bezierCurveTo(-48, 26, -38, 58, -24, 66); k.quadraticCurveTo(0, 76, 24, 66); k.bezierCurveTo(38, 58, 48, 26, 35, -6); if (o.esp) k.bezierCurveTo(36, -46, -36, -46, -35, -6); k.closePath(); k.fillStyle = o.esp ? L.hair : shade(L.hair, -.25); k.fill(); k.lineWidth = 5; k.strokeStyle = INK; k.stroke();} : L.pelo === 'mono' ? k => circ(k, 0, -40, 16, L.hair, 5) : undefined, cara: o.esp ? nuca(L.hair) : k => {k.fillStyle = L.hair; k.beginPath(); k.moveTo(-42, L.pelo === 'corto' ? 2 : 22); k.lineTo(-28, L.pelo === 'corto' ? 0 : 18); k.quadraticCurveTo(-24, -14, 4, -18); k.quadraticCurveTo(26, -12, 28, L.pelo === 'corto' ? 0 : 18); k.lineTo(42, 22); k.lineTo(42, -46); k.lineTo(-42, -46); k.fill(); if (L.pelo !== 'corto') {k.fillStyle = 'rgba(255,110,120,.4)'; for (const s of [-1, 1]) {k.beginPath(); k.ellipse(s * 15, 11, 7, 4.6, 0, 0, TAU); k.fill();}}}});
-/** Mano grande con dedos para primeros planos; rot 0 = dedos hacia arriba; m = -1 pulgar a la izquierda. */
-const D2 = [[-7, 1, -11.5, -13, 5.4], [-2.6, -1, -4, -19, 5.6], [2.6, -1, 4, -18.5, 5.6], [7, 1, 11, -12.5, 5.2], [8, 11, 19, 3, 5.6]];
-const manaza = (q, x, y, r, s, m = 1, col = '#fdfdff') => {q.save(); q.translate(x, y); q.rotate(r); q.scale(s * m, s); ell(q, 0, 8, 11.6, 12.6, INK); for (const [a, b, d, e, w] of D2) line(q, [[a, b], [d, e]], w + 1.7, INK); ell(q, 0, 8, 10.8, 11.8, col); for (const [a, b, d, e, w] of D2) line(q, [[a, b], [d, e]], w, col); q.restore();};
-module.exports = {cuerpo, frente, papaF, hijaF, gente, manaza, gorritoF, brazoF, coletitas, mandilF, barbaF};
+module.exports = {cuerpo, frente, papaF, hijaF, gente, brazoDe, gorritoF, coletitas, mandilF, barbaF};
