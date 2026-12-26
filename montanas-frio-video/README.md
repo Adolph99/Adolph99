@@ -3,7 +3,7 @@
 Vídeo vertical (1080 × 1920, 1 min 30 s, con la voz del usuario) con el estilo de mapas de @ge0mad_: una sola toma sobre el globo real, toda en México: de la playa de Veracruz a la cima del Pico de Orizaba, al espacio, y a los cuatro volcanes donde nieva.
 
 - `guion.json` / `guion_tts.txt`: texto. `src/tiempos.py` estima el segundo de cada palabra por sílabas; cuando haya voz, `public/voz.wav` y `datos/palabras.json` (`[escena, palabra, inicio, fin]`) y todo se recoloca solo. `tools/palabras.py` saca esos tiempos.
-- `src/escenas.py`: cámara, rótulos y animaciones. `src/dibujo.py`: el sol, la cancha, la lupa, la burbuja, la nube y los copos. `src/engine.py`, `geo.py`: el globo (motor de `everest-video`, sin los efectos que aquí no se usan).
+- `src/escenas.py`: cámara, rótulos y animaciones. `src/acabado.py`: enfoque, sol, cancha, lupa y burbuja de cristal, partículas, resplandor y color, todo en HDR. `src/volumen.py`: la nube. `src/dibujo.py`: líneas de los números. `src/engine.py`, `geo.py`: el globo (motor de `everest-video`, sin los efectos que aquí no se usan).
 - `src/baja.py`: temperatura del suelo por satélite → `cache/lst.npz`. Las nubes van a mano (ver `public/CREDITOS.md`).
 
 ```

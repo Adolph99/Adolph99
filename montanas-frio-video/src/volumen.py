@@ -39,7 +39,7 @@ class Volumen:
         s.pr, s.pp = c.program(vertex_shader=VERT, fragment_shader=FRAG), c.program(vertex_shader=VERT, fragment_shader=PEGA); q = c.buffer(np.array([-1, -1, 1, -1, -1, 1, 1, 1], "f4").tobytes()); s.va, s.vp = c.vertex_array(s.pr, [(q, "2f", "q")]), c.vertex_array(s.pp, [(q, "2f", "q")]); s.tc = None
     def pinta(s, v, h0, P, base, tam, sig=1.5, ero=.8, som=.5, tinte=(1, 1, 1), mov=(0, 0, 0)):
         """P: filas lon, lat, radio, altura (grados) y densidad 0…1 de cada bulto; base: altura de la base en grados"""
-        P = np.asarray(P, float); P = P[(P[:, 4] > .01) & (P[:, 2] > .05)]
+        P = np.asarray(P, float); P = P[(P[:, 4] > .01) & (P[:, 2] > .0005)]
         if not len(P): return
         gr = v.w * 360; x, y = (geo.mx(P[:, 0]) - v.x) / v.w, -(geo.my(P[:, 1]) - v.y) / v.w; r = P[:, 2] / gr; b = np.array([(x - r * 1.1).min(), (y - r * 1.1).min(), (x + r * 1.1).max(), (y + r * 1.1).max()]); an = b[2:] - b[:2]; M = 512 / an.max(); w, h = np.maximum(8, (an * M).astype(int)); H, A = np.zeros((h, w), "f4"), np.zeros((h, w), "f4")
         for X, Y, R, hh, a in zip((x - b[0]) / an[0] * w, (y - b[1]) / an[1] * h, r * M, P[:, 3], P[:, 4]):
