@@ -1,0 +1,2 @@
+// Cuadros seguidos. node plano/zona.js salida.jpg escena t0 dt n [ancho]   (t desde el inicio del plano)
+const {cuadro, ESC, createCanvas} = require('./cuadro'), [, , sal, s, t0, dt, N, w = 400] = process.argv, a = ESC.find(x => x.n === s).a, h = Math.round(w * 16 / 9), o = createCanvas(N * w, h), c = o.getContext('2d'); for (let i = 0; i < N; i++) c.drawImage(cuadro(a + +t0 + i * dt, 1, 0, .5), i * w, 0, w, h); require('fs').writeFileSync(sal, o.toBuffer('image/jpeg', 90));

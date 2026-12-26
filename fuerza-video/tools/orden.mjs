@@ -1,3 +1,0 @@
-// Busca piezas de un personaje que cambien de delante a detrás en mitad de un plano. node tools/orden.mjs
-import {cuadro, ORDEN, PL} from '../src/dibujo.js';
-for (const q of PL) {let prev = null; const S = {}; for (let t = q.a + .005; t < q.b; t += 1 / 30) {cuadro(t, 1, 0, .1); const L = ORDEN.v.filter(e => e.n); if (prev) for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) {const a = prev.indexOf(L[i].n), b = prev.indexOf(L[j].n); if (a > b && b >= 0) (S[L[i].n + '<' + L[j].n] ||= []).push(t.toFixed(2));} prev = L.map(e => e.n);} const k = Object.entries(S).filter(([n]) => !/pierna.*pierna/.test(n)); if (k.length) console.log(q.s.n, q.a.toFixed(2), k.map(([n, t]) => n + '@' + t.slice(0, 5).join(',')).join('  '));}
