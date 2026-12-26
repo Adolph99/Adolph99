@@ -31,4 +31,11 @@ Las luces citadas se comprobaron en el mapa que usará el vídeo (NASA Black Mar
 - El Salvador: unas 305 personas por km² (Banco Mundial).
 - Mosquitia hondureña: Puerto Lempira solo tiene acceso aéreo o marítimo (La Prensa, 2026).
 - Belice: huracán Hattie, 1961; gobierno en Belmopán desde 1970; 20 754 habitantes en 2022.
+- Reparto de la luz (cálculo propio con `tools/reparto.py`, cada píxel va a la costa más cercana): 75-77 % del lado del Pacífico, que es el 46 % de la superficie. Honduras es la excepción (30 %).
+- Petén: 32 % de la superficie de Guatemala y 4 % de su luz (cálculo propio, al norte de 16,1° N).
+- La Española: Haití tiene el 36 % de la superficie y el 12 % de la luz (cálculo propio). Imagen de 2016.
+- Clima: el Caribe recibe cerca del doble de lluvia; en el Pacífico casi no llueve de noviembre a abril.
+- Abandono maya: las causas se discuten (sequía, guerra, crisis política); no se da una sola.
+- Tikal: máximo de población hacia los años 700-830; de ahí «más de mil doscientos años».
+- El Salvador: CIA World Factbook y National Geographic. Inglés en Belice: ACNUR.
 - La luz al lado del canal es de ciudades y carretera, no del canal: por eso «acompaña».
