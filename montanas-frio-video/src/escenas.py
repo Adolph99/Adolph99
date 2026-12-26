@@ -98,6 +98,6 @@ def pinta(f, t):
         frio = lambda u: liso(.35, .92, u); f.aire.extend(corriente(t, N, hum, lambda u, i: (li(1., .80, frio(u)), li(.84, .93, frio(u)), li(.60, 1., frio(u)), liso(0, .12, u) * (1 - liso(.93, 1, u))), .20, .30, 6., a, sombra=.30, hilo=.10))
         x, y = pantalla(f, *PO, MH); f.trazos.append(("nube", x, y, a * L(T["nubes"] - .5, T["nubes"] + 1.2, t), t, 1.)); f.trazos.append(("copos", x, y, a * L(T["cae"] - .1, T["nie"] + .4, t), t))
     # ---------- México al sur del trópico de Cáncer: los cuatro volcanes ----------
-    f.capa[0] = .9 * v_(t, T["sur"] - .5, T["ori"] + 1.2, .9, .9)
+    f.capa[0] = .9 * v_(t, T["sur"] - 1.3, T["ori"] + 1.2, .9, .9)
     for i, (lo, la, m, w) in enumerate(VOLCANES): c = cue("tropico", w); x, y = pantalla(f, lo, la, m); f.trazos.append(("hielo", x, y, vis(t, c - .1, s["fin"] + .6, .6), 1 + 1.1 * math.exp(-max(0, t - c) * 2.2) + .10 * math.sin(t * 2.2 + i)))
     subtitulo(f, t)

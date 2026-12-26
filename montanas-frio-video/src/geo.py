@@ -114,7 +114,7 @@ def _bloque(z, k, x0, y0, x1, y1):
     """un trozo de textura calculado a k veces más detalle y reducido: sombreado fino, color real y fondo marino"""
     zs = z + int(math.log2(k)); m = 96; X0, Y0, X1, Y1 = x0 * k - m, y0 * k - m, x1 * k + m, y1 * k + m; N = 256 << zs
     f = mosaic("ng", zs, X0, Y0, X1, Y1).astype(np.float32); h = mosaic("te", zs, X0, Y0, X1, Y1); G = ancho
-    mar = G(cv2.dilate(np.clip((30 - np.abs(f - np.array([2, 5, 20], np.float32)).sum(2)) / 12, 0, 1), np.ones((3, 3))), .6)
+    mar = G(cv2.dilate(np.clip((30 - np.abs(f - np.array([2, 5, 20], np.float32)).sum(2)) / 12, 0, 1), np.ones((3, 3))), .6); mar = np.maximum(mar, G(cv2.morphologyEx(((h <= 0) & (f.max(2) < 36)).astype(np.float32), cv2.MORPH_OPEN, np.ones((3, 3))), .8))      # orilla casi negra: también es mar
     la_ = np.degrees(np.arctan(np.sinh(np.pi * (1 - 2 * (np.arange(Y0, Y1) + .5) / N))))[:, None]; mar = np.maximum(mar, G(((la_ > 62) & (h < -12) & (f.max(2) - f.min(2) < 60) & (cv2.erode((f.min(2) > 150).astype(np.uint8), np.ones((41, 41))) == 0)).astype(np.float32), .8))
     lat = np.degrees(np.arctan(np.sinh(np.pi * (1 - 2 * (np.arange(Y0, Y1) + .5) / N))))[:, None]; px = (40075016 / N * np.cos(np.radians(np.clip(lat, -82, 82)))).astype(np.float32); E = 1.75 * (40075016 / N / 300) ** .60
     def luz(a, e):

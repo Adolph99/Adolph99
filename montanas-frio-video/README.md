@@ -1,6 +1,6 @@
 # ¿Por qué nieva en las montañas de México, si está en el trópico?
 
-Vídeo vertical (1080 × 1920, 1 min 52 s sin voz grabada) con el estilo de mapas de @ge0mad_: una sola toma sobre el globo real, toda en México: de la playa de Veracruz a la cima del Pico de Orizaba, al espacio, y a los cuatro volcanes donde nieva.
+Vídeo vertical (1080 × 1920, 1 min 30 s, con la voz del usuario) con el estilo de mapas de @ge0mad_: una sola toma sobre el globo real, toda en México: de la playa de Veracruz a la cima del Pico de Orizaba, al espacio, y a los cuatro volcanes donde nieva.
 
 - `guion.json` / `guion_tts.txt`: texto. `src/tiempos.py` estima el segundo de cada palabra por sílabas; cuando haya voz, `public/voz.wav` y `datos/palabras.json` (`[escena, palabra, inicio, fin]`) y todo se recoloca solo. `tools/palabras.py` saca esos tiempos.
 - `src/escenas.py`: cámara, rótulos y animaciones. `src/dibujo.py`: el sol, la cancha, la lupa, la burbuja, la nube y los copos. `src/engine.py`, `geo.py`: el globo (motor de `everest-video`, sin los efectos que aquí no se usan).
