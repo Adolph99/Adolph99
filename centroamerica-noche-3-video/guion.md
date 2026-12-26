@@ -22,6 +22,7 @@ Las luces citadas se comprobaron en el mapa que usará el vídeo (NASA Black Mar
 
 ## Datos y fuentes
 - Mayas: 61 480 estructuras en 2 144 km² del Petén (Canuto et al., Science 2018). Entre 9,5 y 16 millones en las tierras bajas mayas, 95 000 km², años 600-900 (Tulane, 2025). El área incluye partes de México y Belice; por eso se dice «en toda esa región».
+- Gancho «más gente hace mil doscientos años que hoy»: 80-120 habitantes por km² en la zona del Petén medida con láser, años 650-800 (Canuto et al., 2018), frente a unos 17-18 por km² hoy en el departamento (640 151 habitantes en 2023, proyección del INE).
 - 6,2 millones de mayas en Guatemala: censo de 2018.
 - Escondida: mayor productora de cobre, cerca del 5 % mundial (Mining.com, CNES).
 - Darién: 106 km entre Yaviza y Turbo; otras fuentes dan 130.
