@@ -10,15 +10,13 @@ def pon(a, b, en, fi, fo, g=1.0):
     i = S(en); L = min(L, n-i); out[i:i+L] += (s*w[:, None])[:L]
 J = .09                                            # los empalmes caen justo después del golpe
 F = D + 28*B                                       # aquí acaba el recuerdo
-for k in (0, 4, 8): pon(R0+J, R0+4*B+J+.06, k*B+J, .05, .06, 1.25)   # tres compases de respiro…
-pon(R0+J, E0-.30, 12*B+J, .06, .02, 1.25)           # …y los dos compases con la subida
-pon(E0-.32, 43.66, D-.32, .02, 1.2)                # redoble y estribillo entero
-pon(R0+J, R0+5.6*B, F+4*B+J, .9, .5, 1.3)          # final: vuelve el respiro
-pon(R0+J+1.6*B, R0+4*B, F+9.6*B-.3+J, .3, .9, 1.2)
-t = np.arange(n)/sr; lp = [sosfilt(butter(2, f, fs=sr, output='sos'), out, axis=0) for f in (3800, 1300)]
+pon(E0-D, 43.66, 0, .25, 1.2)                      # la canción seguida, sin repetir nada: rap, respiro con subida y estribillo entero
+pon(R0+J, E0-.30, F+2*B+J, .7, 1.3, 1.5)           # final: vuelve el respiro, también de una sola pieza
+t = np.arange(n)/sr; out *= np.interp(t, [0, 4.9, 7.2, 8, D-.42, D-.32, DUR], [.72, .72, 1, 1.25, 1.25, 1, 1])[:, None]  # el rap, un poco más bajo que el estribillo
+lp = [sosfilt(butter(2, f, fs=sr, output='sos'), out, axis=0) for f in (3800, 1300)]
 def mez(a, b, t0, t1): k = np.clip((t-t0)/(t1-t0), 0, 1)[:, None]; k = k*k*(3-2*k); return a*(1-k)+b*k
-y = mez(out, lp[0], F-.05, F+.5); y = mez(y, lp[1], F+.4, F+2.4); y = mez(y, lp[0], F+3.2, F+5)
-g = np.interp(t, [0, F-.03, F+.35, F+3, DUR-3.4, DUR-.25, DUR], [1, 1, .66, .5, .8, 0, 0])
+y = mez(out, lp[0], F-.05, F+.5); y = mez(y, lp[1], F+.4, F+2.4); y = mez(y, lp[0], F+2.4, F+4)
+g = np.interp(t, [0, F-.03, F+.35, F+3, DUR-2.6, DUR-.4, DUR], [1, 1, .7, .75, .85, 0, 0])
 rng = np.random.default_rng(4); L = S(2.8); ir = rng.normal(size=(L, 2))*np.exp(-np.arange(L)/sr*2.2)[:, None]; ir = sosfilt(butter(2, 3000, fs=sr, output='sos'), ir, axis=0); ir /= np.sqrt((ir**2).sum(0))
 send = y*np.clip((t-F+.3)/.4, 0, 1)[:, None]; wet = np.stack([fftconvolve(send[:, c], ir[:, c])[:n] for c in (0, 1)], 1)
 y = (y+.25*wet)*g[:, None]; y *= min(1.45, .95/np.abs(y).max()); sf.write(sys.argv[2], y, sr)
