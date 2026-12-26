@@ -18,3 +18,11 @@
 | Tratado de 1933 | Convención de Montevideo, artículos 1 y 3. La firmaron países americanos: es una referencia, no una ley mundial | https://en.wikipedia.org/wiki/Montevideo_Convention |
 
 Leídas en la página original: las de Wikipedia de Transnistria, su rublo, Kosovo, Taiwán (exteriores y Juegos), Sáhara, MINURSO, la república saharaui y Montevideo (las largas, en parte). El resto se ha visto en resúmenes del buscador.
+
+## Segunda revisión, antes de la versión final (26 de diciembre de 2026)
+Sin errores que obliguen a cambiar la voz. Visto en resultados de búsqueda, salvo la página de Wikipedia de MINURSO, leída en parte:
+- **Sáhara**: MINURSO dejó de operar el 1-11-2026 tras no renovarse el mandato; su liquidación se encargó el 6 de noviembre, así que «la misión cerró» resume bien el final de sus operaciones. https://www.crisisgroup.org/qna/middle-east-north-africa/western-sahara/what-withdrawal-un-mission-means-western-sahara
+- **Taiwán**: siguen siendo 12 en noviembre de 2026. Ojo: Honduras ha terminado de evaluar si restablece relaciones; si lo hace, serían 13. https://focustaiwan.tw/politics/202612260005
+- **España y Kosovo**: sigue sin reconocerlo, aunque acepta sus pasaportes desde 2024. https://theobjective.com/espana/2026-11-16/albares-dice-espana-nunca-sera-obstaculo-camino-kosovo-ue/
+- **Unión Africana**: en abril de 2026 repitió que no considera Estado a Somalilandia. https://au.int/en/pressreleases/20260419/statement-au-commission-israels-reported-decision-regarding-somaliland
+- **«Un pasaporte que nadie acepta»**: licencia referida a Transnistria. Los de Kosovo y Taiwán sí sirven para viajar a muchos países.
