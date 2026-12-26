@@ -3,7 +3,7 @@ import json, re
 from PIL import ImageFont
 EM = 78; FU = ImageFont.truetype("public/fonts/barlow-condensed-latin-600-normal.ttf", EM); ancho = lambda s: FU.getlength(s) / 32.5      # la línea nunca pasa de 800 px: cabe en la zona segura
 W = json.load(open("publicar/palabras.json")); FIN = 93.3; MAX = 23; X, Y = 502, 1246      # posición fija, algo por debajo del centro
-FLOJAS = set("este cuántos quién a al con contra de del desde el en ese esa es está están la las lo los más muy ni no o para pero por que qué se si sin su tan te tu un una unos y ¿quién entonces, unas dos hay ¿y ¿has casi cada todos todo donde porque hasta hacia cerca otra san su sus treinta catorce más ese grandes agua así seis diez grandes son tiene va uno 195 193 34 1960 26 solo otro estados reino unión mar embajada llegó sigue".split())
+FLOJAS = set("este a al con contra de del desde el en ese esa es está están la las lo los más muy ni no o para pero por que qué se si sin su tan te tu un una unos y ¿quién entonces, unas dos hay ¿y ¿has casi cada todos todo donde porque hasta hacia cerca otra san su sus treinta catorce más ese grandes agua así seis diez grandes son tiene va uno 195 193 34 1960 26 solo otro estados reino unión mar embajada llegó sigue".split())
 # ---------- trozos de una línea ----------
 F = []; f = []
 for i, (w, t) in enumerate(W):
@@ -22,7 +22,13 @@ def parte(f):
     r = []; b = n
     while b: a = best[b][1]; r.append(f[a:b]); b = a
     return r[::-1]
-T = [p for f in F for p in parte(f)]
+MANO = ["Un año después, | ya tiene embajada | en Jerusalén | y ha convertido | el 26 de diciembre | en día festivo.", "Entonces, | ¿cuántos países | hay en el mundo?"]      # frases partidas a mano
+def parte_(f):
+    st = " ".join(W[j][0] for j in f)
+    for m in MANO:
+        if m.replace(" | ", " ") == st: i = iter(f); return [[next(i) for _ in q.split()] for q in m.split(" | ")]
+    return parte(f)
+T = [p for f in F for p in parte_(f)]
 # ---------- salida ----------
 h = lambda t: "%d:%02d:%05.2f" % (t // 3600, t // 60 % 60, t % 60); s = lambda t: "%02d:%02d:%02d,%03d" % (t // 3600, t // 60 % 60, t % 60, round(t % 1 * 1000) % 1000)
 A = ["[Script Info]", "ScriptType: v4.00+", "PlayResX: 1080", "PlayResY: 1920", "ScaledBorderAndShadow: yes", "YCbCr Matrix: TV.709", "", "[V4+ Styles]",

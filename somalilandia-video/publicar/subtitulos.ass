@@ -215,14 +215,14 @@ Dialogue: 0,0:01:13.60,0:01:14.47,S,,0,0,0,,{\pos(502,1246)\fad(0,90)}prefiere s
 Dialogue: 0,0:01:14.83,0:01:14.96,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Un año después,
 Dialogue: 0,0:01:14.96,0:01:15.20,S,,0,0,0,,{\pos(502,1246)}Un año después,
 Dialogue: 0,0:01:15.20,0:01:15.78,S,,0,0,0,,{\pos(502,1246)}Un año después,
-Dialogue: 0,0:01:15.78,0:01:15.84,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}ya tiene embajada en
-Dialogue: 0,0:01:15.84,0:01:16.16,S,,0,0,0,,{\pos(502,1246)}ya tiene embajada en
-Dialogue: 0,0:01:16.16,0:01:16.64,S,,0,0,0,,{\pos(502,1246)}ya tiene embajada en
-Dialogue: 0,0:01:16.64,0:01:16.72,S,,0,0,0,,{\pos(502,1246)}ya tiene embajada en
-Dialogue: 0,0:01:16.72,0:01:17.36,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Jerusalén y ha convertido
-Dialogue: 0,0:01:17.36,0:01:17.52,S,,0,0,0,,{\pos(502,1246)}Jerusalén y ha convertido
-Dialogue: 0,0:01:17.52,0:01:17.68,S,,0,0,0,,{\pos(502,1246)}Jerusalén y ha convertido
-Dialogue: 0,0:01:17.68,0:01:18.24,S,,0,0,0,,{\pos(502,1246)}Jerusalén y ha convertido
+Dialogue: 0,0:01:15.78,0:01:15.84,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}ya tiene embajada
+Dialogue: 0,0:01:15.84,0:01:16.16,S,,0,0,0,,{\pos(502,1246)}ya tiene embajada
+Dialogue: 0,0:01:16.16,0:01:16.64,S,,0,0,0,,{\pos(502,1246)}ya tiene embajada
+Dialogue: 0,0:01:16.64,0:01:16.72,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}en Jerusalén
+Dialogue: 0,0:01:16.72,0:01:17.36,S,,0,0,0,,{\pos(502,1246)}en Jerusalén
+Dialogue: 0,0:01:17.36,0:01:17.52,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}y ha convertido
+Dialogue: 0,0:01:17.52,0:01:17.68,S,,0,0,0,,{\pos(502,1246)}y ha convertido
+Dialogue: 0,0:01:17.68,0:01:18.24,S,,0,0,0,,{\pos(502,1246)}y ha convertido
 Dialogue: 0,0:01:18.24,0:01:18.40,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}el 26 de diciembre
 Dialogue: 0,0:01:18.40,0:01:18.88,S,,0,0,0,,{\pos(502,1246)}el 26 de diciembre
 Dialogue: 0,0:01:18.88,0:01:18.96,S,,0,0,0,,{\pos(502,1246)}el 26 de diciembre
@@ -246,19 +246,19 @@ Dialogue: 0,0:01:24.24,0:01:24.64,S,,0,0,0,,{\pos(502,1246)}Pero Estados Unidos
 Dialogue: 0,0:01:24.64,0:01:25.04,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}sigue sin reconocerlo.
 Dialogue: 0,0:01:25.04,0:01:25.20,S,,0,0,0,,{\pos(502,1246)}sigue sin reconocerlo.
 Dialogue: 0,0:01:25.20,0:01:26.56,S,,0,0,0,,{\pos(502,1246)}sigue sin reconocerlo.
-Dialogue: 0,0:01:26.56,0:01:27.19,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Entonces, ¿cuántos
-Dialogue: 0,0:01:27.19,0:01:27.68,S,,0,0,0,,{\pos(502,1246)}Entonces, ¿cuántos
-Dialogue: 0,0:01:27.68,0:01:28.08,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}países hay en el mundo?
-Dialogue: 0,0:01:28.08,0:01:28.24,S,,0,0,0,,{\pos(502,1246)}países hay en el mundo?
-Dialogue: 0,0:01:28.24,0:01:28.40,S,,0,0,0,,{\pos(502,1246)}países hay en el mundo?
-Dialogue: 0,0:01:28.40,0:01:28.56,S,,0,0,0,,{\pos(502,1246)}países hay en el mundo?
-Dialogue: 0,0:01:28.56,0:01:29.09,S,,0,0,0,,{\pos(502,1246)}países hay en el mundo?
-Dialogue: 0,0:01:29.09,0:01:29.52,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Depende de a quién le
-Dialogue: 0,0:01:29.52,0:01:29.68,S,,0,0,0,,{\pos(502,1246)}Depende de a quién le
-Dialogue: 0,0:01:29.68,0:01:29.84,S,,0,0,0,,{\pos(502,1246)}Depende de a quién le
-Dialogue: 0,0:01:29.84,0:01:30.08,S,,0,0,0,,{\pos(502,1246)}Depende de a quién le
-Dialogue: 0,0:01:30.08,0:01:30.24,S,,0,0,0,,{\pos(502,1246)}Depende de a quién le
-Dialogue: 0,0:01:30.24,0:01:31.20,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}preguntes.
+Dialogue: 0,0:01:26.56,0:01:27.19,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Entonces,
+Dialogue: 0,0:01:27.19,0:01:27.68,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}¿cuántos países
+Dialogue: 0,0:01:27.68,0:01:28.08,S,,0,0,0,,{\pos(502,1246)}¿cuántos países
+Dialogue: 0,0:01:28.08,0:01:28.24,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}hay en el mundo?
+Dialogue: 0,0:01:28.24,0:01:28.40,S,,0,0,0,,{\pos(502,1246)}hay en el mundo?
+Dialogue: 0,0:01:28.40,0:01:28.56,S,,0,0,0,,{\pos(502,1246)}hay en el mundo?
+Dialogue: 0,0:01:28.56,0:01:29.09,S,,0,0,0,,{\pos(502,1246)}hay en el mundo?
+Dialogue: 0,0:01:29.09,0:01:29.52,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Depende de a quién
+Dialogue: 0,0:01:29.52,0:01:29.68,S,,0,0,0,,{\pos(502,1246)}Depende de a quién
+Dialogue: 0,0:01:29.68,0:01:29.84,S,,0,0,0,,{\pos(502,1246)}Depende de a quién
+Dialogue: 0,0:01:29.84,0:01:30.08,S,,0,0,0,,{\pos(502,1246)}Depende de a quién
+Dialogue: 0,0:01:30.08,0:01:30.24,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}le preguntes.
+Dialogue: 0,0:01:30.24,0:01:31.20,S,,0,0,0,,{\pos(502,1246)}le preguntes.
 Dialogue: 0,0:01:31.20,0:01:31.60,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}¿Tú la pondrías
 Dialogue: 0,0:01:31.60,0:01:31.76,S,,0,0,0,,{\pos(502,1246)}¿Tú la pondrías
 Dialogue: 0,0:01:31.76,0:01:32.24,S,,0,0,0,,{\pos(502,1246)}¿Tú la pondrías
