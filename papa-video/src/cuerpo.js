@@ -1,24 +1,28 @@
 // Anatomía: brazos y piernas con volumen, manos con palma y dedos, torsos con hombros fundidos, cuello y zapatos.
 // Ángulos en radianes con 0 = hacia abajo y π/2 = hacia +x (como dir() del núcleo).
 module.exports = n => {
-  const {INK, TAU, cl, lerp, mix2, shade, line, circ, ell, poly} = n, PIEL = '#fdfdff';
-  const curva = K => u => {let i = 0; while (i < K.length - 2 && u > K[i + 1][0]) i++; const [a, p] = K[i], [b, q] = K[i + 1], k = cl((u - a) / (b - a)); return lerp(p, q, k * k * (3 - 2 * k));};
+  const {INK, TAU, cl, lerp, ss, mix2, mezcla, shade, line, circ, ell, poly} = n, PIEL = '#fdfdff';
+  // curva suave que pasa por todas las medidas, sin escalones
+  const curva = K => u => {let i = 0; while (i < K.length - 2 && u > K[i + 1][0]) i++; const p = j => K[Math.max(0, Math.min(K.length - 1, j))], m = j => (p(j + 1)[1] - p(j - 1)[1]) / ((p(j + 1)[0] - p(j - 1)[0]) || 1), [a, y0] = K[i], [b, y1] = K[i + 1], h = b - a, k = cl((u - a) / h), k2 = k * k, k3 = k2 * k; return (2 * k3 - 3 * k2 + 1) * y0 + (k3 - 2 * k2 + k) * h * m(i) + (3 * k2 - 2 * k3) * y1 + (k3 - k2) * h * m(i + 1);};
   // anchos medidos a lo largo del miembro: hombro, bíceps, codo, antebrazo, muñeca / cadera, muslo, rodilla, pantorrilla, tobillo
   const BRAZO = curva([[0, 20], [.2, 21.5], [.5, 17.5], [.64, 18.5], [1, 12.5]]), PIERNA = curva([[0, 27], [.2, 26], [.5, 20.5], [.66, 21], [1, 16.5]]), DESNUDA = curva([[0, 22], [.2, 21.5], [.5, 16], [.66, 17.5], [1, 10.5]]);
   /** Eje de un miembro de tres puntos: la articulación se redondea, y comba (gemelo) desplaza la masa hacia un lado. */
   const eje = (a, b, d, r = 8, comba = 0) => {
     const l1 = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, l2 = Math.hypot(d[0] - b[0], d[1] - b[1]) || 1, p = mix2(b, a, Math.min(.45, r / l1)), q = mix2(b, d, Math.min(.45, r / l2)), P = [];
-    for (let i = 0; i <= 6; i++) P.push(mix2(a, p, i / 6)); for (let i = 1; i < 5; i++) {const k = i / 5; P.push(mix2(mix2(p, b, k), mix2(b, q, k), k));} for (let i = 0; i <= 7; i++) P.push(mix2(q, d, i / 7));
-    if (comba) {const nx = -(d[1] - b[1]) / l2, ny = (d[0] - b[0]) / l2; for (let i = 11; i < P.length; i++) {const k = Math.sin(Math.PI * Math.pow((i - 10) / (P.length - 10), .7)); P[i] = [P[i][0] + nx * comba * k, P[i][1] + ny * comba * k];}}
+    for (let i = 0; i <= 16; i++) P.push(mix2(a, p, i / 16)); for (let i = 1; i < 9; i++) {const k = i / 9; P.push(mix2(mix2(p, b, k), mix2(b, q, k), k));} for (let i = 0; i <= 18; i++) P.push(mix2(q, d, i / 18));
+    if (comba) {const nx = -(d[1] - b[1]) / l2, ny = (d[0] - b[0]) / l2; for (let i = 25; i < P.length; i++) {const k = Math.sin(Math.PI * Math.pow((i - 24) / (P.length - 24), .7)); P[i] = [P[i][0] + nx * comba * k, P[i][1] + ny * comba * k];}}
     let s = 0; const U = [0]; for (let i = 1; i < P.length; i++) {s += Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); U.push(s);} return {P, U: U.map(u => u / (s || 1))};
   };
-  const traza = (c, {P, U}, f, mas, col, dx = 0, dy = 0, k = 1) => {c.lineCap = 'round'; c.strokeStyle = col; for (let i = 0; i < P.length - 1; i++) {c.beginPath(); c.moveTo(P[i][0] + dx, P[i][1] + dy); c.lineTo(P[i + 1][0] + dx, P[i + 1][1] + dy); c.lineWidth = f((U[i] + U[i + 1]) / 2) * k + mas; c.stroke();}};
+  const traza = (c, {P, U}, f, mas, col, dx = 0, dy = 0, k = 1) => {c.lineCap = 'round'; const fc = typeof col === 'function', fm = typeof mas === 'function'; if (!fc) c.strokeStyle = col; for (let i = 0; i < P.length - 1; i++) {const u = (U[i] + U[i + 1]) / 2, ex = fm ? mas(u) : mas, w = f(u) * k + ex; if (w <= .3 || fm && ex < .5) continue; if (fc) c.strokeStyle = col(u); c.beginPath(); c.moveTo(P[i][0] + dx, P[i][1] + dy); c.lineTo(P[i + 1][0] + dx, P[i + 1][1] + dy); c.lineWidth = w; c.stroke();}};
   /** Miembro con volumen. pts = [raíz, articulación, extremo]; W = perfil de anchos; k = grosor. */
   const miembro = (c, pts, W, k, col, o = {}) => {
-    const e = eje(...pts, o.r, o.comba), f = u => W(u) * k; if (o.sil) return traza(c, e, f, 0, o.sil); traza(c, e, f, 9, INK); traza(c, e, f, 0, shade(col, -.15)); traza(c, e, f, 0, col, 1.5, -1.5, .7);
+    const e = eje(...pts, o.r, o.comba), f = u => W(u) * k; if (o.sil) return traza(c, e, f, 0, o.sil); if (o.fase === 'tinta') return traza(c, e, f, 9, INK);
+    // nace: la línea aparece poco a poco desde la axila, y el color sale del propio torso
+    const osc = shade(col, -.15), de = o.nace, tono = (q, u) => mezcla(de, q, ss(.04, .42, u)); if (o.fase === 'cose') return traza(c, e, u => f(u) * (1 - ss(.05, .34, u)), 0, u => tono(col, u));
+    traza(c, e, f, de && !o.entero ? u => 9 * ss(.03, .3, u) : 9, INK); traza(c, e, f, 0, de ? u => tono(osc, u) : osc); traza(c, e, f, 0, de ? u => tono(col, u) : col, 1.5, -1.5, .7);
     const [a, b, d] = pts, x1 = b[0] - a[0], y1 = b[1] - a[1], x2 = d[0] - b[0], y2 = d[1] - b[1], cr = (x1 * y2 - y1 * x2) / ((Math.hypot(x1, y1) || 1) * (Math.hypot(x2, y2) || 1));
     if (o.tela !== 0 && Math.abs(cr) > .5) {const s = Math.sign(cr), m = mix2(a, d, .5), l = Math.hypot(m[0] - b[0], m[1] - b[1]) || 1, ux = (m[0] - b[0]) / l, uy = (m[1] - b[1]) / l, w = f(.5) / 2; c.beginPath(); c.moveTo(b[0] + ux * w * 1.02 - uy * w * .3, b[1] + uy * w * 1.02 + ux * w * .3); c.quadraticCurveTo(b[0] + ux * w * .3, b[1] + uy * w * .3, b[0] + ux * w * .25 + uy * w * .55, b[1] + uy * w * .25 - ux * w * .55); c.lineCap = 'round'; c.lineWidth = 2; c.strokeStyle = shade(col, -.27); c.stroke();}
-    if (o.puno) {const i = e.P.length - 2, [p, q] = [e.P[i], e.P[i + 1]], l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1, w = f(.97) / 2, nx = -(q[1] - p[1]) / l, ny = (q[0] - p[0]) / l, x = lerp(p[0], q[0], .35), y = lerp(p[1], q[1], .35); line(c, [[x - nx * w, y - ny * w], [x + nx * w, y + ny * w]], 2.4, shade(col, -.36));}
+    if (o.puno) {const i = e.P.length - 4, [p, q] = [e.P[i], e.P[i + 3]], l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1, w = f(.97) / 2, nx = -(q[1] - p[1]) / l, ny = (q[0] - p[0]) / l, x = lerp(p[0], q[0], .35), y = lerp(p[1], q[1], .35); line(c, [[x - nx * w, y - ny * w], [x + nx * w, y + ny * w]], 2.4, shade(col, -.36));}
   };
 
   // ---------- manos ----------
@@ -47,9 +51,9 @@ module.exports = n => {
   const muneca = h => [h.x - Math.sin(h.a) * 10.5 * h.s, h.y - Math.cos(h.a) * 10.5 * h.s];
   const pinta = (c, h, o = {}) => mano(c, h.x, h.y, o.a === undefined ? h.a : n.rad(o.a), o.t || h.t || 'rel', o.m || h.m, {s: h.s, col: h.col, ...o});
   /** Brazo entero. raiz, codo, h = mano (de enMano). */
-  const brazo = (c, raiz, codo, h, col, k = 1, o = {}) => {const p = muneca(h), piel = !!o.piel; if (!o.sil && h.t) line(c, [mix2(codo, p, .8), [h.x, h.y]], 9.5 * h.s + 4.4, INK); miembro(c, [raiz, codo, mix2(p, codo, .06)], BRAZO, k, col, {sil: o.sil, puno: !piel, tela: piel ? 0 : 1, r: 7}); if (h.t) o.sil ? mano(c, h.x, h.y, h.a, h.t, h.m, {s: h.s, sil: o.sil}) : pinta(c, h);};
-  /** Borra la tinta entre hombro y torso: el brazo nace del cuerpo. */
-  const funde = (c, x, y, r, col) => circ(c, x, y, r, col);
+  const brazo = (c, raiz, codo, h, col, k = 1, o = {}) => {const p = muneca(h), piel = !!o.piel, pts = [raiz, codo, mix2(p, codo, .06)]; if (o.fase) return miembro(c, pts, BRAZO, k, col, {...o, r: 7}); if (!o.sil && h.t) line(c, [mix2(codo, p, .8), [h.x, h.y]], 9.5 * h.s + 4.4, INK); miembro(c, pts, BRAZO, k, col, {sil: o.sil, nace: o.nace, entero: o.entero, puno: !piel, tela: piel ? 0 : 1, r: 7}); if (h.t) o.sil ? mano(c, h.x, h.y, h.a, h.t, h.m, {s: h.s, sil: o.sil}) : pinta(c, h);};
+  /** Sombra suave del brazo sobre lo que tiene detrás (llamar con el recorte ya puesto). */
+  const roce = (c, raiz, codo, h, k = 1) => {const e = eje(raiz, codo, muneca(h), 7), P = e.P.slice(7).map(p => [p[0] + 2.6, p[1] + 5]); line(c, P, 25 * k, 'rgba(24,20,58,.17)');};
 
   // ---------- piernas y pies ----------
   const pierna = (c, pts, col, o = {}) => miembro(c, pts, o.piel ? DESNUDA : PIERNA, o.k || 1, col, {r: 9, comba: o.comba || 0, sil: o.sil, puno: !o.piel && !o.sil, tela: o.piel ? 0 : 1});
@@ -64,7 +68,12 @@ module.exports = n => {
   const sendaLado = (c, T, g = 0, k = 1) => {c.beginPath(); c.moveTo(-8 * k, -7); c.bezierCurveTo(-17 * k, -4, -21.5 * k, 12, -20 * k, 30); c.bezierCurveTo(-18.5 * k, 48, -14 * k, 56, -15 * k, T - 24); c.bezierCurveTo(-19.5 * k, T - 12, -19.5 * k, T + 4, -16 * k, T + 13); c.lineTo(17 * k, T + 12); c.bezierCurveTo(20 * k, T - 4, (18.5 + g) * k, T - 18, (17.5 + g) * k, T - 32); c.bezierCurveTo((18 + g * .5) * k, 44, 21.5 * k, 34, 20 * k, 20); c.bezierCurveTo(18.5 * k, 4, 14 * k, -5, 8 * k, -7); c.closePath();};
   const torsoLado = (c, J, T, top, o = {}) => {const a = Math.atan2(J.hip[0] - J.sh[0], J.hip[1] - J.sh[1]); c.save(); c.translate(...J.sh); c.rotate(-a); sendaLado(c, T, o.panza || 0, o.k || 1); c.lineJoin = 'round'; if (o.sil) {c.fillStyle = o.sil; c.fill(); c.restore(); return;} c.lineWidth = 9; c.strokeStyle = INK; c.stroke(); c.fillStyle = shade(top, -.13); c.fill(); c.save(); c.clip(); c.translate(4.5, -2); sendaLado(c, T, o.panza || 0, (o.k || 1) * .92); c.fillStyle = top; c.fill(); c.restore(); line(c, [[-13, T + 7], [14.5, T + 6]], 2, shade(top, -.3)); if (o.dentro) o.dentro(c); c.restore();};
   /** Torso de frente o de espaldas, con trapecios, deltoides, cintura y cadera. fem estrecha hombros y cintura. */
-  const sendaF = (c, J, an, fem) => {const [x, y] = J.hip, [a, b] = J.sh, W = (fem ? 16 : 20) * an, C = (fem ? 22.5 : 21) * an; c.beginPath(); c.moveTo(a - 8.5, b - 12); c.quadraticCurveTo(a - 12 * an, b - 5, a - 23 * an, b - 1.5); c.quadraticCurveTo(a - 32.5 * an, b + 2, a - 31.5 * an, b + 17); c.quadraticCurveTo(a - 27 * an, b + 32, a - 24.5 * an, b + 38); c.quadraticCurveTo(x - W, y - 34, x - W, y - 24); c.quadraticCurveTo(x - C, y - 10, x - C, y + 10); c.lineTo(x + C, y + 10); c.quadraticCurveTo(x + C, y - 10, x + W, y - 24); c.quadraticCurveTo(x + W, y - 34, a + 24.5 * an, b + 38); c.quadraticCurveTo(a + 27 * an, b + 32, a + 31.5 * an, b + 17); c.quadraticCurveTo(a + 32.5 * an, b + 2, a + 23 * an, b - 1.5); c.quadraticCurveTo(a + 12 * an, b - 5, a + 8.5, b - 12); c.closePath();};
+  const sendaF = (c, J, an, fem, sigue) => {const [x, y] = J.hip, [a, b] = J.sh, W = (fem ? 16 : 20) * an, C = (fem ? 22.5 : 21) * an; if (!sigue) c.beginPath(); c.moveTo(a - 8.5, b - 12); c.quadraticCurveTo(a - 12 * an, b - 5, a - 23 * an, b - 1.5); c.quadraticCurveTo(a - 32.5 * an, b + 2, a - 31.5 * an, b + 17); c.quadraticCurveTo(a - 27 * an, b + 32, a - 24.5 * an, b + 38); c.quadraticCurveTo(x - W, y - 34, x - W, y - 24); c.quadraticCurveTo(x - C, y - 10, x - C, y + 10); c.lineTo(x + C, y + 10); c.quadraticCurveTo(x + C, y - 10, x + W, y - 24); c.quadraticCurveTo(x + W, y - 34, a + 24.5 * an, b + 38); c.quadraticCurveTo(a + 27 * an, b + 32, a + 31.5 * an, b + 17); c.quadraticCurveTo(a + 32.5 * an, b + 2, a + 23 * an, b - 1.5); c.quadraticCurveTo(a + 12 * an, b - 5, a + 8.5, b - 12); c.closePath();};
+  /** Ejecuta f solo dentro del torso. */
+  const dentroF = (c, J, an, fem, f) => {c.save(); sendaF(c, J, an, fem); c.clip(); f(); c.restore();};
+  /** Vuelve a pintar un brazo de frente cuando hay algo entre él y el cuerpo; la línea exterior solo se ve fuera del torso. */
+  const brazoSobre = (c, J, an, fem, raiz, codo, h, col, k = 1) => {c.save(); c.beginPath(); c.rect(-900, -900, 1800, 1800); sendaF(c, J, an, fem, 1); c.clip('evenodd'); brazo(c, raiz, codo, h, col, k, {fase: 'tinta'}); c.restore(); brazo(c, raiz, codo, h, col, k, {nace: col});};
+  const dentroLado = (c, J, T, o, f) => {const a = Math.atan2(J.hip[0] - J.sh[0], J.hip[1] - J.sh[1]); c.save(); c.translate(...J.sh); c.rotate(-a); sendaLado(c, T, o.panza || 0, o.k || 1); c.rotate(a); c.translate(-J.sh[0], -J.sh[1]); c.clip(); f(); c.restore();};
   const torsoF = (c, J, top, an, o = {}) => {const [a, b] = J.sh, [x, y] = J.hip; sendaF(c, J, an, o.fem); c.lineJoin = 'round'; c.lineWidth = 5; c.fillStyle = top; c.fill(); c.save(); c.clip(); c.fillStyle = shade(top, -.13); c.beginPath(); c.moveTo(a - 34 * an, b + 16); c.quadraticCurveTo(a - 16 * an, b + 50, x - 11 * an, y + 12); c.lineTo(x - 40, y + 12); c.fill(); if (o.esp) {line(c, [[a, b + 14], [x, y - 14]], 2.2, shade(top, -.16)); for (const s of [-1, 1]) {c.beginPath(); c.moveTo(a + s * 17 * an, b + 18); c.quadraticCurveTo(a + s * 8 * an, b + 30, a + s * 13 * an, b + 42); c.lineWidth = 2.2; c.strokeStyle = shade(top, -.2); c.stroke();}} c.restore(); sendaF(c, J, an, o.fem); c.lineWidth = 5; c.strokeStyle = INK; c.stroke();
     if (!o.esp) {c.beginPath(); c.moveTo(a - 9, b - 11); c.quadraticCurveTo(a, b + 7, a + 9, b - 11); c.closePath(); c.fillStyle = o.piel || PIEL; c.fill(); c.lineWidth = 3; c.stroke();} else line(c, [[a - 8, b - 9], [a, b - 6.5], [a + 8, b - 9]], 3.4, shade(top, -.24)); line(c, [[x - 18 * an, y + 5], [x + 18 * an, y + 5]], 2, shade(top, -.3));};
 
@@ -82,5 +91,5 @@ module.exports = n => {
   };
   /** Huella de una manita: rechoncha, dedos hacia arriba. */
   const huella = (c, x, y, s, col, r = 0) => {c.save(); c.translate(x, y); c.rotate(r); mano(c, 0, 2 * s, Math.PI, 'abi', -1, {s: 1.18 * s, sil: col, mas: 1.1}); c.restore();};
-  return {miembro, brazo, mano, enMano, pinta, funde, pierna, zapato, zapatoF, cuello, torsoLado, torsoF, manoGrande, huella, muneca, BRAZO, DEDOS};
+  return {miembro, brazo, mano, enMano, pinta, brazoSobre, roce, dentroF, dentroLado, pierna, zapato, zapatoF, cuello, torsoLado, torsoF, manoGrande, huella, muneca, BRAZO, DEDOS};
 };

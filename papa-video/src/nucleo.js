@@ -114,17 +114,18 @@ const fig = (c, J, L, o = {}) => {
   if (SECO.on) {if (L.heroe) SECO.hd = J.hd; return;} const {t = 0, w = () => 0, sil} = o, S = L.skin || '#fdfdff', far = h => shade(h, -.3), top = L.top, sl = L.sleeve || S;
   const C = module.exports.C, kb = L.br || 1, piel = L.piernas === 'piel', q0 = {gira: .1, m: 1, s: L.ms || 1}; J.mN = C.enMano(J.aN[0], J.aN[1], o.mN, {...q0, col: S}); J.mF = C.enMano(J.aF[0], J.aF[1], o.mF, {...q0, col: '#cfd0dc'});
   const leg = (q, f) => {const lc = f ? far(L.legs) : L.legs; C.pierna(c, [J.hip, q[0], mix2(q[0], q[1], .97)], lc, {sil, piel, k: L.pk, comba: 1.6}); C.zapato(c, q[1], q[2], f ? shade(L.shoe || '#ffffff', -.26) : L.shoe || '#ffffff', sil, L.sole || '#d9473a');};
-  const arm = (q, f) => {C.brazo(c, J.s0, q[0], f ? J.mF : J.mN, f ? far(sl) : sl, kb, {sil, piel: !L.sleeve}); if (!f && !sil && !L.chaleco) C.funde(c, J.s0[0], J.s0[1] + .5, 14.4 * kb, top);};
+  const arm = (q, f, fase) => {C.brazo(c, J.s0, q[0], f ? J.mF : J.mN, f ? far(sl) : sl, kb, {sil, fase, piel: !L.sleeve, nace: !f && !sil && !L.chaleco && L.sleeve ? top : 0});};
   const hx = J.hd[0], hy = J.hd[1], hr = 34 * (L.hs || 1), at = (x, y) => {const s = Math.sin(J.ha), k = Math.cos(J.ha), z = L.hs || 1; return [hx + (x * k - y * s) * z, hy + (x * s + y * k) * z];};
   if (o.behind) o.behind(c, J);
   if (L.tails) coleta(c, ...at(-15, -25), t, w, {ph: 2.7, far: true, up: .15, edad: L.edad, len: L.len ? L.len * .97 : 128, sil, silr: o.silr, ...o.hair});
   arm(J.aF, true); leg(J.lF, true);
   if (o.mid) o.mid(c, J);
   if (!sil && !o.headless) C.cuello(c, mix2(J.sh, J.hip, .04), mix2(J.sh, J.hd, .75), S, 15 * (L.br || 1));
-  leg(J.lN, false); C.torsoLado(c, J, TOR, top, {sil, panza: L.panza, k: L.tk}); const tr = [[J.sh[0], J.sh[1] + 4], J.hip];
+  leg(J.lN, false); if (!sil) arm(J.aN, false, 'tinta'); C.torsoLado(c, J, TOR, top, {sil, panza: L.panza, k: L.tk}); const tr = [[J.sh[0], J.sh[1] + 4], J.hip];
   if (L.jersey && !sil) {const a = Math.atan2(tr[1][0] - tr[0][0], tr[1][1] - tr[0][1]); c.save(); c.translate(...tr[0]); c.rotate(-a); rr(c, -17, -17, 34, 34 + TOR, 17); c.clip(); c.fillStyle = L.jersey; c.fillRect(-20, 14, 40, 13); c.fillRect(-20, 70, 40, 40); circ(c, 1, 48, 14.5, '#fff'); txt(c, L.num || '7', 1, 49, 23, '#1b1b28', {w: 900}); c.restore();}
   if (L.apron && !sil) {const n = [Math.cos(Math.atan2(J.sh[0] - J.hip[0], J.hip[1] - J.sh[1])), Math.sin(Math.atan2(J.sh[0] - J.hip[0], J.hip[1] - J.sh[1]))], k = mix2(J.lN[0], J.lF[0], .5), fw = Math.max(J.lN[0][0], J.lF[0][0], J.hip[0] + 6), bw = Math.min(J.lN[0][0], J.hip[0] - 4), P = [[J.sh[0] + n[0] * 5, J.sh[1] + 14], [J.sh[0] + n[0] * 18, J.sh[1] + 18], [J.hip[0] + n[0] * 21, J.hip[1] - 4], [fw + 16, k[1] - 4], [bw - 13, k[1] + 2], [J.hip[0] - n[0] * 20, J.hip[1] - 12], [J.hip[0] - n[0] * 13, J.hip[1] - 24]]; poly(c, P, lg(c, P[4][0], 0, P[3][0], 0, [[0, shade(L.apron, -.16)], [.6, L.apron], [1, shade(L.apron, .12)]]), 5);}
   if (o.pre) o.pre(c, J);
+  if (!sil) C.dentroLado(c, J, TOR, {panza: L.panza, k: L.tk}, () => {if (!o.headless) ell(c, hx, hy + 6, hr + 3, hr, 'rgba(24,20,58,.2)'); C.roce(c, J.s0, J.aN[0], J.mN, kb);}); // sombras de contacto
   if (o.brazoBajo) arm(J.aN, false); if (o.melena) o.melena(c, J); // el pelo y la barba caen por encima del hombro
   // cabeza
   if (o.headless) return;
@@ -133,8 +134,8 @@ const fig = (c, J, L, o = {}) => {
     c.save(); c.beginPath(); c.arc(hx, hy, hr - 2.2, 0, TAU); c.clip(); c.translate(hx, hy); c.rotate(J.ha); c.scale(L.hs || 1, L.hs || 1);
     c.fillStyle = 'rgba(70,72,120,.13)'; c.beginPath(); c.arc(-9, 5, 40, 0, TAU); c.arc(7, -5, 36, 0, TAU, true); c.fill();
     const ed = L.tails ? L.edad || 0 : 0, E = Math.max(0, ed), Y = Math.max(0, -ed), pelo = L.hair || colorPelo(ed); c.fillStyle = pelo; c.beginPath();
-    if (L.cap) {c.moveTo(40, -12); c.quadraticCurveTo(16, -15, 3, -9); c.lineTo(1, 1); c.quadraticCurveTo(-8, 2, -10, 10); c.quadraticCurveTo(-12, 22, -15, 36); c.lineTo(-46, 40); c.lineTo(-46, -46); c.lineTo(40, -46);} else {c.moveTo(27, -30); c.quadraticCurveTo(12, -13, -10, -12); c.quadraticCurveTo(-17, 8, -25, 26); c.lineTo(-46, 24); c.lineTo(-46, -46); c.lineTo(27, -46);}
-    c.closePath(); c.fill(); c.strokeStyle = shade(pelo, .16); c.lineWidth = 2; c.beginPath(); if (L.cap) {c.arc(2, 8, 33, -2.3, -1.2);} else {c.moveTo(8, -27); c.quadraticCurveTo(-8, -26, -18, -20);} c.stroke();
+    if (L.cap) {const p = L.calva || 0, g = lerp(-18, -156, p) * Math.PI / 180; if (p < .02) {c.moveTo(40, -12); c.quadraticCurveTo(16, -15, 3, -9);} else {c.moveTo(48 * Math.cos(g), 48 * Math.sin(g)); c.quadraticCurveTo(lerp(16, -8, p), lerp(-15, -20, p), 3, -9);} c.lineTo(1, 1); c.quadraticCurveTo(-8, 2, -10, 10); c.quadraticCurveTo(L.nuca ? 0 : -12, 22, L.nuca ? 0 : -15, 36); c.lineTo(-46, 40); if (L.calva) c.arc(0, 0, 48, Math.PI, lerp(-18, -156, L.calva) * Math.PI / 180 + TAU); else {c.lineTo(-46, -46); c.lineTo(40, -46);}} else {c.moveTo(27, -30); c.quadraticCurveTo(12, -13, -10, -12); c.quadraticCurveTo(-17, 8, -25, 26); c.lineTo(-46, 24); c.lineTo(-46, -46); c.lineTo(27, -46);}
+    c.closePath(); c.fill(); c.strokeStyle = shade(pelo, .16); c.lineWidth = 2; c.beginPath(); if (L.cap) {if (!(L.calva > .3)) c.arc(2, 8, 33, -2.3, -1.2);} else {c.moveTo(8, -27); c.quadraticCurveTo(-8, -26, -18, -20);} c.stroke();
     if (Y > 0) {c.fillStyle = pelo; c.beginPath(); c.moveTo(-14, -34); c.lineTo(36, -34); c.lineTo(36, -20); c.quadraticCurveTo(33, lerp(-22, -5, Y), 27, lerp(-22, -3, Y)); c.quadraticCurveTo(26, lerp(-22, -13, Y), 21, -18); c.quadraticCurveTo(20, lerp(-20, -7, Y), 13, lerp(-19, -6, Y)); c.quadraticCurveTo(10, -14, 2, -15); c.lineTo(-14, -14); c.fill();
       c.lineCap = 'round'; c.strokeStyle = `rgba(226,152,88,${.8 * Y})`; c.lineWidth = 2.2; for (const q of [[6, -29, 17, -26, 23, -17], [-4, -27, 6, -25, 13, -16]]) {c.beginPath(); c.moveTo(q[0], q[1]); c.quadraticCurveTo(q[2], q[3], q[4], q[5]); c.stroke();}
       c.fillStyle = `rgba(255,120,120,${.42 * Y})`; c.beginPath(); c.ellipse(15, 11, 8, 5, 0, 0, TAU); c.fill();}

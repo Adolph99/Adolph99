@@ -20,6 +20,8 @@ const iluminar = (c, o, dibuja) => {
   // volumen: el lado contrario a la luz principal cae en sombra; el lado de la luz se aclara
   let gx = 0, gyy = 0, T = 0; for (const f of F) {gx += f.d[0] * f.i; gyy += f.d[1] * f.i; T += f.i;} const m = Math.hypot(gx, gyy) || 1, e = 15 * S / Q; gx /= m; gyy /= m;
   if (T > 0) {
+    // modelado general: del lado de la luz, cálido y claro; hacia el contrario y los pies, frío y hondo
+    const f0 = F[0], cy0 = gy - 150 * S, R = 150 * S; op(cx, 'source-atop'); cx.fillStyle = lg(cx, x + gx * R, cy0 + gyy * R, x - gx * R, cy0 - gyy * R + 60 * S, [[0, `rgba(${f0.rgb},${.17 * cl(f0.i)})`], [.4, `rgba(${f0.rgb},0)`], [.45, `rgba(${LUZ.frio},0)`], [1, `rgba(${LUZ.frio},${cl(LUZ.si * .72)})`]]); cx.fillRect(X, Y, A, Z);
     op(x1, 'copy'); peq(x1, mas); op(x1, 'destination-out'); peq(x1, mas, gx * e, gyy * e); op(x1, 'source-in'); x1.fillStyle = `rgb(${LUZ.frio})`; x1.fillRect(0, 0, w6, h6);
     op(x2, 'copy'); x2.filter = `blur(${(.85 * S).toFixed(2)}px)`; x2.drawImage(b1, 0, 0); x2.filter = 'none'; op(cx, 'source-atop', cl(LUZ.si * 1.35)); cx.drawImage(b2, xq, yq, aq, zq, X, Y, A, Z);
   }
