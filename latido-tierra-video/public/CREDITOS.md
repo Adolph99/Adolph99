@@ -1,0 +1,7 @@
+- Fotosíntesis (GPP, 8 días, 2023): VIIRS/Suomi NPP VNP17A2H, NASA GIBS (dominio público)
+- Mapa: Blue Marble con relieve, NASA GIBS (dominio público)
+- Relieve sombreado: ASTER GDEM (NASA/METI), vía NASA GIBS
+- Costas: © colaboradores de OpenStreetMap (ODbL), vía NASA GIBS
+- Música: «The Hope», CC0, https://opengameart.org/content/the-hope
+- Latido: sintetizado en `tools/mezcla.py`
+- Tipografía: Barlow Condensed (OFL)

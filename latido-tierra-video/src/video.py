@@ -1,0 +1,154 @@
+"""video.py hoja salida.jpg t … | tramo salida.mp4 f0 f1 | plan      ESC=.5 ligera, 1 final; FPS"""
+import os, sys, math, json, subprocess; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import numpy as np, cv2; from PIL import Image, ImageDraw, ImageFont
+from scipy.interpolate import PchipInterpolator; from scipy.ndimage import gaussian_filter1d
+from globo import Globo, Vista, vec, norm; from tiempos import cue, lineas, FIN, R
+ESC = float(os.environ.get("ESC", .5)); FPS = int(os.environ.get("FPS", 30)); W, H = round(1080 * ESC), round(1920 * ESC); HZ = 100; NT = int(FIN * HZ) + 2
+MES = "ENERO FEBRERO MARZO ABRIL MAYO JUNIO JULIO AGOSTO SEPTIEMBRE OCTUBRE NOVIEMBRE DICIEMBRE".split(); PUL = json.load(open(R + "/datos/pulso.json"))["total"]
+def sm(a, b, x): u = min(1, max(0, (x - a) / (b - a))); return u * u * (3 - 2 * u)
+def pista(pts, s=.35):
+    """curva suave que pasa por (segundo, valor)"""
+    p = sorted(pts); x = np.array([a[0] for a in p], float); y = np.array([a[1:] for a in p], float); t = np.arange(NT) / HZ; v = PchipInterpolator(np.r_[-1, x, FIN + 1], np.vstack([y[0], y, y[-1]]))(t); v = gaussian_filter1d(v, s * HZ, axis=0, mode="nearest"); return lambda q: v[min(NT - 1, max(0, int(round(q * HZ))))]
+c = cue; S = {f"S{i}": c(f"S{i}") for i in range(1, 9)}
+INI = (-84, 24, 15600, 0, 690)
+# ---------- cámara: lon, lat, ancho en km, inclinación, altura en pantalla ----------
+CAM = pista([(0, *INI), (S["S2"] - 1.2, -80, 22, 15600, 0, 690), (c("S2", "sol"), -61, -6, 5000, 26, 800), (c("S2", "tus") + .6, -59, -5, 4700, 30, 800), (S["S3"] + .9, -66, 6, 15600, 0, 690), (c("S3", "fuerte"), -72, 10, 15600, 0, 690),
+    (c("S4", "enero"), 62, 40, 15600, 0, 690), (c("S4", "siberia"), 74, 44, 15600, 0, 690), (c("S4", "europa"), 34, 42, 15600, 0, 690), (c("S4", "norteamérica"), -28, 40, 15600, 0, 690), (c("S4", "pico"), -82, 34, 15600, 0, 690), (c("S5", "maíz"), -80, 20, 13600, 0, 690), (c("S5", "amazonía", fin=True), -78, 17, 13600, 0, 690),
+    (c("S6", "apaga"), -70, 18, 15600, 0, 690), (c("S6", "despierta"), -32, -18, 15600, 0, 690), (c("S6", "tierra"), -16, -20, 15600, 0, 690), (S["S7"] + 1.2, -20, 34, 15600, 0, 690), (c("S7", "enciende"), 4, 42, 14800, 0, 700), (c("S7", "gas"), 34, 42, 14800, 0, 700), (c("S7", fin=True), 44, 40, 14800, 0, 700), (c("S8", "acabas"), -58, 8, 15600, 0, 690), (FIN - .8, *INI)], .5)
+# ---------- semana del año (46 por vuelta); el final enlaza con el principio ----------
+SEM = pista([(0, 22), (.5, 25), (S["S2"] - .3, 115), (S["S3"], 116), (c("S3", "fuerte"), 117), (S["S4"] + .3, 119), (c("S4", "enero") - .1, 138), (c("S4", "apagado"), 142), (c("S4", "siberia"), 153), (c("S4", "norteamérica"), 158), (c("S4", "pico"), 161), (c("S5", "amazonía", fin=True), 162.5), (c("S6", "apaga"), 174), (c("S6", "despierta") + .3, 185), (c("S6", "tierra"), 187.5), (S["S7"] + .8, 194), (c("S7", "enciende"), 204), (c("S7", "aire", fin=True), 218), (c("S7", "gas"), 229), (c("S7", fin=True), 240), (FIN - .9, 253)], .22)
+DIA = pista([(0, 0), (S["S2"] + .1, 0), (c("S2", "sol") - .2, 1), (c("S2", "devuelven") - .2, 1), (c("S2", "brillo") + .1, .30), (c("S2", "débil"), .35), (c("S2", "ojos"), 1), (S["S3"] - .35, 1), (S["S3"] + .75, 0)], .15); LUZ = pista([(0, 1), (S["S2"] + .3, 1), (c("S2", "sol") - .3, 0), (c("S2", "devuelven"), 0), (c("S2", "brillo") + .2, .62), (c("S2", "débil"), .45), (c("S2", "tus") + .1, 0), (S["S3"] + .3, 0), (S["S3"] + .5, 1)], .12)
+# ---------- pasadas del satélite: de sur a norte, cada una más al oeste ----------
+T0 = S["S3"] + .35; DP = 1.35
+def orbita(lon): i = vec(lon, 0); n = norm(np.array([0, 0, 1.]) * math.cos(.14) - np.cross([0, 0, 1.], i) * math.sin(.14)); return np.cross(i, n), i, n
+ORB = [orbita(l) for l in (-50, -76, -102)]; ang = lambda t, k: -1.75 + 3.5 * (t - T0 - k * DP) / DP
+_F = {}
+def fuente(p, s): return _F.setdefault((p, s), ImageFont.truetype(f"{R}/public/fonts/barlow-condensed-latin-{p}-normal.ttf", max(6, round(s * ESC))))
+_T = {}
+def texto(s, p, tam, esp):
+    k = s, p, tam, esp
+    if k not in _T:
+        f = fuente(p, tam); e = esp * tam * ESC; m = round(26 * ESC) + 2; an = f.getlength(s) + e * (len(s) - 1); im = Image.new("L", (int(an) + 2 * m + 2, int(tam * ESC * 1.35) + 2 * m)); g = ImageDraw.Draw(im); y = m + tam * ESC; x = m
+        if not esp: g.text((x, y), s, 255, f, "ls")
+        else:
+            for q in s: g.text((x, y), q, 255, f, "ls"); x += f.getlength(q) + e
+        t = np.asarray(im, np.float32) / 255; _T[k] = t, np.clip(cv2.GaussianBlur(t, (0, 0), 8 * ESC) * 1.4 + cv2.GaussianBlur(t, (0, 0), 2.4 * ESC) * .8, 0, 1), an, m, y
+    return _T[k]
+CAJAS = []
+def pon(im, s, x, y, tam, p=600, al=1., anc="c", esp=0., col=(1, 1, 1), som=.7):
+    if al < .004: return
+    t, so, an, m, by = texto(s, p, tam, esp); X = x * ESC - (an / 2 if anc == "c" else an if anc == "d" else 0) - m; Y = y * ESC - by; ix, iy = math.floor(X), math.floor(Y); M = np.float32([[1, 0, X - ix], [0, 1, Y - iy]]); h, w = t.shape; t, so = (cv2.warpAffine(q, M, (w + 1, h + 1)) for q in (t, so)); a, b, cc, d = max(ix, 0), max(iy, 0), min(ix + w + 1, W), min(iy + h + 1, H)
+    CAJAS.append((s, (X + m) / ESC, y - tam * .75, (X + m + an) / ESC, y + tam * .22))
+    if cc <= a or d <= b: return
+    z = im[b:d, a:cc]; q = lambda r: (r[b - iy:d - iy, a - ix:cc - ix] * al)[..., None]; z *= 1 - som * q(so); z += (np.array(col, np.float32) - z) * q(t)
+def capa(): return np.zeros((H, W), np.uint8)
+P4 = lambda q: np.round(np.asarray(q) * ESC * 16).astype(np.int32)
+def linea(m, q, g, v=255): cv2.polylines(m, [P4(q)], False, v, max(1, round(g * ESC)), cv2.LINE_AA, 4)
+def punto(m, q, r, v=255): cv2.circle(m, tuple(int(a) for a in P4(q)), max(1, round(r * ESC * 16)), int(v), -1, cv2.LINE_AA, 4)
+def suma(im, m, col, al=1., halo=0.):
+    f = m.astype(np.float32) / 255; col = np.array(col, np.float32)
+    if halo: im += (cv2.GaussianBlur(f, (0, 0), halo * ESC) * al)[..., None] * col
+    im += (col - im) * (f * al)[..., None]
+AZ = np.random.default_rng(7)
+# ---------- pulso: total real de fotosíntesis del planeta, como un monitor ----------
+def pul(s): s = np.asarray(s) % 46; return (np.interp(s, range(47), PUL + PUL[:1]) - .49) / .51
+def monitor(im, t, s, al, mes):
+    if al < .004: return
+    x1 = 640 if mes > .5 else 700; x1 = 700 - 60 * mes; x0 = 130; q = np.linspace(-1, 0, 260); xs = x1 + q * (x1 - x0); ys = 1168 - 84 * pul(s + q * 62); m = np.zeros((H, W), np.float32)
+    for a, b in ((0, 90), (90, 180), (180, 259)): k = capa(); linea(k, np.c_[xs, ys][a:b + 1], 4.5); m = np.maximum(m, k / 255 * np.clip((np.arange(W) / ESC - x0) / (x1 - x0), 0, 1)[None] ** 1.1)
+    suma(im, m * 255, (1., .50, .40), al, 9); k = capa(); punto(k, (x1, ys[-1]), 10); suma(im, k, (1, .93, .86), al, 14)
+    pon(im, MES[int((s % 46) * 8 / 365 * 12) % 12], x1 + 28, ys[-1] + 15, 46, 600, al * mes, "i", .03)
+def rotulo(im, v, s, lon, lat, dx, dy, al, sub=None):
+    q, vis = v.pantalla(vec(lon, lat)); x, y = q[0]
+    if al < .004 or not vis[0]: return
+    k = capa(); u = np.array([dx, dy]) / math.hypot(dx, dy); linea(k, [(x, y) + u * 8, (x + dx, y + dy) - u * 4], 2.6); punto(k, (x, y), 6.5); suma(im, k, (1, 1, 1), al * .95); an = "d" if dx < 0 else "i"; e = -12 if dx < 0 else 12
+    pon(im, s, x + dx + e, y + dy + 14, 44, 600, al, an)
+# ---------- sol que baja y brillo que sube ----------
+N = 260; RL = np.c_[AZ.uniform(-72, -50, N), AZ.uniform(-13, 2, N)]; RF = AZ.random(N); RV = AZ.uniform(.75, 1.25, N); RD = np.array([vec(*q) for q in RL])
+def rayos(im, v, t):
+    a = sm(c("S2", "sol") - .7, c("S2", "sol") + .2, t) * (1 - sm(c("S2", "parte") - .3, c("S2", "parte") + .7, t)); b = sm(c("S2", "devuelven") - .1, c("S2", "brillo") + .1, t) * (1 - sm(c("S2", "tus") - .2, c("S2", "ven") + .1, t))
+    sol = norm(v.arr * .75 - v.der * .55 + v.c * .8)
+    for al, col, sube, n in ((a, (1., .84, .50), 0, 90), (b, (1., .30, .22), 1, 110)):
+        if al < .01: continue
+        m = np.zeros((H, W), np.uint8); f = (RF[:n] + t * RV[:n] * (.42 if sube else .55)) % 1
+        for i in range(n):
+            u = f[i] if sube else 1 - f[i]; d = RD[i] if sube else sol; o = RD[i]; L = .020 if sube else .085; p, _ = v.pantalla(np.array([o + d * (u * .30), o + d * (u * .30 + L)])); k = math.sin(math.pi * min(1, max(0, f[i]))) ** .7; q = capa if 0 else None; cv2.line(m, tuple(map(int, P4(p[0]))), tuple(map(int, P4(p[1]))), int(255 * k), max(1, round((3.4 if sube else 2.2) * ESC)), cv2.LINE_AA, 4)
+        suma(im, m, col, al * (.85 if sube else .5), 9)
+def satelite(im, v, t):
+    k = int((t - T0) // DP)
+    if t < T0 or k >= len(ORB): return
+    nn, i, n = ORB[k]; a = ang(t, k); al = sm(-1.72, -1.45, a) * (1 - sm(1.45, 1.72, a)); r = 1.14; en = lambda z, h=r: (i * math.cos(z) + n * math.sin(z)) * h; p = en(a); ar = norm(p); av = -i * math.sin(a) + n * math.cos(a); la = np.cross(av, ar)
+    q, vis = v.pantalla(np.array([en(z) for z in np.linspace(a - .75, a + .55, 60)])); m = capa()      # órbita discontinua
+    for j in range(0, 58, 3):
+        if vis[j] and vis[j + 1]: linea(m, q[j:j + 2], 2.4, 150)
+    suma(im, m, (.75, .88, 1), al * .7)
+    if not v.pantalla(p)[1][0]: return
+    e = [norm(ar + la * z) for z in np.linspace(-.225, .225, 9)]; pp, vv = v.pantalla(np.array([p] + e)); m = capa(); cv2.fillPoly(m, [P4(pp)], 255, cv2.LINE_AA, 4); im += (m.astype(np.float32) / 255 * .10 * al)[..., None] * np.array([1, .55, .45], np.float32); m = capa(); linea(m, pp[1:], 3.4); suma(im, m, (1, .72, .60), al * .9, 8)
+    z = .050 * v.ancho / 15000; caras = []; luz = norm(v.c * .5 - v.der * .5 + v.arr * .7)
+    def caja(o, x, y, w, col):
+        X, Y, Z = av * x, la * y, ar * w
+        for s1, (A, B, C) in ((g, q) for g in (-1, 1) for q in ((X, Y, Z), (Y, Z, X), (Z, X, Y))):
+            nrm = norm(C) * s1; cen = o + C * s1
+            if nrm @ (v.ojo - cen) > 0: caras.append((np.linalg.norm(v.ojo - cen), [cen + A * g + B * h for g, h in ((-1, -1), (1, -1), (1, 1), (-1, 1))], np.array(col) * (.38 + .75 * max(0, nrm @ luz))))
+    caja(p, z * .62, z * .42, z * .42, (.86, .74, .46)); caja(p + av * z * .75, z * .16, z * .30, z * .30, (.85, .87, .9)); caja(p - ar * z * .5, z * .2, z * .2, z * .14, (.25, .27, .3))
+    for g in (-1, 1):
+        caja(p + la * g * z * .58, z * .05, z * .18, z * .05, (.7, .7, .7))
+        for j in range(4): caja(p + la * g * z * (1.05 + j * .66), z * .40, z * .31, z * .025, (.13, .22, .46))
+    for _, f, col in sorted(caras, key=lambda x: -x[0]): m = capa(); cv2.fillPoly(m, [P4(v.pantalla(np.array(f))[0])], 255, cv2.LINE_AA, 4); suma(im, m, col, al)
+# ---------- CO₂: baja a las plantas entre mayo y septiembre, vuelve de octubre a abril ----------
+NC = 620; _g = None
+def semillas():
+    global _g
+    if _g is None:
+        b = np.load(R + "/cache/brillo.npy", mmap_mode="r")[23, ::8, ::8].astype(float) ** 2; la = 90 - (np.arange(256) + .5) * 180 / 256; b *= (np.cos(np.radians(la)) * (la > 28))[:, None]; j = AZ.choice(b.size, NC, p=(b / b.sum()).ravel()); y, x = np.divmod(j, 512)
+        _g = np.array([vec(-180 + (a + AZ.random()) * 360 / 512, 90 - (o + AZ.random()) * 180 / 256) for a, o in zip(x, y)]), AZ.uniform(.035, .15, NC), AZ.random(NC), AZ.uniform(-1, 1, NC)
+    return _g
+def co(im, q, al):
+    k = dict(p=600, al=al, anc="i", col=(.82, .94, 1)); pon(im, "CO", q[0] + 10, q[1] + 10, 36, **k); pon(im, "2", q[0] + 10 + fuente(600, 36).getlength("CO") / ESC + 1, q[1] + 18, 24, **k)
+def co2(im, v, t, s):
+    al = sm(c("S7", "respira") - .3, c("S7", "respira") + .7, t) * (1 - sm(S["S8"] - .5, S["S8"] + .3, t))
+    if al < .01: return
+    p, h, th, de = semillas(); w = s % 46; w += 46 if w < 12 else 0; f = sm(16, 35, w) * (1 - sm(37, 54, w)); e = np.clip((f * 1.35 - th) / .35, 0, 1); e = e * e * (3 - 2 * e); r = 1 + h * (1 - e) + .003; a = de * .22 * (1 - e) + .02 * np.sin(t * .7 + th * 9); q = np.stack([p[:, 0] * np.cos(a) - p[:, 1] * np.sin(a), p[:, 0] * np.sin(a) + p[:, 1] * np.cos(a), p[:, 2]], 1); x, vis = v.pantalla(q * r[:, None]); m = capa(); g = np.clip((1 - e) * 5, 0, 1)
+    for i in np.flatnonzero(vis & (g > .02)): punto(m, x[i], 4.2, 235 * g[i])
+    suma(im, m, (.62, .86, 1.), al * .9, 7); n = 0
+    for i in np.argsort(th)[::-1]:
+        if n < 7 and i % 9 == 0: n += 1; vis[i] and 110 < x[i, 0] < 850 and x[i, 1] > 380 and co(im, x[i], al * g[i])
+def soplo(im, v, t):
+    """tu aire: un punto que sale de abajo y termina en el bosque"""
+    a, b = c("S8", "aire") - .1, c("S8", "convertido"); u = sm(a, b, t); al = sm(a, a + .4, t) * (1 - sm(b + 1.3, b + 2.1, t))
+    if al < .01: return
+    q, vis = v.pantalla(vec(-61, -4)); A, D = np.array([502., 1165]), q[0]; B = np.array([770., 1010]); f = lambda z: (1 - z) ** 2 * A + 2 * z * (1 - z) * B + z * z * D; m = np.zeros((H, W), np.float32); z = np.linspace(max(0, u - .38), u, 30)
+    for i in range(29): k = capa(); linea(k, [f(z[i]), f(z[i + 1])], 5); m = np.maximum(m, k * (i / 29.) ** 1.5)
+    if u > z[0] + 1e-3: suma(im, m * (1 - sm(b, b + .5, t)), (.75, .92, 1), al, 8)
+    k = capa(); punto(k, f(u), 9); suma(im, k, np.array([.85, .96, 1]) * (1 - sm(b - .1, b + .3, t)) + np.array([.45, 1., .5]) * sm(b - .1, b + .3, t), al, 14)
+    for d in (0, .45):
+        g = (t - b - d) / 1.3
+        if 0 < g < 1: k = capa(); cv2.circle(k, tuple(map(int, P4(D))), int((12 + 95 * g ** .6) * ESC * 16), 255, max(1, round(4 * ESC)), cv2.LINE_AA, 4); suma(im, k, (.5, 1, .55), (1 - g) * .8, 7)
+LIN = lineas(lambda s: ImageFont.truetype(f"{R}/public/fonts/barlow-condensed-latin-600-normal.ttf", 64).getlength(s), 800)
+def cuadro(G, t):
+    lon, lat, an, inc, cy = CAM(t); v = Vista(lon, lat, an, inc, cy=cy); s = float(SEM(t)[0]); pas = [(ORB[k][0], ORB[k][1], ang(t, k)) for k in range(3)]; fin = T0 + 3 * DP
+    b, e = G.dibuja(v, s, float(DIA(t)[0]), float(LUZ(t)[0]), float(pul(s)), pas if S["S3"] - .2 < t < fin + 1.2 else None, sm(fin - .7, fin + .7, t)); f = ESC / .5
+    pe = cv2.resize(e, (W // 4, H // 4), interpolation=cv2.INTER_AREA); hal = cv2.resize(cv2.GaussianBlur(pe, (0, 0), 1.8 * f) * .34 + cv2.GaussianBlur(pe, (0, 0), 7 * f) * .26, (W, H), interpolation=cv2.INTER_CUBIC)
+    im = np.clip(1 - np.exp(-1.45 * np.clip(b + e + hal, 0, None)), 0, 1) ** .93; y = np.arange(H) / H; ce = float(np.clip((9000 - an) / 3000, 0, 1)); im *= (1 - ce * .55 * np.clip((y - .58) / .12, 0, 1))[:, None, None].astype(np.float32); im = im.astype(np.float32); CAJAS.clear()
+    rayos(im, v, t); satelite(im, v, t); co2(im, v, t, s)
+    ver = 1 - sm(S["S2"] - .5, S["S2"] + .1, t) + sm(S["S4"] + .1, S["S4"] + .8, t); mes = sm(S["S4"] + .2, S["S4"] + .9, t) * (1 - sm(c("S7", fin=True) - .1, S["S8"] + .5, t)); monitor(im, t, s, ver, mes)
+    a = sm(c("S5", "maíz") - .5, c("S5", "maíz"), t) * (1 - sm(S["S6"] - .5, S["S6"], t)); rotulo(im, v, "Cinturón del maíz", -91, 41.5, 170, 48, a); rotulo(im, v, "Amazonía", -63, -5, -120, 40, a * sm(c("S5", "más") - .1, c("S5", "más") + .3, t))
+    pon(im, "Fotosíntesis estimada por satélite, 2023 · NASA / VIIRS", 502, 1326, 30, 500, .72 * sm(S["S4"] + .8, S["S4"] + 1.4, t) * (1 - sm(c("S4", "siberia"), c("S4", "siberia") + .6, t))); soplo(im, v, t)
+    for x, p, q in LIN:
+        if p - .04 <= t < q - .04: pon(im, x, 502, 1262, 64, 600, sm(p - .04, p + .10, t))
+    return np.clip(im, 0, 1)
+def b8(im): return (im * 255 + .5 + np.random.default_rng(1).uniform(-.5, .5, im.shape)).clip(0, 255).astype(np.uint8)
+if __name__ == "__main__":
+    if sys.argv[1] == "plan": print(round(FIN, 2), {k: round(x, 2) for k, x in S.items()}); print("\n".join(f"{p:6.2f} {q:6.2f} {x}" for x, p, q in LIN)); sys.exit()
+    G = Globo(W, H)
+    if sys.argv[1] == "hoja":
+        o = []; mal = set()
+        for t in map(float, sys.argv[3:]):
+            im = b8(cuadro(G, t)); mal |= {(round(t, 1), x[0], *map(round, x[1:])) for x in CAJAS if x[1] < 86 or x[3] > 918 or x[2] < 346 or x[4] > 1344}; im = im[..., ::-1].copy(); cv2.putText(im, f"{t:g}", (8, 24), 0, .7, (0, 255, 255), 2)
+            if os.environ.get("ZONA"): cv2.rectangle(im, (round(86 * ESC), round(346 * ESC)), (round(918 * ESC), round(1344 * ESC)), (0, 255, 0), 1)
+            o.append(im)
+        n = min(6, len(o)); o += [np.zeros_like(o[0])] * (-len(o) % n); cv2.imwrite(sys.argv[2], np.vstack([np.hstack(o[i:i + n]) for i in range(0, len(o), n)])); print("fuera de la zona segura:", sorted(mal) or "nada")
+    else:
+        f0, f1 = map(int, sys.argv[3:5]); p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", os.environ.get("PRE", "medium"), "-crf", os.environ.get("CRF", "20"), "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", sys.argv[2]], stdin=subprocess.PIPE)
+        for f in range(f0, f1): p.stdin.write(b8(cuadro(G, f / FPS)).tobytes())
+        p.stdin.close(); sys.exit(p.wait())
