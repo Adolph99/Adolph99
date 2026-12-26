@@ -25,7 +25,7 @@ def copos(im, e, x, y, a, t):
     """nieve que cae sobre la cima: más densa en el centro, se pierde hacia los lados"""
     if a <= .003: return
     for u, v, z, p in CO:
-        k = (v + t * .16 * z) % 1.; X0 = x + u * 330 + 16 * math.sin(t * 1.3 * z + p) - 26 * k; Y0 = y - 250 + 430 * k; al = a * math.sin(math.pi * k) ** .7 * math.exp(-(u / .62) ** 2) * (.45 + .5 * z); r = 2.6 + 4.6 * z * z
+        k = (v + t * .16 * z) % 1.; X0 = x + u * 330 + 16 * math.sin(t * 1.3 * z + p) - 26 * k; Y0 = y - 190 + 400 * k; al = a * math.sin(math.pi * k) ** .7 * math.exp(-(u / .62) ** 2) * (.45 + .5 * z); r = 2.6 + 4.6 * z * z
         if al < .02: continue
         q, X, Y = trozo(im, e, X0 - 12, Y0 - 12, X0 + 12, Y0 + 12)
         if q.size: mezcla(q, np.clip(1.25 - np.hypot(X - X0, Y - Y0) / r, 0, 1), (.97, .99, 1.), al)
@@ -41,10 +41,10 @@ def ruido():
 def nube(im, e, x, y, a, t, esc):
     """nube que se forma alrededor de la cima"""
     if a <= .003: return
-    k = min(1.25, max(.8, esc)); q, X, Y = trozo(im, e, x - 480 * k, y - 330 * k, x + 480 * k, y + 250 * k)
+    k = min(1.25, max(.8, esc)); q, X, Y = trozo(im, e, x - 480 * k, y - 440 * k, x + 480 * k, y + 120 * k)
     if not q.size: return
     R = ruido(); m = lambda sc, dx, dy: cv2.remap(R, (((X - x) * sc + dx) % 512).astype(np.float32), (((Y - y) * sc * 1.7 + dy) % 512).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP); n = .62 * m(.55 / k, 40 - t * 9, 90) + .38 * m(1.15 / k, 200 - t * 15, 30 + t * 3); som = .62 * m(.55 / k, 40 - t * 9 + 14, 90 + 22) + .38 * m(1.15 / k, 200 - t * 15 + 14, 30 + t * 3 + 22)
-    d = ((X - x - 20) / (330 * k)) ** 2 + ((Y - y + 62 * k) / (118 * k)) ** 2; g = np.exp(-d * 1.15); al = np.clip((n - .60 + .42 * g * (.35 + .65 * a)) / .30, 0, 1); al = al * al * (3 - 2 * al) * np.clip(g * 2.4, 0, 1) * a; luz = np.clip(.80 + (som - n) * -1.1 + .16 * np.clip(-(Y - y + 62 * k) / (118 * k), -1, 1), .52, 1.)
+    d = ((X - x - 20) / (330 * k)) ** 2 + ((Y - y + 175 * k) / (118 * k)) ** 2; g = np.exp(-d * 1.15); al = np.clip((n - .60 + .42 * g * (.35 + .65 * a)) / .30, 0, 1); al = al * al * (3 - 2 * al) * np.clip(g * 2.4, 0, 1) * a; luz = np.clip(.80 + (som - n) * -1.1 + .16 * np.clip(-(Y - y + 175 * k) / (118 * k), -1, 1), .52, 1.)
     c = np.stack([luz * .95, luz * .975, luz], -1); q[:] = q * (1 - al[..., None] * .90) + 255 * c * al[..., None] * .90
 def espacio(im, e, a, cancha, pelo, linea):
     if a <= .003: return

@@ -15,16 +15,16 @@ def H(w, y=.07):
     return p
 S = {k: cue(k) for k in "gancho dist suelo sat sube nieve tropico fin".split()}
 T = dict(ciento=cue("gancho", "ciento"), nieva=cue("gancho", "nieva"), cima0=cue("gancho", "cima"), si2=cue("gancho", "no", fin=True) + .3, km=cue("dist", "ciento"), cancha=cue("dist", "cancha") - .5, pelo=cue("dist", "grosor") - .4, luz=cue("suelo", "luz"), suelo=cue("suelo", "calienta", 1), abajo=cue("suelo", "y", 1),
-         noche=cue("sat", "noches"), quince=cue("sat", "quince"), ori0=cue("sat", "orizaba"), seis=cue("sat", "seis"), si_=cue("sube", "sí"), arriba=cue("sube", "arriba"), prom=cue("sube", "promedio"), hum=cue("nieve", "húmedo"), choca=cue("nieve", "choca"), nubes=cue("nieve", "forma"), cae=cue("nieve", "cae"), nie=cue("nieve", "nieve"), sur=cue("tropico", "sur"), ori=cue("tropico", "orizaba"))
+         noche=cue("sat", "noches"), quince=cue("sat", "quince"), ori0=cue("sat", "orizaba"), seis=cue("sat", "seis"), si_=cue("sube", "sí"), arriba=cue("sube", "arriba"), prom=cue("sube", "promedio"), hum=cue("nieve", "húmedo"), choca=cue("nieve", "choca"), nubes=cue("nieve", "forma"), cae=cue("nieve", "cae"), nie=cue("nieve", "nieve"), sur=cue("tropico", "sur"), ori=cue("tropico", "orizaba"), tol=cue("tropico", "toluca"))
 s = S; F_ = FIN
 CAM = Cam([
- (-.6, -96.165, 19.205, .125, H(.125, .17), -99), (T["ciento"] - .3, -96.185, 19.20, .15, H(.15, .17), -98, Dr), (T["nieva"] + .1, -97.255, 19.032, .22, H(.22, .17), -92), (s["dist"] - 1.0, -97.262, 19.031, .245, H(.245, .17), -78, Dr),
+ (-.6, -96.180, 19.203, .115, H(.115, .17), -99), (T["ciento"] - .3, -96.198, 19.20, .14, H(.15, .17), -98, Dr), (T["nieva"] + .1, -97.255, 19.032, .22, H(.22, .17), -92), (s["dist"] - 1.0, -97.262, 19.031, .245, H(.245, .17), -78, Dr),
  (s["dist"] + 1.3, -97, 14, 300, 0, 0), (s["suelo"] + .1, -99, 14, 290, 0, 0, Dr),
  (T["luz"] + .5, -97.35, 19.25, 4.2, H(4.2, .11), -78), (s["sat"] - .5, -97.25, 19.2, 3.7, H(3.7, .11), -84, Dr),
  (s["sat"] + 1.3, -96.68, 19.06, 1.95, 16, -74), (s["sube"] - .2, -96.71, 19.06, 1.80, 20, -78, Dr),
  (T["si_"] - .1, -96.45, 19.14, 1.3, H(1.3, .16), -92), (T["arriba"], -96.55, 19.13, 1.2, H(1.2, .16), -94, Dr), (T["prom"] - .2, -97.02, 19.06, .75, H(.75, .15), -96, Dr), (s["nieve"] - .3, -97.17, 19.045, .56, H(.56, .15), -98, Dr),
- (s["nieve"] + 1.2, -97.20, 19.04, .46, H(.46, .16), -100), (s["tropico"] - .2, -97.24, 19.034, .33, H(.33, .16), -84, Dr),
- (T["sur"] + .1, -100.2, 19.6, 21, 12, 0), (T["sur"] + 1.1, -100.1, 19.5, 20, 13, 0, Dr), (T["ori"] + 1.2, -98.42, 19.05, 3.75, 58, 0), (s["fin"] + .1, -98.42, 19.06, 3.5, 60, 4, Dr),
+ (s["nieve"] + 1.2, -97.20, 19.04, .42, H(.42, .16), -100), (T["nubes"], -97.225, 19.036, .33, H(.33, .16), -93, Dr), (T["cae"] + .2, -97.252, 19.032, .21, H(.21, .15), -84), (s["tropico"] - .2, -97.256, 19.031, .19, H(.19, .15), -78, Dr),
+ (s["tropico"] + 1.9, -100.2, 19.6, 21, 12, -6), (T["sur"] + .7, -100.1, 19.5, 20, 13, -8, Dr), (T["ori"] - .1, -97.33, 19.04, .62, H(.62, .16), -88), (T["tol"] + .2, -99.70, 19.105, .60, H(.60, .16), -84, Dr), (s["fin"] - .1, -99.85, 19.11, .58, H(.58, .16), -83, Dr),
  (s["fin"] + 2.2, -100, 16, 60, H(60, .20), 0), (F_ + .5, -101.5, 20, 38, H(38, .18), 4, Dr)])
 def cortes():
     """dónde se cambian las texturas: cada tramo lento va entero; en los viajes, un corte cada vez que el encuadre se dobla"""
@@ -94,9 +94,9 @@ def pinta(f, t):
     if a > 0:
         N, K = 26, 14; n_ = np.arange(N); q = np.linspace(0, 1, K); ex = li(-.075, .075, fila(n_, N)); lo = li(-96.62, -97.262, q)[None] + 0 * ex[:, None]; la = li(19.13, 19.031, q)[None] + ex[:, None] * li(1., .42, q ** 1.6)[None]
         hs = np.array([[f.e.altura(float(geo.mx(p)), float(geo.my(k))) for p, k in zip(A_, B_)] for A_, B_ in zip(lo, la)]); hs = np.maximum.accumulate(cv2.GaussianBlur(hs.astype(np.float32), (5, 1), 1.1), 1) + li(140, 620, azar(n_ * 2.7 + 1))[:, None]
-        def hum(i, u): i = np.broadcast_to(i, np.shape(u)); p = np.clip(u, 0, 1) * (K - 1); j = np.minimum(p.astype(int), K - 2); w = p - j; e = lambda M: M[i, j] * (1 - w) + M[i, j + 1] * w; return e(lo), e(la) + .0022 * np.sin(u * 9 + i * 1.9), grados(v, e(hs))
+        def hum(i, u): i = np.broadcast_to(i, np.shape(u)); p = np.clip(u, 0, 1) * (K - 1); j = np.minimum(p.astype(int), K - 2); w = p - j; e = lambda M: M[i, j] * (1 - w) + M[i, j + 1] * w; return e(lo), e(la) + .0045 * np.sin(u * 7 + i * 1.9 - t * .5), grados(v, e(hs))
         frio = lambda u: liso(.35, .92, u); f.aire.extend(corriente(t, N, hum, lambda u, i: (li(1., .80, frio(u)), li(.84, .93, frio(u)), li(.60, 1., frio(u)), liso(0, .12, u) * (1 - liso(.93, 1, u))), .20, .30, 6., a, sombra=.30, hilo=.10))
-        x, y = pantalla(f, *PO, MH); f.trazos.append(("nube", x, y, a * L(T["nubes"] - .5, T["nubes"] + 1.2, t), t, 47 / (v.w * 40075 / .985))); f.trazos.append(("copos", x, y, a * L(T["cae"] - .1, T["nie"] + .4, t), t))
+        x, y = pantalla(f, *PO, MH); f.trazos.append(("nube", x, y, a * L(T["nubes"] - .5, T["nubes"] + 1.2, t), t, 1.)); f.trazos.append(("copos", x, y, a * L(T["cae"] - .1, T["nie"] + .4, t), t))
     # ---------- México al sur del trópico de Cáncer: los cuatro volcanes ----------
     f.capa[0] = .9 * v_(t, T["sur"] - .5, T["ori"] + 1.2, .9, .9)
     for i, (lo, la, m, w) in enumerate(VOLCANES): c = cue("tropico", w); x, y = pantalla(f, lo, la, m); f.trazos.append(("hielo", x, y, vis(t, c - .1, s["fin"] + .6, .6), 1 + 1.1 * math.exp(-max(0, t - c) * 2.2) + .10 * math.sin(t * 2.2 + i)))

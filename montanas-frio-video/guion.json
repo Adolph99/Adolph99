@@ -5,6 +5,6 @@
  {"id": "sat", "t": ["Así lo midió un satélite en las noches de enero.", "El suelo, cerca de la playa: quince grados.", "Y en la cima del Pico de Orizaba… seis bajo cero."]},
  {"id": "sube", "t": ["Pero el aire caliente sube, ¿no?", "Sí. Y al subir, se enfría.", "Arriba hay menos presión: el aire se expande, y al expandirse pierde temperatura.", "En promedio, seis grados y medio menos por cada kilómetro."]},
  {"id": "nieve", "t": ["Ahora mira lo que pasa con el aire húmedo del Golfo.", "Choca con la montaña, sube, se enfría… y forma nubes.", "Y si arriba está bajo cero, lo que cae no es lluvia. Es nieve."]},
- {"id": "tropico", "t": ["Por eso nieva en México, al sur del trópico de Cáncer:", "en el Pico de Orizaba, en el Popocatépetl, en el Iztaccíhuatl y en el Nevado de Toluca."]},
+ {"id": "tropico", "t": ["Por eso nieva en México, aunque esta zona esté al sur del trópico de Cáncer:", "en el Pico de Orizaba, en el Popocatépetl, en el Iztaccíhuatl y en el Nevado de Toluca."]},
  {"id": "fin", "t": ["No te calienta estar cerca del sol.", "Te calienta vivir aquí abajo… en el fondo de un océano de aire."]}
 ]
