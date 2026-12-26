@@ -1,0 +1,2 @@
+// Página de fichas: los personajes por edades, para revisar el modelado. node tools/fichas.js salida.jpg [giro]
+const {abrir} = require('./servidor'), fs = require('fs'); (async () => {const {page, cerrar} = await abrir(1600, 1000, 'm=./src/fichas.js&giro=' + (process.argv[3] || 0) + '&modo=' + (process.argv[4] || '')); const d = await page.evaluate(() => window.foto && window.foto()); if (d) fs.writeFileSync(process.argv[2], Buffer.from(d.split(',')[1], 'base64')); await cerrar();})();
