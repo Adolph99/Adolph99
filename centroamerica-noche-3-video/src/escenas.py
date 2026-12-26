@@ -44,8 +44,8 @@ def pinta(f, t):
     if 10.5 < t < 15.2: [L(c, 11.2 + .16 * i, 14.4, .7, 1.4) for i, c in enumerate(CA)]
     # Atacama
     if 15 < t < 24.5:
-        r = min(1.0, .62 * g) * ss(t, 17.9, 19.2) * (1 - ss(t, 21.4, 22.5))
-        if r > .01: f.amanece(f.onda(-69.07, -24.27, r, .35 + r * .5) * ss(r, 0, .30))
+        r = min(1.5, .95 * g) * ss(t, 17.9, 19.2); z = 1 - ss(t, 21.3, 22.5)
+        if r > .01 and z > 0: f.amanece(f.onda(-69.07, -24.27, r, .35 + r * .8) * ss(r, 0, .30) * z)
         f.aro(-69.07, -24.27, 120, vis(t, 16.6, 18.4, .4), pulso=16.7); txt(f, "Mina Escondida", -69.07, -24.27, vis(t, 18.9, 22.2), 58, dy=-330); txt(f, "Chile", -69.07, -24.27, vis(t, 18.9, 22.2), 42, ORO, -272)
     # Darién: la carretera se dibuja y se corta
     if 24.4 < t < 37.6:
@@ -70,14 +70,14 @@ def pinta(f, t):
         for i, (n, k) in enumerate((("Poás", "Poás Volcano"), ("Barva", "Barva Volcano"), ("Irazú", "Irazú Volcano"), ("Turrialba", "Turrialba Volcano"))): a = vis(t, 53.0 + .15 * i, 54.9, .3); f.volcan(*VOLC[k], a, 20); txt(f, n, *VOLC[k], a, 38, dy=-46 if n != "Irazú" else 48)
     # Nicaragua: el lago
     if 54.5 < t < 69:
-        L("NIC", 55.3, 59.0, .7, 1.4); r = 1.55 * ss(t, 57.5, 59.0) * (1 - ss(t, 62.6, 63.6))
-        if r > .02: f.amanece(f.onda(-85.35, 11.5, r, .5 + r * .5) * .95 * ss(r, 0, .6))
-        a = vis(t, 56.4, 63.4, .6); [f.trazo(np.vstack([q, q[:1]]), a * .8, 1.8, CIAN, ss(t, 56.4, 57.8), brillo=.8) for q in LAGO[:1]]
+        L("NIC", 55.3, 59.0, .7, 1.4); r = 3.3 * ss(t, 57.3, 59.0); z = 1 - ss(t, 62.5, 63.7)
+        if r > .02 and z > 0: f.amanece(f.onda(-85.0, 11.4, r, .6 + r * .8) * ss(r, 0, .6) * z)
+        a = vis(t, 56.4, 59.0, .9); [f.trazo(np.vstack([q, q[:1]]), a * .8, 1.8, CIAN, ss(t, 56.4, 57.8), brillo=.8) for q in LAGO[:1]]
         txt(f, "Lago Cocibolca", -85.4, 11.95, vis(t, 58.4, 62.4), 46, dy=-64)
         h = ss(t, 60.6, 62.5); a = vis(t, 60.5, 63.0, .35)
-        if h > 0: f.trazo(TIBURON, a, 4.5, BLANCO, h, max(0, h - .5), brillo=1.); f.disco(corta(v.ll(TIBURON[:, 0], TIBURON[:, 1]), 0, max(h, .004))[-1], 9, a, BLANCO); txt(f, "Río San Juan", -84.2, 10.75, vis(t, 60.7, 62.9, .35), 38, CIAN, 34)
-        r = .34 * ss(t, 65.4, 66.5) * (1 - ss(t, 67.4, 68.2))
-        if r > .01: f.amanece(f.onda(-85.565, 11.49, r, .12 + r * .6) * ss(r, 0, .15))
+        if h > 0: f.trazo(TIBURON, a, 3.2, BLANCO, h, max(0, h - .5), brillo=1.); f.disco(corta(v.ll(TIBURON[:, 0], TIBURON[:, 1]), 0, max(h, .004))[-1], 9, a, BLANCO); txt(f, "Río San Juan", -84.2, 10.75, vis(t, 60.7, 62.9, .35), 38, CIAN, 34)
+        r = .85 * ss(t, 65.3, 66.5); z = 1 - ss(t, 67.3, 68.3)
+        if r > .01 and z > 0: f.amanece(f.onda(-85.565, 11.49, r, .15 + r * .8) * ss(r, 0, .15) * z)
         for i, (n, k, dy) in enumerate((("Concepción", "Concepción (volcano)", -56), ("Maderas", "Maderas", 62))): a = vis(t, 66.0 + .5 * i, 67.9, .35); f.volcan(*VOLC[k], a, 24); txt(f, n, *VOLC[k], a, 46, dy=dy)
         f.aro(-85.57, 11.49, 235, vis(t, 63.6, 65.6, .4), pulso=63.7); f.gana = 1 + 1.6 * vis(t, 62.9, 66.2, .7)
     # el patrón
@@ -88,7 +88,7 @@ def pinta(f, t):
         txt(f, "Pacífico", -89.4, 10.6, vis(t, 70.6, 80.2), 54, CIAN); txt(f, "Caribe", -80.4, 13.6, vis(t, 76.6, 80.2), 54, CIAN)
         for i, k in enumerate(VOLC): f.volcan(*VOLC[k], vis(t, 74.7 + .06 * i, 77.4, .3), 14)
         a = vis(t, 76.7, 80.6, .9)
-        if a > 0: f.amanece(f.mancha(CARIBE, 1.35, a) * .92)
+        if a > 0: f.amanece(f.mancha(CARIBE, 1.9, a))
     # Mosquitia y Honduras
     if 79.8 < t < 99:
         L("HND", 81.2, 88.6, .8, col=PALIDO, k=.7); L("NIC", 81.2, 88.6, .8, col=PALIDO, k=.7); f.aro(-84.15, 14.75, 215, vis(t, 81.3, 85.4, .5), pulso=81.4); txt(f, "La Mosquitia", -84.15, 14.75, vis(t, 81.9, 85.6), 56, dy=-268)
@@ -113,8 +113,8 @@ def pinta(f, t):
         u = clamp((t - 119.2) / 4.0); xa = -91.15 + 2.95 * u; a = vis(t, 119.1, 123.7, .4)
         if a > 0:
             c = v.ll(xa, 17.15)[0]; X = np.arange(W, dtype=np.float32)[None]; Y = np.arange(H, dtype=np.float32)[:, None]; fr = np.exp(-((Y - c[1]) / (330 * ESC)) ** 4); cola = np.clip(1 - (c[0] - X) / (520 * ESC), 0, 1) * (X < c[0]); f.tinte(fr * np.exp(-((X - c[0]) / (7 * ESC)) ** 2) * a, (.35, .95, 1.), .75); f.tinte(fr * cola ** 2 * a, (.10, .55, .60), .22); avion(f, c, 90, a, 1.35)
-        d = ss(t, 122.6, 123.6) * (1 - ss(t, 124.7, 125.8))
-        if d > .01: f.amanece(f.onda(-89.75, 17.1, .95, .9) * d * .9)
+        d = ss(t, 122.5, 123.6); z = 1 - ss(t, 124.7, 125.9)
+        if d > .01 and z > 0: f.amanece(f.onda(-89.75, 17.0, 2.1 * d, .5 + 1.4 * d) * ss(d, 0, .4) * z)
         for i, k in enumerate(MAYAS):
             lo, la = MAYAS[k]; cerca = -90.95 < lo < -88.5 and 16.2 < la < 18.3; ini = 119.2 + 4.0 * (lo + 91.15) / 2.95 if cerca else 126.4 + .1 * (i % 9); a = ss(t, ini, ini + .35) * (1 - ss(t, 132.7 + (i * 7 % 25) * .055, 133.5 + (i * 7 % 25) * .055))
             if a > .003: c = v.ll(lo, la)[0]; f.disco(c, 13, a * .28, ORO); f.disco(c, 6.2, a, (1., .86, .45))

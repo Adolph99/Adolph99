@@ -5,7 +5,7 @@ Vídeo vertical 1080×1920, 2:49, para @ge0mad_. Continúa `sudamerica-noche-2-v
 Decisiones: el país **no se ilumina** al nombrarlo, solo se dibuja su límite; con acercamientos; terreno muy oscuro (`OSC=.3 RAMPA=1.6`); letra Barlow Condensed sin cajas; todo lo importante dentro de la zona segura (`tools/hoja_zona.py`).
 
 - `guion.md`, `guion_tts.txt`: guion, fuentes y texto de la voz.
-- `src/capas.py`: capas del mapa y parches de detalle. `src/geo.py`: descargas, relieve y fronteras. `src/motor.py`: cámara, luces, trazos, rótulos. `src/escenas.py`: cámara, tiempos y contenido.
+- `src/capas.py`: capas del mapa y parches de detalle. `src/foto.py`: acabado de foto aérea del mapa de día, el mismo de `mapa-realista/` (rama `claude/sleepy-archimedes-l5lifq`). `src/geo.py`: descargas, relieve y fronteras. `src/motor.py`: cámara, luces, trazos, rótulos. `src/escenas.py`: cámara, tiempos y contenido.
 - `datos/trazos.json`: Panamericana, canal, río San Juan, orilla del lago, ciudades mayas y volcanes.
 - `tools/palabras.py`: segundo de cada palabra. `tools/lago.py`: orilla del lago desde Sentinel-2. `tools/mezcla.py`: voz + música, sin efectos. `tools/reparto.py`: reparto de la luz entre las dos costas.
 
