@@ -13,7 +13,7 @@ void main(){vec3 k=textureLod(tx,u,0.).rgb; vec2 px=vec2(textureSize(tx,0)),d=ve
  float z=lz(u),c=abre>0.?coc(z):0.,r=abs(c); if(abre>0.) for(int i=0;i<6;i++){float a=float(i)*1.0472; vec2 q=u+vec2(cos(a),sin(a))*abre*esc*.6/px; r=max(r,-coc(lz(q))*.8);}     // lo desenfocado de delante también tapa lo nítido
  if(m||r>.45){vec3 s=k; float w=1.,j=h(gl_FragCoord.xy); int N=m?18:26; for(int i=0;i<N;i++){float f=(float(i)+.5)/float(N),a=float(i)*2.39996+(m?j*6.28:0.),R=sqrt(f)*r; vec2 q=u+vec2(cos(a),sin(a))*R/px+d*(fract(f*7.+j)-.5); vec3 g=textureLod(tx,q,clamp(log2(max(r,1.)/3.),0.,2.)).rgb; float v=1.;
    if(abre>0.){float zq=lz(q),cq=abs(coc(zq)); v=zq>=z-.02*z?1.:smoothstep(R-1.,R+.5,cq); v=max(v,m?.35:0.);} v*=1.+.6*smoothstep(.8,1.6,max(g.r,g.g)); s+=g*v; w+=v;} k=s/w;}
- o=vec4(k,1.);}
+ if(!(k.r+k.g+k.b<200.)) k=vec3(.02,.03,.05); o=vec4(k,1.);}
 """
 CAJA_V = "#version 330\nuniform vec4 rec; out vec2 X; void main(){vec2 c=vec2(gl_VertexID&1,(gl_VertexID>>1)&1); X=mix(rec.xy,rec.zw,c); gl_Position=vec4(X.x/540.-1.,1.-X.y/960.,0.,1.);}"
 COMUN = """
