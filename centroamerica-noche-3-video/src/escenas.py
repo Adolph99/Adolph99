@@ -1,7 +1,7 @@
 """Cámara, tiempos y contenido de la parte 3. t = segundo de la voz (el vídeo empieza OFF segundos antes).
 Los países no se iluminan: solo se dibuja su límite. Todo lo importante va entre x 86-918 e y 346-1344 (de 1080x1920)."""
 from motor import *
-OFF, DUR = .7, 169.; DT = json.load(open(f"{RAIZ}/datos/trazos.json")); MAYAS, VOLC = DT["mayas"], DT["volcanes"]
+OFF, DUR = .7, 176.; DT = json.load(open(f"{RAIZ}/datos/trazos.json")); MAYAS, VOLC = DT["mayas"], DT["volcanes"]
 CA = "GTM BLZ SLV HND NIC CRI PAN".split(); PALIDO = (.74, .80, .95); VERDE = (.62, .95, .66)
 CAM = Cam([(-2, -89.9, 16.6, 9.6), (3.2, -89.9, 16.6, 8.4), (9.4, -89.9, 16.7, 6.6), (12.6, -84.1, 11.7, 20), (13.8, -84.1, 11.7, 19.6),
  (17.3, -69.07, -24.35, 3.2), (20.8, -69.07, -24.245, .62), (22.7, -69.07, -24.26, .72), (25.9, -76.0, 6.6, 11.5), (28.6, -77.5, 7.9, 5.6), (30.6, -77.4, 7.75, 5.4), (35.9, -77.25, 7.95, 3.6),
@@ -136,6 +136,16 @@ def pinta(f, t):
     if t > 158.6:
         L("HTI", 160.8, 190, .8, 1.6); L("DOM", 160.8, 190, .8, 1.6); f.sprite(sprite_txt("Sígueme para la parte 4", 72, ORO), W / 2, H * .545, ss(t, 165.3, 165.9))
 
+# ---------- ritmo ----------
+def _ritmo():
+    """cámara y escenas se marcaron sobre una primera toma de la voz (datos/tiempos_guia.json); esta curva suave las lleva al ritmo de la toma definitiva"""
+    import difflib; from scipy.interpolate import UnivariateSpline
+    A, B = (json.load(open(f"{RAIZ}/{q}")) for q in ("datos/tiempos_guia.json", "publicar/palabras.json")); n = lambda P: [q["p"].strip(".,;:¿?").lower() for q in P]; g, v = [], []
+    for a, b, l in difflib.SequenceMatcher(None, n(A), n(B), autojunk=False).get_matching_blocks():
+        for i in range(l): g.append(A[a + i]["a"]); v.append(B[b + i]["a"])
+    v, g = np.array(v), np.array(g); k = np.r_[True, np.diff(v) > .02]; v, g = v[k], g[k]; f = UnivariateSpline(v, g - v, k=3, s=len(v) * .075 ** 2); x = np.arange(v[0], v[-1], .05); return x, x + f(x), v, g
+RX, RY, _RV, _RG = _ritmo()
+def guia(t): return RY[0] + t - RX[0] if t < RX[0] else RY[-1] + t - RX[-1] if t > RX[-1] else float(np.interp(t, RX, RY))
 # ---------- subtítulos ----------
 def _grupos():
     P = json.load(open(f"{RAIZ}/publicar/palabras.json")); g = [[]]
@@ -155,4 +165,4 @@ def subtitulo(f, t):
                 if t >= u - .02: f.sprite(sprite_txt(w, tam, ORO if i == act else BLANCO, 800, 0, 1.15), x + an[i] / 2, H * YSUB, clamp((t - u + .06) / .10))
                 x += an[i] + esp
 def cuadro(n, fps=FPS):
-    T = n / fps; t = T - OFF; f = Cuadro(CAM.at(t), t); pinta(f, t); subtitulo(f, t); o = compone(f, n); k = min(1, .35 + T / .5) * (1 - ss(T, DUR - .5, DUR)); return o if k >= 1 else (o * k).astype(np.uint8)
+    T = n / fps; t = T - OFF; g = guia(t); f = Cuadro(CAM.at(g), g); pinta(f, g); subtitulo(f, t); o = compone(f, n); k = min(1, .35 + T / .5) * (1 - ss(T, DUR - .5, DUR)); return o if k >= 1 else (o * k).astype(np.uint8)
