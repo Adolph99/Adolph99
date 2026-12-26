@@ -49,7 +49,7 @@ def cocibolca(c, z, x0, y0):
     if not m.any(): return c
     m = m.astype(np.float32) / 255; a = G(m, .7 if z < 9 else .9)[..., None]; q = np.clip((np.minimum(G(m, 9 * 2. ** (z - 8)), G(m, 26 * 2. ** (z - 8))) - .42) / .55, 0, 1)[..., None]; col = np.array([25, 68, 88], np.float32) * (1 - q) + np.array([12, 43, 66], np.float32) * q + np.random.default_rng(2).normal(0, .8, (*m.shape, 1)).astype(np.float32)
     return np.dstack([c[..., :3] * (1 - a) + col * a, c[..., 3:] * (1 - a) + 128 * a]).astype(np.uint8)
-TODOS = "MEX GTM BLZ SLV HND NIC CRI PAN COL CUB JAM HTI DOM VEN ECU PER BOL CHL ARG BRA USA BHS PRI TTO GUY".split()
+TODOS = "MEX GTM BLZ SLV HND NIC CRI PAN COL CUB JAM HTI DOM VEN ECU PER BOL CHL ARG BRA USA BHS PRI TTO GUY CAN GRL SUR GUF".split()
 @functools.lru_cache(None)
 def _anillos(n): P = geo.countries(); return [np.array(r.coords)[:, :2] for q in TODOS if q in P for g in getattr(P[q][n], "geoms", [P[q][n]]) if g.geom_type == "Polygon" for r in (g.exterior, *g.interiors)]
 def tierra(z, x0, y0, w, h):
