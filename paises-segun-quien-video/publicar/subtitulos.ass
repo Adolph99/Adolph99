@@ -1,0 +1,277 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: S,Barlow Condensed SemiBold,94,&H00FFFFFF,&H00FFFFFF,&H00140E0A,&H70000000,0,0,0,0,100,100,0.8,0,1,2.4,2,5,20,20,40,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.40,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Un equipo de este país
+Dialogue: 0,0:00:00.40,0:00:00.72,S,,0,0,0,,{\pos(502,1246)}Un equipo de este país
+Dialogue: 0,0:00:00.72,0:00:00.96,S,,0,0,0,,{\pos(502,1246)}Un equipo de este país
+Dialogue: 0,0:00:00.96,0:00:01.20,S,,0,0,0,,{\pos(502,1246)}Un equipo de este país
+Dialogue: 0,0:00:01.20,0:00:01.52,S,,0,0,0,,{\pos(502,1246)}Un equipo de este país
+Dialogue: 0,0:00:01.52,0:00:01.76,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}le ganó al Real Madrid
+Dialogue: 0,0:00:01.76,0:00:02.08,S,,0,0,0,,{\pos(502,1246)}le ganó al Real Madrid
+Dialogue: 0,0:00:02.08,0:00:02.32,S,,0,0,0,,{\pos(502,1246)}le ganó al Real Madrid
+Dialogue: 0,0:00:02.32,0:00:02.56,S,,0,0,0,,{\pos(502,1246)}le ganó al Real Madrid
+Dialogue: 0,0:00:02.56,0:00:02.96,S,,0,0,0,,{\pos(502,1246)}le ganó al Real Madrid
+Dialogue: 0,0:00:02.96,0:00:03.04,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}en el Bernabéu.
+Dialogue: 0,0:00:03.04,0:00:03.20,S,,0,0,0,,{\pos(502,1246)}en el Bernabéu.
+Dialogue: 0,0:00:03.20,0:00:04.31,S,,0,0,0,,{\pos(502,1246)}en el Bernabéu.
+Dialogue: 0,0:00:04.31,0:00:04.56,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Y este país,
+Dialogue: 0,0:00:04.56,0:00:04.88,S,,0,0,0,,{\pos(502,1246)}Y este país,
+Dialogue: 0,0:00:04.88,0:00:05.20,S,,0,0,0,,{\pos(502,1246)}Y este país,
+Dialogue: 0,0:00:05.20,0:00:06.00,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}oficialmente, no existe.
+Dialogue: 0,0:00:06.00,0:00:06.32,S,,0,0,0,,{\pos(502,1246)}oficialmente, no existe.
+Dialogue: 0,0:00:06.32,0:00:07.27,S,,0,0,0,,{\pos(502,1246)}oficialmente, no existe.
+Dialogue: 0,0:00:07.27,0:00:07.36,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Se llama {\1c&H66CCFF&}Transnistria.{\1c&HFFFFFF&}
+Dialogue: 0,0:00:07.36,0:00:07.84,S,,0,0,0,,{\pos(502,1246)}Se llama {\1c&H66CCFF&}Transnistria.{\1c&HFFFFFF&}
+Dialogue: 0,0:00:07.84,0:00:08.94,S,,0,0,0,,{\pos(502,1246)}Se llama {\1c&H66CCFF&}Transnistria.{\1c&HFFFFFF&}
+Dialogue: 0,0:00:08.94,0:00:09.12,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Es una franja estrecha
+Dialogue: 0,0:00:09.12,0:00:09.28,S,,0,0,0,,{\pos(502,1246)}Es una franja estrecha
+Dialogue: 0,0:00:09.28,0:00:09.68,S,,0,0,0,,{\pos(502,1246)}Es una franja estrecha
+Dialogue: 0,0:00:09.68,0:00:10.24,S,,0,0,0,,{\pos(502,1246)}Es una franja estrecha
+Dialogue: 0,0:00:10.24,0:00:10.48,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}entre Moldavia y Ucrania.
+Dialogue: 0,0:00:10.48,0:00:11.04,S,,0,0,0,,{\pos(502,1246)}entre Moldavia y Ucrania.
+Dialogue: 0,0:00:11.04,0:00:11.20,S,,0,0,0,,{\pos(502,1246)}entre Moldavia y Ucrania.
+Dialogue: 0,0:00:11.20,0:00:12.01,S,,0,0,0,,{\pos(502,1246)}entre Moldavia y Ucrania.
+Dialogue: 0,0:00:12.01,0:00:12.40,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Tiene presidente,
+Dialogue: 0,0:00:12.40,0:00:12.96,S,,0,0,0,,{\pos(502,1246)}Tiene presidente,
+Dialogue: 0,0:00:12.96,0:00:13.60,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}ejército, pasaporte
+Dialogue: 0,0:00:13.60,0:00:14.24,S,,0,0,0,,{\pos(502,1246)}ejército, pasaporte
+Dialogue: 0,0:00:14.24,0:00:14.40,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}y hasta monedas
+Dialogue: 0,0:00:14.40,0:00:14.64,S,,0,0,0,,{\pos(502,1246)}y hasta monedas
+Dialogue: 0,0:00:14.64,0:00:15.12,S,,0,0,0,,{\pos(502,1246)}y hasta monedas
+Dialogue: 0,0:00:15.12,0:00:15.20,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}de plástico.
+Dialogue: 0,0:00:15.20,0:00:15.94,S,,0,0,0,,{\pos(502,1246)}de plástico.
+Dialogue: 0,0:00:15.94,0:00:16.16,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Pero ningún país
+Dialogue: 0,0:00:16.16,0:00:16.56,S,,0,0,0,,{\pos(502,1246)}Pero ningún país
+Dialogue: 0,0:00:16.56,0:00:16.72,S,,0,0,0,,{\pos(502,1246)}Pero ningún país
+Dialogue: 0,0:00:16.72,0:00:16.88,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}de la ONU la reconoce.
+Dialogue: 0,0:00:16.88,0:00:17.04,S,,0,0,0,,{\pos(502,1246)}de la ONU la reconoce.
+Dialogue: 0,0:00:17.04,0:00:17.52,S,,0,0,0,,{\pos(502,1246)}de la ONU la reconoce.
+Dialogue: 0,0:00:17.52,0:00:17.68,S,,0,0,0,,{\pos(502,1246)}de la ONU la reconoce.
+Dialogue: 0,0:00:17.68,0:00:18.48,S,,0,0,0,,{\pos(502,1246)}de la ONU la reconoce.
+Dialogue: 0,0:00:18.48,0:00:18.72,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Ni siquiera {\1c&H7A8CFF&}Rusia,{\1c&HFFFFFF&}
+Dialogue: 0,0:00:18.72,0:00:19.20,S,,0,0,0,,{\pos(502,1246)}Ni siquiera {\1c&H7A8CFF&}Rusia,{\1c&HFFFFFF&}
+Dialogue: 0,0:00:19.20,0:00:19.72,S,,0,0,0,,{\pos(502,1246)}Ni siquiera {\1c&H7A8CFF&}Rusia,{\1c&HFFFFFF&}
+Dialogue: 0,0:00:19.72,0:00:19.84,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}que tiene soldados dentro.
+Dialogue: 0,0:00:19.84,0:00:20.16,S,,0,0,0,,{\pos(502,1246)}que tiene soldados dentro.
+Dialogue: 0,0:00:20.16,0:00:20.64,S,,0,0,0,,{\pos(502,1246)}que tiene soldados dentro.
+Dialogue: 0,0:00:20.64,0:00:21.21,S,,0,0,0,,{\pos(502,1246)}que tiene soldados dentro.
+Dialogue: 0,0:00:21.21,0:00:21.36,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Y no es el único.
+Dialogue: 0,0:00:21.36,0:00:21.52,S,,0,0,0,,{\pos(502,1246)}Y no es el único.
+Dialogue: 0,0:00:21.52,0:00:21.68,S,,0,0,0,,{\pos(502,1246)}Y no es el único.
+Dialogue: 0,0:00:21.68,0:00:21.84,S,,0,0,0,,{\pos(502,1246)}Y no es el único.
+Dialogue: 0,0:00:21.84,0:00:22.73,S,,0,0,0,,{\pos(502,1246)}Y no es el único.
+Dialogue: 0,0:00:22.73,0:00:23.52,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H66CCFF&}Kosovo.{\1c&HFFFFFF&}
+Dialogue: 0,0:00:23.52,0:00:23.68,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Más de 100 países
+Dialogue: 0,0:00:23.68,0:00:23.84,S,,0,0,0,,{\pos(502,1246)}Más de 100 países
+Dialogue: 0,0:00:23.84,0:00:24.24,S,,0,0,0,,{\pos(502,1246)}Más de 100 países
+Dialogue: 0,0:00:24.24,0:00:24.56,S,,0,0,0,,{\pos(502,1246)}Más de 100 países
+Dialogue: 0,0:00:24.56,0:00:24.88,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}dicen que sí es un país.
+Dialogue: 0,0:00:24.88,0:00:25.04,S,,0,0,0,,{\pos(502,1246)}dicen que sí es un país.
+Dialogue: 0,0:00:25.04,0:00:25.28,S,,0,0,0,,{\pos(502,1246)}dicen que sí es un país.
+Dialogue: 0,0:00:25.28,0:00:25.44,S,,0,0,0,,{\pos(502,1246)}dicen que sí es un país.
+Dialogue: 0,0:00:25.44,0:00:25.68,S,,0,0,0,,{\pos(502,1246)}dicen que sí es un país.
+Dialogue: 0,0:00:25.68,0:00:26.28,S,,0,0,0,,{\pos(502,1246)}dicen que sí es un país.
+Dialogue: 0,0:00:26.28,0:00:26.34,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Juega en la FIFA
+Dialogue: 0,0:00:26.34,0:00:26.56,S,,0,0,0,,{\pos(502,1246)}Juega en la FIFA
+Dialogue: 0,0:00:26.56,0:00:26.72,S,,0,0,0,,{\pos(502,1246)}Juega en la FIFA
+Dialogue: 0,0:00:26.72,0:00:27.12,S,,0,0,0,,{\pos(502,1246)}Juega en la FIFA
+Dialogue: 0,0:00:27.12,0:00:27.28,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}y ha ganado
+Dialogue: 0,0:00:27.28,0:00:27.36,S,,0,0,0,,{\pos(502,1246)}y ha ganado
+Dialogue: 0,0:00:27.36,0:00:27.68,S,,0,0,0,,{\pos(502,1246)}y ha ganado
+Dialogue: 0,0:00:27.68,0:00:28.00,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}oros olímpicos.
+Dialogue: 0,0:00:28.00,0:00:28.79,S,,0,0,0,,{\pos(502,1246)}oros olímpicos.
+Dialogue: 0,0:00:28.79,0:00:29.04,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Pero {\1c&H7A8CFF&}Serbia{\1c&HFFFFFF&} dice
+Dialogue: 0,0:00:29.04,0:00:29.60,S,,0,0,0,,{\pos(502,1246)}Pero {\1c&H7A8CFF&}Serbia{\1c&HFFFFFF&} dice
+Dialogue: 0,0:00:29.60,0:00:29.84,S,,0,0,0,,{\pos(502,1246)}Pero {\1c&H7A8CFF&}Serbia{\1c&HFFFFFF&} dice
+Dialogue: 0,0:00:29.84,0:00:30.00,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}que es suyo,
+Dialogue: 0,0:00:30.00,0:00:30.16,S,,0,0,0,,{\pos(502,1246)}que es suyo,
+Dialogue: 0,0:00:30.16,0:00:30.65,S,,0,0,0,,{\pos(502,1246)}que es suyo,
+Dialogue: 0,0:00:30.65,0:00:30.80,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}y no está en la ONU.
+Dialogue: 0,0:00:30.80,0:00:31.04,S,,0,0,0,,{\pos(502,1246)}y no está en la ONU.
+Dialogue: 0,0:00:31.04,0:00:31.20,S,,0,0,0,,{\pos(502,1246)}y no está en la ONU.
+Dialogue: 0,0:00:31.20,0:00:31.28,S,,0,0,0,,{\pos(502,1246)}y no está en la ONU.
+Dialogue: 0,0:00:31.28,0:00:31.52,S,,0,0,0,,{\pos(502,1246)}y no está en la ONU.
+Dialogue: 0,0:00:31.52,0:00:32.02,S,,0,0,0,,{\pos(502,1246)}y no está en la ONU.
+Dialogue: 0,0:00:32.02,0:00:32.64,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H7A8CFF&}España{\1c&HFFFFFF&} tampoco
+Dialogue: 0,0:00:32.64,0:00:32.96,S,,0,0,0,,{\pos(502,1246)}{\1c&H7A8CFF&}España{\1c&HFFFFFF&} tampoco
+Dialogue: 0,0:00:32.96,0:00:33.12,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}lo reconoce.
+Dialogue: 0,0:00:33.12,0:00:33.86,S,,0,0,0,,{\pos(502,1246)}lo reconoce.
+Dialogue: 0,0:00:33.86,0:00:34.24,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Muchos lo explican
+Dialogue: 0,0:00:34.24,0:00:34.40,S,,0,0,0,,{\pos(502,1246)}Muchos lo explican
+Dialogue: 0,0:00:34.40,0:00:34.88,S,,0,0,0,,{\pos(502,1246)}Muchos lo explican
+Dialogue: 0,0:00:34.88,0:00:35.04,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}con dos palabras:
+Dialogue: 0,0:00:35.04,0:00:35.20,S,,0,0,0,,{\pos(502,1246)}con dos palabras:
+Dialogue: 0,0:00:35.20,0:00:35.88,S,,0,0,0,,{\pos(502,1246)}con dos palabras:
+Dialogue: 0,0:00:35.88,0:00:36.48,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Cataluña y Euskadi.
+Dialogue: 0,0:00:36.48,0:00:36.64,S,,0,0,0,,{\pos(502,1246)}Cataluña y Euskadi.
+Dialogue: 0,0:00:36.64,0:00:37.80,S,,0,0,0,,{\pos(502,1246)}Cataluña y Euskadi.
+Dialogue: 0,0:00:37.80,0:00:38.59,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H66CCFF&}Taiwán.{\1c&HFFFFFF&}
+Dialogue: 0,0:00:38.59,0:00:38.72,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}De aquí sale cerca
+Dialogue: 0,0:00:38.72,0:00:39.04,S,,0,0,0,,{\pos(502,1246)}De aquí sale cerca
+Dialogue: 0,0:00:39.04,0:00:39.36,S,,0,0,0,,{\pos(502,1246)}De aquí sale cerca
+Dialogue: 0,0:00:39.36,0:00:39.60,S,,0,0,0,,{\pos(502,1246)}De aquí sale cerca
+Dialogue: 0,0:00:39.60,0:00:39.76,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}del 90 % de los chips
+Dialogue: 0,0:00:39.76,0:00:40.48,S,,0,0,0,,{\pos(502,1246)}del 90 % de los chips
+Dialogue: 0,0:00:40.48,0:00:40.56,S,,0,0,0,,{\pos(502,1246)}del 90 % de los chips
+Dialogue: 0,0:00:40.56,0:00:40.80,S,,0,0,0,,{\pos(502,1246)}del 90 % de los chips
+Dialogue: 0,0:00:40.80,0:00:41.20,S,,0,0,0,,{\pos(502,1246)}del 90 % de los chips
+Dialogue: 0,0:00:41.20,0:00:41.36,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}más avanzados del mundo.
+Dialogue: 0,0:00:41.36,0:00:41.92,S,,0,0,0,,{\pos(502,1246)}más avanzados del mundo.
+Dialogue: 0,0:00:41.92,0:00:42.16,S,,0,0,0,,{\pos(502,1246)}más avanzados del mundo.
+Dialogue: 0,0:00:42.16,0:00:42.59,S,,0,0,0,,{\pos(502,1246)}más avanzados del mundo.
+Dialogue: 0,0:00:42.59,0:00:42.72,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Pero {\1c&H7A8CFF&}China{\1c&HFFFFFF&} dice
+Dialogue: 0,0:00:42.72,0:00:43.04,S,,0,0,0,,{\pos(502,1246)}Pero {\1c&H7A8CFF&}China{\1c&HFFFFFF&} dice
+Dialogue: 0,0:00:43.04,0:00:43.28,S,,0,0,0,,{\pos(502,1246)}Pero {\1c&H7A8CFF&}China{\1c&HFFFFFF&} dice
+Dialogue: 0,0:00:43.28,0:00:43.44,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}que es suya,
+Dialogue: 0,0:00:43.44,0:00:43.60,S,,0,0,0,,{\pos(502,1246)}que es suya,
+Dialogue: 0,0:00:43.60,0:00:43.92,S,,0,0,0,,{\pos(502,1246)}que es suya,
+Dialogue: 0,0:00:43.92,0:00:44.08,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}y solo 12 Estados
+Dialogue: 0,0:00:44.08,0:00:44.32,S,,0,0,0,,{\pos(502,1246)}y solo 12 Estados
+Dialogue: 0,0:00:44.32,0:00:44.64,S,,0,0,0,,{\pos(502,1246)}y solo 12 Estados
+Dialogue: 0,0:00:44.64,0:00:44.96,S,,0,0,0,,{\pos(502,1246)}y solo 12 Estados
+Dialogue: 0,0:00:44.96,0:00:45.12,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}la reconocen.
+Dialogue: 0,0:00:45.12,0:00:45.87,S,,0,0,0,,{\pos(502,1246)}la reconocen.
+Dialogue: 0,0:00:45.87,0:00:46.08,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Uno es el Vaticano.
+Dialogue: 0,0:00:46.08,0:00:46.16,S,,0,0,0,,{\pos(502,1246)}Uno es el Vaticano.
+Dialogue: 0,0:00:46.16,0:00:46.32,S,,0,0,0,,{\pos(502,1246)}Uno es el Vaticano.
+Dialogue: 0,0:00:46.32,0:00:47.16,S,,0,0,0,,{\pos(502,1246)}Uno es el Vaticano.
+Dialogue: 0,0:00:47.16,0:00:47.28,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}En los Juegos Olímpicos
+Dialogue: 0,0:00:47.28,0:00:47.36,S,,0,0,0,,{\pos(502,1246)}En los Juegos Olímpicos
+Dialogue: 0,0:00:47.36,0:00:47.68,S,,0,0,0,,{\pos(502,1246)}En los Juegos Olímpicos
+Dialogue: 0,0:00:47.68,0:00:48.24,S,,0,0,0,,{\pos(502,1246)}En los Juegos Olímpicos
+Dialogue: 0,0:00:48.24,0:00:48.32,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}no puede usar
+Dialogue: 0,0:00:48.32,0:00:48.64,S,,0,0,0,,{\pos(502,1246)}no puede usar
+Dialogue: 0,0:00:48.64,0:00:48.88,S,,0,0,0,,{\pos(502,1246)}no puede usar
+Dialogue: 0,0:00:48.88,0:00:49.04,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}ni su nombre:
+Dialogue: 0,0:00:49.04,0:00:49.20,S,,0,0,0,,{\pos(502,1246)}ni su nombre:
+Dialogue: 0,0:00:49.20,0:00:49.70,S,,0,0,0,,{\pos(502,1246)}ni su nombre:
+Dialogue: 0,0:00:49.70,0:00:50.16,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}compite como
+Dialogue: 0,0:00:50.16,0:00:50.32,S,,0,0,0,,{\pos(502,1246)}compite como
+Dialogue: 0,0:00:50.32,0:00:50.80,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H7A8CFF&}China{\1c&HFFFFFF&} Taipéi.
+Dialogue: 0,0:00:50.80,0:00:51.84,S,,0,0,0,,{\pos(502,1246)}{\1c&H7A8CFF&}China{\1c&HFFFFFF&} Taipéi.
+Dialogue: 0,0:00:51.84,0:00:51.92,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Y el más olvidado:
+Dialogue: 0,0:00:51.92,0:00:52.08,S,,0,0,0,,{\pos(502,1246)}Y el más olvidado:
+Dialogue: 0,0:00:52.08,0:00:52.40,S,,0,0,0,,{\pos(502,1246)}Y el más olvidado:
+Dialogue: 0,0:00:52.40,0:00:53.19,S,,0,0,0,,{\pos(502,1246)}Y el más olvidado:
+Dialogue: 0,0:00:53.19,0:00:53.36,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}el {\1c&H66CCFF&}Sáhara{\1c&HFFFFFF&} {\1c&H66CCFF&}Occidental.{\1c&HFFFFFF&}
+Dialogue: 0,0:00:53.36,0:00:53.92,S,,0,0,0,,{\pos(502,1246)}el {\1c&H66CCFF&}Sáhara{\1c&HFFFFFF&} {\1c&H66CCFF&}Occidental.{\1c&HFFFFFF&}
+Dialogue: 0,0:00:53.92,0:00:54.87,S,,0,0,0,,{\pos(502,1246)}el {\1c&H66CCFF&}Sáhara{\1c&HFFFFFF&} {\1c&H66CCFF&}Occidental.{\1c&HFFFFFF&}
+Dialogue: 0,0:00:54.87,0:00:54.96,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}En 1991,
+Dialogue: 0,0:00:54.96,0:00:55.66,S,,0,0,0,,{\pos(502,1246)\fad(0,90)}En 1991,
+Dialogue: 0,0:00:56.08,0:00:56.40,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}la ONU mandó una misión
+Dialogue: 0,0:00:56.40,0:00:56.80,S,,0,0,0,,{\pos(502,1246)}la ONU mandó una misión
+Dialogue: 0,0:00:56.80,0:00:57.04,S,,0,0,0,,{\pos(502,1246)}la ONU mandó una misión
+Dialogue: 0,0:00:57.04,0:00:57.20,S,,0,0,0,,{\pos(502,1246)}la ONU mandó una misión
+Dialogue: 0,0:00:57.20,0:00:57.44,S,,0,0,0,,{\pos(502,1246)}la ONU mandó una misión
+Dialogue: 0,0:00:57.44,0:00:57.52,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}para que su gente votara
+Dialogue: 0,0:00:57.52,0:00:57.68,S,,0,0,0,,{\pos(502,1246)}para que su gente votara
+Dialogue: 0,0:00:57.68,0:00:57.84,S,,0,0,0,,{\pos(502,1246)}para que su gente votara
+Dialogue: 0,0:00:57.84,0:00:58.00,S,,0,0,0,,{\pos(502,1246)}para que su gente votara
+Dialogue: 0,0:00:58.00,0:00:58.48,S,,0,0,0,,{\pos(502,1246)}para que su gente votara
+Dialogue: 0,0:00:58.48,0:00:58.64,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}si quería ser un país.
+Dialogue: 0,0:00:58.64,0:00:58.96,S,,0,0,0,,{\pos(502,1246)}si quería ser un país.
+Dialogue: 0,0:00:58.96,0:00:59.12,S,,0,0,0,,{\pos(502,1246)}si quería ser un país.
+Dialogue: 0,0:00:59.12,0:00:59.28,S,,0,0,0,,{\pos(502,1246)}si quería ser un país.
+Dialogue: 0,0:00:59.28,0:00:59.64,S,,0,0,0,,{\pos(502,1246)}si quería ser un país.
+Dialogue: 0,0:00:59.64,0:01:00.24,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Pasaron 35 años.
+Dialogue: 0,0:01:00.24,0:01:01.12,S,,0,0,0,,{\pos(502,1246)}Pasaron 35 años.
+Dialogue: 0,0:01:01.12,0:01:01.74,S,,0,0,0,,{\pos(502,1246)}Pasaron 35 años.
+Dialogue: 0,0:01:01.74,0:01:01.84,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}La votación nunca se hizo.
+Dialogue: 0,0:01:01.84,0:01:02.40,S,,0,0,0,,{\pos(502,1246)}La votación nunca se hizo.
+Dialogue: 0,0:01:02.40,0:01:02.64,S,,0,0,0,,{\pos(502,1246)}La votación nunca se hizo.
+Dialogue: 0,0:01:02.64,0:01:02.80,S,,0,0,0,,{\pos(502,1246)}La votación nunca se hizo.
+Dialogue: 0,0:01:02.80,0:01:03.12,S,,0,0,0,,{\pos(502,1246)}La votación nunca se hizo.
+Dialogue: 0,0:01:03.12,0:01:03.28,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Y en noviembre de 2026,
+Dialogue: 0,0:01:03.28,0:01:03.44,S,,0,0,0,,{\pos(502,1246)}Y en noviembre de 2026,
+Dialogue: 0,0:01:03.44,0:01:03.84,S,,0,0,0,,{\pos(502,1246)}Y en noviembre de 2026,
+Dialogue: 0,0:01:03.84,0:01:03.92,S,,0,0,0,,{\pos(502,1246)}Y en noviembre de 2026,
+Dialogue: 0,0:01:03.92,0:01:04.72,S,,0,0,0,,{\pos(502,1246)}Y en noviembre de 2026,
+Dialogue: 0,0:01:04.72,0:01:04.88,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}la misión cerró.
+Dialogue: 0,0:01:04.88,0:01:05.20,S,,0,0,0,,{\pos(502,1246)}la misión cerró.
+Dialogue: 0,0:01:05.20,0:01:06.08,S,,0,0,0,,{\pos(502,1246)}la misión cerró.
+Dialogue: 0,0:01:06.08,0:01:06.24,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Hoy {\1c&H7A8CFF&}Marruecos{\1c&HFFFFFF&} controla
+Dialogue: 0,0:01:06.24,0:01:06.80,S,,0,0,0,,{\pos(502,1246)}Hoy {\1c&H7A8CFF&}Marruecos{\1c&HFFFFFF&} controla
+Dialogue: 0,0:01:06.80,0:01:07.28,S,,0,0,0,,{\pos(502,1246)}Hoy {\1c&H7A8CFF&}Marruecos{\1c&HFFFFFF&} controla
+Dialogue: 0,0:01:07.28,0:01:07.36,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}la mayor parte.
+Dialogue: 0,0:01:07.36,0:01:07.76,S,,0,0,0,,{\pos(502,1246)}la mayor parte.
+Dialogue: 0,0:01:07.76,0:01:08.32,S,,0,0,0,,{\pos(502,1246)}la mayor parte.
+Dialogue: 0,0:01:08.32,0:01:08.48,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Pero la república
+Dialogue: 0,0:01:08.48,0:01:08.64,S,,0,0,0,,{\pos(502,1246)}Pero la república
+Dialogue: 0,0:01:08.64,0:01:09.04,S,,0,0,0,,{\pos(502,1246)}Pero la república
+Dialogue: 0,0:01:09.04,0:01:09.92,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H66CCFF&}saharaui{\1c&HFFFFFF&} es miembro
+Dialogue: 0,0:01:09.92,0:01:10.00,S,,0,0,0,,{\pos(502,1246)}{\1c&H66CCFF&}saharaui{\1c&HFFFFFF&} es miembro
+Dialogue: 0,0:01:10.00,0:01:10.24,S,,0,0,0,,{\pos(502,1246)}{\1c&H66CCFF&}saharaui{\1c&HFFFFFF&} es miembro
+Dialogue: 0,0:01:10.24,0:01:10.32,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}de la Unión Africana.
+Dialogue: 0,0:01:10.32,0:01:10.48,S,,0,0,0,,{\pos(502,1246)}de la Unión Africana.
+Dialogue: 0,0:01:10.48,0:01:10.80,S,,0,0,0,,{\pos(502,1246)}de la Unión Africana.
+Dialogue: 0,0:01:10.80,0:01:11.42,S,,0,0,0,,{\pos(502,1246)}de la Unión Africana.
+Dialogue: 0,0:01:11.42,0:01:11.60,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}La misma que rechaza
+Dialogue: 0,0:01:11.60,0:01:11.84,S,,0,0,0,,{\pos(502,1246)}La misma que rechaza
+Dialogue: 0,0:01:11.84,0:01:12.00,S,,0,0,0,,{\pos(502,1246)}La misma que rechaza
+Dialogue: 0,0:01:12.00,0:01:12.48,S,,0,0,0,,{\pos(502,1246)}La misma que rechaza
+Dialogue: 0,0:01:12.48,0:01:12.56,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}a {\1c&H66CCFF&}Somalilandia.{\1c&HFFFFFF&}
+Dialogue: 0,0:01:12.56,0:01:13.94,S,,0,0,0,,{\pos(502,1246)}a {\1c&H66CCFF&}Somalilandia.{\1c&HFFFFFF&}
+Dialogue: 0,0:01:13.94,0:01:14.40,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Entonces, ¿quién decide
+Dialogue: 0,0:01:14.40,0:01:14.80,S,,0,0,0,,{\pos(502,1246)}Entonces, ¿quién decide
+Dialogue: 0,0:01:14.80,0:01:15.36,S,,0,0,0,,{\pos(502,1246)}Entonces, ¿quién decide
+Dialogue: 0,0:01:15.36,0:01:15.52,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}qué es un país?
+Dialogue: 0,0:01:15.52,0:01:15.76,S,,0,0,0,,{\pos(502,1246)}qué es un país?
+Dialogue: 0,0:01:15.76,0:01:16.00,S,,0,0,0,,{\pos(502,1246)}qué es un país?
+Dialogue: 0,0:01:16.00,0:01:16.64,S,,0,0,0,,{\pos(502,1246)}qué es un país?
+Dialogue: 0,0:01:16.64,0:01:16.72,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Un tratado de 1933 dice
+Dialogue: 0,0:01:16.72,0:01:17.12,S,,0,0,0,,{\pos(502,1246)}Un tratado de 1933 dice
+Dialogue: 0,0:01:17.12,0:01:17.20,S,,0,0,0,,{\pos(502,1246)}Un tratado de 1933 dice
+Dialogue: 0,0:01:17.20,0:01:18.32,S,,0,0,0,,{\pos(502,1246)}Un tratado de 1933 dice
+Dialogue: 0,0:01:18.32,0:01:18.64,S,,0,0,0,,{\pos(502,1246)}Un tratado de 1933 dice
+Dialogue: 0,0:01:18.64,0:01:18.80,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}que basta con tener
+Dialogue: 0,0:01:18.80,0:01:19.12,S,,0,0,0,,{\pos(502,1246)}que basta con tener
+Dialogue: 0,0:01:19.12,0:01:19.28,S,,0,0,0,,{\pos(502,1246)}que basta con tener
+Dialogue: 0,0:01:19.28,0:01:19.60,S,,0,0,0,,{\pos(502,1246)}que basta con tener
+Dialogue: 0,0:01:19.60,0:01:20.24,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}población, territorio,
+Dialogue: 0,0:01:20.24,0:01:20.88,S,,0,0,0,,{\pos(502,1246)}población, territorio,
+Dialogue: 0,0:01:20.88,0:01:21.44,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}gobierno y capacidad
+Dialogue: 0,0:01:21.44,0:01:21.60,S,,0,0,0,,{\pos(502,1246)}gobierno y capacidad
+Dialogue: 0,0:01:21.60,0:01:22.16,S,,0,0,0,,{\pos(502,1246)}gobierno y capacidad
+Dialogue: 0,0:01:22.16,0:01:22.32,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}para tratar
+Dialogue: 0,0:01:22.32,0:01:22.80,S,,0,0,0,,{\pos(502,1246)}para tratar
+Dialogue: 0,0:01:22.80,0:01:22.96,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}con otros países.
+Dialogue: 0,0:01:22.96,0:01:23.20,S,,0,0,0,,{\pos(502,1246)}con otros países.
+Dialogue: 0,0:01:23.20,0:01:23.84,S,,0,0,0,,{\pos(502,1246)}con otros países.
+Dialogue: 0,0:01:23.84,0:01:24.08,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Que te reconozcan
+Dialogue: 0,0:01:24.08,0:01:24.24,S,,0,0,0,,{\pos(502,1246)}Que te reconozcan
+Dialogue: 0,0:01:24.24,0:01:24.80,S,,0,0,0,,{\pos(502,1246)}Que te reconozcan
+Dialogue: 0,0:01:24.80,0:01:24.96,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}no hace falta.
+Dialogue: 0,0:01:24.96,0:01:25.20,S,,0,0,0,,{\pos(502,1246)}no hace falta.
+Dialogue: 0,0:01:25.20,0:01:25.91,S,,0,0,0,,{\pos(502,1246)}no hace falta.
+Dialogue: 0,0:01:25.91,0:01:26.16,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Eso dice el papel.
+Dialogue: 0,0:01:26.16,0:01:26.40,S,,0,0,0,,{\pos(502,1246)}Eso dice el papel.
+Dialogue: 0,0:01:26.40,0:01:26.48,S,,0,0,0,,{\pos(502,1246)}Eso dice el papel.
+Dialogue: 0,0:01:26.48,0:01:27.16,S,,0,0,0,,{\pos(502,1246)}Eso dice el papel.
+Dialogue: 0,0:01:27.16,0:01:27.44,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Ahora intenta viajar
+Dialogue: 0,0:01:27.44,0:01:27.84,S,,0,0,0,,{\pos(502,1246)}Ahora intenta viajar
+Dialogue: 0,0:01:27.84,0:01:28.16,S,,0,0,0,,{\pos(502,1246)}Ahora intenta viajar
+Dialogue: 0,0:01:28.16,0:01:28.24,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}con un pasaporte
+Dialogue: 0,0:01:28.24,0:01:28.32,S,,0,0,0,,{\pos(502,1246)}con un pasaporte
+Dialogue: 0,0:01:28.32,0:01:28.80,S,,0,0,0,,{\pos(502,1246)}con un pasaporte
+Dialogue: 0,0:01:28.80,0:01:28.96,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}que nadie acepta.
+Dialogue: 0,0:01:28.96,0:01:29.28,S,,0,0,0,,{\pos(502,1246)}que nadie acepta.
+Dialogue: 0,0:01:29.28,0:01:30.12,S,,0,0,0,,{\pos(502,1246)}que nadie acepta.
+Dialogue: 0,0:01:30.12,0:01:30.32,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}De estos cuatro,
+Dialogue: 0,0:01:30.32,0:01:30.56,S,,0,0,0,,{\pos(502,1246)}De estos cuatro,
+Dialogue: 0,0:01:30.56,0:01:31.06,S,,0,0,0,,{\pos(502,1246)}De estos cuatro,
+Dialogue: 0,0:01:31.06,0:01:31.28,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}¿cuál pondrías tú
+Dialogue: 0,0:01:31.28,0:01:31.84,S,,0,0,0,,{\pos(502,1246)}¿cuál pondrías tú
+Dialogue: 0,0:01:31.84,0:01:32.00,S,,0,0,0,,{\pos(502,1246)}¿cuál pondrías tú
+Dialogue: 0,0:01:32.00,0:01:32.08,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}en el mapa?
+Dialogue: 0,0:01:32.08,0:01:32.16,S,,0,0,0,,{\pos(502,1246)}en el mapa?
+Dialogue: 0,0:01:32.16,0:01:32.87,S,,0,0,0,,{\pos(502,1246)\fad(0,90)}en el mapa?
