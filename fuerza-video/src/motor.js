@@ -77,6 +77,6 @@ export class Revelado {
   cuadro(n, pinta, look) {
     const r = this.r; r.autoClear = true; r.setRenderTarget(this.S); r.setClearColor(0, 1); r.clear(); for (let i = 0; i < n; i++) {const [e, c] = pinta(i); r.autoClear = true; r.setRenderTarget(this.A); r.render(e, c); r.autoClear = false; this.pasa(this.suma, this.S, {t: this.A.texture, k: 1 / n});} r.autoClear = true;
     const [p, q, x, y] = this.b, W = p.width, H = p.height; this.pasa(this.alto, p, {t: this.S.texture}); for (let i = 0; i < 1; i++) {this.pasa(this.des, q, {t: p.texture, d: new T.Vector2(1.1 / W, 0)}); this.pasa(this.des, p, {t: q.texture, d: new T.Vector2(0, 1.1 / H)});} this.pasa(this.baja, x, {t: p.texture}); this.pasa(this.des, y, {t: x.texture, d: new T.Vector2(1.6 / x.width, 0)}); this.pasa(this.des, x, {t: y.texture, d: new T.Vector2(0, 1.6 / x.height)});
-    this.pasa(this.fin, null, {t: this.S.texture, b: p.texture, b2: x.texture, ...look});
+    this.pasa(this.fin, null, {t: this.S.texture, b: p.texture, b2: x.texture, ...look()});
   }
 }
