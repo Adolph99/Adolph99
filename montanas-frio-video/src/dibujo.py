@@ -13,11 +13,6 @@ def aguja(im, e, x, y, largo, a, col):
     q, X, Y = trozo(im, e, x - 24, y - largo - 8, x + 24, y + 24)
     if not q.size: return
     d = np.minimum(seg(X, Y, x, y, x, y - largo) - 1.6, np.hypot(X - x, Y - y) - 7); mezcla(q, np.exp(-np.maximum(d, 0) / 7) * .45, (0, .02, .05), a); mezcla(q, borde(d, e), col, a)
-def hielo(im, e, x, y, a, k):
-    """brillo sobre una cordillera con glaciares"""
-    if a <= .003: return
-    q, X, Y = trozo(im, e, x - 60, y - 60, x + 60, y + 60)
-    if q.size: d = np.hypot(X - x, Y - y); mezcla(q, np.exp(-(d / (24 * k)) ** 2) * .62, (.45, .80, 1.), a); mezcla(q, borde(d - 6.5, e), (.94, .99, 1.), a)
 def espacio(im, e, a, cancha, pelo, linea):
     if a <= .003: return
     sx, sy, r = CX, 425, 62; q, X, Y = trozo(im, e, sx - 420, 60, sx + 420, 800); d = np.hypot(X - sx, Y - sy); k = a * (1 - .8 * pelo)
@@ -34,7 +29,7 @@ def espacio(im, e, a, cancha, pelo, linea):
         cx, cy, R = CX, 585, 232 * (.86 + .14 * pelo); q, X, Y = trozo(im, e, cx - 270, cy - 270, cx + 270, cy + 270); d = np.hypot(X - cx, Y - cy); mezcla(q, np.exp(-np.maximum(d - R, 0) / 16) * .6, (0, .01, .03), pelo * a); mezcla(q, borde(d - R, e), (.055, .085, .13), pelo * a); den = borde(d - R + 5, e)
         hx, hw = cx - 62, 70.; x = X - hx + 7 * np.sin(Y / 90); s = np.clip(x / hw, -1, 1); luz = .30 + .70 * np.sqrt(1 - s * s); esc = .5 + .5 * np.sin((Y + 22 * s * s + 9 * np.sin(x / 23 + Y / 47) + 4 * np.sin(x / 7.3)) / 4.1); luz = luz * (.92 + .08 * esc) + .28 * np.exp(-((s + .35) / .16) ** 2)      # cabello: 70 µm = 140 px
         c = np.stack([.52 * luz, .31 * luz, .17 * luz], -1); m = borde(abs(x) - hw, e) * den * pelo * a; q[:] = q * (1 - m[..., None]) + 255 * np.clip(c, 0, 1) * m[..., None]
-        ex = cx + 96; hv = 4.2; m = np.exp(-np.maximum(abs(X - ex) - hv, 0) / 14) * .35 * den; mezcla(q, m, ORO, pelo * a); mezcla(q, borde(abs(X - ex) - hv, e) * den, (1., .86, .48), pelo * a)      # 6.263 m: 4,2 µm = 8,4 px, misma escala
+        ex = cx + 96; hv = 5.9; m = np.exp(-np.maximum(abs(X - ex) - hv, 0) / 14) * .35 * den; mezcla(q, m, ORO, pelo * a); mezcla(q, borde(abs(X - ex) - hv, e) * den, (1., .86, .48), pelo * a)      # Everest: 5,9 µm = 11,8 px, misma escala
         mezcla(q, borde(abs(d - R) - 2.2, e), (.97, .94, .86), pelo * a * .9)
 R_ = np.random.default_rng(5); N = 26; DIR = np.stack([R_.uniform(-1, 1, N), R_.uniform(-1, 1, N)], 1); DIR /= np.maximum(1, np.linalg.norm(DIR, axis=1) / R_.uniform(.45, .92, N))[:, None]; FA = R_.uniform(0, 6.28, (N, 2))
 def burbuja(im, e, a, u, T, t):
@@ -56,6 +51,5 @@ def pinta(im, f):
     for k, *q in f.trazos:
         if k == "aguja": aguja(o, e, *q)
         elif k == "espacio": espacio(o, e, *q)
-        elif k == "hielo": hielo(o, e, *q)
         else: burbuja(o, e, *q)
     return o

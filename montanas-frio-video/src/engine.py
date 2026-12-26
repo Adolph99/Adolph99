@@ -143,7 +143,7 @@ float mval(int g,vec2 u,float l){
 }
 float alto(vec2 q){return texture(hB,q*vec2(uB.z,-uB.w)+uB.xy).r;}
 float marca(vec2 q){vec2 v=(mundo(q)-ivi.xy)*ivi.z; v=vec2(v.x*iv2.z-v.y*iv2.w,v.x*iv2.w+v.y*iv2.z)+iv2.xy; vec2 g=(v-rec.xy)*rec.zw; return g.x>0.&&g.y>0.&&g.x<1.&&g.y<1.?texture(tih,g).b:0.;}
-float nubes(vec2 q){vec2 m=mundo(q); float y=3.14159265*(1.-2.*m.y); vec2 e=vec2(m.x+tie*.00022,.5-asin(tanh(y))/3.14159265); float c=texture(tnub,e).r; vec2 n=m*vec2(900.,900.); c+=(ru(n+tie*.05)*.6+ru(n*2.7)*.4-.5)*.34*smoothstep(.05,.4,c); vec2 de=(m-vec2(.2870,.5270))/vec2(.050,.060); return smoothstep(.14,.95,c)*(1.-.92*exp(-dot(de,de)));}
+float nubes(vec2 q){vec2 m=mundo(q); float y=3.14159265*(1.-2.*m.y); vec2 e=vec2(m.x+tie*.00022,.5-asin(tanh(y))/3.14159265); float c=texture(tnub,e).r; vec2 n=m*vec2(900.,900.); c+=(ru(n+tie*.05)*.6+ru(n*2.7)*.4-.5)*.34*smoothstep(.05,.4,c); vec2 de=(m-vec2(.7415,.4189))/vec2(.075,.040); return smoothstep(.14,.95,c)*(1.-.92*exp(-dot(de,de)));}
 void main(){ p=redondo>.5?plano(P-normalize(vec3(P.xy,P.z+glo.w))*z):p0;
  if(losa>0.&&marca(p)<.5) discard;
  vec2 u=p*mk.zw+mk.xy; if(corte.w>0.&&dot(p-corte.xy,vec2(cos(corte.z),-sin(corte.z)))>0.) discard;

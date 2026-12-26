@@ -1,10 +1,10 @@
 [
- {"id":"gancho","t":["Esta es la cima de la Tierra que más cerca puede estar del sol.","Es el Chimborazo, en los Andes.","Y está cubierta de hielo.","Si está más cerca del sol… ¿por qué se congela?"]},
- {"id":"dist","t":["El sol está a ciento cincuenta millones de kilómetros.","Si todo ese camino midiera lo mismo que una cancha de fútbol, subir hasta esa cima te acercaría menos que el grosor de un cabello."]},
+ {"id":"gancho","t":["La cima del Everest está casi nueve kilómetros más cerca del sol que la playa.","Y en enero, allí arriba, hace treinta y seis grados bajo cero.","Si está más cerca del sol… ¿por qué se congela?"]},
+ {"id":"dist","t":["El sol está a ciento cincuenta millones de kilómetros.","Si todo ese camino midiera lo mismo que una cancha de fútbol, subir el Everest te acercaría menos que el grosor de un cabello."]},
  {"id":"suelo","t":["La distancia no cambia nada. Lo que cambia es el aire.","La luz del sol lo atraviesa, y lo calienta poco.","Lo que más se calienta es el suelo.","Y es el suelo el que calienta el aire… desde abajo."]},
- {"id":"sat","t":["Así lo midió un satélite sobre el Perú, en mayo.","El suelo del desierto, cerca de la costa: a casi cincuenta grados.","Y a menos de ochenta kilómetros, la cima del Huascarán: bajo cero."]},
+ {"id":"sat","t":["Así lo midió un satélite, en mayo.","El suelo de esta llanura de la India, a más de cuarenta grados.","Y a menos de doscientos kilómetros, la cima del Everest: bajo cero."]},
  {"id":"sube","t":["Pero el aire caliente sube, ¿no?","Sí. Y al subir, se enfría.","Arriba hay menos presión: el aire se expande, y al expandirse pierde temperatura.","En promedio, seis grados y medio menos por cada kilómetro."]},
  {"id":"nieve","t":["Por eso allí arriba el sol te quema la piel más que abajo… mientras el aire te congela.","Y la nieve ayuda: recién caída, devuelve cerca del ochenta por ciento de la luz."]},
- {"id":"tropico","t":["Por eso hay hielo hasta en pleno trópico.","El Perú todavía reúne cerca del setenta por ciento de los glaciares tropicales del mundo."]},
+ {"id":"kili","t":["Pasa hasta en el trópico.","A poco más de trescientos kilómetros del ecuador, el Kilimanjaro todavía tiene hielo en la cima."]},
  {"id":"fin","t":["No te calienta estar cerca del sol.","Te calienta vivir aquí abajo… en el fondo de un océano de aire."]}
 ]
