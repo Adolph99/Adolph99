@@ -5,3 +5,4 @@
 - Música: «The Hope», CC0, https://opengameart.org/content/the-hope
 - Latido: sintetizado en `tools/mezcla.py`
 - Tipografía: Barlow Condensed (OFL)
+- CO₂: NASA Scientific Visualization Studio (SVS 5196), modelo GEOS, simulación DYAMOND (dominio público)
