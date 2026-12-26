@@ -12,7 +12,7 @@ def estima():
 F = R + "/datos/palabras.json"; P = json.load(open(F)) if os.path.exists(F) else estima(); FIN = P[-1][3] + 2.6
 def cue(s, w=None, n=0, fin=False):
     c = [p for p in P if p[0] == s]; c = c if w is None else [p for p in c if lim(p[1]) == w]; p = c[-1 if fin and w is None else n]; return p[3] if fin else p[2]
-FLOJAS = set("a al con de del desde el en ese la las lo los no o para pero por que se si su sus te un una y ya más está tus es casi hace cada subir todavía seis ocho treinta ciento cincuenta cuarenta menos tres poco cerca".split())
+FLOJAS = set("a al con de del desde el en ese la las lo los no o para pero por que se si su sus te un una y ya más está tus es casi hace cada subir todavía seis ocho veinte treinta ciento cincuenta cuarenta menos tres poco cerca".split())
 def lineas(anchura, maxi):
     """trozos de una línea, sin dejar un artículo colgando: [(texto, t0, t1)]"""
     fr = []; f = []

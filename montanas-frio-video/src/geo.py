@@ -72,7 +72,7 @@ def ancho(a, r):
     k = 4 if r < 25 else 8; h, w = a.shape[:2]; q = cv2.resize(a, (-(-w // k), -(-h // k)), interpolation=cv2.INTER_AREA); return cv2.resize(cv2.GaussianBlur(q, (0, 0), r / k), (w, h), interpolation=cv2.INTER_CUBIC)
 def exag(wm):
     """exageración vertical según el ancho del encuadre (en unidades mercator)"""
-    km = wm * 40075; return .95 * (max(km, 20) / 60) ** .70
+    km = wm * 40075; return max(1.55, .95 * (km / 60) ** .70)      # de cerca, el relieve no baja de 1,55 veces
 
 def shade(h, z, lat, wm):
     px = 40075016 * math.cos(math.radians(lat)) / (256 << z); hh = np.maximum(h, 0) * exag(wm) * .62
@@ -148,7 +148,7 @@ def level(z, x0, y0, x1, y1):
     return _level(z, x0, y0, x1, y1)
 def _level(z, x0, y0, x1, y1):
     """textura RGBA (color + sombreado) y alturas a media resolución del nivel z"""
-    key = hashlib.md5(f"v{12 if z > 8 else 7} {z} {x0} {y0} {x1} {y1}".encode()).hexdigest()[:16]; p = f"{CACHE}/lev/{key}.npz"
+    key = hashlib.md5(f"v{13 if z > 8 else 7} {z} {x0} {y0} {x1} {y1}".encode()).hexdigest()[:16]; p = f"{CACHE}/lev/{key}.npz"
     if os.path.exists(p): d = np.load(p); return d["c"], d["h"]
     N = 256 << z; W, H = x1 - x0, y1 - y0; hz = min(z, 13); k = 1 << (z - hz); wm = 1080 / N
     h = mosaic("te", hz, x0 // k, y0 // k, -(-x1 // k), -(-y1 // k))
@@ -164,9 +164,10 @@ def _level(z, x0, y0, x1, y1):
         m = (ok > .9) & (wat < .1) & (blue < .1)
         if m.sum() > 2000:     # iguala el color al de Blue Marble (solo la media y el contraste de la zona)
             ma, mb = v[m].mean(0), f[m].mean(0); sa, sb = v[m].std(0).mean(), f[m].std(0).mean(); g_ = np.clip((mb * 1.08 + 6) / ma, .55, 1.6); v = (v - ma) * np.clip(.65 + .35 * sb / sa, .8, 1.25) * g_ + ma * (.25 + .75 * g_)
-        del f, m; sb_ = cv2.GaussianBlur(np.maximum(blue, (h <= 0) * 1.), (0, 0), 3); deep = grade_sea(cv2.GaussianBlur(bm, (0, 0), 6), np.ones((H, W), np.float32)); lake = np.array([13, 44, 62], np.float32) + .35 * v
+        del f, m; sb_ = cv2.GaussianBlur(np.maximum(blue, (h <= 0) * 1.), (0, 0), 3); deep = grade_sea(cv2.GaussianBlur(bm, (0, 0), 6), np.ones((H, W), np.float32)); mar_ = cv2.GaussianBlur(np.clip(np.maximum(wat, 1 - ok) * 2.4 - .2, 0, 1) * np.clip((4 - h) / 3, 0, 1), (0, 0), 1.2)[..., None]; fondo = deep.copy(); lake = np.array([13, 44, 62], np.float32) + .35 * v
         lowland = np.clip(1 - h / 30, 0, 1); wc = deep * lowland[..., None] + lake * (1 - lowland[..., None]); del deep, lake, lowland; land = np.clip(v, 0, 255); del v; inn = land * (1 - .85 * wat[..., None]) + wc * .85 * wat[..., None]; del land, wc
-        out = grade_sea(cv2.GaussianBlur(bm, (0, 0), 1.5), np.maximum(sb_, (1 - ok) * (h <= 2))); inn *= ok[..., None]; out *= 1 - ok[..., None]; inn += out; col = inn; del out, inn; sea = np.maximum(wat, (1 - ok) * sb_)
+        out = grade_sea(cv2.GaussianBlur(bm, (0, 0), 1.5), np.maximum(sb_, (1 - ok) * (h <= 2))); inn *= ok[..., None]; out *= 1 - ok[..., None]; inn += out; col = inn * (1 - mar_) + fondo * mar_; del out, inn, fondo;      # mar abierto de un solo color: sin el borde recto de las teselas de satélite
+        sea = np.maximum(wat, (1 - ok) * sb_)
     sh = 1 + (sh - 1) * (1 - np.clip(sea, 0, 1)); c = np.dstack([np.clip(col, 0, 255), np.clip(sh * 128, 0, 255)]).astype(np.uint8)
     hh = cv2.resize(cv2.GaussianBlur(np.maximum(h, 0) * (1 - (sea > .5) * (h < 30)), (0, 0), 1.6), (W // 2, H // 2), interpolation=cv2.INTER_AREA).astype(np.float16)
     os.makedirs(f"{CACHE}/lev", exist_ok=True); np.savez(p[:-4] + f".{os.getpid()}.npz", c=c, h=hh); os.replace(p[:-4] + f".{os.getpid()}.npz", p); return c, hh
