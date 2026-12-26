@@ -1,7 +1,7 @@
 // Compone un cuadro: muestras de desenfoque de movimiento, destellos, resplandor, viñeta y grano.
 const {createCanvas, W, H, cl, ss, layer, lg, rg, D} = require('./nucleo'); const {ESC, LUZ} = require('./escenas'); 
 const tmp = createCanvas(W, H), ct = tmp.getContext('2d'), ac = createCanvas(W, H), ca = ac.getContext('2d'), sm = createCanvas(W / 8, H / 8), cs = sm.getContext('2d'), sm2 = createCanvas(W / 8, H / 8), c2 = sm2.getContext('2d');
-const FPS = 30, DUR = 35.8;
+const FPS = 30, DUR = 34.9;
 const grano = i => layer('grano' + i, 540, 960, c => {const d = c.createImageData(540, 960); for (let k = 0; k < d.data.length; k += 4) {const v = 128 + (Math.random() + Math.random() - 1) * 120; d.data[k] = d.data[k + 1] = d.data[k + 2] = v; d.data[k + 3] = 255;} c.putImageData(d, 0, 0);});
 const vin = () => layer('vin', W, H, c => {c.fillStyle = lg(c, 0, 0, 0, H, [[0, 'rgba(0,0,0,.62)'], [.2, 'rgba(0,0,0,.18)'], [.34, 'rgba(0,0,0,0)'], [.7, 'rgba(0,0,0,0)'], [.86, 'rgba(0,0,0,.3)'], [1, 'rgba(0,0,0,.72)']]); c.fillRect(0, 0, W, H); c.save(); c.translate(W / 2, 960); c.scale(1, 1.5); c.fillStyle = rg(c, 0, 0, 860, [[0, 'rgba(0,0,0,0)'], [.6, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,.6)']]); c.fillRect(-700, -900, 1400, 1800); c.restore();});
 /** Oscuridad alrededor de la zona iluminada y haces de luz con polvo en el aire. */

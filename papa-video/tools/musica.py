@@ -11,7 +11,7 @@ def pon(a, b, en, fi, fo, g=1.0):
 J = .09                                            # los empalmes caen justo después del golpe
 F = D + 28*B                                       # aquí acaba el recuerdo
 pon(E0-D, 43.66, 0, .25, 1.2)                      # la canción seguida, sin repetir nada: rap, respiro con subida y estribillo entero
-pon(R0+J, E0-.30, F+2*B+J, .7, 1.3, 1.5)           # final: vuelve el respiro, también de una sola pieza
+pon(R0+J, E0-.30, F+2*B+J, .7, .7, 1.5)           # final: vuelve el respiro, también de una sola pieza
 t = np.arange(n)/sr; out *= np.interp(t, [0, 4.9, 7.2, 8, D-.42, D-.32, DUR], [.72, .72, 1, 1.25, 1.25, 1, 1])[:, None]  # el rap, un poco más bajo que el estribillo
 lp = [sosfilt(butter(2, f, fs=sr, output='sos'), out, axis=0) for f in (3800, 1300)]
 def mez(a, b, t0, t1): k = np.clip((t-t0)/(t1-t0), 0, 1)[:, None]; k = k*k*(3-2*k); return a*(1-k)+b*k

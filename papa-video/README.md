@@ -1,6 +1,6 @@
 # «Papá, me avergüenzas»
 
-Historia corta (36 s, 9:16). Un papá vende helados en la plaza y su hija adolescente se avergüenza de él delante de sus
+Historia corta (35 s, 9:16). Un papá vende helados en la plaza y su hija adolescente se avergüenza de él delante de sus
 amigos. La cámara entra en la cabeza de él: la mamá se fue con otro hombre, se quedó sin nada y con una bebé llorando.
 Cuando la toma en brazos estalla el estribillo, y los recuerdos alternan el trabajo duro con los ratos de jugar con ella.
 Al final los recuerdos vuelan de regreso hacia él.

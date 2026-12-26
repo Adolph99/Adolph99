@@ -207,7 +207,7 @@ const E3 = (c, t) => { // vuelve, y su mano busca la de cuando era niña
   if (toca > .02) glow(c, 590, 860, 620, '255,220,150', .5 * toca); c.restore(); glow(c, 540, 880, 900, '255,226,196', .8 * (1 - ss(0, .35, a)));
 };
 const E4 = (c, t) => { // se pone el gorro de él y se quedan juntos, de frente
-  const a = t - Z2, coge = ss(.25, .5, a), via = ss(.6, .95, a), son = a > 1.3 && a < 2.2 ? Math.sin(a * 34) * (1 - ss(1.8, 2.2, a)) : 0, abra = ss(1.5, 1.95, a), jun = ss(1.9, 2.5, a), XC = 500, xp = XC - 98, xh = XC + 96, z = lerp(1.0, 1.2, ss(0, 4.4, a)); c.save(); cam(c, z, lerp(540, 505, ss(0, 4, a)), lerp(985, 930, ss(0, 4, a)), 510, 935); fondo(c, L.plaza(1));
+  const a = t - Z2, coge = ss(.25, .5, a), via = ss(.6, .95, a), son = a > 1.3 && a < 2.2 ? Math.sin(a * 34) * (1 - ss(1.8, 2.2, a)) : 0, abra = ss(1.5, 1.95, a), jun = ss(1.35, 1.9, a), XC = 500, xp = XC - 98, xh = XC + 96, z = lerp(1.0, 1.2, ss(0, 4.4, a)); c.save(); cam(c, z, lerp(540, 505, ss(0, 4, a)), lerp(985, 930, ss(0, 4, a)), 510, 935); fondo(c, L.plaza(1));
   const hp = {ha: -.05 * (1 - jun) + .13 * jun, hx: 7 * jun}, hh = {ha: .1 * (1 - jun) - .15 * jun, hx: -6 * jun}, H0 = [xp, GY - S * 271 - S * 30], z15 = SH * HS(15), H1 = [xh, GY - 4 - SH * 271 - z15 * 33], g = [lerp(H0[0], H1[0], via), lerp(H0[1], H1[1], via) - 80 * Math.sin(Math.PI * via)], pu = a >= .5, ya = a >= .95;
   const mano = mix2([-36, -112], [(g[0] + 40 - xh) / SH, (g[1] + 34 - GY) / SH], coge * (1 - ss(.98, 1.25, a)));
   actor(c, xp, GY, S, q => papaF(q, {...hp, baja: .5 * (1 - ss(.5, 1.2, a)), atras: 'R', hL: [-40, -140], hR: mix2([36, -116], [84, -222], abra)}, 1, t, {gorro: pu ? 2 : 1, mandil: 1}));
