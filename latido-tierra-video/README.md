@@ -20,7 +20,7 @@ ESC=1 FPS=60 CRF=17 tools/render.sh publicar/latido_tierra.mp4      # final
 - El pulso diario (`datos/amazonia.json`) sube de noche y cae al salir el sol. La hora que se ve es la solar aproximada de la Amazonía.
 - La NASA da dos causas principales del pulso diario: las plantas y los incendios (más activos de día); también influye que la capa baja de la atmósfera sube de día y baja de noche. El guion solo cuenta la de las plantas. https://science.nasa.gov/earth/watch-carbon-dioxide-move-through-earths-atmosphere/
 - «El doble que en enero»: cálculo propio, suma mundial de GPP de julio entre la de enero de 2023 = 2,0 (`datos/pulso.json`).
-- El 40 % del maíz frente a la Amazonía es de fluorescencia en julio: Guanter et al., PNAS 2014 (nota de NASA/JPL).
+- El 40 % del maíz frente a la Amazonía es de fluorescencia en julio: Guanter et al., PNAS 2014. Leído en la nota de NASA/JPL del 31-3-2014: «fluorescence from the U.S. Corn Belt peaks in July at levels 40 percent greater than those observed in the Amazon» (https://www.jpl.nasa.gov/news/satellite-shows-high-productivity-from-us-corn-belt/). Es brillo en julio, no oxígeno ni producción anual.
 - El mapa muestra fotosíntesis estimada desde satélite, no la fluorescencia misma. El brillo se correlaciona con ella.
 - CO₂ del hemisferio norte: máximo en mayo y mínimo hacia finales de septiembre (Scripps, NASA AIRS). Los puntos son ilustrativos.
 - El satélite, su altura y el ancho de la franja que mide están muy exagerados.
