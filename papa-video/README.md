@@ -1,12 +1,15 @@
 # «Papá, me avergüenzas»
 
-Historia corta (29 s, 9:16). Un papá vende helados con su carrito en la plaza; su hija adolescente se avergüenza de él
-delante de sus amigos. Estalla el estribillo y se ve, a un recuerdo cada dos pulsos, todo lo que salió de ese carrito…
-y de quién es la manita azul que lleva pintada.
+Historia corta (36 s, 9:16). Un papá vende helados en la plaza y su hija adolescente se avergüenza de él delante de sus
+amigos. La cámara entra en la cabeza de él: la mamá se fue con otro hombre, se quedó sin nada y con una bebé llorando.
+Cuando la toma en brazos estalla el estribillo, y los recuerdos alternan el trabajo duro con los ratos de jugar con ella.
+Al final los recuerdos vuelan de regreso hacia él.
 
-- Música: «My Ordinary Life», tomada del reel DhWE1hnP2XW. Pulso .5908 s; el estribillo entra en 7,09 s.
-- `src/escenas.js` historia, tiempos y luces · `src/lugares.js` fondos · `src/gente.js` personajes, posturas derechas y utilería.
-- `src/escena.js` actores, cámara y globos · `src/luz.js`, `src/cuadro.js`, `src/nucleo.js` motor.
+- Música: «My Ordinary Life», tomada del reel DhWE1hnP2XW. Pulso .5908 s; el estribillo entra en 11,82 s.
+- `src/escenas.js` historia, tiempos y luces · `src/lugares.js` fondos · `src/gente.js` personajes de perfil y utilería ·
+  `src/frente.js` los mismos personajes de frente y de espaldas (barba según la edad, flequillo de ella).
+- `src/nucleo.js` motor; `solve` obliga a codos, rodillas y tobillos a doblar solo en el sentido humano.
+- `src/escena.js` actores, cámara y globos · `src/luz.js`, `src/cuadro.js` luz y composición.
 
 ```
 npm install

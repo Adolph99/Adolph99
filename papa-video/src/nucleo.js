@@ -2,7 +2,7 @@
 // Unidades de figura: cabeza de radio 34, talla ≈ 300. +x = hacia delante, y negativa = arriba, suelo en y = 0.
 const {createCanvas} = require('@napi-rs/canvas');
 const W = 1080, H = 1920, TAU = Math.PI * 2, INK = '#11111b';
-const B = .5908, D = 12 * B; // pulso de la música y segundo exacto de la explosión
+const B = .5908, D = 20 * B; // pulso de la música y segundo exacto de la explosión
 const beat = n => D + n * B;
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const lerp = (a, b, k) => a + (b - a) * k;
@@ -46,13 +46,17 @@ const mezcla = (a, b, k) => {const p = parseInt(a.slice(1), 16), q = parseInt(b.
 /** Color del pelo según la edad: −1 = joven (castaño vivo), 0 = adulta, 1 = mayor (canoso). */
 const colorPelo = e => e < 0 ? mezcla(HAIR, '#8a4520', -e) : mezcla(HAIR, '#7c706b', .6 * e);
 const ik = (a, b, l1, l2, s) => {let dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 1e-6; const m = (l1 + l2) * .999; if (d > m) {dx *= m / d; dy *= m / d; d = m; b = [a[0] + dx, a[1] + dy];} const k = (l1 * l1 - l2 * l2 + d * d) / (2 * d), h = Math.sqrt(Math.max(0, l1 * l1 - k * k)); return [[a[0] + dx / d * k + s * dy / d * h, a[1] + dy / d * k - s * dx / d * h], b];};
+const GR = 180 / Math.PI, ang = (p, q) => Math.atan2(q[0] - p[0], q[1] - p[1]) * GR, norm = a => mod(a + 180, 360) - 180;
+/** De las dos soluciones de un miembro, la que dobla en el sentido humano (sg = 1 codo, -1 rodilla). */
+const doblaBien = (a, b, l1, l2, sg) => {const u = ik(a, b, l1, l2, 1), v = ik(a, b, l1, l2, -1), f = q => sg * norm(ang(q[0], q[1]) - ang(a, q[0])); return f(u) >= f(v) ? u : v;};
 /** Convierte una pose en articulaciones. Piernas: {a:[muslo,espinilla,pie]} en grados o {p:[x,y],ft}. Brazos: {a:[brazo,antebrazo]} o {h:[x,y],s}. */
 const solve = P => {
   const hip = P.hip, l = P.lean || 0, sh = [hip[0] + Math.sin(l) * TOR, hip[1] - Math.cos(l) * TOR];
   const hl = l * .55 + (P.tilt || 0), hd = [sh[0] + Math.sin(hl) * NK, sh[1] - Math.cos(hl) * NK];
-  const leg = q => {if (q.a) {const k = add(hip, rad(q.a[0]), TH), f = add(k, rad(q.a[1]), SH); return [k, f, rad(q.a[2])];} const [k, f] = ik(hip, q.p, TH, SH, 1); return [k, f, rad(q.ft ?? 90)];};
+  const pie = (sp, ft) => rad(sp + cl(norm(ft - sp), 52, 138));
+  const leg = q => {if (q.a) {const m = cl(q.a[0], -38, 125), e = m - cl(m - q.a[1], 0, 145), k = add(hip, rad(m), TH), f = add(k, rad(e), SH); return [k, f, pie(e, q.a[2] ?? 90)];} const [k, f] = doblaBien(hip, q.p, TH, SH, -1); return [k, f, pie(ang(k, f), q.ft ?? 90)];};
   const s0 = [sh[0], sh[1] + 9];
-  const arm = q => {if (q.a) {const e = add(s0, rad(q.a[0]), UA); return [e, add(e, rad(q.a[1]), FA)];} return ik(s0, q.h, UA, FA, q.s ?? -1);};
+  const arm = q => {if (q.a) {const h = cl(q.a[0] < -90 ? q.a[0] + 360 : q.a[0], -62, 192), f = h + cl(norm(q.a[1] - q.a[0]), 0, 148), e = add(s0, rad(h), UA); return [e, add(e, rad(f), FA)];} return doblaBien(s0, q.h, UA, FA, 1);};
   return {hip, sh, s0, hd, ha: P.look ?? hl * .7, lN: leg(P.lN), lF: leg(P.lF), aN: arm(P.aN), aF: arm(P.aF)};
 };
 const mixJ = (a, b, k) => {const o = {}; for (const n in a) o[n] = typeof a[n] === 'number' ? lerp(a[n], b[n], k) : a[n].map((v, i) => typeof v === 'number' ? lerp(v, b[n][i], k) : mix2(v, b[n][i], k)); return o;};
@@ -130,7 +134,7 @@ const fig = (c, J, L, o = {}) => {
     c.save(); c.beginPath(); c.arc(hx, hy, hr - 2.2, 0, TAU); c.clip(); c.translate(hx, hy); c.rotate(J.ha); c.scale(L.hs || 1, L.hs || 1);
     c.fillStyle = 'rgba(70,72,120,.13)'; c.beginPath(); c.arc(-9, 5, 40, 0, TAU); c.arc(7, -5, 36, 0, TAU, true); c.fill();
     const ed = L.tails ? L.edad || 0 : 0, E = Math.max(0, ed), Y = Math.max(0, -ed), pelo = L.hair || colorPelo(ed); c.fillStyle = pelo; c.beginPath();
-    if (L.cap) {c.moveTo(-40, -2); c.quadraticCurveTo(0, -11, 40, -7); c.lineTo(40, -44); c.lineTo(-40, -44);} else {c.moveTo(27, -30); c.quadraticCurveTo(12, -13, -10, -12); c.quadraticCurveTo(-17, 8, -25, 26); c.lineTo(-46, 24); c.lineTo(-46, -46); c.lineTo(27, -46);}
+    if (L.cap) {c.moveTo(40, -12); c.quadraticCurveTo(16, -15, 3, -9); c.lineTo(1, 1); c.quadraticCurveTo(-8, 2, -10, 10); c.quadraticCurveTo(-13, 19, -24, 21); c.lineTo(-46, 24); c.lineTo(-46, -46); c.lineTo(40, -46);} else {c.moveTo(27, -30); c.quadraticCurveTo(12, -13, -10, -12); c.quadraticCurveTo(-17, 8, -25, 26); c.lineTo(-46, 24); c.lineTo(-46, -46); c.lineTo(27, -46);}
     c.closePath(); c.fill(); c.strokeStyle = shade(pelo, .16); c.lineWidth = 2; c.beginPath(); if (L.cap) {c.arc(2, 8, 33, -2.3, -1.2);} else {c.moveTo(8, -27); c.quadraticCurveTo(-8, -26, -18, -20);} c.stroke();
     if (Y > 0) {c.fillStyle = pelo; c.beginPath(); c.moveTo(-14, -34); c.lineTo(36, -34); c.lineTo(36, -20); c.quadraticCurveTo(33, lerp(-22, -5, Y), 27, lerp(-22, -3, Y)); c.quadraticCurveTo(26, lerp(-22, -13, Y), 21, -18); c.quadraticCurveTo(20, lerp(-20, -7, Y), 13, lerp(-19, -6, Y)); c.quadraticCurveTo(10, -14, 2, -15); c.lineTo(-14, -14); c.fill();
       c.lineCap = 'round'; c.strokeStyle = `rgba(226,152,88,${.8 * Y})`; c.lineWidth = 2.2; for (const q of [[6, -29, 17, -26, 23, -17], [-4, -27, 6, -25, 13, -16]]) {c.beginPath(); c.moveTo(q[0], q[1]); c.quadraticCurveTo(q[2], q[3], q[4], q[5]); c.stroke();}
@@ -158,4 +162,4 @@ const alaespalda = (c, J, t, k = 0) => {
   limb(c, [[-28, 30], [0, 22], [16, 26]], 12, '#f5b02e'); circ(c, 19, 27, 7, '#fff', 3.5);
   c.restore();
 };
-module.exports = {SECO, nada, mezcla, createCanvas, W, H, TAU, INK, B, D, beat, cl, lerp, ss, out, inn, back, mod, hash, kick, rad, dir, add, mix2, layer, tile, lg, rg, glow, rr, box, poly, line, circ, ell, txt, shade, ik, solve, mixJ, run, hipH, VEL, fase, mechon, tubo, coleta, limb, zapato, fig, gorro, alaespalda, RED, REDD, HAIR, HAIRL, TOR, NK};
+module.exports = {SECO, nada, mezcla, createCanvas, W, H, TAU, INK, B, D, beat, cl, lerp, ss, out, inn, back, mod, hash, kick, rad, dir, add, mix2, layer, tile, lg, rg, glow, rr, box, poly, line, circ, ell, txt, shade, ik, ang, norm, solve, mixJ, run, hipH, VEL, fase, mechon, tubo, coleta, limb, zapato, fig, gorro, alaespalda, RED, REDD, HAIR, HAIRL, TOR, NK};
