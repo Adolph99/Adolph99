@@ -19,7 +19,7 @@ def hielo(im, e, x, y, a, k):
     """brillo sobre un volcán nevado"""
     if a <= .003: return
     q, X, Y = trozo(im, e, x - 60, y - 60, x + 60, y + 60)
-    if q.size: d = np.hypot(X - x, Y - y); mezcla(q, np.exp(-(d / (24 * k)) ** 2) * .62, (.45, .80, 1.), a); mezcla(q, borde(d - 6.5, e), (.94, .99, 1.), a)
+    if q.size: d = np.hypot(X - x, Y - y); mezcla(q, np.exp(-(d / (26 * k)) ** 2) * .42, (.45, .80, 1.), a); mezcla(q, np.exp(-(d / 9) ** 2) * .55, (.94, .99, 1.), a)
 RC = np.random.default_rng(11); NC = 150; CO = np.stack([RC.uniform(-1, 1, NC), RC.uniform(0, 1, NC), RC.uniform(.45, 1., NC), RC.uniform(0, 6.28, NC)], 1)
 def copos(im, e, x, y, a, t):
     """nieve que cae sobre la cima: más densa en el centro, se pierde hacia los lados"""
@@ -62,7 +62,7 @@ def espacio(im, e, a, cancha, pelo, linea):
         cx, cy, R = CX, 585, 232 * (.86 + .14 * pelo); q, X, Y = trozo(im, e, cx - 270, cy - 270, cx + 270, cy + 270); d = np.hypot(X - cx, Y - cy); mezcla(q, np.exp(-np.maximum(d - R, 0) / 16) * .6, (0, .01, .03), pelo * a); mezcla(q, borde(d - R, e), (.055, .085, .13), pelo * a); den = borde(d - R + 5, e)
         hx, hw = cx - 62, 70.; x = X - hx + 7 * np.sin(Y / 90); s = np.clip(x / hw, -1, 1); luz = .30 + .70 * np.sqrt(1 - s * s); esc = .5 + .5 * np.sin((Y + 22 * s * s + 9 * np.sin(x / 23 + Y / 47) + 4 * np.sin(x / 7.3)) / 4.1); luz = luz * (.92 + .08 * esc) + .28 * np.exp(-((s + .35) / .16) ** 2)      # cabello: 70 µm = 140 px
         c = np.stack([.52 * luz, .31 * luz, .17 * luz], -1); m = borde(abs(x) - hw, e) * den * pelo * a; q[:] = q * (1 - m[..., None]) + 255 * np.clip(c, 0, 1) * m[..., None]
-        ex = cx + 96; hv = 3.8; m = np.exp(-np.maximum(abs(X - ex) - hv, 0) / 14) * .35 * den; mezcla(q, m, ORO, pelo * a); mezcla(q, borde(abs(X - ex) - hv, e) * den, (1., .86, .48), pelo * a)      # 5.636 m: 3,8 µm = 7,5 px, misma escala
+        ex = cx + 96; hv = 3.8; m = np.exp(-np.maximum(abs(X - ex) - hv, 0) / 14) * .35 * den; mezcla(q, m, ORO, pelo * a); mezcla(q, borde(abs(X - ex) - hv, e) * den, (1., .86, .48), pelo * a)      # 5.605 m: 3,75 µm = 7,5 px, misma escala
         mezcla(q, borde(abs(d - R) - 2.2, e), (.97, .94, .86), pelo * a * .9)
 R_ = np.random.default_rng(5); N = 26; DIR = np.stack([R_.uniform(-1, 1, N), R_.uniform(-1, 1, N)], 1); DIR /= np.maximum(1, np.linalg.norm(DIR, axis=1) / R_.uniform(.45, .92, N))[:, None]; FA = R_.uniform(0, 6.28, (N, 2))
 def burbuja(im, e, a, u, T, t):

@@ -4,8 +4,8 @@ import geo
 from engine import *
 from engine import H as H_
 from tiempos import P as PAL, FIN, cue, lineas
-PO, LL, MH = (-97.2685, 19.0303), (-96.23, 19.17), 5636      # Pico de Orizaba (y su altura) y costa de Veracruz
-VOLCANES = [(-97.2685, 19.0303, 5636, "orizaba"), (-98.6225, 19.0235, 5400, "popocatépetl"), (-98.6417, 19.1789, 5215, "iztaccíhuatl"), (-99.7575, 19.1020, 4680, "toluca")]
+PO, LL, MH = (-97.2685, 19.0303), (-96.23, 19.17), 5605      # Pico de Orizaba (y su altura) y costa de Veracruz
+VOLCANES = [(-97.2685, 19.0303, 5605, "orizaba"), (-98.6225, 19.0235, 5419, "popocatépetl"), (-98.6417, 19.1789, 5220, "iztaccíhuatl"), (-99.7575, 19.1020, 4680, "toluca")]
 L = lambda a, b, t: float(liso(a, b, t)); li = lambda a, b, k: a + (b - a) * k; v_ = lambda t, a, b, e=.6, s=.6: L(a, a + e, t) * (1 - L(b - s, b, t)); Dr = "l"
 def H(w, y=.07):
     """inclinación que deja el horizonte de la Tierra a la altura «y» del cuadro (0 = arriba)"""
@@ -15,7 +15,7 @@ def H(w, y=.07):
     return p
 S = {k: cue(k) for k in "gancho dist suelo sat sube nieve tropico fin".split()}
 T = dict(ciento=cue("gancho", "ciento"), nieva=cue("gancho", "nieva"), cima0=cue("gancho", "cima"), si2=cue("gancho", "no", fin=True) + .3, km=cue("dist", "ciento"), cancha=cue("dist", "cancha") - .5, pelo=cue("dist", "grosor") - .4, luz=cue("suelo", "luz"), suelo=cue("suelo", "calienta", 1), abajo=cue("suelo", "y", 1),
-         noche=cue("sat", "noches"), quince=cue("sat", "quince"), ori0=cue("sat", "orizaba"), seis=cue("sat", "seis"), si_=cue("sube", "sí"), arriba=cue("sube", "arriba"), prom=cue("sube", "promedio"), hum=cue("nieve", "húmedo"), choca=cue("nieve", "choca"), nubes=cue("nieve", "forma"), cae=cue("nieve", "cae"), nie=cue("nieve", "nieve"), sur=cue("tropico", "sur"), ori=cue("tropico", "orizaba"), tol=cue("tropico", "toluca"))
+         noche=cue("sat", "noches"), quince=cue("sat", "quince"), ori0=cue("sat", "orizaba"), seis=cue("sat", "seis"), si_=cue("sube", "sí"), arriba=cue("sube", "arriba"), prom=cue("sube", "promedio"), hum=cue("nieve", "húmedo"), choca=cue("nieve", "choca"), nubes=cue("nieve", "forma"), cae=cue("nieve", "cae"), nie=cue("nieve", "nieve"), sur=cue("tropico", "sur"), ori=cue("tropico", "orizaba"), tol=cue("tropico", "toluca"), pop=cue("tropico", "popocatépetl"), izt=cue("tropico", "iztaccíhuatl"))
 s = S; F_ = FIN
 CAM = Cam([
  (-.6, -96.180, 19.203, .115, H(.115, .17), -99), (T["ciento"] - .3, -96.198, 19.20, .14, H(.15, .17), -98, Dr), (T["nieva"] + .1, -97.255, 19.032, .22, H(.22, .17), -92), (s["dist"] - 1.0, -97.262, 19.031, .245, H(.245, .17), -78, Dr),
@@ -24,7 +24,7 @@ CAM = Cam([
  (s["sat"] + 1.3, -96.68, 19.06, 1.95, 16, -74), (s["sube"] - .2, -96.71, 19.06, 1.80, 20, -78, Dr),
  (T["si_"] - .1, -96.45, 19.14, 1.3, H(1.3, .16), -92), (T["arriba"], -96.55, 19.13, 1.2, H(1.2, .16), -94, Dr), (T["prom"] - .2, -97.02, 19.06, .75, H(.75, .15), -96, Dr), (s["nieve"] - .3, -97.17, 19.045, .56, H(.56, .15), -98, Dr),
  (s["nieve"] + 1.2, -97.20, 19.04, .42, H(.42, .16), -100), (T["nubes"], -97.225, 19.036, .33, H(.33, .16), -93, Dr), (T["cae"] + .2, -97.252, 19.032, .21, H(.21, .15), -84), (s["tropico"] - .2, -97.256, 19.031, .19, H(.19, .15), -78, Dr),
- (s["tropico"] + 1.9, -100.2, 19.6, 21, 12, -6), (T["sur"] + .7, -100.1, 19.5, 20, 13, -8, Dr), (T["ori"] - .1, -97.33, 19.04, .62, H(.62, .16), -88), (T["tol"] + .2, -99.70, 19.105, .60, H(.60, .16), -84, Dr), (s["fin"] - .1, -99.85, 19.11, .58, H(.58, .16), -83, Dr),
+ (s["tropico"] + 1.9, -100.2, 19.6, 21, 12, -6), (T["sur"] + .7, -100.1, 19.5, 20, 13, -8, Dr), (T["ori"] - .1, -97.30, 19.035, .60, H(.60, .16), -89), *[(tt, lo, la, .60, H(.60, .16), b, Dr) for tt, lo, la, b in ((T["ori"] + .4, -97.36, 19.04, -89), (li(T["ori"], T["pop"], .52), -97.72, 19.06, -88), (li(T["ori"], T["pop"], .82), -98.12, 19.08, -88), (T["pop"] + .2, -98.46, 19.09, -87), (T["izt"] + .3, -98.68, 19.10, -86), (li(T["izt"], T["tol"], .62), -99.05, 19.10, -86), (li(T["izt"], T["tol"], .88), -99.42, 19.10, -85), (T["tol"] + .4, -99.68, 19.102, -84), (s["fin"] - .1, -99.76, 19.102, -83))],
  (s["fin"] + 2.2, -100, 16, 60, H(60, .20), 0), (F_ + .5, -101.5, 20, 38, H(38, .18), 4, Dr)])
 def cortes():
     """dónde se cambian las texturas: cada tramo lento va entero; en los viajes, un corte cada vez que el encuadre se dobla"""
@@ -65,7 +65,7 @@ def pinta(f, t):
     MARCAS.clear(); f.trazos = []; v = f.v; f.borders = 0.; f.dim, f.desat = 1., 0.; f.fade = L(-.3, .5, t) * (1 - L(F_ - .8, F_ - .1, t)); f.nube = .8 * L(12., 60., v.w * 360) * (1 - v_(t, s["suelo"], s["sube"], .5, .5)); f.t0 = 28.
     # ---------- gancho ----------
     nieva = v_(t, T["nieva"] - .5, s["suelo"], .8, .5); f.nev = max(nieva, v_(t, T["cae"] - .3, s["fin"] + 2.4, 1., .8)); f.cota = li(5500, 4000, L(T["nieva"] - .4, T["nieva"] + 2.4, t)) if t < s["suelo"] else li(5500, 3900, L(T["cae"] - .2, T["nie"] + 1.2, t))
-    x, y = pantalla(f, *PO, MH); f.trazos.append(("copos", x, y, vis(t, T["nieva"], s["dist"] - .3, .7), t)); aguja(f, "5.636 m", *PO, MH, vis(t, T["cima0"], T["si2"], .5), 100)
+    x, y = pantalla(f, *PO, MH); f.trazos.append(("copos", x, y, vis(t, T["nieva"], s["dist"] - .3, .7), t)); aguja(f, "5.605 m", *PO, MH, vis(t, T["cima0"], T["si2"], .5), 100)
     # ---------- la distancia ----------
     f.trazos.append(("espacio", v_(t, s["dist"] + .3, s["suelo"] + .1, 1., .6), vis(t, T["cancha"], T["pelo"] + .3, .6), vis(t, T["pelo"], s["suelo"] - .1, .5), L(T["km"] - .6, T["km"] + .8, t)))
     q = vis(t, T["km"], T["cancha"] + .2, .5); rot(f, "150.000.000 km", CX + 32, 610, 68, q, HUESO, pivot=(0, .5)); q = vis(t, T["cancha"] + .3, T["pelo"], .5); rot(f, "100 m", CX + 108, 610, 68, q, HUESO, pivot=(0, .5))
