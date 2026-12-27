@@ -22,7 +22,7 @@ A = dict(paro=P("paró"), enf=P("enfermedad"), larga=P("larga"), hueco=P("hueco"
 g = type("T", (), A)
 CAM_ = [
  (-.8, -92, 27, 92, 0, 0), (g.paro + .5, -90, 24, 84, 0, 0, "l"), (g.enf - .1, -76, 2, 78, 0, 0), (g.enf + .9, -76, 2, 75, 0, 0, "l"), (g.larga + .15, -88, 14, 122, 0, 0), (g.hueco - .25, -88, 14, 118, 0, 0, "l"),
- (g.hueco + 1.15, -77.55, 9.0, 5.4, 6, 0), (g.llama + 1.7, -77.55, 8.85, 4.8, 12, 0, "l"), (g.alaska - .1, -113, 44, 98, 0, 0), (g.alaska + .3, -112, 43, 97, 0, 0, "l"),
+ (g.hueco + 1.15, -77.55, 9.0, 5.4, 6, 0), (g.llama + 1.7, -77.55, 8.85, 4.8, 12, 0, "l"), (g.alaska - .1, -113, 44, 98, 0, 0), (g.alaska + .5, -112, 43, 97, 0, 0, "l"),
  (g.yav - .1, -77.75, 8.17, 1.05, 14, 0), (g.vuelve - .1, -77.72, 8.15, .90, 20, 0, "l"), (g.turbo - .2, -76.72, 8.05, 1.05, 14, 0), (g.linea - .3, -76.73, 8.06, .92, 18, 0, "l"), (g.km - .3, -77.20, 8.12, 2.15, 6, 0), (g.medio - .3, -77.20, 8.12, 2.0, 10, 0, "l"),
  (g.mont + .1, -77.44, 8.36, 1.05, 54, -10), (g.selva + .4, -77.12, 7.98, 1.12, 50, 3, "l"), (g.pero1 + 1.0, -77.45, 8.05, 5.0, 14, 0), (g.a70 - .9, -77.45, 8.05, 4.8, 16, 0, "l"),
  (g.eeuu + .5, -88, 27, 76, 0, 0), (g.freno - .25, -87, 27, 73, 0, 0, "l"), (g.gob + 1.0, -77.85, 9.0, 4.9, 8, 0), (g.riesgo, -77.85, 8.95, 4.6, 14, 0, "l"),
@@ -121,9 +121,9 @@ def pinta(f, t):
         alto_("TAPÓN DEL DARIÉN", g.llama + .5, g.pana + .35, OR, y=440, px=112)
     # ---------- 2 · dónde se corta ----------
     if g.pana - .3 < t < g.medio + 1.2:
-        z = L(g.pana + .2, g.alaska, t) * (1 - L(g.corta - .3, g.corta + .5, t)); pon(NAM, .10 * z, 0, PIZ, edge=.45 * z, w=1.5); pill("ALASKA", -150, 63.6, 66, g.alaska - .2, g.corta - .3, dx=.95, dy=.9, d=.25)
-        a = max(vis(t, g.yav - .25, g.vuelve + .45, .4), vis(t, g.km - .5, g.medio + .1, .4)); punto_(YAV, a, OR, 26); aro(*YAV, g.yav, 420, OR); q = L(g.linea, g.km, t); duo([("YAVIZA", BL)], *YAV, li(92, 62, q), a, dy=-1.0); pill("PANAMÁ", *YAV, 52, g.yav + .8, g.vuelve + .1, CEL, dy=1.35)
-        a = vis(t, g.turbo - .25, g.medio + .1, .4); punto_(TUR, a, OR, 26); aro(*TUR, g.turbo, 420, OR); duo([("TURBO", BL)], *TUR, li(92, 62, q), a, dy=-1.0, dx=li(0, -.12, q)); pill("COLOMBIA", *TUR, 52, g.turbo + .65, g.linea + .1, CEL, dy=1.35)
+        z = L(g.pana + .2, g.alaska, t) * (1 - L(g.corta - .3, g.corta + .5, t)); pon(NAM, .10 * z, 0, PIZ, edge=.45 * z, w=1.5); pill("ALASKA", -150, 63.6, 66, g.alaska - .2, g.alaska + .65, dx=.95, dy=.9, d=.25)
+        a = max(vis(t, g.yav - .25, g.vuelve + .45, .4), vis(t, g.km - .5, g.medio - .1, .4)); punto_(YAV, a, OR, 26); aro(*YAV, g.yav, 420, OR); q = L(g.linea, g.km, t); duo([("YAVIZA", BL)], *YAV, li(92, 62, q), a, dy=-1.0); pill("PANAMÁ", *YAV, 52, g.yav + .8, g.vuelve + .1, CEL, dy=1.35)
+        a = vis(t, g.turbo - .25, g.medio - .1, .4); punto_(TUR, a, OR, 26); aro(*TUR, g.turbo, 420, OR); duo([("TURBO", BL)], *TUR, li(92, 62, q), a, dy=-1.0, dx=li(0, -.12, q)); pill("COLOMBIA", *TUR, 52, g.turbo + .65, g.linea + .1, CEL, dy=1.35)
         k = 1 - L(g.medio - .1, g.medio + .6, t); raya("plan", PLAN, k, 0, max(.001, L(g.linea + .1, g.km + .45, t)), 4.5, BL, .042); n = int(round(106 * L(g.linea + .15, g.km + .5, t))); duo([(f"{n} KM", OR)], 502, 470, 170, vis(t, g.linea + .3, g.medio + .3, .4), geo_=False, caja=True)
     # ---------- 3 · lo que hay en medio ----------
     if g.medio < t < g.eeuu + .9:

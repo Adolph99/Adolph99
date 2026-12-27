@@ -4,4 +4,4 @@
 - Fronteras y costas: © colaboradores de OpenStreetMap (ODbL), versión de 100 m de geo-maps. Límites del Darién, comarcas y carretera entre Panamá y Medellín: © colaboradores de OpenStreetMap (ODbL), descargados el 27-12-2026. Resto de la Panamericana: Natural Earth 1:10m (dominio público).
 - Música: «The Hope», CC0, https://opengameart.org/content/the-hope
 - Golpe suave: el mismo sonido CC0 de `linea-brasil-video`.
-- Tipografías: Barlow Condensed (OFL). Voz guía provisional: Piper, es_MX «claude» (sustituir por la del canal).
+- Tipografías: Barlow Condensed (OFL). Voz: audio aportado por el usuario (27-12-2026).

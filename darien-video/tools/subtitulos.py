@@ -23,7 +23,7 @@ def parte(f):
     r = []; b = n
     while b: a = best[b][1]; r.append(f[a:b]); b = a
     return r[::-1]
-MANO = []      # frases partidas a mano
+MANO = ["ni el riesgo de la fiebre | aftosa."]      # frases partidas a mano
 def parte_(f):
     st = " ".join(W[j][0] for j in f)
     for m in MANO:
@@ -39,7 +39,8 @@ R = []
 def tono(w, viva):
     n = re.sub(r"\W", "", w).lower(); c = {"darién": "66CCFF", "aftosa": "8C9CFF", "yaviza": "66CCFF", "turbo": "66CCFF", "520000": "66CCFF", "773": "66CCFF", "106": "66CCFF"}.get(n); return w if c is None else "{\\1c&H" + c + "&}" + w + "{\\1c&HFFFFFF&}"
 for k, p in enumerate(T):
-    a = W[p[0]][1]; sig = W[T[k + 1][0]][1] if k + 1 < len(T) else FIN; dur = .28 + .055 * len(W[p[-1]][0]); b = sig if sig - W[p[-1]][1] < dur + .45 else W[p[-1]][1] + dur + .15
+    a = W[p[0]][1]; sig = W[T[k + 1][0]][1] if k + 1 < len(T) else FIN; dur = .28 + .055 * {"773.": 22}.get(W[p[-1]][0], len(W[p[-1]][0]))      # un número en cifras se dice más largo de lo que se escribe
+    b = sig if sig - W[p[-1]][1] < dur + .45 else W[p[-1]][1] + dur + .15
     R.append((a, b, " ".join(W[j][0] for j in p))); y = Y
     for n, j in enumerate(p):
         u = W[j][1]; v = W[p[n + 1]][1] if n + 1 < len(p) else b

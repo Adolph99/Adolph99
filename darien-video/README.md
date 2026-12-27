@@ -10,7 +10,7 @@ P=4 ESC=1 FPS=60 CRF=20 tools/render_todo.sh out/darien.mp4           # final
 ```
 Con `CACHE=…` se elige la carpeta de descargas (fuera de git).
 
-- **Cambiar la voz:** `public/voz.wav` es una voz guía provisional. Poner la nueva, y luego `tools/reconocer.py MODELO public/voz.wav rec.json`, `tools/sincronizar.py rec.json` y la duración en `publicar/dur.json`. Las escenas se recolocan solas: todas se anclan a palabras.
+- **Cambiar la voz:** `public/voz.wav` es la voz enviada por el usuario el 27-12-2026 (84,9 s de vídeo). Poner la nueva, y luego `tools/reconocer.py MODELO public/voz.wav rec.json`, `tools/sincronizar.py rec.json` y la duración en `publicar/dur.json`. Las escenas se recolocan solas: todas se anclan a palabras.
 - `src/escenas.py`: cámara, colores y rótulos. `src/capas.py`: el Darién y las comarcas. `src/caida.py`: polvo y temblor. `src/engine.py`, `src/geo.py`: motor de `somalilandia-video`, con la selva más viva de cerca.
 - `datos/limites.json`, `datos/carretera.json`: salen de `tools/descarga_osm.py` + `tools/geometria.py`; `tools/ruta_continental.py` hace el resto de la Panamericana.
 

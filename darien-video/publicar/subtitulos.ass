@@ -12,220 +12,220 @@ Style: S,Barlow Condensed SemiBold,94,&H00FFFFFF,&H00FFFFFF,&H00140E0A,&H7000000
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 Dialogue: 0,0:00:00.00,0:00:00.24,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Un juez paró
-Dialogue: 0,0:00:00.24,0:00:00.56,S,,0,0,0,,{\pos(502,1246)}Un juez paró
-Dialogue: 0,0:00:00.56,0:00:00.96,S,,0,0,0,,{\pos(502,1246)}Un juez paró
-Dialogue: 0,0:00:00.96,0:00:01.12,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}esta carretera…
-Dialogue: 0,0:00:01.12,0:00:01.80,S,,0,0,0,,{\pos(502,1246)}esta carretera…
-Dialogue: 0,0:00:01.80,0:00:02.08,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}por una enfermedad
-Dialogue: 0,0:00:02.08,0:00:02.48,S,,0,0,0,,{\pos(502,1246)}por una enfermedad
-Dialogue: 0,0:00:02.48,0:00:03.12,S,,0,0,0,,{\pos(502,1246)}por una enfermedad
-Dialogue: 0,0:00:03.12,0:00:03.20,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}de las vacas.
-Dialogue: 0,0:00:03.20,0:00:03.44,S,,0,0,0,,{\pos(502,1246)}de las vacas.
-Dialogue: 0,0:00:03.44,0:00:04.07,S,,0,0,0,,{\pos(502,1246)}de las vacas.
-Dialogue: 0,0:00:04.07,0:00:04.32,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Es la más larga
-Dialogue: 0,0:00:04.32,0:00:04.48,S,,0,0,0,,{\pos(502,1246)}Es la más larga
-Dialogue: 0,0:00:04.48,0:00:04.72,S,,0,0,0,,{\pos(502,1246)}Es la más larga
-Dialogue: 0,0:00:04.72,0:00:05.20,S,,0,0,0,,{\pos(502,1246)}Es la más larga
-Dialogue: 0,0:00:05.20,0:00:05.44,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}del mundo.
-Dialogue: 0,0:00:05.44,0:00:05.88,S,,0,0,0,,{\pos(502,1246)}del mundo.
-Dialogue: 0,0:00:05.88,0:00:05.94,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Y en el hueco
-Dialogue: 0,0:00:05.94,0:00:06.08,S,,0,0,0,,{\pos(502,1246)}Y en el hueco
-Dialogue: 0,0:00:06.08,0:00:06.16,S,,0,0,0,,{\pos(502,1246)}Y en el hueco
-Dialogue: 0,0:00:06.16,0:00:06.56,S,,0,0,0,,{\pos(502,1246)}Y en el hueco
-Dialogue: 0,0:00:06.56,0:00:06.72,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}que quedó, han muerto
-Dialogue: 0,0:00:06.72,0:00:07.13,S,,0,0,0,,{\pos(502,1246)}que quedó, han muerto
-Dialogue: 0,0:00:07.13,0:00:07.36,S,,0,0,0,,{\pos(502,1246)}que quedó, han muerto
-Dialogue: 0,0:00:07.36,0:00:07.84,S,,0,0,0,,{\pos(502,1246)}que quedó, han muerto
-Dialogue: 0,0:00:07.84,0:00:08.24,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}cientos de personas.
-Dialogue: 0,0:00:08.24,0:00:08.48,S,,0,0,0,,{\pos(502,1246)}cientos de personas.
-Dialogue: 0,0:00:08.48,0:00:09.21,S,,0,0,0,,{\pos(502,1246)}cientos de personas.
-Dialogue: 0,0:00:09.21,0:00:09.28,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Se llama el Tapón
-Dialogue: 0,0:00:09.28,0:00:09.60,S,,0,0,0,,{\pos(502,1246)}Se llama el Tapón
-Dialogue: 0,0:00:09.60,0:00:09.76,S,,0,0,0,,{\pos(502,1246)}Se llama el Tapón
+Dialogue: 0,0:00:00.24,0:00:00.64,S,,0,0,0,,{\pos(502,1246)}Un juez paró
+Dialogue: 0,0:00:00.64,0:00:01.04,S,,0,0,0,,{\pos(502,1246)}Un juez paró
+Dialogue: 0,0:00:01.04,0:00:01.20,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}esta carretera…
+Dialogue: 0,0:00:01.20,0:00:01.90,S,,0,0,0,,{\pos(502,1246)}esta carretera…
+Dialogue: 0,0:00:01.90,0:00:02.16,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}por una enfermedad
+Dialogue: 0,0:00:02.16,0:00:02.32,S,,0,0,0,,{\pos(502,1246)}por una enfermedad
+Dialogue: 0,0:00:02.32,0:00:02.80,S,,0,0,0,,{\pos(502,1246)}por una enfermedad
+Dialogue: 0,0:00:02.80,0:00:02.96,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}de las vacas.
+Dialogue: 0,0:00:02.96,0:00:03.20,S,,0,0,0,,{\pos(502,1246)}de las vacas.
+Dialogue: 0,0:00:03.20,0:00:03.85,S,,0,0,0,,{\pos(502,1246)}de las vacas.
+Dialogue: 0,0:00:03.85,0:00:04.16,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Es la más larga
+Dialogue: 0,0:00:04.16,0:00:04.32,S,,0,0,0,,{\pos(502,1246)}Es la más larga
+Dialogue: 0,0:00:04.32,0:00:04.56,S,,0,0,0,,{\pos(502,1246)}Es la más larga
+Dialogue: 0,0:00:04.56,0:00:04.96,S,,0,0,0,,{\pos(502,1246)}Es la más larga
+Dialogue: 0,0:00:04.96,0:00:05.12,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}del mundo.
+Dialogue: 0,0:00:05.12,0:00:05.59,S,,0,0,0,,{\pos(502,1246)}del mundo.
+Dialogue: 0,0:00:05.59,0:00:05.65,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Y en el hueco
+Dialogue: 0,0:00:05.65,0:00:05.71,S,,0,0,0,,{\pos(502,1246)}Y en el hueco
+Dialogue: 0,0:00:05.71,0:00:05.84,S,,0,0,0,,{\pos(502,1246)}Y en el hueco
+Dialogue: 0,0:00:05.84,0:00:06.24,S,,0,0,0,,{\pos(502,1246)}Y en el hueco
+Dialogue: 0,0:00:06.24,0:00:06.40,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}que quedó, han muerto
+Dialogue: 0,0:00:06.40,0:00:06.83,S,,0,0,0,,{\pos(502,1246)}que quedó, han muerto
+Dialogue: 0,0:00:06.83,0:00:07.04,S,,0,0,0,,{\pos(502,1246)}que quedó, han muerto
+Dialogue: 0,0:00:07.04,0:00:07.52,S,,0,0,0,,{\pos(502,1246)}que quedó, han muerto
+Dialogue: 0,0:00:07.52,0:00:07.92,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}cientos de personas.
+Dialogue: 0,0:00:07.92,0:00:08.24,S,,0,0,0,,{\pos(502,1246)}cientos de personas.
+Dialogue: 0,0:00:08.24,0:00:09.14,S,,0,0,0,,{\pos(502,1246)}cientos de personas.
+Dialogue: 0,0:00:09.14,0:00:09.20,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Se llama el Tapón
+Dialogue: 0,0:00:09.20,0:00:09.52,S,,0,0,0,,{\pos(502,1246)}Se llama el Tapón
+Dialogue: 0,0:00:09.52,0:00:09.76,S,,0,0,0,,{\pos(502,1246)}Se llama el Tapón
 Dialogue: 0,0:00:09.76,0:00:10.16,S,,0,0,0,,{\pos(502,1246)}Se llama el Tapón
 Dialogue: 0,0:00:10.16,0:00:10.40,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}del {\1c&H66CCFF&}Darién.{\1c&HFFFFFF&}
-Dialogue: 0,0:00:10.40,0:00:11.03,S,,0,0,0,,{\pos(502,1246)}del {\1c&H66CCFF&}Darién.{\1c&HFFFFFF&}
-Dialogue: 0,0:00:11.03,0:00:11.20,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}La Panamericana
-Dialogue: 0,0:00:11.20,0:00:12.00,S,,0,0,0,,{\pos(502,1246)}La Panamericana
-Dialogue: 0,0:00:12.00,0:00:12.32,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}baja desde Alaska…
-Dialogue: 0,0:00:12.32,0:00:12.56,S,,0,0,0,,{\pos(502,1246)}baja desde Alaska…
-Dialogue: 0,0:00:12.56,0:00:13.30,S,,0,0,0,,{\pos(502,1246)}baja desde Alaska…
-Dialogue: 0,0:00:13.30,0:00:13.36,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}y se corta aquí,
-Dialogue: 0,0:00:13.36,0:00:13.60,S,,0,0,0,,{\pos(502,1246)}y se corta aquí,
-Dialogue: 0,0:00:13.60,0:00:14.00,S,,0,0,0,,{\pos(502,1246)}y se corta aquí,
-Dialogue: 0,0:00:14.00,0:00:14.49,S,,0,0,0,,{\pos(502,1246)}y se corta aquí,
-Dialogue: 0,0:00:14.49,0:00:14.56,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}en {\1c&H66CCFF&}Yaviza,{\1c&HFFFFFF&} Panamá.
-Dialogue: 0,0:00:14.56,0:00:15.43,S,,0,0,0,,{\pos(502,1246)}en {\1c&H66CCFF&}Yaviza,{\1c&HFFFFFF&} Panamá.
-Dialogue: 0,0:00:15.43,0:00:16.16,S,,0,0,0,,{\pos(502,1246)}en {\1c&H66CCFF&}Yaviza,{\1c&HFFFFFF&} Panamá.
-Dialogue: 0,0:00:16.16,0:00:16.64,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Vuelve a empezar aquí,
-Dialogue: 0,0:00:16.64,0:00:16.72,S,,0,0,0,,{\pos(502,1246)}Vuelve a empezar aquí,
-Dialogue: 0,0:00:16.72,0:00:17.20,S,,0,0,0,,{\pos(502,1246)}Vuelve a empezar aquí,
-Dialogue: 0,0:00:17.20,0:00:17.72,S,,0,0,0,,{\pos(502,1246)}Vuelve a empezar aquí,
-Dialogue: 0,0:00:17.72,0:00:17.92,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}en {\1c&H66CCFF&}Turbo,{\1c&HFFFFFF&} Colombia.
-Dialogue: 0,0:00:17.92,0:00:18.57,S,,0,0,0,,{\pos(502,1246)}en {\1c&H66CCFF&}Turbo,{\1c&HFFFFFF&} Colombia.
-Dialogue: 0,0:00:18.57,0:00:19.37,S,,0,0,0,,{\pos(502,1246)}en {\1c&H66CCFF&}Turbo,{\1c&HFFFFFF&} Colombia.
-Dialogue: 0,0:00:19.37,0:00:19.52,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}En línea recta,
-Dialogue: 0,0:00:19.52,0:00:19.92,S,,0,0,0,,{\pos(502,1246)}En línea recta,
-Dialogue: 0,0:00:19.92,0:00:20.45,S,,0,0,0,,{\pos(502,1246)}En línea recta,
-Dialogue: 0,0:00:20.45,0:00:20.96,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}faltan {\1c&H66CCFF&}106{\1c&HFFFFFF&} kilómetros.
-Dialogue: 0,0:00:20.96,0:00:21.60,S,,0,0,0,,{\pos(502,1246)}faltan {\1c&H66CCFF&}106{\1c&HFFFFFF&} kilómetros.
-Dialogue: 0,0:00:21.60,0:00:22.70,S,,0,0,0,,{\pos(502,1246)}faltan {\1c&H66CCFF&}106{\1c&HFFFFFF&} kilómetros.
-Dialogue: 0,0:00:22.70,0:00:22.88,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}En medio hay montañas,
-Dialogue: 0,0:00:22.88,0:00:23.28,S,,0,0,0,,{\pos(502,1246)}En medio hay montañas,
-Dialogue: 0,0:00:23.28,0:00:23.52,S,,0,0,0,,{\pos(502,1246)}En medio hay montañas,
-Dialogue: 0,0:00:23.52,0:00:24.28,S,,0,0,0,,{\pos(502,1246)}En medio hay montañas,
-Dialogue: 0,0:00:24.28,0:00:24.96,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}pantanos y selva.
-Dialogue: 0,0:00:24.96,0:00:25.12,S,,0,0,0,,{\pos(502,1246)}pantanos y selva.
-Dialogue: 0,0:00:25.12,0:00:25.75,S,,0,0,0,,{\pos(502,1246)}pantanos y selva.
-Dialogue: 0,0:00:25.75,0:00:25.92,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Pero la selva
-Dialogue: 0,0:00:25.92,0:00:26.16,S,,0,0,0,,{\pos(502,1246)}Pero la selva
-Dialogue: 0,0:00:26.16,0:00:26.56,S,,0,0,0,,{\pos(502,1246)}Pero la selva
-Dialogue: 0,0:00:26.56,0:00:26.72,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}no es la única culpable.
-Dialogue: 0,0:00:26.72,0:00:26.96,S,,0,0,0,,{\pos(502,1246)}no es la única culpable.
-Dialogue: 0,0:00:26.96,0:00:27.28,S,,0,0,0,,{\pos(502,1246)}no es la única culpable.
-Dialogue: 0,0:00:27.28,0:00:27.76,S,,0,0,0,,{\pos(502,1246)}no es la única culpable.
-Dialogue: 0,0:00:27.76,0:00:28.81,S,,0,0,0,,{\pos(502,1246)}no es la única culpable.
-Dialogue: 0,0:00:28.81,0:00:28.96,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}En los años 70,
-Dialogue: 0,0:00:28.96,0:00:29.12,S,,0,0,0,,{\pos(502,1246)}En los años 70,
-Dialogue: 0,0:00:29.12,0:00:29.44,S,,0,0,0,,{\pos(502,1246)}En los años 70,
-Dialogue: 0,0:00:29.44,0:00:30.15,S,,0,0,0,,{\pos(502,1246)}En los años 70,
-Dialogue: 0,0:00:30.15,0:00:30.72,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Estados Unidos iba
-Dialogue: 0,0:00:30.72,0:00:31.12,S,,0,0,0,,{\pos(502,1246)}Estados Unidos iba
-Dialogue: 0,0:00:31.12,0:00:31.44,S,,0,0,0,,{\pos(502,1246)}Estados Unidos iba
-Dialogue: 0,0:00:31.44,0:00:31.52,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}a pagar dos tercios
-Dialogue: 0,0:00:31.52,0:00:31.76,S,,0,0,0,,{\pos(502,1246)}a pagar dos tercios
-Dialogue: 0,0:00:31.76,0:00:32.00,S,,0,0,0,,{\pos(502,1246)}a pagar dos tercios
-Dialogue: 0,0:00:32.00,0:00:32.48,S,,0,0,0,,{\pos(502,1246)}a pagar dos tercios
-Dialogue: 0,0:00:32.48,0:00:32.56,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}de la obra.
-Dialogue: 0,0:00:32.56,0:00:32.80,S,,0,0,0,,{\pos(502,1246)}de la obra.
-Dialogue: 0,0:00:32.80,0:00:33.25,S,,0,0,0,,{\pos(502,1246)}de la obra.
-Dialogue: 0,0:00:33.25,0:00:33.60,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Hasta que,
-Dialogue: 0,0:00:33.60,0:00:34.07,S,,0,0,0,,{\pos(502,1246)}Hasta que,
-Dialogue: 0,0:00:34.07,0:00:34.32,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}en 1975, un tribunal
-Dialogue: 0,0:00:34.32,0:00:36.29,S,,0,0,0,,{\pos(502,1246)}en 1975, un tribunal
-Dialogue: 0,0:00:36.29,0:00:36.48,S,,0,0,0,,{\pos(502,1246)}en 1975, un tribunal
-Dialogue: 0,0:00:36.48,0:00:36.88,S,,0,0,0,,{\pos(502,1246)}en 1975, un tribunal
-Dialogue: 0,0:00:36.88,0:00:36.96,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}de Washington la frenó.
-Dialogue: 0,0:00:36.96,0:00:37.60,S,,0,0,0,,{\pos(502,1246)}de Washington la frenó.
-Dialogue: 0,0:00:37.60,0:00:37.76,S,,0,0,0,,{\pos(502,1246)}de Washington la frenó.
-Dialogue: 0,0:00:37.76,0:00:38.34,S,,0,0,0,,{\pos(502,1246)}de Washington la frenó.
-Dialogue: 0,0:00:38.34,0:00:38.56,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}El gobierno no había
-Dialogue: 0,0:00:38.56,0:00:38.96,S,,0,0,0,,{\pos(502,1246)}El gobierno no había
-Dialogue: 0,0:00:38.96,0:00:39.20,S,,0,0,0,,{\pos(502,1246)}El gobierno no había
-Dialogue: 0,0:00:39.20,0:00:39.52,S,,0,0,0,,{\pos(502,1246)}El gobierno no había
-Dialogue: 0,0:00:39.52,0:00:40.08,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}estudiado bien el daño
-Dialogue: 0,0:00:40.08,0:00:40.24,S,,0,0,0,,{\pos(502,1246)}estudiado bien el daño
-Dialogue: 0,0:00:40.24,0:00:40.40,S,,0,0,0,,{\pos(502,1246)}estudiado bien el daño
-Dialogue: 0,0:00:40.40,0:00:40.72,S,,0,0,0,,{\pos(502,1246)}estudiado bien el daño
-Dialogue: 0,0:00:40.72,0:00:40.80,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}a los pueblos indígenas…
-Dialogue: 0,0:00:40.80,0:00:40.96,S,,0,0,0,,{\pos(502,1246)}a los pueblos indígenas…
-Dialogue: 0,0:00:40.96,0:00:41.36,S,,0,0,0,,{\pos(502,1246)}a los pueblos indígenas…
-Dialogue: 0,0:00:41.36,0:00:42.22,S,,0,0,0,,{\pos(502,1246)}a los pueblos indígenas…
-Dialogue: 0,0:00:42.22,0:00:42.72,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}ni el riesgo
-Dialogue: 0,0:00:42.72,0:00:42.88,S,,0,0,0,,{\pos(502,1246)}ni el riesgo
-Dialogue: 0,0:00:42.88,0:00:43.36,S,,0,0,0,,{\pos(502,1246)}ni el riesgo
-Dialogue: 0,0:00:43.36,0:00:43.44,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}de la fiebre {\1c&H8C9CFF&}aftosa.{\1c&HFFFFFF&}
-Dialogue: 0,0:00:43.44,0:00:43.52,S,,0,0,0,,{\pos(502,1246)}de la fiebre {\1c&H8C9CFF&}aftosa.{\1c&HFFFFFF&}
-Dialogue: 0,0:00:43.52,0:00:43.92,S,,0,0,0,,{\pos(502,1246)}de la fiebre {\1c&H8C9CFF&}aftosa.{\1c&HFFFFFF&}
-Dialogue: 0,0:00:43.92,0:00:44.98,S,,0,0,0,,{\pos(502,1246)}de la fiebre {\1c&H8C9CFF&}aftosa.{\1c&HFFFFFF&}
-Dialogue: 0,0:00:44.98,0:00:45.20,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Esa enfermedad
-Dialogue: 0,0:00:45.20,0:00:45.76,S,,0,0,0,,{\pos(502,1246)}Esa enfermedad
-Dialogue: 0,0:00:45.76,0:00:46.00,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}del ganado estaba
-Dialogue: 0,0:00:46.00,0:00:46.48,S,,0,0,0,,{\pos(502,1246)}del ganado estaba
-Dialogue: 0,0:00:46.48,0:00:46.72,S,,0,0,0,,{\pos(502,1246)}del ganado estaba
-Dialogue: 0,0:00:46.72,0:00:46.88,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}en Sudamérica,
-Dialogue: 0,0:00:46.88,0:00:47.85,S,,0,0,0,,{\pos(502,1246)}en Sudamérica,
-Dialogue: 0,0:00:47.85,0:00:48.08,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}pero no en Centroamérica
-Dialogue: 0,0:00:48.08,0:00:48.24,S,,0,0,0,,{\pos(502,1246)}pero no en Centroamérica
-Dialogue: 0,0:00:48.24,0:00:48.40,S,,0,0,0,,{\pos(502,1246)}pero no en Centroamérica
-Dialogue: 0,0:00:48.40,0:00:49.28,S,,0,0,0,,{\pos(502,1246)}pero no en Centroamérica
-Dialogue: 0,0:00:49.28,0:00:49.52,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}ni en Norteamérica.
-Dialogue: 0,0:00:49.52,0:00:49.68,S,,0,0,0,,{\pos(502,1246)}ni en Norteamérica.
-Dialogue: 0,0:00:49.68,0:00:50.67,S,,0,0,0,,{\pos(502,1246)}ni en Norteamérica.
-Dialogue: 0,0:00:50.67,0:00:50.73,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Y el {\1c&H66CCFF&}Darién,{\1c&HFFFFFF&}
-Dialogue: 0,0:00:50.73,0:00:50.88,S,,0,0,0,,{\pos(502,1246)}Y el {\1c&H66CCFF&}Darién,{\1c&HFFFFFF&}
-Dialogue: 0,0:00:50.88,0:00:51.51,S,,0,0,0,,{\pos(502,1246)}Y el {\1c&H66CCFF&}Darién,{\1c&HFFFFFF&}
-Dialogue: 0,0:00:51.51,0:00:51.84,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}sin carretera,
-Dialogue: 0,0:00:51.84,0:00:52.66,S,,0,0,0,,{\pos(502,1246)}sin carretera,
-Dialogue: 0,0:00:52.66,0:00:53.20,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}hacía de muro.
-Dialogue: 0,0:00:53.20,0:00:53.36,S,,0,0,0,,{\pos(502,1246)}hacía de muro.
-Dialogue: 0,0:00:53.36,0:00:54.04,S,,0,0,0,,{\pos(502,1246)}hacía de muro.
-Dialogue: 0,0:00:54.04,0:00:54.24,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}En 1978,
-Dialogue: 0,0:00:54.24,0:00:54.95,S,,0,0,0,,{\pos(502,1246)\fad(0,90)}En 1978,
-Dialogue: 0,0:00:56.33,0:00:56.48,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}la orden se levantó.
-Dialogue: 0,0:00:56.48,0:00:56.80,S,,0,0,0,,{\pos(502,1246)}la orden se levantó.
-Dialogue: 0,0:00:56.80,0:00:56.96,S,,0,0,0,,{\pos(502,1246)}la orden se levantó.
-Dialogue: 0,0:00:56.96,0:00:57.66,S,,0,0,0,,{\pos(502,1246)}la orden se levantó.
-Dialogue: 0,0:00:57.66,0:00:57.92,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Pero la carretera
-Dialogue: 0,0:00:57.92,0:00:58.08,S,,0,0,0,,{\pos(502,1246)}Pero la carretera
-Dialogue: 0,0:00:58.08,0:00:58.72,S,,0,0,0,,{\pos(502,1246)}Pero la carretera
-Dialogue: 0,0:00:58.72,0:00:59.04,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}nunca se terminó.
-Dialogue: 0,0:00:59.04,0:00:59.28,S,,0,0,0,,{\pos(502,1246)}nunca se terminó.
-Dialogue: 0,0:00:59.28,0:01:00.12,S,,0,0,0,,{\pos(502,1246)}nunca se terminó.
-Dialogue: 0,0:01:00.12,0:01:00.24,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Y por la selva empezó
-Dialogue: 0,0:01:00.24,0:01:00.40,S,,0,0,0,,{\pos(502,1246)}Y por la selva empezó
-Dialogue: 0,0:01:00.40,0:01:00.56,S,,0,0,0,,{\pos(502,1246)}Y por la selva empezó
-Dialogue: 0,0:01:00.56,0:01:01.12,S,,0,0,0,,{\pos(502,1246)}Y por la selva empezó
-Dialogue: 0,0:01:01.12,0:01:01.60,S,,0,0,0,,{\pos(502,1246)}Y por la selva empezó
-Dialogue: 0,0:01:01.60,0:01:01.68,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}a pasar otra cosa.
-Dialogue: 0,0:01:01.68,0:01:02.00,S,,0,0,0,,{\pos(502,1246)}a pasar otra cosa.
-Dialogue: 0,0:01:02.00,0:01:02.32,S,,0,0,0,,{\pos(502,1246)}a pasar otra cosa.
-Dialogue: 0,0:01:02.32,0:01:02.76,S,,0,0,0,,{\pos(502,1246)}a pasar otra cosa.
-Dialogue: 0,0:01:02.76,0:01:02.96,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Del lado colombiano,
-Dialogue: 0,0:01:02.96,0:01:03.28,S,,0,0,0,,{\pos(502,1246)}Del lado colombiano,
-Dialogue: 0,0:01:03.28,0:01:04.30,S,,0,0,0,,{\pos(502,1246)}Del lado colombiano,
-Dialogue: 0,0:01:04.30,0:01:04.40,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}el Clan del Golfo cobraba
-Dialogue: 0,0:01:04.40,0:01:04.64,S,,0,0,0,,{\pos(502,1246)}el Clan del Golfo cobraba
-Dialogue: 0,0:01:04.64,0:01:04.80,S,,0,0,0,,{\pos(502,1246)}el Clan del Golfo cobraba
-Dialogue: 0,0:01:04.80,0:01:05.28,S,,0,0,0,,{\pos(502,1246)}el Clan del Golfo cobraba
-Dialogue: 0,0:01:05.28,0:01:05.84,S,,0,0,0,,{\pos(502,1246)}el Clan del Golfo cobraba
-Dialogue: 0,0:01:05.84,0:01:05.92,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}a los migrantes por cruzar.
-Dialogue: 0,0:01:05.92,0:01:06.08,S,,0,0,0,,{\pos(502,1246)}a los migrantes por cruzar.
-Dialogue: 0,0:01:06.08,0:01:06.64,S,,0,0,0,,{\pos(502,1246)}a los migrantes por cruzar.
-Dialogue: 0,0:01:06.64,0:01:06.80,S,,0,0,0,,{\pos(502,1246)}a los migrantes por cruzar.
-Dialogue: 0,0:01:06.80,0:01:07.55,S,,0,0,0,,{\pos(502,1246)}a los migrantes por cruzar.
-Dialogue: 0,0:01:07.55,0:01:07.76,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}En 2023 pasaron
-Dialogue: 0,0:01:07.76,0:01:08.72,S,,0,0,0,,{\pos(502,1246)}En 2023 pasaron
-Dialogue: 0,0:01:08.72,0:01:09.20,S,,0,0,0,,{\pos(502,1246)}En 2023 pasaron
-Dialogue: 0,0:01:09.20,0:01:09.36,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}más de {\1c&H66CCFF&}520.000{\1c&HFFFFFF&} personas.
-Dialogue: 0,0:01:09.36,0:01:09.52,S,,0,0,0,,{\pos(502,1246)}más de {\1c&H66CCFF&}520.000{\1c&HFFFFFF&} personas.
-Dialogue: 0,0:01:09.52,0:01:10.80,S,,0,0,0,,{\pos(502,1246)}más de {\1c&H66CCFF&}520.000{\1c&HFFFFFF&} personas.
-Dialogue: 0,0:01:10.80,0:01:11.48,S,,0,0,0,,{\pos(502,1246)}más de {\1c&H66CCFF&}520.000{\1c&HFFFFFF&} personas.
-Dialogue: 0,0:01:11.48,0:01:11.68,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}En 2026,
-Dialogue: 0,0:01:11.68,0:01:12.39,S,,0,0,0,,{\pos(502,1246)\fad(0,90)}En 2026,
-Dialogue: 0,0:01:12.80,0:01:13.12,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}hasta noviembre…
-Dialogue: 0,0:01:13.12,0:01:13.99,S,,0,0,0,,{\pos(502,1246)}hasta noviembre…
-Dialogue: 0,0:01:13.99,0:01:14.64,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H66CCFF&}773.{\1c&HFFFFFF&}
-Dialogue: 0,0:01:15.93,0:01:16.59,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Ahora, miles van al revés:
-Dialogue: 0,0:01:16.59,0:01:17.04,S,,0,0,0,,{\pos(502,1246)}Ahora, miles van al revés:
-Dialogue: 0,0:01:17.04,0:01:17.20,S,,0,0,0,,{\pos(502,1246)}Ahora, miles van al revés:
-Dialogue: 0,0:01:17.20,0:01:17.44,S,,0,0,0,,{\pos(502,1246)}Ahora, miles van al revés:
-Dialogue: 0,0:01:17.44,0:01:18.03,S,,0,0,0,,{\pos(502,1246)}Ahora, miles van al revés:
-Dialogue: 0,0:01:18.03,0:01:18.64,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}regresan al sur.
-Dialogue: 0,0:01:18.64,0:01:18.88,S,,0,0,0,,{\pos(502,1246)}regresan al sur.
-Dialogue: 0,0:01:18.88,0:01:19.29,S,,0,0,0,,{\pos(502,1246)}regresan al sur.
-Dialogue: 0,0:01:19.29,0:01:19.60,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Pero por mar,
-Dialogue: 0,0:01:19.60,0:01:19.84,S,,0,0,0,,{\pos(502,1246)}Pero por mar,
-Dialogue: 0,0:01:19.84,0:01:20.23,S,,0,0,0,,{\pos(502,1246)}Pero por mar,
-Dialogue: 0,0:01:20.23,0:01:20.48,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}para no volver a pisar
-Dialogue: 0,0:01:20.48,0:01:20.64,S,,0,0,0,,{\pos(502,1246)}para no volver a pisar
-Dialogue: 0,0:01:20.64,0:01:20.96,S,,0,0,0,,{\pos(502,1246)}para no volver a pisar
-Dialogue: 0,0:01:20.96,0:01:21.12,S,,0,0,0,,{\pos(502,1246)}para no volver a pisar
-Dialogue: 0,0:01:21.12,0:01:21.52,S,,0,0,0,,{\pos(502,1246)}para no volver a pisar
-Dialogue: 0,0:01:21.52,0:01:21.76,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}esta selva.
-Dialogue: 0,0:01:21.76,0:01:22.54,S,,0,0,0,,{\pos(502,1246)}esta selva.
-Dialogue: 0,0:01:22.54,0:01:23.12,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Cincuenta años después,
-Dialogue: 0,0:01:23.12,0:01:23.36,S,,0,0,0,,{\pos(502,1246)}Cincuenta años después,
-Dialogue: 0,0:01:23.36,0:01:24.04,S,,0,0,0,,{\pos(502,1246)}Cincuenta años después,
-Dialogue: 0,0:01:24.04,0:01:24.16,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}el hueco sigue ahí.
-Dialogue: 0,0:01:24.16,0:01:24.56,S,,0,0,0,,{\pos(502,1246)}el hueco sigue ahí.
-Dialogue: 0,0:01:24.56,0:01:24.88,S,,0,0,0,,{\pos(502,1246)}el hueco sigue ahí.
-Dialogue: 0,0:01:24.88,0:01:25.32,S,,0,0,0,,{\pos(502,1246)}el hueco sigue ahí.
-Dialogue: 0,0:01:25.32,0:01:25.52,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}¿Tú terminarías
-Dialogue: 0,0:01:25.52,0:01:26.56,S,,0,0,0,,{\pos(502,1246)}¿Tú terminarías
-Dialogue: 0,0:01:26.56,0:01:26.72,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}la carretera…
-Dialogue: 0,0:01:26.72,0:01:27.53,S,,0,0,0,,{\pos(502,1246)}la carretera…
-Dialogue: 0,0:01:27.53,0:01:27.60,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}o la dejarías así?
-Dialogue: 0,0:01:27.60,0:01:27.76,S,,0,0,0,,{\pos(502,1246)}o la dejarías así?
-Dialogue: 0,0:01:27.76,0:01:28.56,S,,0,0,0,,{\pos(502,1246)}o la dejarías así?
-Dialogue: 0,0:01:28.56,0:01:29.40,S,,0,0,0,,{\pos(502,1246)}o la dejarías así?
+Dialogue: 0,0:00:10.40,0:00:11.20,S,,0,0,0,,{\pos(502,1246)}del {\1c&H66CCFF&}Darién.{\1c&HFFFFFF&}
+Dialogue: 0,0:00:11.20,0:00:11.36,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}La Panamericana
+Dialogue: 0,0:00:11.36,0:00:12.08,S,,0,0,0,,{\pos(502,1246)}La Panamericana
+Dialogue: 0,0:00:12.08,0:00:12.40,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}baja desde Alaska…
+Dialogue: 0,0:00:12.40,0:00:12.64,S,,0,0,0,,{\pos(502,1246)}baja desde Alaska…
+Dialogue: 0,0:00:12.64,0:00:13.39,S,,0,0,0,,{\pos(502,1246)}baja desde Alaska…
+Dialogue: 0,0:00:13.39,0:00:13.45,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}y se corta aquí,
+Dialogue: 0,0:00:13.45,0:00:13.68,S,,0,0,0,,{\pos(502,1246)}y se corta aquí,
+Dialogue: 0,0:00:13.68,0:00:14.00,S,,0,0,0,,{\pos(502,1246)}y se corta aquí,
+Dialogue: 0,0:00:14.00,0:00:14.44,S,,0,0,0,,{\pos(502,1246)}y se corta aquí,
+Dialogue: 0,0:00:14.44,0:00:14.56,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}en {\1c&H66CCFF&}Yaviza,{\1c&HFFFFFF&} Panamá.
+Dialogue: 0,0:00:14.56,0:00:15.36,S,,0,0,0,,{\pos(502,1246)}en {\1c&H66CCFF&}Yaviza,{\1c&HFFFFFF&} Panamá.
+Dialogue: 0,0:00:15.36,0:00:16.01,S,,0,0,0,,{\pos(502,1246)}en {\1c&H66CCFF&}Yaviza,{\1c&HFFFFFF&} Panamá.
+Dialogue: 0,0:00:16.01,0:00:16.40,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Vuelve a empezar aquí,
+Dialogue: 0,0:00:16.40,0:00:16.48,S,,0,0,0,,{\pos(502,1246)}Vuelve a empezar aquí,
+Dialogue: 0,0:00:16.48,0:00:16.88,S,,0,0,0,,{\pos(502,1246)}Vuelve a empezar aquí,
+Dialogue: 0,0:00:16.88,0:00:17.22,S,,0,0,0,,{\pos(502,1246)}Vuelve a empezar aquí,
+Dialogue: 0,0:00:17.22,0:00:17.44,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}en {\1c&H66CCFF&}Turbo,{\1c&HFFFFFF&} Colombia.
+Dialogue: 0,0:00:17.44,0:00:18.00,S,,0,0,0,,{\pos(502,1246)}en {\1c&H66CCFF&}Turbo,{\1c&HFFFFFF&} Colombia.
+Dialogue: 0,0:00:18.00,0:00:18.73,S,,0,0,0,,{\pos(502,1246)}en {\1c&H66CCFF&}Turbo,{\1c&HFFFFFF&} Colombia.
+Dialogue: 0,0:00:18.73,0:00:18.96,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}En línea recta,
+Dialogue: 0,0:00:18.96,0:00:19.36,S,,0,0,0,,{\pos(502,1246)}En línea recta,
+Dialogue: 0,0:00:19.36,0:00:19.84,S,,0,0,0,,{\pos(502,1246)}En línea recta,
+Dialogue: 0,0:00:19.84,0:00:20.24,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}faltan {\1c&H66CCFF&}106{\1c&HFFFFFF&} kilómetros.
+Dialogue: 0,0:00:20.24,0:00:20.80,S,,0,0,0,,{\pos(502,1246)}faltan {\1c&H66CCFF&}106{\1c&HFFFFFF&} kilómetros.
+Dialogue: 0,0:00:20.80,0:00:21.89,S,,0,0,0,,{\pos(502,1246)}faltan {\1c&H66CCFF&}106{\1c&HFFFFFF&} kilómetros.
+Dialogue: 0,0:00:21.89,0:00:22.08,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}En medio hay montañas,
+Dialogue: 0,0:00:22.08,0:00:22.40,S,,0,0,0,,{\pos(502,1246)}En medio hay montañas,
+Dialogue: 0,0:00:22.40,0:00:22.64,S,,0,0,0,,{\pos(502,1246)}En medio hay montañas,
+Dialogue: 0,0:00:22.64,0:00:23.36,S,,0,0,0,,{\pos(502,1246)}En medio hay montañas,
+Dialogue: 0,0:00:23.36,0:00:24.00,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}pantanos y selva.
+Dialogue: 0,0:00:24.00,0:00:24.16,S,,0,0,0,,{\pos(502,1246)}pantanos y selva.
+Dialogue: 0,0:00:24.16,0:00:24.85,S,,0,0,0,,{\pos(502,1246)}pantanos y selva.
+Dialogue: 0,0:00:24.85,0:00:24.96,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Pero la selva
+Dialogue: 0,0:00:24.96,0:00:25.12,S,,0,0,0,,{\pos(502,1246)}Pero la selva
+Dialogue: 0,0:00:25.12,0:00:25.52,S,,0,0,0,,{\pos(502,1246)}Pero la selva
+Dialogue: 0,0:00:25.52,0:00:25.68,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}no es la única culpable.
+Dialogue: 0,0:00:25.68,0:00:25.76,S,,0,0,0,,{\pos(502,1246)}no es la única culpable.
+Dialogue: 0,0:00:25.76,0:00:25.92,S,,0,0,0,,{\pos(502,1246)}no es la única culpable.
+Dialogue: 0,0:00:25.92,0:00:26.24,S,,0,0,0,,{\pos(502,1246)}no es la única culpable.
+Dialogue: 0,0:00:26.24,0:00:27.24,S,,0,0,0,,{\pos(502,1246)}no es la única culpable.
+Dialogue: 0,0:00:27.24,0:00:27.30,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}En los años 70,
+Dialogue: 0,0:00:27.30,0:00:27.44,S,,0,0,0,,{\pos(502,1246)}En los años 70,
+Dialogue: 0,0:00:27.44,0:00:27.76,S,,0,0,0,,{\pos(502,1246)}En los años 70,
+Dialogue: 0,0:00:27.76,0:00:28.31,S,,0,0,0,,{\pos(502,1246)}En los años 70,
+Dialogue: 0,0:00:28.31,0:00:28.72,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Estados Unidos iba
+Dialogue: 0,0:00:28.72,0:00:29.04,S,,0,0,0,,{\pos(502,1246)}Estados Unidos iba
+Dialogue: 0,0:00:29.04,0:00:29.36,S,,0,0,0,,{\pos(502,1246)}Estados Unidos iba
+Dialogue: 0,0:00:29.36,0:00:29.44,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}a pagar dos tercios
+Dialogue: 0,0:00:29.44,0:00:29.76,S,,0,0,0,,{\pos(502,1246)}a pagar dos tercios
+Dialogue: 0,0:00:29.76,0:00:30.00,S,,0,0,0,,{\pos(502,1246)}a pagar dos tercios
+Dialogue: 0,0:00:30.00,0:00:30.48,S,,0,0,0,,{\pos(502,1246)}a pagar dos tercios
+Dialogue: 0,0:00:30.48,0:00:30.56,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}de la obra.
+Dialogue: 0,0:00:30.56,0:00:30.72,S,,0,0,0,,{\pos(502,1246)}de la obra.
+Dialogue: 0,0:00:30.72,0:00:31.22,S,,0,0,0,,{\pos(502,1246)}de la obra.
+Dialogue: 0,0:00:31.22,0:00:31.52,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Hasta que, en 1975,
+Dialogue: 0,0:00:31.52,0:00:31.68,S,,0,0,0,,{\pos(502,1246)}Hasta que, en 1975,
+Dialogue: 0,0:00:31.68,0:00:31.84,S,,0,0,0,,{\pos(502,1246)}Hasta que, en 1975,
+Dialogue: 0,0:00:31.84,0:00:32.55,S,,0,0,0,,{\pos(502,1246)\fad(0,90)}Hasta que, en 1975,
+Dialogue: 0,0:00:33.52,0:00:33.68,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}un tribunal de Washington
+Dialogue: 0,0:00:33.68,0:00:34.16,S,,0,0,0,,{\pos(502,1246)}un tribunal de Washington
+Dialogue: 0,0:00:34.16,0:00:34.24,S,,0,0,0,,{\pos(502,1246)}un tribunal de Washington
+Dialogue: 0,0:00:34.24,0:00:34.88,S,,0,0,0,,{\pos(502,1246)}un tribunal de Washington
+Dialogue: 0,0:00:34.88,0:00:35.04,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}la frenó.
+Dialogue: 0,0:00:35.04,0:00:35.94,S,,0,0,0,,{\pos(502,1246)}la frenó.
+Dialogue: 0,0:00:35.94,0:00:36.00,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}El gobierno no había
+Dialogue: 0,0:00:36.00,0:00:36.48,S,,0,0,0,,{\pos(502,1246)}El gobierno no había
+Dialogue: 0,0:00:36.48,0:00:36.64,S,,0,0,0,,{\pos(502,1246)}El gobierno no había
+Dialogue: 0,0:00:36.64,0:00:36.88,S,,0,0,0,,{\pos(502,1246)}El gobierno no había
+Dialogue: 0,0:00:36.88,0:00:37.36,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}estudiado bien el daño
+Dialogue: 0,0:00:37.36,0:00:37.60,S,,0,0,0,,{\pos(502,1246)}estudiado bien el daño
+Dialogue: 0,0:00:37.60,0:00:37.68,S,,0,0,0,,{\pos(502,1246)}estudiado bien el daño
+Dialogue: 0,0:00:37.68,0:00:38.00,S,,0,0,0,,{\pos(502,1246)}estudiado bien el daño
+Dialogue: 0,0:00:38.00,0:00:38.08,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}a los pueblos indígenas…
+Dialogue: 0,0:00:38.08,0:00:38.24,S,,0,0,0,,{\pos(502,1246)}a los pueblos indígenas…
+Dialogue: 0,0:00:38.24,0:00:38.56,S,,0,0,0,,{\pos(502,1246)}a los pueblos indígenas…
+Dialogue: 0,0:00:38.56,0:00:39.45,S,,0,0,0,,{\pos(502,1246)}a los pueblos indígenas…
+Dialogue: 0,0:00:39.45,0:00:39.60,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}ni el riesgo de la fiebre
+Dialogue: 0,0:00:39.60,0:00:39.68,S,,0,0,0,,{\pos(502,1246)}ni el riesgo de la fiebre
+Dialogue: 0,0:00:39.68,0:00:39.92,S,,0,0,0,,{\pos(502,1246)}ni el riesgo de la fiebre
+Dialogue: 0,0:00:39.92,0:00:40.08,S,,0,0,0,,{\pos(502,1246)}ni el riesgo de la fiebre
+Dialogue: 0,0:00:40.08,0:00:40.16,S,,0,0,0,,{\pos(502,1246)}ni el riesgo de la fiebre
+Dialogue: 0,0:00:40.16,0:00:40.56,S,,0,0,0,,{\pos(502,1246)}ni el riesgo de la fiebre
+Dialogue: 0,0:00:40.56,0:00:41.38,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H8C9CFF&}aftosa.{\1c&HFFFFFF&}
+Dialogue: 0,0:00:41.74,0:00:41.92,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Esa enfermedad
+Dialogue: 0,0:00:41.92,0:00:42.40,S,,0,0,0,,{\pos(502,1246)}Esa enfermedad
+Dialogue: 0,0:00:42.40,0:00:42.64,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}del ganado estaba
+Dialogue: 0,0:00:42.64,0:00:43.12,S,,0,0,0,,{\pos(502,1246)}del ganado estaba
+Dialogue: 0,0:00:43.12,0:00:43.36,S,,0,0,0,,{\pos(502,1246)}del ganado estaba
+Dialogue: 0,0:00:43.36,0:00:43.52,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}en Sudamérica,
+Dialogue: 0,0:00:43.52,0:00:44.32,S,,0,0,0,,{\pos(502,1246)}en Sudamérica,
+Dialogue: 0,0:00:44.32,0:00:44.48,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}pero no en Centroamérica
+Dialogue: 0,0:00:44.48,0:00:44.64,S,,0,0,0,,{\pos(502,1246)}pero no en Centroamérica
+Dialogue: 0,0:00:44.64,0:00:44.80,S,,0,0,0,,{\pos(502,1246)}pero no en Centroamérica
+Dialogue: 0,0:00:44.80,0:00:45.60,S,,0,0,0,,{\pos(502,1246)}pero no en Centroamérica
+Dialogue: 0,0:00:45.60,0:00:45.76,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}ni en Norteamérica.
+Dialogue: 0,0:00:45.76,0:00:45.92,S,,0,0,0,,{\pos(502,1246)}ni en Norteamérica.
+Dialogue: 0,0:00:45.92,0:00:46.91,S,,0,0,0,,{\pos(502,1246)}ni en Norteamérica.
+Dialogue: 0,0:00:46.91,0:00:46.97,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Y el {\1c&H66CCFF&}Darién,{\1c&HFFFFFF&}
+Dialogue: 0,0:00:46.97,0:00:47.12,S,,0,0,0,,{\pos(502,1246)}Y el {\1c&H66CCFF&}Darién,{\1c&HFFFFFF&}
+Dialogue: 0,0:00:47.12,0:00:47.92,S,,0,0,0,,{\pos(502,1246)}Y el {\1c&H66CCFF&}Darién,{\1c&HFFFFFF&}
+Dialogue: 0,0:00:47.92,0:00:48.16,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}sin carretera,
+Dialogue: 0,0:00:48.16,0:00:48.93,S,,0,0,0,,{\pos(502,1246)}sin carretera,
+Dialogue: 0,0:00:48.93,0:00:49.28,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}hacía de muro.
+Dialogue: 0,0:00:49.28,0:00:49.52,S,,0,0,0,,{\pos(502,1246)}hacía de muro.
+Dialogue: 0,0:00:49.52,0:00:50.38,S,,0,0,0,,{\pos(502,1246)}hacía de muro.
+Dialogue: 0,0:00:50.38,0:00:50.48,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}En 1978,
+Dialogue: 0,0:00:50.48,0:00:51.18,S,,0,0,0,,{\pos(502,1246)\fad(0,90)}En 1978,
+Dialogue: 0,0:00:51.84,0:00:52.08,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}la orden se levantó.
+Dialogue: 0,0:00:52.08,0:00:52.40,S,,0,0,0,,{\pos(502,1246)}la orden se levantó.
+Dialogue: 0,0:00:52.40,0:00:52.56,S,,0,0,0,,{\pos(502,1246)}la orden se levantó.
+Dialogue: 0,0:00:52.56,0:00:53.35,S,,0,0,0,,{\pos(502,1246)}la orden se levantó.
+Dialogue: 0,0:00:53.35,0:00:53.60,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Pero la carretera
+Dialogue: 0,0:00:53.60,0:00:53.76,S,,0,0,0,,{\pos(502,1246)}Pero la carretera
+Dialogue: 0,0:00:53.76,0:00:54.56,S,,0,0,0,,{\pos(502,1246)}Pero la carretera
+Dialogue: 0,0:00:54.56,0:00:54.88,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}nunca se terminó.
+Dialogue: 0,0:00:54.88,0:00:55.12,S,,0,0,0,,{\pos(502,1246)}nunca se terminó.
+Dialogue: 0,0:00:55.12,0:00:56.00,S,,0,0,0,,{\pos(502,1246)}nunca se terminó.
+Dialogue: 0,0:00:56.00,0:00:56.24,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Y por la selva empezó
+Dialogue: 0,0:00:56.24,0:00:56.40,S,,0,0,0,,{\pos(502,1246)}Y por la selva empezó
+Dialogue: 0,0:00:56.40,0:00:56.56,S,,0,0,0,,{\pos(502,1246)}Y por la selva empezó
+Dialogue: 0,0:00:56.56,0:00:56.96,S,,0,0,0,,{\pos(502,1246)}Y por la selva empezó
+Dialogue: 0,0:00:56.96,0:00:57.28,S,,0,0,0,,{\pos(502,1246)}Y por la selva empezó
+Dialogue: 0,0:00:57.28,0:00:57.44,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}a pasar otra cosa.
+Dialogue: 0,0:00:57.44,0:00:57.76,S,,0,0,0,,{\pos(502,1246)}a pasar otra cosa.
+Dialogue: 0,0:00:57.76,0:00:58.08,S,,0,0,0,,{\pos(502,1246)}a pasar otra cosa.
+Dialogue: 0,0:00:58.08,0:00:58.73,S,,0,0,0,,{\pos(502,1246)}a pasar otra cosa.
+Dialogue: 0,0:00:58.73,0:00:58.88,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Del lado colombiano,
+Dialogue: 0,0:00:58.88,0:00:59.12,S,,0,0,0,,{\pos(502,1246)}Del lado colombiano,
+Dialogue: 0,0:00:59.12,0:00:59.88,S,,0,0,0,,{\pos(502,1246)}Del lado colombiano,
+Dialogue: 0,0:00:59.88,0:01:00.08,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}el Clan del Golfo cobraba
+Dialogue: 0,0:01:00.08,0:01:00.40,S,,0,0,0,,{\pos(502,1246)}el Clan del Golfo cobraba
+Dialogue: 0,0:01:00.40,0:01:00.56,S,,0,0,0,,{\pos(502,1246)}el Clan del Golfo cobraba
+Dialogue: 0,0:01:00.56,0:01:01.04,S,,0,0,0,,{\pos(502,1246)}el Clan del Golfo cobraba
+Dialogue: 0,0:01:01.04,0:01:01.44,S,,0,0,0,,{\pos(502,1246)}el Clan del Golfo cobraba
+Dialogue: 0,0:01:01.44,0:01:01.52,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}a los migrantes por cruzar.
+Dialogue: 0,0:01:01.52,0:01:01.68,S,,0,0,0,,{\pos(502,1246)}a los migrantes por cruzar.
+Dialogue: 0,0:01:01.68,0:01:02.16,S,,0,0,0,,{\pos(502,1246)}a los migrantes por cruzar.
+Dialogue: 0,0:01:02.16,0:01:02.32,S,,0,0,0,,{\pos(502,1246)}a los migrantes por cruzar.
+Dialogue: 0,0:01:02.32,0:01:03.09,S,,0,0,0,,{\pos(502,1246)}a los migrantes por cruzar.
+Dialogue: 0,0:01:03.09,0:01:03.20,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}En 2023 pasaron
+Dialogue: 0,0:01:03.20,0:01:04.08,S,,0,0,0,,{\pos(502,1246)}En 2023 pasaron
+Dialogue: 0,0:01:04.08,0:01:04.48,S,,0,0,0,,{\pos(502,1246)}En 2023 pasaron
+Dialogue: 0,0:01:04.48,0:01:04.64,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}más de {\1c&H66CCFF&}520.000{\1c&HFFFFFF&} personas.
+Dialogue: 0,0:01:04.64,0:01:04.80,S,,0,0,0,,{\pos(502,1246)}más de {\1c&H66CCFF&}520.000{\1c&HFFFFFF&} personas.
+Dialogue: 0,0:01:04.80,0:01:06.08,S,,0,0,0,,{\pos(502,1246)}más de {\1c&H66CCFF&}520.000{\1c&HFFFFFF&} personas.
+Dialogue: 0,0:01:06.08,0:01:06.85,S,,0,0,0,,{\pos(502,1246)}más de {\1c&H66CCFF&}520.000{\1c&HFFFFFF&} personas.
+Dialogue: 0,0:01:06.85,0:01:07.04,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}En 2026,
+Dialogue: 0,0:01:07.04,0:01:08.00,S,,0,0,0,,{\pos(502,1246)}En 2026,
+Dialogue: 0,0:01:08.00,0:01:08.32,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}hasta noviembre…
+Dialogue: 0,0:01:08.32,0:01:09.16,S,,0,0,0,,{\pos(502,1246)}hasta noviembre…
+Dialogue: 0,0:01:09.16,0:01:10.80,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H66CCFF&}773.{\1c&HFFFFFF&}
+Dialogue: 0,0:01:11.56,0:01:12.16,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Ahora, miles van al revés:
+Dialogue: 0,0:01:12.16,0:01:12.56,S,,0,0,0,,{\pos(502,1246)}Ahora, miles van al revés:
+Dialogue: 0,0:01:12.56,0:01:12.80,S,,0,0,0,,{\pos(502,1246)}Ahora, miles van al revés:
+Dialogue: 0,0:01:12.80,0:01:12.96,S,,0,0,0,,{\pos(502,1246)}Ahora, miles van al revés:
+Dialogue: 0,0:01:12.96,0:01:13.68,S,,0,0,0,,{\pos(502,1246)}Ahora, miles van al revés:
+Dialogue: 0,0:01:13.68,0:01:14.32,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}regresan al sur.
+Dialogue: 0,0:01:14.32,0:01:14.64,S,,0,0,0,,{\pos(502,1246)}regresan al sur.
+Dialogue: 0,0:01:14.64,0:01:15.20,S,,0,0,0,,{\pos(502,1246)}regresan al sur.
+Dialogue: 0,0:01:15.20,0:01:15.52,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Pero por mar,
+Dialogue: 0,0:01:15.52,0:01:15.84,S,,0,0,0,,{\pos(502,1246)}Pero por mar,
+Dialogue: 0,0:01:15.84,0:01:16.21,S,,0,0,0,,{\pos(502,1246)}Pero por mar,
+Dialogue: 0,0:01:16.21,0:01:16.40,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}para no volver a pisar
+Dialogue: 0,0:01:16.40,0:01:16.56,S,,0,0,0,,{\pos(502,1246)}para no volver a pisar
+Dialogue: 0,0:01:16.56,0:01:16.96,S,,0,0,0,,{\pos(502,1246)}para no volver a pisar
+Dialogue: 0,0:01:16.96,0:01:17.12,S,,0,0,0,,{\pos(502,1246)}para no volver a pisar
+Dialogue: 0,0:01:17.12,0:01:17.44,S,,0,0,0,,{\pos(502,1246)}para no volver a pisar
+Dialogue: 0,0:01:17.44,0:01:17.68,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}esta selva.
+Dialogue: 0,0:01:17.68,0:01:18.51,S,,0,0,0,,{\pos(502,1246)}esta selva.
+Dialogue: 0,0:01:18.51,0:01:19.04,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Cincuenta años después,
+Dialogue: 0,0:01:19.04,0:01:19.28,S,,0,0,0,,{\pos(502,1246)}Cincuenta años después,
+Dialogue: 0,0:01:19.28,0:01:19.84,S,,0,0,0,,{\pos(502,1246)}Cincuenta años después,
+Dialogue: 0,0:01:19.84,0:01:20.00,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}el hueco sigue ahí.
+Dialogue: 0,0:01:20.00,0:01:20.40,S,,0,0,0,,{\pos(502,1246)}el hueco sigue ahí.
+Dialogue: 0,0:01:20.40,0:01:20.72,S,,0,0,0,,{\pos(502,1246)}el hueco sigue ahí.
+Dialogue: 0,0:01:20.72,0:01:21.29,S,,0,0,0,,{\pos(502,1246)}el hueco sigue ahí.
+Dialogue: 0,0:01:21.29,0:01:21.44,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}¿Tú terminarías
+Dialogue: 0,0:01:21.44,0:01:22.16,S,,0,0,0,,{\pos(502,1246)}¿Tú terminarías
+Dialogue: 0,0:01:22.16,0:01:22.24,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}la carretera…
+Dialogue: 0,0:01:22.24,0:01:22.96,S,,0,0,0,,{\pos(502,1246)}la carretera…
+Dialogue: 0,0:01:22.96,0:01:23.04,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}o la dejarías así?
+Dialogue: 0,0:01:23.04,0:01:23.20,S,,0,0,0,,{\pos(502,1246)}o la dejarías así?
+Dialogue: 0,0:01:23.20,0:01:23.60,S,,0,0,0,,{\pos(502,1246)}o la dejarías así?
+Dialogue: 0,0:01:23.60,0:01:24.40,S,,0,0,0,,{\pos(502,1246)}o la dejarías así?
