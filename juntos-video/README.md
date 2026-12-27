@@ -5,7 +5,8 @@ aquí, un padre y su hijo). Un niño empuja el bote «él solo» y la cámara se
 Años después es el papá quien empuja, y el hijo quien tira de la cuerda sin decirlo. Lo entiende y se abrazan.
 El bote se llama MARINA, como la mamá, que muere al principio.
 
-- El pañuelo rojo de Marina pasa al papá, al hijo y a la nieta: envuelve el almuerzo en el bus, está en su escritorio y vuelve en su cuello.
+- Marina es la protagonista joven de `solo-una-mama-video`: mismas coletas, cintas rojas y camiseta del 7 (pedido del usuario).
+- La cinta roja de Marina pasa al papá, al hijo y a la nieta: envuelve el almuerzo en el bus, está en su escritorio y vuelve en su cuello.
 - Música: la del reel de referencia. El audio no está en el repositorio porque es de terceros. Pulso .6545 s; la explosión
   entra en 10,42 s, el último golpe en 24,15 s (se mueve el bote) y otro suave en 29,37 s (entiende y lo abraza).
 - `src/escenas.js` historia, tiempos y luces · `src/lugares.js` fondos · `src/cosas.js` bote, bici, bus y utilería ·
@@ -26,10 +27,10 @@ Pedida por el usuario: sin una sola palabra, la mamá muere, el bote lleva su no
 y los personajes usan el modelo de `solo-una-mama-video` (reel DhYGQHpuXYP).
 
 - **0 a 10,4 s**: la familia en la playa. El niño no quiere ayuda; Marina anima desde el bote; el papá tira de la cuerda a escondidas y pide silencio.
-- **10,4 s (golpe)** `M.madre`: la tumba de MARINA con su pañuelo rojo. La cámara se sacude en cada pulso.
-- **13 a 22,2 s**: `bici, cena, mar, zapatos, bus, llamada, corre`, dos pulsos cada una. El papá lleva el pañuelo; el retrato de ella está en la cocina.
+- **10,4 s (golpe)** `M.madre`: la tumba de MARINA con la cinta roja de su pelo. La cámara se sacude en cada pulso.
+- **13 a 22,2 s**: `bici, cena, mar, zapatos, bus, llamada, corre`, dos pulsos cada una. El papá lleva la cinta al cuello; el retrato de ella está en la cocina.
 - **22,2 a 34,6 s** `E2`, `E3`: el papá empuja, el hijo tira a escondidas; el recuerdo con Marina a bordo; el abrazo.
-- **34,6 s (golpe)** `V1`: la misma tormenta, ahora juntos; el hijo sujeta al papá. `V2` parten el pescado, `V3` la bici, `E4` la nieta hereda el pañuelo.
+- **34,6 s (golpe)** `V1`: la misma tormenta, ahora juntos; el hijo sujeta al papá. `V2` parten el pescado, `V3` la bici, `E4` la nieta hereda la cinta.
 
 `sacude()` (núcleo) mueve la cámara; cada escena declara sus golpes en `sac: [[segundo, fuerza]…]`. `tools/mira.sh` saca hojas de fotogramas en paralelo.
 La música de la segunda vuelta la monta `tools/musica.py`: principio de la canción otra vez, 8 pulsos, salto a los 5 últimos y cierre.

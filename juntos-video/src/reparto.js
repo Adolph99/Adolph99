@@ -1,6 +1,6 @@
 // La familia, a cualquier edad, siempre de perfil y con el modelo sencillo de «Eres solo mi mamá».
-const n = require('./nucleo'), G = require('./gente'), K = require('./cosas'); const {TAU, INK, cl, lerp, ss, mod, mix2, mezcla, shade, line, circ, poly, fig, solve, rad, C, TOR, tubo, mechon} = n, {enCabeza} = G;
-const PIEL = '#fdfdff', CAFE = '#6b3c22', COBRE = '#a14a24';
+const n = require('./nucleo'), G = require('./gente'), K = require('./cosas'); const {TAU, INK, cl, lerp, ss, mod, mix2, mezcla, shade, line, circ, poly, fig, solve, rad, C, TOR, tubo, mechon, coleta, txt} = n, {enCabeza} = G;
+const PIEL = '#fdfdff', CAFE = '#6b3c22';
 const TALLA = e => lerp(1.08, 2.08, ss(3, 19, e)), HS = e => lerp(1.42, 1, ss(3, 20, e));
 const rayas = (c, J, L) => {const a = Math.atan2(J.hip[0] - J.sh[0], J.hip[1] - J.sh[1]); C.dentroLado(c, J, TOR, {k: L.tk}, () => {c.save(); c.translate(...J.sh); c.rotate(-a); for (let y = 12; y < 92; y += 19) {c.fillStyle = L.rayas; c.fillRect(-30, y, 60, 8.5);} c.restore();});};
 const cortos = (c, J, col) => {for (const [q, k] of [[J.lF, -.24], [J.lN, 0]]) {const e = mix2(J.hip, q[0], .86); line(c, [J.hip, e], 39, INK); line(c, [J.hip, e], 30, shade(col, k));} line(c, [[J.hip[0] - 11, J.hip[1] - 6], [J.hip[0] + 11, J.hip[1] - 6]], 16, col);};
@@ -15,9 +15,15 @@ const hijo = (c, J, e, L, t, o = {}) => {const ch = 1 - ss(9, 19, e), M = {hair:
   front: (k, j) => {if (o.coletas) colita(k, j, t, HS(e)); if (o.front) o.front(k, j);}});};
 /** El papá. a = años que se le notan, 0 joven … 1 mayor: llegan solas las canas y la barba. */
 const papa = (c, J, a, L, t, o = {}) => fig(c, J, {hair: tinta(a), canas: ss(.35, .9, a), barba: ss(.2, .6, a), shoe: PIEL, sole: '#dcdce8', legs: '#3d4a6b', ...L}, {t, ...o, melena: cuello(o, t)});
-/** Marina, la mamá: melena cobriza al viento (w) y el pañuelo rojo que después llevan los demás. */
-const mama = (c, J, t, o = {}) => fig(c, J, {largo: 1, hair: COBRE, br: .92, tk: .92, pk: .92, rubor: .8, top: '#f58fa8', sleeve: '#f58fa8', legs: '#fff1dc', shoe: PIEL, sole: '#dcdce8'}, {t, ...o, melena: (k, j) => K.panuelo(k, j, t, .15), front: (k, j) => {const s = Math.sin(j.ha), q = Math.cos(j.ha), at = (x, y) => [j.hd[0] + x * q - y * s, j.hd[1] + x * s + y * q], v = o.viento ?? .3 + .16 * Math.sin(t * 1.7) + .1 * Math.sin(t * 4.1);
-  const M = [[-14, -27, 122, 17, 0], [-24, -16, 128, 19, .9], [-29, -2, 112, 18, -.8], [-25, 12, 92, 15, 1.7]].map(([x, y, l, d, ph]) => ({p: mechon(...at(x, y), l, t, () => v, ph, {hang: .1, sway: .8}), f: u => d * (.7 + .5 * Math.sin(Math.PI * Math.pow(u, .55))) * (1 - .8 * Math.pow(u, 2.4))})); for (const m of M) tubo(k, m.p, m.f, 9, INK); M.forEach((m, i) => tubo(k, m.p, m.f, 0, i % 2 ? shade(COBRE, -.14) : COBRE)); for (const m of M) line(k, m.p.slice(2, 16).map(p => [p[0] + 2, p[1]]), 2.2, '#dd8450');}});
+/**
+ * Marina, la mamá: es la protagonista joven de «Eres solo mi mamá» (solo-una-mama-video, edad -1): dos coletas con cintas rojas,
+ * flequillo y la camiseta del 7. o.viento = 0..1; o.espejo = 1 si se dibuja volteada, para que el número no salga al revés.
+ */
+const mama = (c, J, t, o = {}) => {const w = () => o.viento ?? .2, at = (x, y) => {const s = Math.sin(J.ha), k = Math.cos(J.ha); return [J.hd[0] + x * k - y * s, J.hd[1] + x * s + y * k];};
+  fig(c, J, {joven: 1, hair: '#8a4520', rubor: 1, top: '#ffffff', legs: '#e5482f', shoe: '#ffffff', sole: '#d9473a'}, {t, ...o,
+    behind: k => coleta(k, ...at(-15, -25), t, w, {ph: 2.7, far: true, up: .15, edad: -1, len: 128}),
+    pre: k => C.dentroLado(k, J, TOR, {}, () => {k.save(); k.translate(...J.sh); k.rotate(-Math.atan2(J.hip[0] - J.sh[0], J.hip[1] - J.sh[1])); k.fillStyle = '#e5482f'; k.fillRect(-20, 18, 40, 13); k.fillRect(-20, 74, 40, 40); circ(k, 1, 52, 14.5, '#fff'); k.translate(1, 53); if (o.espejo) k.scale(-1, 1); txt(k, '7', 0, 0, 23, '#1b1b28', {w: 900}); k.restore();}),
+    front: k => coleta(k, ...at(-26, -10), t, w, {ph: 0, up: -.1, edad: -1, len: 134})});};
 /** Su retrato, con marco. (x, y) = centro. */
 const retrato = (c, x, y, s, t = 0, oval = 0) => {c.save(); c.translate(x, y); c.scale(s, s); const forma = d => {c.beginPath(); if (oval) c.ellipse(0, 0, 60 + d, 72 + d, 0, 0, TAU); else c.rect(-58 - d, -72 - d, 116 + 2 * d, 144 + 2 * d);}; forma(13); c.fillStyle = INK; c.fill(); forma(9); c.fillStyle = '#d9a552'; c.fill(); forma(2); c.fillStyle = INK; c.fill(); c.save(); forma(0); c.clip(); c.fillStyle = '#bfe6e0'; c.fillRect(-80, -90, 160, 180); c.translate(6, 268 * .96 - 6); c.scale(.96, .96); mama(c, solve(G.recto({tilt: 3})), 1.3, {viento: .14}); c.restore(); c.restore();};
 // ---------- los festejos: mismos parámetros que una pose de frente (hL, hR, y), dibujados de perfil ----------
