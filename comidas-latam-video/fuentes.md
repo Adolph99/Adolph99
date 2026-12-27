@@ -1,0 +1,4 @@
+# Fuentes
+- **Origen de la papa:** un solo origen, en el sur del Perú, al norte del lago Titicaca (Spooner y otros, PNAS 2005): https://news.cals.wisc.edu/2005/10/03/a-single-origin-for-the-cultivated-potato · FAO: https://www.fao.org/newsroom/story/the-potatos-travel-through-ages-and-continents/es. En Bolivia también se reclama, porque la domesticación fue alrededor del Titicaca.
+- **Kak'ik:** patrimonio cultural intangible de Guatemala (Acuerdo 801-2007): https://emisorasunidas.com/2022/09/18/platillos-guatemaltecos-patrimonio-cultural-intangible/
+- **Los demás platos:** platos nacionales o muy populares, elegidos por conocimiento general, sin una fuente revisada para cada uno. Varios se comen en más de un país: ceviche (Perú, Ecuador, México…), sancocho (Panamá, Colombia, República Dominicana…), hallacas y ajiaco (también en otros países del Caribe). El vídeo dice «tiene», no «inventó».

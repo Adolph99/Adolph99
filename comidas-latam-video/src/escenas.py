@@ -15,7 +15,7 @@ P = [
  ("BOL", NAR, "Bolivia", "BOLIVIA", -64.8, -20.8, 1.05, 0, (-64, -16.8, 22), 0, [("saltena", "salteñas.", -64.2, -15.8, 8.4)]),
  ("CHL", AZU, "Chile", "CHILE", -77.4, -31.0, 1.7, 83, (-71.5, -31, 27), 13, [("pastel", "pastel", -70.6, -25.0, 5.8), ("completo", "completos.", -72.0, -36.4, 5.8)]),
  ("ARG", CEL, "Argentina", "ARGENTINA", -64.6, -30.4, 1.4, 0, (-64.5, -36, 33), 14.5, [("asado", "asado,", -63.6, -26.0, 6.4), ("milanesa", "milanesas", -64.4, -34.8, 6.4), ("choripan", "choripán.", -68.4, -41.6, 6.4)]),
- ("URY", MOR, "Uruguay", "URUGUAY", -56.0, -32.7, .72, 0, (-54.3, -33.6, 13), 0, [("chivito", "chivito.", -52.0, -35.3, 4.8)]),
+ ("URY", MOR, "Uruguay", "URUGUAY", -56.0, -32.7, .72, 0, (-53.9, -33.6, 13), 0, [("chivito", "chivito.", -52.0, -35.3, 4.8)]),
  ("PRY", MAG, "Paraguay", "PARAGUAY", -58.9, -20.7, .8, 0, (-58.4, -23.4, 17), 0, [("sopa", "sopa", -57.6, -24.4, 6.0)]),
  ("BRA", VER, "Brasil", "BRASIL", -52.0, -11.9, 2.6, 0, (-53, -14, 50), 22, [("feijoada", "feijoada", -58.0, -6.2, 9.6), ("queso", "pan", -47.6, -17.6, 9.6)]),
  ("VEN", MAG, "Venezuela", "VENEZUELA", -66.3, 12.3, 1.15, 0, (-66.2, 7.6, 16), 0, [("pabellon", "pabellón", -68.7, 8.0, 5.2), ("hallaca", "hallacas.", -63.6, 6.0, 5.2)]),
@@ -33,7 +33,7 @@ P = [
  ("PRI", NAR, "Puerto", "PUERTO RICO", -66.4, 18.85, .3, 0, (-66.4, 17.8, 5.5), 0, [("mofongo", "mofongo.", -66.4, 16.95, 1.95)])]
 COLS = [MOR, VER, NAR, CEL, ROJ, TUR, MAG, AZU]      # se encienden por colores: el motor admite 12 grupos distintos a la vez
 _w = [w for w, _ in PAL]
-CORO = [("pastor", -104, 25, 13), ("ropavieja", -70.5, 27.5, 12), ("pupusa", -95.5, 8.0, 12), ("bandeja", -74.2, 5.6, 10.5), ("hallaca", -58.5, 12.5, 11), ("ceviche", -87.5, -9.5, 13), ("feijoada", -51, -9, 14), ("saltena", -65.2, -16.6, 9), ("pastel", -83.5, -33, 13), ("asado", -64.5, -34.5, 12)]
+CORO = [("pastor", -104, 25, 15.6), ("ropavieja", -70.5, 27.5, 14.4), ("pupusa", -95.5, 8.0, 14.4), ("bandeja", -74.2, 5.6, 11.0), ("hallaca", -56.0, 13.5, 13.2), ("ceviche", -87.5, -9.5, 15.6), ("feijoada", -51, -9, 16.8), ("saltena", -65.2, -16.6, 9.5), ("pastel", -83.5, -33, 15.6), ("asado", -64.5, -34.5, 14.4)]
 def cuando(w, desde): i = next(i for i in range(desde, len(_w)) if _w[i] == w); return PAL[i][1], i
 T = {}; i = 0      # segundo en que se nombra cada país y cada plato
 for c, _, pal, *_, M in P:
@@ -72,10 +72,10 @@ CORTES = _cortes()
 def _plato(n):
     """foto recortada del plato con su sombra sobre el mapa"""
     def mk():
-        a = np.asarray(Image.open(HERE + f"/../public/platos/{n}.png").convert("RGBA"), np.float32) / 255; m = int(max(a.shape[:2]) * .09); a = np.pad(a, ((m, m), (m, m), (0, 0))); al = a[..., 3]; s = max(al.shape)
+        a = np.asarray(Image.open(HERE + f"/../public/platos/{n}.png").convert("RGBA"), np.float32) / 255; m = int(max(a.shape[:2]) * .09); a = np.pad(a, ((m, m), (m, m), (0, 0))); al = a[..., 3]; s = max(al.shape); a[..., :3] = a[..., :3] ** 1.12 * .80      # el acabado del vídeo aclara: se compensa para no quemar los blancos
         b = np.clip(cv2.GaussianBlur(np.roll(al, (int(s * .022), int(s * .012)), (0, 1)), (0, 0), s * .022) * 1.1, 0, 1) * .62; o = al + b * (1 - al); c = a[..., :3] * (al / np.maximum(o, 1e-4))[..., None]; return Image.fromarray((np.dstack([c, o]) * 255).astype(np.uint8), "RGBA")
     return mk
-def tam(n, ancho): w, h = Image.open(HERE + f"/../public/platos/{n}.png").size; m = int(max(w, h) * .09); return ancho / w * (h + 2 * m)      # alto en grados del dibujo con margen
+def tam(n, ancho): w, h = Image.open(HERE + f"/../public/platos/{n}.png").size; m = int(max(w, h) * .09); ancho *= 1.12 * clamp((w / h) ** .5, .95, 1.22); return ancho / w * (h + 2 * m)      # alto en grados del dibujo con margen
 CAJAS = []
 def brote(t, b, d=.32): q = clamp((t - b) / d); return 1 + 2.2 * (q - 1) ** 3 + 1.2 * (q - 1) ** 2 if q > 0 else 0.
 def pinta(f, t):
