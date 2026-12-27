@@ -1,0 +1,106 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: S,Barlow Condensed SemiBold,98,&H00FFFFFF,&H00FFFFFF,&H00140E0A,&H70000000,0,0,0,0,100,100,0.8,0,1,3,2.4,5,20,20,40,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.54,S,,0,0,0,,{\pos(502,1262)}La papa
+Dialogue: 0,0:00:00.54,0:00:00.86,S,,0,0,0,,{\pos(502,1262)}no es
+Dialogue: 0,0:00:00.86,0:00:01.66,S,,0,0,0,,{\pos(502,1262)}irlandesa
+Dialogue: 0,0:00:01.66,0:00:02.64,S,,0,0,0,,{\pos(502,1262)}¡Es peruana!
+Dialogue: 0,0:00:02.64,0:00:02.78,S,,0,0,0,,{\pos(502,1262)}Y
+Dialogue: 0,0:00:02.78,0:00:03.34,S,,0,0,0,,{\pos(502,1262)}estas son
+Dialogue: 0,0:00:03.34,0:00:03.98,S,,0,0,0,,{\pos(502,1262)}las comidas
+Dialogue: 0,0:00:03.98,0:00:04.54,S,,0,0,0,,{\pos(502,1262)}típicas
+Dialogue: 0,0:00:04.54,0:00:05.26,S,,0,0,0,,{\pos(502,1262)}de cada país
+Dialogue: 0,0:00:05.26,0:00:06.76,S,,0,0,0,,{\pos(502,1262)}de Latinoamérica
+Dialogue: 0,0:00:06.82,0:00:07.10,S,,0,0,0,,{\pos(502,1262)}Perú
+Dialogue: 0,0:00:07.10,0:00:07.42,S,,0,0,0,,{\pos(502,1262)}tiene
+Dialogue: 0,0:00:07.42,0:00:08.13,S,,0,0,0,,{\pos(502,1262)}ceviche
+Dialogue: 0,0:00:08.13,0:00:09.02,S,,0,0,0,,{\pos(502,1262)}lomo saltado
+Dialogue: 0,0:00:09.02,0:00:09.18,S,,0,0,0,,{\pos(502,1262)}y
+Dialogue: 0,0:00:09.18,0:00:10.37,S,,0,0,0,,{\pos(502,1262)}ají de gallina
+Dialogue: 0,0:00:10.37,0:00:10.86,S,,0,0,0,,{\pos(502,1262)}Bolivia
+Dialogue: 0,0:00:10.86,0:00:11.18,S,,0,0,0,,{\pos(502,1262)}tiene
+Dialogue: 0,0:00:11.18,0:00:12.12,S,,0,0,0,,{\pos(502,1262)}salteñas
+Dialogue: 0,0:00:12.12,0:00:12.54,S,,0,0,0,,{\pos(502,1262)}Chile
+Dialogue: 0,0:00:12.54,0:00:12.78,S,,0,0,0,,{\pos(502,1262)}tiene
+Dialogue: 0,0:00:12.78,0:00:14.06,S,,0,0,0,,{\pos(502,1262)}pastel de choclo
+Dialogue: 0,0:00:14.06,0:00:14.22,S,,0,0,0,,{\pos(502,1262)}y
+Dialogue: 0,0:00:14.22,0:00:15.17,S,,0,0,0,,{\pos(502,1262)}completos
+Dialogue: 0,0:00:15.17,0:00:15.74,S,,0,0,0,,{\pos(502,1262)}Argentina
+Dialogue: 0,0:00:15.74,0:00:16.06,S,,0,0,0,,{\pos(502,1262)}tiene
+Dialogue: 0,0:00:16.06,0:00:16.73,S,,0,0,0,,{\pos(502,1262)}asado
+Dialogue: 0,0:00:16.73,0:00:17.50,S,,0,0,0,,{\pos(502,1262)}milanesas
+Dialogue: 0,0:00:17.50,0:00:17.58,S,,0,0,0,,{\pos(502,1262)}y
+Dialogue: 0,0:00:17.58,0:00:18.49,S,,0,0,0,,{\pos(502,1262)}choripán
+Dialogue: 0,0:00:18.49,0:00:19.02,S,,0,0,0,,{\pos(502,1262)}Uruguay
+Dialogue: 0,0:00:19.02,0:00:19.34,S,,0,0,0,,{\pos(502,1262)}tiene
+Dialogue: 0,0:00:19.34,0:00:20.22,S,,0,0,0,,{\pos(502,1262)}chivito
+Dialogue: 0,0:00:20.22,0:00:20.78,S,,0,0,0,,{\pos(502,1262)}Paraguay
+Dialogue: 0,0:00:20.78,0:00:21.10,S,,0,0,0,,{\pos(502,1262)}tiene
+Dialogue: 0,0:00:21.10,0:00:22.13,S,,0,0,0,,{\pos(502,1262)}sopa paraguaya
+Dialogue: 0,0:00:22.13,0:00:22.54,S,,0,0,0,,{\pos(502,1262)}Brasil
+Dialogue: 0,0:00:22.54,0:00:22.86,S,,0,0,0,,{\pos(502,1262)}tiene
+Dialogue: 0,0:00:22.86,0:00:23.58,S,,0,0,0,,{\pos(502,1262)}feijoada
+Dialogue: 0,0:00:23.58,0:00:23.66,S,,0,0,0,,{\pos(502,1262)}y
+Dialogue: 0,0:00:23.66,0:00:24.72,S,,0,0,0,,{\pos(502,1262)}pan de queso
+Dialogue: 0,0:00:24.72,0:00:25.26,S,,0,0,0,,{\pos(502,1262)}Venezuela
+Dialogue: 0,0:00:25.26,0:00:25.50,S,,0,0,0,,{\pos(502,1262)}tiene
+Dialogue: 0,0:00:25.50,0:00:26.70,S,,0,0,0,,{\pos(502,1262)}pabellón criollo
+Dialogue: 0,0:00:26.70,0:00:26.78,S,,0,0,0,,{\pos(502,1262)}y
+Dialogue: 0,0:00:26.78,0:00:27.67,S,,0,0,0,,{\pos(502,1262)}hallacas
+Dialogue: 0,0:00:27.67,0:00:28.14,S,,0,0,0,,{\pos(502,1262)}Colombia
+Dialogue: 0,0:00:28.14,0:00:28.46,S,,0,0,0,,{\pos(502,1262)}tiene
+Dialogue: 0,0:00:28.46,0:00:29.50,S,,0,0,0,,{\pos(502,1262)}bandeja paisa
+Dialogue: 0,0:00:29.50,0:00:29.66,S,,0,0,0,,{\pos(502,1262)}y
+Dialogue: 0,0:00:29.66,0:00:30.32,S,,0,0,0,,{\pos(502,1262)}ajiaco
+Dialogue: 0,0:00:30.32,0:00:30.78,S,,0,0,0,,{\pos(502,1262)}Ecuador
+Dialogue: 0,0:00:30.78,0:00:31.02,S,,0,0,0,,{\pos(502,1262)}tiene
+Dialogue: 0,0:00:31.02,0:00:32.20,S,,0,0,0,,{\pos(502,1262)}encebollado
+Dialogue: 0,0:00:32.20,0:00:32.70,S,,0,0,0,,{\pos(502,1262)}Panamá
+Dialogue: 0,0:00:32.70,0:00:33.02,S,,0,0,0,,{\pos(502,1262)}tiene
+Dialogue: 0,0:00:33.02,0:00:33.95,S,,0,0,0,,{\pos(502,1262)}sancocho
+Dialogue: 0,0:00:33.95,0:00:34.70,S,,0,0,0,,{\pos(502,1262)}Costa Rica
+Dialogue: 0,0:00:34.70,0:00:35.02,S,,0,0,0,,{\pos(502,1262)}tiene
+Dialogue: 0,0:00:35.02,0:00:35.80,S,,0,0,0,,{\pos(502,1262)}casado
+Dialogue: 0,0:00:35.80,0:00:36.38,S,,0,0,0,,{\pos(502,1262)}Nicaragua
+Dialogue: 0,0:00:36.38,0:00:36.74,S,,0,0,0,,{\pos(502,1262)}tiene
+Dialogue: 0,0:00:36.74,0:00:37.91,S,,0,0,0,,{\pos(502,1262)}nacatamales
+Dialogue: 0,0:00:37.91,0:00:38.46,S,,0,0,0,,{\pos(502,1262)}Honduras
+Dialogue: 0,0:00:38.46,0:00:38.78,S,,0,0,0,,{\pos(502,1262)}tiene
+Dialogue: 0,0:00:38.78,0:00:39.65,S,,0,0,0,,{\pos(502,1262)}baleadas
+Dialogue: 0,0:00:39.65,0:00:40.30,S,,0,0,0,,{\pos(502,1262)}El Salvador
+Dialogue: 0,0:00:40.30,0:00:40.62,S,,0,0,0,,{\pos(502,1262)}tiene
+Dialogue: 0,0:00:40.62,0:00:41.52,S,,0,0,0,,{\pos(502,1262)}pupusas
+Dialogue: 0,0:00:41.52,0:00:42.14,S,,0,0,0,,{\pos(502,1262)}Guatemala
+Dialogue: 0,0:00:42.14,0:00:42.48,S,,0,0,0,,{\pos(502,1262)}tiene
+Dialogue: 0,0:00:42.48,0:00:43.14,S,,0,0,0,,{\pos(502,1262)}kak'ik
+Dialogue: 0,0:00:43.14,0:00:43.58,S,,0,0,0,,{\pos(502,1262)}México
+Dialogue: 0,0:00:43.58,0:00:43.90,S,,0,0,0,,{\pos(502,1262)}tiene
+Dialogue: 0,0:00:43.90,0:00:45.11,S,,0,0,0,,{\pos(502,1262)}tacos al pastor
+Dialogue: 0,0:00:45.11,0:00:45.74,S,,0,0,0,,{\pos(502,1262)}pozole
+Dialogue: 0,0:00:45.74,0:00:45.90,S,,0,0,0,,{\pos(502,1262)}y
+Dialogue: 0,0:00:45.90,0:00:46.46,S,,0,0,0,,{\pos(502,1262)}mole
+Dialogue: 0,0:00:46.46,0:00:46.86,S,,0,0,0,,{\pos(502,1262)}Cuba
+Dialogue: 0,0:00:46.86,0:00:47.18,S,,0,0,0,,{\pos(502,1262)}tiene
+Dialogue: 0,0:00:47.18,0:00:48.15,S,,0,0,0,,{\pos(502,1262)}ropa vieja
+Dialogue: 0,0:00:48.15,0:00:49.58,S,,0,0,0,,{\pos(502,1262)}República Dominicana
+Dialogue: 0,0:00:49.58,0:00:49.90,S,,0,0,0,,{\pos(502,1262)}tiene
+Dialogue: 0,0:00:49.90,0:00:50.63,S,,0,0,0,,{\pos(502,1262)}mangú
+Dialogue: 0,0:00:50.63,0:00:50.86,S,,0,0,0,,{\pos(502,1262)}Y
+Dialogue: 0,0:00:50.86,0:00:51.42,S,,0,0,0,,{\pos(502,1262)}Puerto Rico
+Dialogue: 0,0:00:51.42,0:00:51.74,S,,0,0,0,,{\pos(502,1262)}tiene
+Dialogue: 0,0:00:51.74,0:00:52.83,S,,0,0,0,,{\pos(502,1262)}mofongo
+Dialogue: 0,0:00:52.83,0:00:53.42,S,,0,0,0,,{\pos(502,1262)}¿Qué plato
+Dialogue: 0,0:00:53.42,0:00:54.06,S,,0,0,0,,{\pos(502,1262)}de tu país
+Dialogue: 0,0:00:54.06,0:00:54.67,S,,0,0,0,,{\pos(502,1262)}falta?
+Dialogue: 0,0:00:54.67,0:00:55.42,S,,0,0,0,,{\pos(502,1262)}Escríbelo
+Dialogue: 0,0:00:55.42,0:00:56.92,S,,0,0,0,,{\pos(502,1262)}en los comentarios
