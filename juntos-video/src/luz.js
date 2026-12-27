@@ -9,7 +9,7 @@ const id = c => c.setTransform(1, 0, 0, 1, 0, 0), op = (c, o, a = 1) => {c.globa
 /** Pinta con `dibuja` en una capa propia, la ilumina y la coloca. o: {x, gy, S, caja: [x, y, w, h], tinte, sombra, reflejo, proyecta} */
 const iluminar = (c, o, dibuja) => {
   if (SECO.on) return;
-  const {x, gy, S} = o; let [bx, by, bw, bh] = o.caja || [x - 235 * S, gy - 330 * S, 470 * S, 356 * S];
+  const {x, gy, S} = o; let [bx, by, bw, bh] = o.caja || [x - 235 * S, gy - 400 * S, 470 * S, 426 * S];
   const X = Math.max(0, Math.floor(bx / Q) * Q), Y = Math.max(0, Math.floor(by / Q) * Q), A = Math.min(W, Math.ceil((bx + bw) / Q) * Q) - X, Z = Math.min(H, Math.ceil((by + bh) / Q) * Q) - Y; if (A <= 0 || Z <= 0) return;
   cx.save(); id(cx); cx.clearRect(0, 0, W, H); dibuja(cx); cx.restore();
   const xq = X / Q, yq = Y / Q, aq = A / Q, zq = Z / Q, peq = (k, img, dx = 0, dy = 0) => k.drawImage(img, xq, yq, aq, zq, xq + dx, yq + dy, aq, zq);
