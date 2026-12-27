@@ -38,12 +38,15 @@ class Cam:
     def at(s, t):
         n = 14; g = [(math.cos(math.pi * j / (n + 1) / 1.0 * .5) ** 2, s.crudo(t + s.VENT * j / n)) for j in range(-n, n + 1)]; G = sum(q[0] for q in g)
         w = math.exp(sum(h * math.log(c[2]) for h, c in g) / G); I = sum(h / c[2] for h, c in g); x, y = (sum(h * c[i] / c[2] for h, c in g) / I for i in (0, 1)); p, b = (sum(h * c[i] for h, c in g) / G for i in (3, 4)); return View(x + .035 * w, y + ALZA * w, w, p, b)
+def _zc(z, d=math.log2(ESC) + 1):
+    """el paso de Blue Marble (nivel 8) a Sentinel-2 (nivel 9) ocurre con el mismo encuadre en la versión ligera (ESC=.5) y en la final: si no, los planos medios cambian de color y de mar"""
+    return z if d <= 0 or z <= 8 or z >= 9 + d else 8. if z <= 8 + d else 8 + (z - 8 - d) * (1 + d)
 class View:
     def __init__(s, x, y, w, p, b):
         s.x, s.y, s.w, s.p, s.b = x, y, w, p, b; f = np.array([math.sin(b), math.cos(b), 0]); eye = DIST * (-math.sin(p) * f + np.array([0, 0, math.cos(p)])); z = eye / DIST; up = math.cos(p) * f + np.array([0, 0, math.sin(p)]); r = np.cross(up, z)
         V = np.eye(4); V[0, :3], V[1, :3], V[2, :3] = r, up, z; V[:3, 3] = -V[:3, :3] @ eye; n, q = .05, 30; c = 1 / math.tan(FOV / 2)
         P = np.array([[c * ASP, 0, 0, 0], [0, c, 0, 0], [0, 0, -(q + n) / (q - n), -2 * q * n / (q - n)], [0, 0, -1, 0]]); s.vp = P @ V; s.eye = eye; s.hom = np.linalg.inv(s.vp[np.ix_([0, 1, 3], [0, 1, 3])])
-        lat = float(geo.inv(0, y)[1]); s.kz = geo.exag(w) / (40075016 * math.cos(math.radians(lat))) / w; s.zc = math.log2(W * ESC / (256 * w)) + .45
+        lat = float(geo.inv(0, y)[1]); s.kz = geo.exag(w) / (40075016 * math.cos(math.radians(lat))) / w; s.zc = _zc(math.log2(W * ESC / (256 * w)) + .45)
     def hacia(s, o): j = [0, 1, 3]; return o.vp[np.ix_(j, j)] @ np.array([[s.w / o.w, 0, (s.x - o.x) / o.w], [0, s.w / o.w, (o.y - s.y) / o.w], [0, 0, 1]]) @ s.hom
     def foot(s, m=1.12):
         q = np.array([[a * m, b * m, 1] for a in (-1, 0, 1) for b in (-1, 1)]) @ s.hom.T; q = q[:, :2] / q[:, 2:]; return q[:, 0].min(), q[:, 1].min(), q[:, 0].max(), q[:, 1].max()   # unidades de cuadro, y norte
