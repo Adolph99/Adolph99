@@ -9,7 +9,7 @@ from PIL import Image, ImageDraw
 # Pulsos de la canción: 129 por minuto; se queda casi muda de 18,3 a 25,6 y vuelve de golpe en el pulso 55 (25,66 s)
 def b(n): return .13 + .4642 * n
 PLAN = [('sol', 0, b(6) + .1, 0), ('viento', b(6) - .1, b(10), .2), ('venus', b(10), b(13), 0), ('marte', b(13), b(16), 0), ('escudo', b(16), b(22), 0), ('polon', b(22), b(24), 0), ('polos', b(24), b(26), 0), ('cuelan', b(26), b(30), 0),
-        ('orbita', b(30), b(33), 0), ('aurora', b(33), b(37), 0), ('cola', b(37) - .06, b(41) + .06, .12), ('nucleo', b(41) - .06, b(45), .12), ('doble', b(45), b(48) + .1, 0), ('final', b(48) - .1, b(55), .2), ('cosmicos', b(55), b(60), 0), ('burbuja', b(60), 35.0, 0)]
+        ('orbita', b(30), b(33), 0), ('aurora', b(33), b(37) + .06, 0), ('cola', b(37) - .06, b(41) + .06, .12), ('nucleo', b(41) - .06, b(45), .12), ('doble', b(45), b(48) + .1, 0), ('final', b(48) - .1, b(55), .2), ('cosmicos', b(55), b(60), 0), ('burbuja', b(60), 35.0, 0)]
 FIN = 35.0
 FN = dict(sol=E.e_sol, viento=E.e_viento, venus=E.e_venus, marte=E.e_marte, escudo=E.e_escudo, polon=lambda m, t, D: E.e_polo(m, t, D, 1), polos=lambda m, t, D: E.e_polo(m, t, D, -1), cuelan=E.e_cuelan, orbita=E.e_orbita, aurora=E.e_aurora, cola=E.e_cola, nucleo=E.e_nucleo, doble=E.e_doble, final=E.e_final, cosmicos=E.e_cosmicos, burbuja=E.e_burbuja)
 B = (1., 1., 1.); OR = (1., .80, .48); AZ = (.62, .87, 1.); RO = (1., .58, .44); VE = (.50, 1., .72); VI = (.80, .74, 1.); GR = (.90, .92, .96)
@@ -18,7 +18,7 @@ _T = [('sol', .35, 0, [(1100, 108, B, 1, 'EL SOL')]), ('sol', .60, 0, [(1162, 48
       ('viento', .2, 0, [(1110, 104, OR, 1, 'VIENTO SOLAR')]), ('viento', .42, 0, [(1180, 56, B, 0, '1.500.000 km/h')]),
       ('venus', .04, 0, [(1110, 104, OR, 1, 'VENUS'), (1172, 48, GR, 0, 'sin escudo magnético')]), ('marte', .04, 0, [(1110, 104, RO, 1, 'MARTE'), (1172, 48, GR, 0, 'lo perdió, y casi todo su aire')]),
       ('escudo', .46, 0, [(1110, 104, AZ, 1, 'ESCUDO MAGNÉTICO')]), ('escudo', .93, 0, [(1172, 48, GR, 0, 'la Tierra desvía el golpe')]), ('polon', .03, 0, [(1130, 92, AZ, 1, 'POLO NORTE')]), ('polos', .03, 0, [(1130, 92, AZ, 1, 'POLO SUR')]),
-      ('cuelan', .10, 0, [(1130, 92, B, 1, 'ALGUNAS SE CUELAN')]), ('cuelan', .46, 0, [(1190, 48, AZ, 0, 'bajan en espiral por el campo')]), ('orbita', .10, b(37) - b(33), [(1110, 104, VE, 1, 'AURORA')]),
+      ('cuelan', .10, 0, [(1130, 92, B, 1, 'ALGUNAS SE CUELAN')]), ('cuelan', .46, 0, [(1190, 48, AZ, 0, 'bajan en espiral por el campo')]), ('orbita', .10, b(37) - b(33) - .1, [(1110, 104, VE, 1, 'AURORA')]),
       ('cola', .15, 0, [(1110, 104, AZ, 1, 'COLA MAGNÉTICA'), (1172, 48, GR, 0, 'llega más allá de la Luna')]), ('nucleo', .15, 0, [(1130, 104, OR, 1, 'EL GENERADOR'), (1192, 48, GR, 0, 'hierro líquido en movimiento')]),
       ('doble', .03, 0, [(812, 78, AZ, 1, 'CON ESCUDO'), (1322, 78, RO, 1, 'SIN ESCUDO')]), ('final', .25, -1.05, [(1110, 84, B, 1, 'EL ESCUDO DE LA TIERRA')]), ('final', .75, -1.05, [(1172, 48, RO, 0, 'se debilitó un 9 % en 200 años')]),
       ('cosmicos', .46, 0, [(1110, 104, VI, 1, 'RAYOS CÓSMICOS')]), ('cosmicos', .80, 0, [(1172, 48, GR, 0, 'restos de estrellas que explotaron')]), ('burbuja', .10, -5.25, [(1130, 92, VI, 1, '¿QUIÉN LOS FRENA?')]),
