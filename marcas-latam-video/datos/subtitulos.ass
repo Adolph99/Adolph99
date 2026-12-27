@@ -1,0 +1,101 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: S,Barlow Condensed SemiBold,98,&H00FFFFFF,&H00FFFFFF,&H00140E0A,&H70000000,0,0,0,0,100,100,0.8,0,1,3,2.4,5,20,20,40,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.46,S,,0,0,0,,{\pos(502,1262)}Totto
+Dialogue: 0,0:00:00.46,0:00:00.78,S,,0,0,0,,{\pos(502,1262)}no es
+Dialogue: 0,0:00:00.78,0:00:01.55,S,,0,0,0,,{\pos(502,1262)}japonesa
+Dialogue: 0,0:00:01.55,0:00:02.79,S,,0,0,0,,{\pos(502,1262)}¡Es colombiana!
+Dialogue: 0,0:00:02.79,0:00:03.02,S,,0,0,0,,{\pos(502,1262)}Y
+Dialogue: 0,0:00:03.02,0:00:03.34,S,,0,0,0,,{\pos(502,1262)}todas
+Dialogue: 0,0:00:03.34,0:00:04.30,S,,0,0,0,,{\pos(502,1262)}estas marcas
+Dialogue: 0,0:00:04.30,0:00:04.62,S,,0,0,0,,{\pos(502,1262)}también
+Dialogue: 0,0:00:04.62,0:00:04.94,S,,0,0,0,,{\pos(502,1262)}son
+Dialogue: 0,0:00:04.94,0:00:05.90,S,,0,0,0,,{\pos(502,1262)}latinas
+Dialogue: 0,0:00:05.90,0:00:06.62,S,,0,0,0,,{\pos(502,1262)}Colombia
+Dialogue: 0,0:00:06.62,0:00:06.86,S,,0,0,0,,{\pos(502,1262)}también
+Dialogue: 0,0:00:06.86,0:00:07.18,S,,0,0,0,,{\pos(502,1262)}tiene
+Dialogue: 0,0:00:07.18,0:00:07.82,S,,0,0,0,,{\pos(502,1262)}Vélez
+Dialogue: 0,0:00:07.82,0:00:08.86,S,,0,0,0,,{\pos(502,1262)}Arturo Calle
+Dialogue: 0,0:00:08.86,0:00:09.74,S,,0,0,0,,{\pos(502,1262)}Studio F
+Dialogue: 0,0:00:09.74,0:00:09.90,S,,0,0,0,,{\pos(502,1262)}y
+Dialogue: 0,0:00:09.90,0:00:10.74,S,,0,0,0,,{\pos(502,1262)}Leonisa
+Dialogue: 0,0:00:10.74,0:00:11.26,S,,0,0,0,,{\pos(502,1262)}México
+Dialogue: 0,0:00:11.26,0:00:11.58,S,,0,0,0,,{\pos(502,1262)}tiene
+Dialogue: 0,0:00:11.58,0:00:12.14,S,,0,0,0,,{\pos(502,1262)}Charly
+Dialogue: 0,0:00:12.14,0:00:12.70,S,,0,0,0,,{\pos(502,1262)}Pirma
+Dialogue: 0,0:00:12.70,0:00:13.34,S,,0,0,0,,{\pos(502,1262)}Panam
+Dialogue: 0,0:00:13.34,0:00:13.82,S,,0,0,0,,{\pos(502,1262)}Flexi
+Dialogue: 0,0:00:13.82,0:00:14.06,S,,0,0,0,,{\pos(502,1262)}y
+Dialogue: 0,0:00:14.06,0:00:15.41,S,,0,0,0,,{\pos(502,1262)}Cuidado con el Perro
+Dialogue: 0,0:00:15.41,0:00:15.98,S,,0,0,0,,{\pos(502,1262)}Guatemala
+Dialogue: 0,0:00:15.98,0:00:16.30,S,,0,0,0,,{\pos(502,1262)}tiene
+Dialogue: 0,0:00:16.30,0:00:17.45,S,,0,0,0,,{\pos(502,1262)}Saúl Méndez
+Dialogue: 0,0:00:17.45,0:00:18.14,S,,0,0,0,,{\pos(502,1262)}El Salvador
+Dialogue: 0,0:00:18.14,0:00:18.46,S,,0,0,0,,{\pos(502,1262)}tiene
+Dialogue: 0,0:00:18.46,0:00:19.34,S,,0,0,0,,{\pos(502,1262)}ADOC
+Dialogue: 0,0:00:19.34,0:00:19.74,S,,0,0,0,,{\pos(502,1262)}Cuba
+Dialogue: 0,0:00:19.74,0:00:20.06,S,,0,0,0,,{\pos(502,1262)}tiene
+Dialogue: 0,0:00:20.06,0:00:21.09,S,,0,0,0,,{\pos(502,1262)}Clandestina
+Dialogue: 0,0:00:21.09,0:00:21.66,S,,0,0,0,,{\pos(502,1262)}Venezuela
+Dialogue: 0,0:00:21.66,0:00:21.98,S,,0,0,0,,{\pos(502,1262)}tiene
+Dialogue: 0,0:00:21.98,0:00:22.87,S,,0,0,0,,{\pos(502,1262)}Ovejita
+Dialogue: 0,0:00:22.87,0:00:23.34,S,,0,0,0,,{\pos(502,1262)}Ecuador
+Dialogue: 0,0:00:23.34,0:00:23.66,S,,0,0,0,,{\pos(502,1262)}tiene
+Dialogue: 0,0:00:23.66,0:00:24.30,S,,0,0,0,,{\pos(502,1262)}Marathon
+Dialogue: 0,0:00:24.30,0:00:24.78,S,,0,0,0,,{\pos(502,1262)}De Prati
+Dialogue: 0,0:00:24.78,0:00:24.94,S,,0,0,0,,{\pos(502,1262)}y
+Dialogue: 0,0:00:24.94,0:00:25.89,S,,0,0,0,,{\pos(502,1262)}Etafashion
+Dialogue: 0,0:00:25.89,0:00:26.22,S,,0,0,0,,{\pos(502,1262)}Perú
+Dialogue: 0,0:00:26.22,0:00:26.38,S,,0,0,0,,{\pos(502,1262)}tiene
+Dialogue: 0,0:00:26.38,0:00:27.18,S,,0,0,0,,{\pos(502,1262)}Topitop
+Dialogue: 0,0:00:27.18,0:00:27.90,S,,0,0,0,,{\pos(502,1262)}Platanitos
+Dialogue: 0,0:00:27.90,0:00:28.06,S,,0,0,0,,{\pos(502,1262)}y
+Dialogue: 0,0:00:28.06,0:00:29.13,S,,0,0,0,,{\pos(502,1262)}Renzo Costa
+Dialogue: 0,0:00:29.13,0:00:29.42,S,,0,0,0,,{\pos(502,1262)}Chile
+Dialogue: 0,0:00:29.42,0:00:29.74,S,,0,0,0,,{\pos(502,1262)}tiene
+Dialogue: 0,0:00:29.74,0:00:30.22,S,,0,0,0,,{\pos(502,1262)}Lippi
+Dialogue: 0,0:00:30.22,0:00:30.70,S,,0,0,0,,{\pos(502,1262)}Tricot
+Dialogue: 0,0:00:30.70,0:00:30.86,S,,0,0,0,,{\pos(502,1262)}y
+Dialogue: 0,0:00:30.86,0:00:31.57,S,,0,0,0,,{\pos(502,1262)}Guante
+Dialogue: 0,0:00:31.57,0:00:32.22,S,,0,0,0,,{\pos(502,1262)}Argentina
+Dialogue: 0,0:00:32.22,0:00:32.54,S,,0,0,0,,{\pos(502,1262)}tiene
+Dialogue: 0,0:00:32.54,0:00:33.32,S,,0,0,0,,{\pos(502,1262)}Topper
+Dialogue: 0,0:00:33.32,0:00:34.29,S,,0,0,0,,{\pos(502,1262)}La Martina
+Dialogue: 0,0:00:34.29,0:00:35.02,S,,0,0,0,,{\pos(502,1262)}Rapsodia
+Dialogue: 0,0:00:35.02,0:00:35.50,S,,0,0,0,,{\pos(502,1262)}Prüne
+Dialogue: 0,0:00:35.50,0:00:35.64,S,,0,0,0,,{\pos(502,1262)}y
+Dialogue: 0,0:00:35.64,0:00:36.42,S,,0,0,0,,{\pos(502,1262)}Kosiuko
+Dialogue: 0,0:00:36.42,0:00:37.02,S,,0,0,0,,{\pos(502,1262)}Uruguay
+Dialogue: 0,0:00:37.02,0:00:37.34,S,,0,0,0,,{\pos(502,1262)}tiene
+Dialogue: 0,0:00:37.34,0:00:37.82,S,,0,0,0,,{\pos(502,1262)}Indian
+Dialogue: 0,0:00:37.82,0:00:37.98,S,,0,0,0,,{\pos(502,1262)}y
+Dialogue: 0,0:00:37.98,0:00:39.17,S,,0,0,0,,{\pos(502,1262)}Manos del Uruguay
+Dialogue: 0,0:00:39.17,0:00:39.74,S,,0,0,0,,{\pos(502,1262)}Paraguay
+Dialogue: 0,0:00:39.74,0:00:40.06,S,,0,0,0,,{\pos(502,1262)}tiene
+Dialogue: 0,0:00:40.06,0:00:40.71,S,,0,0,0,,{\pos(502,1262)}Martel
+Dialogue: 0,0:00:40.71,0:00:40.86,S,,0,0,0,,{\pos(502,1262)}Y
+Dialogue: 0,0:00:40.86,0:00:41.26,S,,0,0,0,,{\pos(502,1262)}Brasil
+Dialogue: 0,0:00:41.26,0:00:41.59,S,,0,0,0,,{\pos(502,1262)}tiene
+Dialogue: 0,0:00:41.59,0:00:42.42,S,,0,0,0,,{\pos(502,1262)}Havaianas
+Dialogue: 0,0:00:42.42,0:00:43.10,S,,0,0,0,,{\pos(502,1262)}Melissa
+Dialogue: 0,0:00:43.10,0:00:43.90,S,,0,0,0,,{\pos(502,1262)}Olympikus
+Dialogue: 0,0:00:43.90,0:00:44.46,S,,0,0,0,,{\pos(502,1262)}Hering
+Dialogue: 0,0:00:44.46,0:00:44.94,S,,0,0,0,,{\pos(502,1262)}Osklen
+Dialogue: 0,0:00:44.94,0:00:45.10,S,,0,0,0,,{\pos(502,1262)}y
+Dialogue: 0,0:00:45.10,0:00:46.06,S,,0,0,0,,{\pos(502,1262)}Farm Rio
+Dialogue: 0,0:00:46.06,0:00:46.46,S,,0,0,0,,{\pos(502,1262)}¿Qué
+Dialogue: 0,0:00:46.46,0:00:46.86,S,,0,0,0,,{\pos(502,1262)}marca
+Dialogue: 0,0:00:46.86,0:00:47.58,S,,0,0,0,,{\pos(502,1262)}de tu país
+Dialogue: 0,0:00:47.58,0:00:48.18,S,,0,0,0,,{\pos(502,1262)}falta?
+Dialogue: 0,0:00:48.18,0:00:48.94,S,,0,0,0,,{\pos(502,1262)}Escríbela
+Dialogue: 0,0:00:48.94,0:00:50.44,S,,0,0,0,,{\pos(502,1262)}en los comentarios
