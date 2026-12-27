@@ -18,7 +18,7 @@ for t in np.arange(0, S.DUR, .1):
             if a[1] < b[3] and b[1] < a[3] and a[2] < b[4] and b[2] < a[4]: av.setdefault(("PISA", a[0], b[0]), []).append(t)
 ant = None      # saltos bruscos: ningún país cambia de golpe entre dos fotogramas
 for t in np.arange(0, S.DUR, 1 / 30):
-    f = S.Frame(e, S.CAM.at(float(t))); S.pinta(f, float(t)); st = {c: np.r_[np.array(g["col"]) * min(1, g["k"]), g["edge"] * .5, g["lift"] * 40] for g in f.groups for c in g["who"]}
+    f = S.Frame(e, S.CAM.at(float(t))); S.pinta(f, float(t)); mx = max(mx, len(f.groups)); st = {c: np.r_[np.array(g["col"]) * min(1, g["k"]), g["edge"] * .5, g["lift"] * 40] for g in f.groups for c in g["who"]}
     if ant is not None:
         for c in {*st, *ant}:
             d = np.abs(st.get(c, np.zeros(5)) - ant.get(c, np.zeros(5))).max()

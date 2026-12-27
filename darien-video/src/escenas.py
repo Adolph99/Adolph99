@@ -142,7 +142,7 @@ def pinta(f, t):
     # ---------- 5 · la aftosa ----------
     if g.fiebre - .3 < t < g.a78 + 1.4:
         z = 1 - L(g.a78 - .2, g.a78 + .8, t); m = L(g.dar - .1, g.dar + .6, t); s = L(g.sud - 1.3, g.sud + .1, t)
-        for n, c in enumerate(AFT): o = L(g.sud - 1.5 + .13 * n, g.sud - .9 + .13 * n, t) * z; pon([c], li(.62, .50, m) * o * (1 + .10 * math.sin(t * 4 - n)), 0, ROJ, edge=.8 * o, w=2.2)
+        for n, c in enumerate(AFT): o = L(g.sud - 1.5 + .13 * n, g.sud - .9 + .13 * n, t) * z; pon([c], li(.62, .50, m) * o * (1 + .10 * math.sin(t * 4)), 0, ROJ, edge=.8 * o, w=2.2)
         pon([c for c in AME if c not in AFT], .08 * s * z, 0, PIZ, edge=.35 * s * z, w=1.5); a = L(g.cen - .2, g.cen + .4, t) * z; b = L(g.nte - .2, g.nte + .4, t) * z; pon([c for c in NAM if c not in ("USA", "CAN", "MEX")], .50 * a, 0, VERD, edge=.8 * a, w=2.2); pon("USA CAN MEX", .50 * b, 0, VERD, edge=.8 * b, w=2.2)
         alto_("CON AFTOSA", g.sud - .1, g.cen - .1, SAL, y=430, px=92); alto_("SIN AFTOSA", g.cen, g.dar + .1, (.66, .95, .72), y=430, px=92)
         up = .048 * pop(t, g.dar + .25, .6) * baja(t, CAIDAS[0][0]); k = L(g.dar, g.dar + .6, t) * z; pon("DAR", .95 * k, up, (1.9, 1.25, .28), edge=k, ecol=(1., .88, .55), w=2.6)
