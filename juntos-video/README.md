@@ -19,3 +19,10 @@ FPS=30 sh tools/render.sh out/prueba.mp4 540 .4 23   # versión ligera
 sh tools/render.sh out/final.mp4 1080 1 16           # versión final, 60 fps
 node tools/hoja.js out/hoja.jpg 6 330 1 5.6 13.3     # fotogramas en esos segundos (NIVEL=.2, más rápido)
 ```
+
+## Segunda vuelta del golpe (34,6 s al final)
+
+Pedida por el usuario tras ver la primera versión: después del abrazo vuelve el golpe fuerte de la canción.
+`V1` los dos saltando olas, `V2` el hijo devuelve el «Yo ya comí» y parten el pescado, `V3` el papá en la bici
+(«¡No me sueltes!»), `E4` la nieta empuja el bote y papá y abuelo tiran juntos: «Sí, hija. Tú solita».
+La música la monta `tools/musica.py`: principio de la canción otra vez, 8 pulsos, salto a los 5 últimos y cierre.
