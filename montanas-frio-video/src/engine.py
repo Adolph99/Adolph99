@@ -36,7 +36,20 @@ class Cam:
         return (o[0] + g[0] * d, o[1] + g[1] * d, o[2] * (b[2] / a[2]) ** d, o[3] + g[3] * d, o[4] + g[4] * d)
     def at(s, t):
         n = 14; g = [(math.cos(math.pi * j / (n + 1) / 1.0 * .5) ** 2, s.crudo(t + s.VENT * j / n)) for j in range(-n, n + 1)]; G = sum(q[0] for q in g)
-        w = math.exp(sum(h * math.log(c[2]) for h, c in g) / G); I = sum(h / c[2] for h, c in g); x, y = (sum(h * c[i] / c[2] for h, c in g) / I for i in (0, 1)); p, b = (sum(h * c[i] for h, c in g) / G for i in (3, 4)); return View(x, y, w, p, b)
+        w = math.exp(sum(h * math.log(c[2]) for h, c in g) / G); I = sum(h / c[2] for h, c in g); x, y = (sum(h * c[i] / c[2] for h, c in g) / I for i in (0, 1)); p, b = (sum(h * c[i] for h, c in g) / G for i in (3, 4)); v = View(x, y, w, p, b); v.t, v.cam = t, s; return v
+    def alt(s, t):
+        """altura del terreno que la cámara toma como cero: una sola curva suave para todo el vídeo (si siguiera cada loma, la cámara botaría y el suelo ondularía)"""
+        if not hasattr(s, "_a"):
+            import hashlib; q = np.arange(s.k[0][0] - .5, s.k[-1][0] + .5, .05); p = f"{geo.CACHE}/alt_{hashlib.md5(repr(s.k).encode()).hexdigest()[:10]}.npy"
+            if os.path.exists(p): h = np.load(p)
+            else:
+                h = []
+                for u in q:
+                    v = s.at(u); z = int(clamp(round(math.log2(96 / (256 * v.w))), 0, 11)); N = 256 << z; m = max(4, int(.55 * v.w * N)); x, y = v.x * N, v.y * N; x0, y0 = int(x) - m, max(0, int(y) - m); y1 = min(N, int(y) + m + 1)
+                    e = np.maximum(geo.mosaic("te", z, x0, y0, x0 + 2 * m + 1, y1).astype(float), 0); X, Y = np.meshgrid(np.arange(x0, x0 + e.shape[1]) + .5 - x, np.arange(y0, y0 + e.shape[0]) + .5 - y); g = np.exp(-(X * X + Y * Y) / (2 * (.20 * v.w * N) ** 2)); h.append(float((e * g).sum() / g.sum()))
+                n = np.arange(-60, 61) * .05; g = np.exp(-(n / .8) ** 2 / 2); h = np.convolve(np.pad(np.array(h), 60, mode="edge"), g / g.sum(), "valid"); np.save(p + f".{os.getpid()}.npy", h); os.replace(p + f".{os.getpid()}.npy", p)
+            from scipy.interpolate import CubicSpline; s._a = CubicSpline(q, h)
+        return float(s._a(clamp(t, s.k[0][0] - .4, s.k[-1][0] + .4)))
 class View:
     def __init__(s, x, y, w, p, b):
         s.x, s.y, s.w, s.p, s.b = x, y, w, p, b; f = np.array([math.sin(b), math.cos(b), 0]); eye = DIST * (-math.sin(p) * f + np.array([0, 0, math.cos(p)])); z = eye / DIST; up = math.cos(p) * f + np.array([0, 0, math.sin(p)]); r = np.cross(up, z)
@@ -99,14 +112,16 @@ vec2 plano(vec3 l){ float R=glo.w; vec3 c=vec3(l.xy,l.z+R); float m=length(c); f
  float x=clamp(a/(1.-sf*glo.x),-.999999,.999999),dp=abs(x)<.05?x*(1.+x*x/3.):.5*log((1.+x)/(1.-x)); return vec2(atan(e,u*glo.y-n*glo.x),dp)/glo.z;}
 float visto(vec3 P){return dot(N_,normalize(ojo-P));}
 float ins(vec2 u){vec2 d=min(u,1.-u); return smoothstep(0.,.03,min(d.x,d.y));}
+float celda=0.;      // tamaño de la celda de la malla sobre el terreno, en anchos de cuadro
+float hn(sampler2D s,vec2 u,float e){return celda>0.?textureLod(s,u,max(0.,log2(celda*e*float(textureSize(s,0).x))+.15)).r:texture(s,u).r;}
 float alt(vec2 p){vec2 a=p*vec2(uA.z,-uA.w)+uA.xy,b=p*vec2(uB.z,-uB.w)+uB.xy,c=p*vec2(uC.z,-uC.w)+uC.xy;
- float h=texture(hC,c).r; h=mix(h,texture(hB,b).r,ins(b)); h=mix(h,texture(hA,a).r,ins(a)*wA);
+ float h=hn(hC,c,uC.z); h=mix(h,hn(hB,b,uB.z),ins(b)); h=mix(h,hn(hA,a,uA.z),ins(a)*wA);
  if(pas>0.||ivi.w>0.){vec2 m=vec2(gqv.x+p.x*gqv.z,gqv.y-p.y*gqv.z); vec4 q=texture(tph,(m-rec.xy)*rec.zw); vec2 e=(m-rec.xy)*rec.zw; float d=e.x<0.||e.y<0.||e.x>1.||e.y>1.?0.:q.g; h=mix(h,q.r,pas*d);
   vec2 v=(m-ivi.xy)*ivi.z; v=vec2(v.x*iv2.z-v.y*iv2.w,v.x*iv2.w+v.y*iv2.z)+iv2.xy; vec2 g=(v-rec.xy)*rec.zw; if(g.x>0.&&g.y>0.&&g.x<1.&&g.y<1.){vec2 w=texture(tih,g).rg; h=mix(h,w.r,w.g*ivi.w);}}
  float z=(h-h0)*kz; for(int i=0;i<3;i++){if(bul[i].w!=0.){vec2 d=(p-bul[i].xy)/bul[i].z; z+=bul[i].w*exp(-dot(d,d));}} return z;}
 """
-TER_V = COMMON + """in vec2 g; uniform mat3 rayo; uniform float lift,sesgo; out vec2 p0; out float z; out vec3 P; void main(){vec3 d=normalize(rayo*vec3(g,1.)); float R=glo.w,b=dot(ojo,d)+R*d.z,c=2.*R*ojo.z+dot(ojo,ojo),D=b*b-c; float t=b<0.&&D>0.?c/(-b+sqrt(D)):max(-b,0.);
- vec3 l=ojo+d*t; p0=plano(l); z=alt(p0)+lift; P=esf(vec3(p0,z)); gl_Position=vp*vec4(P,1.); gl_Position.z-=sesgo*gl_Position.w;}"""
+TER_V = COMMON + """in vec2 g; uniform mat3 rayo; uniform float lift,sesgo; uniform vec2 paso; out vec2 p0; out float z; out vec3 P; void main(){vec3 d=normalize(rayo*vec3(g,1.)); float R=glo.w,b=dot(ojo,d)+R*d.z,c=2.*R*ojo.z+dot(ojo,ojo),D=b*b-c; float t=b<0.&&D>0.?c/(-b+sqrt(D)):max(-b,0.);
+ vec3 l=ojo+d*t; p0=plano(l); {vec3 n=normalize(vec3(l.xy,l.z+R)); celda=t*max(paso.x,paso.y/max(-dot(n,d),.12))*.8;} z=alt(p0)+lift; P=esf(vec3(p0,z)); gl_Position=vp*vec4(P,1.); gl_Position.z-=sesgo*gl_Position.w;}"""
 TER_F = """
 #version 330
 //DEFS
@@ -185,7 +200,7 @@ void main(){ p=redondo>.5?plano(P-normalize(vec3(P.xy,P.z+glo.w))*z):p0;
  if(klst>0.||kalt>0.){float q=dot(k,vec3(.3,.55,.15)),lz=min(1.35,.20+.92*lu); vec2 m=(mundo(p)-blst.xy)*blst.zw; vec4 w4=texture(tlst,m); vec2 w=mix(w4.rg,vec2(w4.b*1.6+3.6,w4.a),lnoc); float en=m.x>0.&&m.y>0.&&m.x<1.&&m.y<1.?w.g:0.;
   float h_=mix(texture(hB,b).r,0.,0.); if(klst>0.) k=mix(k,rampa(w.r)*lz*(.72+.5*q)*(1.-.30*lnoc),klst*en*.86); if(kalt>0.) k=mix(k,rampa(t0-6.5*h_/1000.)*lz*(.70+.55*q),kalt*.80*(1.-agua));}
 #if GP<0
- if(gq.z<.05){float cer=(1.-smoothstep(.0012,.010,gq.z))*(1.-.85*max(klst,kalt)), fin_=1.-smoothstep(.25,1.1,length(fwidth(mundo(p)*220000.))); vec3 Lz=normalize(vec3(-.55,.53,.62)),Vv=normalize(ojo-P),Hz=normalize(Lz+Vv); float ee=.0016; vec2 gr=vec2(alto(p+vec2(ee,0.))-alto(p-vec2(ee,0.)),alto(p+vec2(0.,ee))-alto(p-vec2(0.,ee)))*kz/(2.*ee);
+ if(gq.z<.05){float cer=(1.-smoothstep(.0012,.010,gq.z))*(1.-.85*max(klst,kalt)), fin_=1.-smoothstep(.25,1.1,exp2(lB)/(uB.z*float(textureSize(cB,0).x))*gq.z*220000.*1.4); vec3 Lz=normalize(vec3(-.55,.53,.62)),Vv=normalize(ojo-P),Hz=normalize(Lz+Vv); float ee=.0016; vec2 gr=vec2(alto(p+vec2(ee,0.))-alto(p-vec2(ee,0.)),alto(p+vec2(0.,ee))-alto(p-vec2(0.,ee)))*kz/(2.*ee);
   float hm=texture(hB,b).r,nq=nev>0.?nev*smoothstep(cota-60.,cota+330.,hm+(texture(trui,mundo(p)*625.).a-.5)*400.):0.; vec2 md=mundo(p)*220000.; vec4 dt=texture(trui,md/64.); float d1=dt.r; d1=mix(.5,d1,fin_); vec2 mi=(dt.gb-.5)*2.*fin_*cer*(1.-agua);
   vec3 Nz=normalize(vec3(-gr*.95+mi*mix(.55,.22,nq),1.)); float nl=max(dot(Nz,Lz),0.),nh=max(dot(Nz,Hz),0.),vh=max(dot(Vv,Hz),0.),F=pow(1.-vh,5.),so_=mix(1.,sh,.9);
   k*=1.+(d1-.5)*.34*cer*(1.-agua)*(1.-nq)+dot(mi,vec2(-.7,.7))*.55*cer*(1.-nq);
@@ -285,13 +300,24 @@ def fija(src, ap):
                  ("uniform vec4 rec,ivi,iv2,corte; uniform float pas; uniform vec4 bul[3],btin[3];", f"uniform vec4 rec; const vec4 ivi={Z4},iv2={Z4},corte=vec4(0.); const float pas=0.;"), ("uniform float nube,losa,somb,redondo;", ("const float nube=0.; " if "nube" in ap else "uniform float nube; ") + "const float losa=0.,somb=0.; uniform float redondo;"),
                  ("uniform vec4 gqv,rec,ivi,iv2; uniform float pas;", f"uniform vec4 gqv,rec; const vec4 ivi={Z4},iv2={Z4}; const float pas=0.;"), ("uniform vec4 bul[3];", "")]: src = src.replace(a, b)
     return re.sub(r"for\(int i=0;i<3;i\+\+\)\{(?:if\((?:bul|btin)\[i\][^{}]*?\)(?:\{[^{}]*\}| continue;[^{}]*)|vec2 d=\(p-bul[^{}]*)\}", "", src)
+def liso_alt(h):
+    """quita los escalones de las alturas guardadas en 16 bits (1 a 4 m): cada punto se suaviza solo dentro de su propio error de redondeo"""
+    q = np.where(np.abs(h) < 1, .001, np.spacing(np.abs(h).astype(np.float16)).astype(np.float32)) * .5; o = h.astype(np.float32); g = o
+    for k in (5., 2.5, 1.2): g = np.clip(cv2.GaussianBlur(g, (0, 0), k), o - q, o + q)
+    return g
+GEO_F = TER_F[:TER_F.index(" uniform sampler2D cA,cB,cC")].replace("//DEFS", "") + "void main(){ o=vec4(redondo>.5?plano(P-normalize(vec3(P.xy,P.z+glo.w))*z):p0,z,1.);}"
+LLENO = "#version 330\nout vec2 u; void main(){u=vec2(gl_VertexID&1,(gl_VertexID>>1)&1)*2.; gl_Position=vec4(u*2.-1.,0.,1.);}"
+JUNTA = "#version 330\nin vec2 u; out vec4 o; uniform sampler2D tx,pr; void main(){vec2 n=vec2(textureSize(tx,0)),e=n/vec2(textureSize(tx,0).xy); vec2 c=u*n; float R=ESC_*.5; vec4 s=vec4(0.); float w=0.,d=1.; ivec2 a=ivec2(floor(c-R-.5)); for(int y=0;y<4;y++) for(int x=0;x<4;x++){ivec2 q=a+ivec2(x,y); vec2 v=max(1.-abs(vec2(q)+.5-c)/(R+.35),0.); float g=v.x*v.y; if(g<=0.) continue; q=clamp(q,ivec2(0),ivec2(n)-1); vec4 t=texelFetch(tx,q,0); s+=vec4(t.rgb,1.)*t.a*g; w+=g; if(t.a>.5) d=min(d,texelFetch(pr,q,0).r);} if(s.a<=0.) discard; o=vec4(s.rgb/s.a,s.a/w); gl_FragDepth=d;}"
+SOBRE = 1.5      # muestras por lado de cada píxel del mapa
 class Engine:
     def __init__(s, ss_=1.0):
         s.c = c = moderngl.create_context(standalone=True, backend="egl", require=330); s.res = (int(W * ss_), int(H * ss_)); s.paises = {}; s.tri = {}; s.lin = {}; s.txt = {}; s.lev = []; s.org = (0., 0.)
         P = lambda v, f: c.program(vertex_shader=v, fragment_shader=f); s.pt, s.pw, s.pl, s.ps, s.pm = None, P(WALL_V, WALL_F), P(LINE_V, LINE_F), P(SPR_V, SPR_F), P(MASK_V, MASK_F); s.pa, s.pn, s.ptp = P(AIR_V, AIR_F), P(NUB_V, NUB_F), P(TAP_V, TAP_F); s.ix = {}; s.pcielo, s.pblo = P("#version 330\nout vec2 u; void main(){vec2 q=vec2(gl_VertexID&1,gl_VertexID>>1)*2.; u=q; gl_Position=vec4(q*2.-1.,0.,1.);}", CIELO_F), P(BLOQ_V, BLOQ_F); s.vcielo = c.vertex_array(s.pcielo, []);
-        k = clamp(ss_, .54, 1.); gx, gy = int(400 * k), int(740 * k); X, Y = np.meshgrid(np.linspace(-1.12, 1.12, gx + 1), np.linspace(-1.22, 1.12, gy + 1)); s.gy = gy; s.gx = gx; vb = c.buffer(np.dstack([X, Y]).astype("f4").tobytes())
+        k = clamp(ss_, .5, 1.); gx, gy = int(720 * k), int(2900 * k); X, Y = np.meshgrid(np.linspace(-1.12, 1.12, gx + 1), np.linspace(-1.22, 1.12, gy + 1)); s.gy = gy; s.gx = gx; vb = c.buffer(np.dstack([X, Y]).astype("f4").tobytes())
         i = np.arange(gx) + np.arange(gy)[:, None] * (gx + 1); ib = np.stack([i, i + 1, i + gx + 1, i + 1, i + gx + 2, i + gx + 1], -1).astype("i4"); s.mb = (vb, c.buffer(ib.tobytes())); s.var = {}
-        s.msc = c.renderbuffer(s.res, 4, samples=4, dtype="f2"); s.fm = c.framebuffer([s.msc], c.depth_renderbuffer(s.res, samples=4)); s.rt = c.texture(s.res, 4, dtype="f2"); s.dp = c.depth_texture(s.res); s.dp.compare_func = ""; s.dp.filter = moderngl.NEAREST, moderngl.NEAREST; s.rt.filter = (moderngl.LINEAR_MIPMAP_LINEAR, moderngl.LINEAR); s.rt.repeat_x = s.rt.repeat_y = False; s.fr = c.framebuffer([s.rt], s.dp)
+        s.rg = (int(s.res[0] * SOBRE), int(s.res[1] * SOBRE)); s.tg, s.tk, s.dg = c.texture(s.rg, 4, dtype="f4"), c.texture(s.rg, 4, dtype="f2"), c.depth_texture(s.rg); s.dg.compare_func = ""
+        for q in (s.tg, s.tk, s.dg): q.filter = moderngl.NEAREST, moderngl.NEAREST; q.repeat_x = q.repeat_y = False
+        s.fg, s.fk = c.framebuffer([s.tg], s.dg), c.framebuffer([s.tk]); s.pju = c.program(vertex_shader=LLENO, fragment_shader=JUNTA.replace("ESC_", str(SOBRE))); s.vju = c.vertex_array(s.pju, []); s.msc = c.renderbuffer(s.res, 4, samples=4, dtype="f2"); s.fm = c.framebuffer([s.msc], c.depth_renderbuffer(s.res, samples=4)); s.rt = c.texture(s.res, 4, dtype="f2"); s.dp = c.depth_texture(s.res); s.dp.compare_func = ""; s.dp.filter = moderngl.NEAREST, moderngl.NEAREST; s.rt.filter = (moderngl.LINEAR_MIPMAP_LINEAR, moderngl.LINEAR); s.rt.repeat_x = s.rt.repeat_y = False; s.fr = c.framebuffer([s.rt], s.dp)
         s.sal = (int(W * ss_), int(H * ss_)); s.ot = c.texture(s.sal, 3); s.fo = c.framebuffer([s.ot]); s.ms = (1300, 2100); s.mm = c.framebuffer([c.renderbuffer(s.ms, 4, samples=4) for _ in range(3)]); s.mt = [c.texture(s.ms, 4) for _ in range(3)]; s.mf = c.framebuffer(s.mt); s.mf1 = [c.framebuffer([q]) for q in s.mt]
         for q in s.mt: q.filter = (moderngl.LINEAR_MIPMAP_LINEAR, moderngl.LINEAR); q.repeat_x = q.repeat_y = False
         s.vq = c.vertex_array(s.ps, [])
@@ -300,7 +326,13 @@ class Engine:
         k = (G, n, noche, () if G >= 0 else lifts, ap)
         if k not in s.var:
             d = f"#define GP {G}\n#define NM {max(1, -(-n // 4))}\n#define NOCHE {int(noche)}"; q = "".join(f"\n#define I_ {i}\n#define LIFT_ {int(i in lifts)}\n{TER_G}\n#undef I_\n#undef LIFT_\n" for i in range(n))
-            p = s.c.program(vertex_shader=fija(TER_V, ap), fragment_shader=fija(TER_F, ap).replace("//DEFS", d).replace("//GRUPOS", q)); s.var[k] = p, s.c.vertex_array(p, [(s.mb[0], "2f", "g")], s.mb[1])
+            f = fija(TER_F, ap).replace("//DEFS", d).replace("//GRUPOS", q); a = "in vec2 p0; in float z; in vec3 P;"; assert a in f; f = f.replace(a, "uniform sampler2D gbu; vec2 p0; float z; vec3 P;"); a = "void main(){ p=redondo>.5?plano(P-normalize(vec3(P.xy,P.z+glo.w))*z):p0;"; assert a in f
+            f = f.replace(a, "void main(){ vec4 g_=texelFetch(gbu,ivec2(gl_FragCoord.xy),0); if(g_.w<.5) discard; p0=g_.xy; z=g_.z; P=esf(vec3(p0,z)); p=p0; "
+                "ivec2 I0=ivec2(gl_FragCoord.xy),M0=textureSize(gbu,0)-1; vec2 gx_=vec2(1e3),gy_=vec2(1e3); for(int i=-1;i<2;i+=2){vec4 q=texelFetch(gbu,clamp(I0+ivec2(i,0),ivec2(0),M0),0); vec2 e=q.xy-p0; if(q.w>.5&&dot(e,e)>0.&&dot(e,e)<dot(gx_,gx_)) gx_=e; q=texelFetch(gbu,clamp(I0+ivec2(0,i),ivec2(0),M0),0); e=q.xy-p0; if(q.w>.5&&dot(e,e)>0.&&dot(e,e)<dot(gy_,gy_)) gy_=e;} "
+                "{float l1=length(gx_),l2=length(gy_); if(l1>1e2) l1=l2; if(l2>1e2) l2=l1; float m=min(max(l1,l2),min(l1,l2)*6.); if(m>1e2) m=1e-3; lA=log2(m*uA.z*float(textureSize(cA,0).x)); lB=log2(m*uB.z*float(textureSize(cB,0).x)); lC=log2(m*uC.z*float(textureSize(cC,0).x));}")      # detalle de textura medido solo dentro de la misma ladera: sin puntos oscuros en los bordes
+            n0 = f.count("texture(hB,"); f = f.replace("texture(cA,", "tA_(").replace("texture(cB,", "tB_(").replace("texture(cC,", "tC_(").replace("texture(hB,", "tH_("); a = "vec2 mundo(vec2 q)"; assert a in f and n0
+            f = f.replace("uniform sampler2D gbu;", "uniform sampler2D gbu; float lA=0.,lB=0.,lC=0.;").replace(a, "vec4 tA_(vec2 q){return textureLod(cA,q,lA);} vec4 tB_(vec2 q){return textureLod(cB,q,lB);} vec4 tC_(vec2 q){return textureLod(cC,q,lC);} vec4 tH_(vec2 q){return textureLod(hB,q,lB);}\n" + a, 1); p = s.c.program(vertex_shader=LLENO, fragment_shader=f); s.var[k] = p, s.c.vertex_array(p, [])
+            if not hasattr(s, "pge"): s.pge = s.c.program(vertex_shader=fija(TER_V, ap), fragment_shader=fija(GEO_F, ap)); s.vge = s.c.vertex_array(s.pge, [(s.mb[0], "2f", "g")], s.mb[1])
         return s.var[k]
     def set(s, p, **k):
         for a, v in k.items():
@@ -312,7 +344,7 @@ class Engine:
         for l in s.lev: l["c"].release(); l["h"].release()
         s.lev = []; pl = plan(cam, t0, t1)
         for z, x0, y0, x1, y1 in pl:
-            c, h = fuente(z, x0, y0, x1, y1); N = 256 << z; a = s.c.texture((c.shape[1], c.shape[0]), 4, c.tobytes()); a.build_mipmaps(); a.filter = (moderngl.LINEAR_MIPMAP_LINEAR, moderngl.LINEAR); b = s.c.texture((h.shape[1], h.shape[0]), 1, h.tobytes(), dtype="f2", alignment=1); b.build_mipmaps(); b.filter = (moderngl.LINEAR_MIPMAP_LINEAR, moderngl.LINEAR)
+            c, h = fuente(z, x0, y0, x1, y1); h = liso_alt(h); N = 256 << z; a = s.c.texture((c.shape[1], c.shape[0]), 4, c.tobytes()); a.build_mipmaps(); a.filter = (moderngl.LINEAR_MIPMAP_LINEAR, moderngl.LINEAR); b = s.c.texture((h.shape[1], h.shape[0]), 1, h.tobytes(), dtype="f4", alignment=1); b.build_mipmaps(); b.filter = (moderngl.LINEAR_MIPMAP_LINEAR, moderngl.LINEAR)
             for q in (a, b): q.repeat_x = q.repeat_y = False
             hb = cv2.GaussianBlur(cv2.resize(h.astype(np.float32), (max(8, h.shape[1] // 32), max(8, h.shape[0] // 32)), interpolation=cv2.INTER_AREA), (0, 0), 5); s.lev.append(dict(hf=h, hb=hb, z=z, c=a, h=b, b=(x0 / N, y0 / N, x1 / N, y1 / N)))
         s.caja = {}      # zona que se ve con cada nivel de detalle: fuera de ella no se cargan fronteras
@@ -377,10 +409,7 @@ class Engine:
     # ---------- fotograma ----------
     def suelo(s, v):
         """altura media del terreno en el centro de la cámara: el cero vertical del fotograma"""
-        L = {l["z"]: l for l in s.lev}; f0 = math.floor(v.zc); far = s.lev[0]; B = L.get(f0) or (far if f0 < far["z"] else s.lev[-1]); A = L.get(f0 + 1) or B; wa = v.zc - f0
-        def h0(l):
-            b, H_ = l["b"], l["hb"]; X = clamp((v.x - b[0]) / (b[2] - b[0])) * (H_.shape[1] - 1); Y = clamp((v.y - b[1]) / (b[3] - b[1])) * (H_.shape[0] - 1); return float(cv2.remap(H_, np.float32([[X]]), np.float32([[Y]]), cv2.INTER_LINEAR)[0, 0])
-        return h0(B) * (1 - wa) + h0(A) * wa
+        return v.cam.alt(v.t)
     def altura(s, x, y):
         """altura en metros de un punto mercator, del nivel más fino que lo contiene"""
         for l in reversed(s.lev):
@@ -413,10 +442,12 @@ class Engine:
         if fr.noche > 0: s.campo(gs, mk)
         c.blend_func = moderngl.SRC_ALPHA, moderngl.ONE_MINUS_SRC_ALPHA; s.fm.use(); s.fm.clear(.02, .05, .08, 1, depth=1); c.disable(moderngl.DEPTH_TEST | moderngl.BLEND); s.set(s.pcielo, rayo=v.ray, ojo=tuple(v.eye), solL=sL, glo=v.glo, baja=float(cm["h0"] * v.kz), exo=float(s.exo)); s.vcielo.render(moderngl.TRIANGLES, vertices=3); c.enable(moderngl.DEPTH_TEST); c.disable(moderngl.BLEND); pad = lambda q, d: q + [d] * (12 - len(q))
         ub.update(cA=0, cB=1, cC=2, m0=6, m1=7, m2=9, mk=mk, sesgo=0., dim=fr.dim, desat=fr.desat, ng=len(gs), tint=pad([(*g["col"], g["on"]) for g in gs], (0, 0, 0, 0)), lifts=pad([g["lift"] for g in gs], 0.), glow=pad([g["k"] for g in gs], 0.), luz=pad([g.get("luz", 0.) for g in gs], 0.), noche=fr.noche, campo=11, kfoc=(6.5, .84), eye=tuple(v.eye), haze=.075 * math.sin(v.p) ** 1.5, gq=(v.x, v.y, v.w, 0.), capa=tuple(fr.capa), lift=0.)
-        ub.update(trui=17, tlst=16, blst=s.blst, klst=fr.klst, kalt=fr.kalt, t0=fr.t0, lnoc=fr.lnoc, nev=fr.nev, cota=fr.cota); ub.update(solido=.62, tie=t, hielo=fr.hielo, mar0=fr.mar0, exo=float(s.exo), corte=co)
+        ub.update(paso=(1.12 / s.gx / DIST, 1.17 * ASP / s.gy / DIST), trui=17, tlst=16, blst=s.blst, klst=fr.klst, kalt=fr.kalt, t0=fr.t0, lnoc=fr.lnoc, nev=fr.nev, cota=fr.cota); ub.update(solido=.62, tie=t, hielo=fr.hielo, mar0=fr.mar0, exo=float(s.exo), corte=co)
         base = (len(gs), fr.noche > 0, tuple(i for i, g in enumerate(gs) if g["lift"] > 0)); assert not (fr.bultos or fr.corte or fr.losa or fr.pas or fr.mar0 or s.exo), 'efecto quitado de este motor'; pt, vt = s.terreno(-1, *base, tuple(q for q, x in (('nube', fr.nube), ('hielo', fr.hielo), ('klst', fr.klst), ('kalt', fr.kalt), ('nev', fr.nev)) if x <= .003))
         if fr.losa > 0: ub["ivi"] = (*ub["ivi"][:3], 0.)
-        s.set(pt, **ub); vt.render()
+        s.fg.use(); s.fg.clear(0, 0, 0, 0, depth=1.); c.enable(moderngl.DEPTH_TEST); c.disable(moderngl.BLEND); s.set(s.pge, **ub); s.vge.render()
+        s.fk.use(); s.fk.clear(0, 0, 0, 0); c.disable(moderngl.DEPTH_TEST); s.tg.use(18); s.set(pt, **{**ub, "gbu": 18}); vt.render(moderngl.TRIANGLES, vertices=3)
+        s.fm.use(); c.enable(moderngl.DEPTH_TEST | moderngl.BLEND); c.blend_func = moderngl.SRC_ALPHA, moderngl.ONE_MINUS_SRC_ALPHA; s.tk.use(19); s.dg.use(20); s.set(s.pju, tx=19, pr=20); s.vju.render(moderngl.TRIANGLES, vertices=3); c.disable(moderngl.BLEND)
         if fr.losa > 0:     # la placa como bloque: tapa levantada y paredes de roca
             s.set(pt, **{**ub, "losa": 1., "lift": fr.losa, "ivi": (*ub["ivi"][:3], 1.), "somb": 0., "nube": 0.}); vt.render(); s.bloque(v, fr, cm, sL)
         for i, g in enumerate(gs):

@@ -23,7 +23,7 @@ void main(){
  float al=1.-T; o=vec4(L*tinte,al+(1.-al)*sh);}
 """
 PEGA = "#version 330\nin vec2 u; out vec4 o; uniform sampler2D im; uniform vec2 px; void main(){vec2 k=u*.5+.5; vec4 s=texture(im,k)*.36; s+=(texture(im,k+vec2(px.x,0.))+texture(im,k-vec2(px.x,0.))+texture(im,k+vec2(0.,px.y))+texture(im,k-vec2(0.,px.y)))*.11; s+=(texture(im,k+px)+texture(im,k-px)+texture(im,k+px*vec2(1.,-1.))+texture(im,k-px*vec2(1.,-1.)))*.05; o=s;}"
-def ruido(n=80):
+def ruido(n=128):
     """textura 3D repetible: R = bultos (celdas + ondas), G = detalle de celdas pequeñas"""
     p = f"{geo.CACHE}/ruido3d_{n}.npy"
     if os.path.exists(p): return np.load(p)
@@ -37,7 +37,7 @@ class Volumen:
     def __init__(s, e):
         c = s.c = e.c; s.e = e; n = ruido(); s.tr = c.texture3d(n.shape[:3], 2, n.tobytes()); s.tr.repeat_x = s.tr.repeat_y = s.tr.repeat_z = True; s.tr.filter = moderngl.LINEAR, moderngl.LINEAR; f = float(os.environ.get("VOL", 1)); r = (int(e.sal[0] * f), int(e.sal[1] * f)); s.im = c.texture(r, 4, dtype="f2"); s.im.filter = moderngl.LINEAR, moderngl.LINEAR; s.im.repeat_x = s.im.repeat_y = False; s.fb = c.framebuffer([s.im])
         s.pr, s.pp = c.program(vertex_shader=VERT, fragment_shader=FRAG), c.program(vertex_shader=VERT, fragment_shader=PEGA); q = c.buffer(np.array([-1, -1, 1, -1, -1, 1, 1, 1], "f4").tobytes()); s.va, s.vp = c.vertex_array(s.pr, [(q, "2f", "q")]), c.vertex_array(s.pp, [(q, "2f", "q")]); s.tc = None
-    def pinta(s, v, h0, P, base, tam, sig=1.5, ero=.8, som=.5, tinte=(1, 1, 1), mov=(0, 0, 0)):
+    def pinta(s, v, h0, P, base, tam, sig=1.5, ero=.8, som=.5, tinte=(1, 1, 1), mov=(0, 0, 0), ancla=(0, 0)):
         """P: filas lon, lat, radio, altura (grados) y densidad 0…1 de cada bulto; base: altura de la base en grados"""
         P = np.asarray(P, float); P = P[(P[:, 4] > .01) & (P[:, 2] > .0005)]
         if not len(P): return
@@ -47,5 +47,5 @@ class Volumen:
             if i1 <= i0 or j1 <= j0: continue
             d = np.clip(1 - ((np.arange(i0, i1)[None] + .5 - X) ** 2 + (np.arange(j0, j1)[:, None] + .5 - Y) ** 2) / (R * R), 0, 1); q = hh * np.sqrt(d); z = H[j0:j1, i0:i1]; np.maximum(z, q, out=z); z = A[j0:j1, i0:i1]; z[...] = 1 - (1 - z) * (1 - a * d * .75)
         H = cv2.GaussianBlur(H, (0, 0), max(.8, float(np.median(r)) * M * .10)); c = s.c; T = c.texture((w, h), 2, np.stack([H, A], -1).tobytes(), dtype="f4"); T.repeat_x = T.repeat_y = False; T.filter = moderngl.LINEAR, moderngl.LINEAR; T.use(10); s.tr.use(11); hm = float(P[:, 3].max()); s.fb.use(); s.fb.clear(0, 0, 0, 0); c.disable(moderngl.BLEND | moderngl.DEPTH_TEST); suelo = h0 * v.kz
-        s.e.set(s.pr, ivp=tuple(np.linalg.inv(v.vp).T.astype("f4").ravel()), cob=10, rui=11, caja=tuple(b), alt=(base / gr - suelo, (base + hm) / gr - suelo, hm, 0.), gr=gr, tam=tam, sig=sig / hm * 5, ero=ero, som=som, mov=tuple(mov), tinte=tuple(tinte), pie=(float(v.x) / v.w, -float(v.y) / v.w)); s.va.render(moderngl.TRIANGLE_STRIP)
+        s.e.set(s.pr, ivp=tuple(np.linalg.inv(v.vp).T.astype("f4").ravel()), cob=10, rui=11, caja=tuple(b), alt=(base / gr - suelo, (base + hm) / gr - suelo, hm, 0.), gr=gr, tam=tam, sig=sig / hm * 5, ero=ero, som=som, mov=tuple(mov), tinte=tuple(tinte), pie=((float(v.x) - float(geo.mx(ancla[0]))) / v.w, -(float(v.y) - float(geo.my(ancla[1]))) / v.w)); s.va.render(moderngl.TRIANGLE_STRIP)
         s.e.fm.use(); c.enable(moderngl.BLEND); c.blend_func = moderngl.ONE, moderngl.ONE_MINUS_SRC_ALPHA; s.im.use(10); s.e.set(s.pp, im=10, px=(1.25 / s.im.width, 1.25 / s.im.height)); s.vp.render(moderngl.TRIANGLE_STRIP); c.blend_func = moderngl.SRC_ALPHA, moderngl.ONE_MINUS_SRC_ALPHA; T.release()

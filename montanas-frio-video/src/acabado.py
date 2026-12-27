@@ -9,10 +9,10 @@ in vec2 u; out vec4 o; uniform sampler2D tx,prof; uniform mat3 mov; uniform floa
 float h(vec2 p){p=fract(p*vec2(.1031,.1030)+t*.137); p+=dot(p,p.yx+33.33); return fract((p.x+p.y)*p.x*43.7);}
 float lz(vec2 q){float d=textureLod(prof,q,0.).r*2.-1.; return 3./(30.05-d*29.95);}     // distancia a la cámara
 float coc(float z){return clamp(1.-zf/z,-.85,1.)*abre*esc;}     // círculo de confusión en píxeles: negativo delante del foco
-void main(){vec3 k=textureLod(tx,u,0.).rgb; vec2 px=vec2(textureSize(tx,0)),d=vec2(0.); if(mueve>0.){vec3 q=mov*vec3(u*2.-1.,1.); d=q.xy/q.z*.5+.5-u;} vec2 dp=d*px; bool m=dot(dp,dp)>.36; if(!m) d=vec2(0.);
+void main(){vec3 k=textureLod(tx,u,0.).rgb; vec2 px=vec2(textureSize(tx,0)),d=vec2(0.); if(mueve>0.){vec3 q=mov*vec3(u*2.-1.,1.); d=q.xy/q.z*.5+.5-u;} vec2 dp=d*px; float lm=length(dp),q0=smoothstep(.25,1.3,lm); d*=q0;
  float z=lz(u),c=abre>0.?coc(z):0.,r=abs(c); if(abre>0.) for(int i=0;i<6;i++){float a=float(i)*1.0472; vec2 q=u+vec2(cos(a),sin(a))*abre*esc*.6/px; r=max(r,-coc(lz(q))*.8);}     // lo desenfocado de delante también tapa lo nítido
- if(m||r>.45){vec3 s=k; float w=1.,j=h(gl_FragCoord.xy); int N=m?18:26; for(int i=0;i<N;i++){float f=(float(i)+.5)/float(N),a=float(i)*2.39996+(m?j*6.28:0.),R=sqrt(f)*r; vec2 q=u+vec2(cos(a),sin(a))*R/px+d*(fract(f*7.+j)-.5); vec3 g=textureLod(tx,q,clamp(log2(max(r,1.)/3.),0.,2.)).rgb; float v=1.;
-   if(abre>0.){float zq=lz(q),cq=abs(coc(zq)); v=zq>=z-.02*z?1.:smoothstep(R-1.,R+.5,cq); v=max(v,m?.35:0.);} v*=1.+.6*smoothstep(.8,1.6,max(g.r,g.g)); s+=g*v; w+=v;} k=s/w;}
+ float T=r+lm*q0; if(T>.12){vec3 s=k; float w=1.,gm=smoothstep(2.5,9.,lm),j=h(gl_FragCoord.xy)*gm; const int N=26; for(int i=0;i<N;i++){float f=(float(i)+.5)/float(N),a=float(i)*2.39996+j*6.28,R=sqrt(f)*r; vec2 q=u+vec2(cos(a),sin(a))*R/px+d*(fract(float(i)*.618034+j)-.5); vec3 g=textureLod(tx,q,clamp(log2(max(r,1.)/3.),0.,2.)).rgb; float v=1.;      // un solo cálculo continuo: sin fronteras que se muevan por la imagen
+   if(abre>0.){float zq=lz(q),cq=abs(coc(zq)); v=mix(smoothstep(R-1.,R+.5,cq),1.,smoothstep(z*.90,z*.98,zq)); v=max(v,.35*q0);} v*=1.+.6*smoothstep(.8,1.6,max(g.r,g.g)); s+=g*v; w+=v;} k=mix(k,s/w,smoothstep(.12,.6,T));}
  if(!(k.r+k.g+k.b<200.)) k=vec3(.02,.03,.05); o=vec4(k,1.);}
 """
 CAJA_V = "#version 330\nuniform vec4 rec; out vec2 X; void main(){vec2 c=vec2(gl_VertexID&1,(gl_VertexID>>1)&1); X=mix(rec.xy,rec.zw,c); gl_Position=vec4(X.x/540.-1.,1.-X.y/960.,0.,1.);}"

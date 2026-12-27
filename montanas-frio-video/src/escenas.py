@@ -54,7 +54,7 @@ GN = np.random.default_rng(4); BUL = np.stack([GN.normal(0, 1, 16), GN.normal(0,
 def nubarron(f, a, t):
     """nube con volumen que crece sobre la cima y le da sombra"""
     if a <= .003: return
-    g = f.v.w * 360; e = min(1., g / .21) ** .5 * .21; k = np.clip(a * 1.9 - BUL[:, 3] * .9, 0, 1); k = k * k * (3 - 2 * k); f.aire.append(("volumen", np.c_[PO[0] + BUL[:, 0] * e * .115 - .006, PO[1] + BUL[:, 1] * e * .10 + .004, e * .26 * BUL[:, 2] * (.45 + .55 * k), e * .115 * BUL[:, 2] * (.4 + .6 * k), k * .95], dict(base=grados(f.v, MH) + e * .05, tam=e * .44, sig=1.5, ero=.92, som=.60, tinte=(.90, .97, 1.10), mov=(t * .018, t * .010, t * .006))))
+    e = .195; k = np.clip(a * 1.9 - BUL[:, 3] * .9, 0, 1); k = k * k * (3 - 2 * k); f.aire.append(("volumen", np.c_[PO[0] + BUL[:, 0] * e * .115 - .006, PO[1] + BUL[:, 1] * e * .10 + .004, e * .26 * BUL[:, 2] * (.45 + .55 * k), e * .115 * BUL[:, 2] * (.4 + .6 * k), k * .95], dict(base=grados(f.v, MH) + e * .05, tam=e * .44, sig=1.5, ero=.92, som=.38, tinte=(.90, .97, 1.10), ancla=PO, mov=(.031 + (t - T["nubes"]) * .0010, .017, .05 - (t - T["nubes"]) * .0016))))
 R_ = np.random.default_rng(5); NM = 26; DIR = R_.normal(0, 1, (NM, 3)); DIR *= (R_.uniform(.25, .86, NM) / np.linalg.norm(DIR, axis=1))[:, None]; FA = R_.uniform(0, 6.28, (NM, 3)); _F = None
 def fase(t):
     """integral de la velocidad de las moléculas (para que al frenar no salten)"""
