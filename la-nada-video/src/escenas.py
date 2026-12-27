@@ -145,7 +145,7 @@ def e_borde():
 # --- 2a. el negro es algo que ves ------------------------------------------------------------------
 def e_negro():
     limpia();mundo('#c9b79c',.55);nada(r=-1);fo=pbr('ciclo','#b7543c',.85,grano=.05,esc=5);y=np.linspace(0,np.pi/2,14);per=[(-3.5,0)]+[(1.2+.9*math.sin(q),.9-.9*math.cos(q)) for q in y]+[(2.1,4)];n=len(per);obj('cic',[(x,a,b) for a,b in per for x in(-5,5)],[(2*i,2*i+1,2*i+3,2*i+2) for i in range(n-1)],fo)
-    torno('ped',redondea([(0,.36),(.24,.36),(.24,0)],.012),pbr('yeso','#eadcc4',.8,grano=.06,esc=30,bump=.1),n=90);s=bola('negra',(0,0,.36+.165),.165,pbr('negro','#050506',.16,capa=1.),90)
+    torno('ped',redondea([(0,.36),(.24,.36),(.24,0)],.012),pbr('yeso','#234a54',.8,grano=.06,esc=30,bump=.1),n=90);s=bola('negra',(0,0,.36+.165),.165,pbr('negro','#050506',.16,capa=1.),90)
     foco((-1.6,-1.5,2.),(0,0,.45),75,'#fff1dc',.9);foco((1.7,-.3,1.),(0,0,.5),30,'#ffc99a',.3,1.3);hu=bola('hu',(0,0,.52),1.,_hold(),64);a=T('Trata de imaginarte');b=T('Entonces piensas')
     def anima(t): k=(t-a)/(b-a);camara((.46-.5*k,-2.35+.62*k,.90),(0,0,.44),55,.41,(0,-.12,.52),4);r=T('Lo primero que');z=cl((r+1.3-t)/1.5);z=z*z*(3-2*z);hu.hide_render=z<=0;hu.scale=(max(z,1e-3)*1.7,)*3
     return anima
