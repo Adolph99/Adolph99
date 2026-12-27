@@ -1,0 +1,7 @@
+// Revela planos sueltos: node tools/plano.js carpeta ancho fps ss crf id id…  (un mp4 por plano)
+const {abrir} = require('./servidor'), {spawn} = require('child_process'), path = require('path');
+(async () => {const [, , dir, W, F, ss, crf, ...ids] = process.argv, H = Math.round(W * 16 / 9), P = 60 / 91.9;
+  for (const id of ids) {const {page, cerrar} = await abrir(+W, H, 'ss=' + ss + '&capas=' + (process.env.CAPAS || 18)), [, a, b] = (await page.evaluate(() => window.PLANOS)).find(p => p[0] === id), i0 = Math.ceil(a * P * F - 1e-6), i1 = Math.ceil(b * P * F - 1e-6), t0 = Date.now();
+    const f = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', F, '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-threads', '1', '-preset', 'medium', '-crf', crf, '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', path.join(dir, id + '.mp4')], {stdio: ['pipe', 'inherit', 'inherit']});
+    for (let i = i0; i < i1; i++) {const u = await page.evaluate(t => window.foto(t, .97), i / F + 1e-5); if (!f.stdin.write(Buffer.from(u.split(',')[1], 'base64'))) await new Promise(r => f.stdin.once('drain', r));}
+    f.stdin.end(); await new Promise(r => f.on('close', r)); await cerrar(); console.log(id, i1 - i0, 'cuadros', ((Date.now() - t0) / (i1 - i0)).toFixed(0), 'ms');}})();
