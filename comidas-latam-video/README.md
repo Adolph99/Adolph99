@@ -1,5 +1,5 @@
 # Comidas típicas de cada país de Latinoamérica
-Vídeo vertical 9:16 de 57,6 s: versión latinoamericana del reel de Instagram Deeau8LJbmF, con comida en vez de ropa. 20 países y 30 platos sobre un mapa real.
+Vídeo vertical 9:16 de 66,6 s: versión latinoamericana del reel de Instagram Deeau8LJbmF, con comida en vez de ropa. 20 países y 30 platos sobre un mapa real.
 
 ```
 python3 tools/recortar.py foto.jpg public/platos/NOMBRE.png isnet.onnx [caja|-] [elipse|-]   # recorta un plato

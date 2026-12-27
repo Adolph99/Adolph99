@@ -1,6 +1,6 @@
 """datos/palabras.json -> datos/subtitulos.ass: una palabra (o el nombre completo del plato) cada vez, fija un poco por debajo del centro."""
 import json
-W = json.load(open("datos/palabras.json")); FIN = 56.95; X, Y = 502, 1262
+W = json.load(open("datos/palabras.json")); FIN = 65.95; X, Y = 502, 1262
 JUNTAS = [s.split() for s in ("La papa|no es|¡Es peruana!|estas son|las comidas|de cada país|de Latinoamérica.|lomo saltado|ají de gallina.|pastel de choclo|sopa paraguaya.|pan de queso.|pabellón criollo|bandeja paisa|Costa Rica|El Salvador|tacos al pastor,|ropa vieja.|República Dominicana|Puerto Rico|Qué plato|¿Qué plato|de tu país|en los comentarios.").split("|")]
 L = []; i = 0
 while i < len(W):

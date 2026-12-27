@@ -6,7 +6,7 @@ from caida import baja, polvo, CAIDAS
 import engine
 from engine import *
 from engine import _agrupa
-DATOS = HERE + "/../datos/"; PAL = json.load(open(DATOS + "palabras.json")); DUR = 57.6
+DATOS = HERE + "/../datos/"; PAL = json.load(open(DATOS + "palabras.json")); DUR = 66.6
 L = lambda a, b, t: float(liso(a, b, t)); li = lambda a, b, k: a + (b - a) * k; mez = lambda a, b, k: tuple(li(p, q, k) for p, q in zip(a, b))
 MOR, VER, ROJ, AZU, MAG, NAR, TUR, CEL = (.42, .05, .98), (.02, .55, .10), (.95, .04, .03), (.06, .16, 1.), (.95, .03, .42), (1., .36, .0), (.0, .58, .62), (.02, .42, 1.)
 # país: (código, color, palabra, rótulo, lon, lat, tamaño en grados, giro, vista (lon, lat, ancho°), acercamiento° o 0 si todo cabe en la vista, [(plato, palabra que lo nombra, lon, lat, ancho en grados)])

@@ -1,6 +1,6 @@
-"""Voz + música + un golpe suave al caer Perú -> public/mezcla.wav (57,6 s, -14 LUFS). Sin soplidos de cámara."""
+"""Voz + música + un golpe suave al caer Perú -> public/mezcla.wav (66,6 s, -14 LUFS). Sin soplidos de cámara."""
 import numpy as np, subprocess, os, sys, json
-sys.path.insert(0, "src"); SR = 48000; D = 57.6; N = int(SR * D); db = lambda d: 10 ** (d / 20); P = json.load(open("datos/palabras.json")); GOLPE = next(t for w, t in P if w.startswith("peruana")) + .16
+sys.path.insert(0, "src"); SR = 48000; D = 66.6; N = int(SR * D); db = lambda d: 10 ** (d / 20); P = json.load(open("datos/palabras.json")); GOLPE = next(t for w, t in P if w.startswith("peruana")) + .16
 def lee(f, af="anull"): return np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", "public/" + f, "-af", af, "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"], capture_output=True, check=True).stdout, np.float32).reshape(-1, 2).astype(np.float64)
 rms = lambda x: np.sqrt((x ** 2).mean()); ent = lambda x: np.pad(x, ((0, max(0, N - len(x))), (0, 0)))[:N]
 v = ent(lee("voz.wav", "highpass=f=75,equalizer=f=3200:t=q:w=1:g=2.5,acompressor=threshold=-20dB:ratio=3:attack=6:release=90")); v = v / rms(v[np.abs(v).max(1) > .01]) * db(-17)
