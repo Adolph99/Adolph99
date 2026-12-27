@@ -1,15 +1,10 @@
-# «La nada»: referencia y fuentes
+# Fuentes y límites
 
-Referencia: Short «¿Qué hay fuera del universo?» de Un tal mundo
-(https://www.youtube.com/shorts/roJ4NDpRdxE). El guion de aquí es propio.
+- **El borde del universo es un «si…»**: no se conoce ningún borde y la mayoría de los cosmólogos cree que no existe.
+  https://www.astronomy.com/science/where-is-the-edge-of-the-universe/
+- **La caja nunca queda vacía:** el vacío cuántico conserva fluctuaciones; en 2011 se sacaron fotones de microondas de él. C. M. Wilson et al., Nature 479, 376-379. https://research.chalmers.se/en/publication/148741
+- **Un universo salido de la nada:** A. Vilenkin, *Creation of universes from nothing*, Phys. Lett. B 117, 25-28 (1982). Es una hipótesis; por eso el guion dice «hay físicos que creen».
+- «La nada sigue detrás de ti» y «cuánto tiempo nos va a dejar» son licencia dramática, no ciencia.
+- Comprobado con resúmenes y fichas, no leyendo los artículos completos.
 
-| Frase | Fuente |
-|---|---|
-| Un universo podría nacer de la nada (1982) | A. Vilenkin, *Creation of universes from nothing*, Phys. Lett. B 117, 25-28 (1982). doi:10.1016/0370-2693(82)90866-8 |
-| Burbuja de nada (1982) | E. Witten, *Instability of the Kaluza-Klein vacuum*, Nucl. Phys. B (1982). https://collaborate.princeton.edu/en/publications/instability-of-the-kaluza-klein-vacuum/ |
-| Un laboratorio de Suecia sacudió el vacío y salió luz (2011) | C. M. Wilson et al. (Chalmers), Nature 479, 376-379 (2011). doi:10.1038/nature10561. Eran fotones de microondas, no luz visible |
-
-- La burbuja de Witten se calculó para un modelo con una dimensión extra. El propio
-  artículo dice que los fermiones elementales lo estabilizarían; de ahí «en ciertos
-  universos» y «quizá en el nuestro sea imposible».
-- Comprobado con resúmenes y fichas de búsqueda, no leyendo los artículos completos.
+Imágenes de la Tierra: NASA Blue Marble y Black Marble (paquete three-globe). Letra: Barlow Condensed (OFL).
