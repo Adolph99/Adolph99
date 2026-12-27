@@ -46,10 +46,12 @@ def s2(z, x0, y0, x1, y1):
     import rasterio
     N = 256 << z; lo0, la1 = inv(x0 / N, y0 / N); lo1, la0 = inv(x1 / N, y1 / N); q = 360 / N; f = min(16, max(1, 2 ** int(math.log2(q / (1 / 12000)) + .35))); n = 12000 // f
     L0, B0, L1, B1 = math.floor(lo0), math.floor(la0), math.floor(lo1) + 1, math.floor(la1) + 1
-    big = np.zeros(((B1 - B0) * n, (L1 - L0) * n, 4), np.uint16)
+    lon, _ = inv((np.arange(x0, x1) + .5) / N, .5); _, lat = inv(0, (np.arange(y0, y1) + .5) / N); fx, fy = (lon - L0) * n - .5, (B1 - lat) * n - .5
+    cx, cy = max(0, int(fx.min()) - 3), max(0, int(fy.min()) - 3); dx, dy = min((L1 - L0) * n, int(fx.max()) + 4), min((B1 - B0) * n, int(fy.max()) + 4)      # solo el recorte que hace falta, no las teselas enteras
+    big = np.zeros((dy - cy, dx - cx, 4), np.uint16)
     def one(a):
         lo, la = a; b = f"{'N' if la >= 0 else 'S'}{abs(la):02d}"; t = f"{b}{'E' if lo >= 0 else 'W'}{abs(lo):03d}"; p = f"{CACHE}/s2/{t}_{n}.npy"
-        if os.path.exists(p): r = np.load(p)
+        if os.path.exists(p): r = np.load(p, mmap_mode="r")
         else:
             os.makedirs(os.path.dirname(p), exist_ok=True); r = np.zeros((0,), np.uint16)
             for i in range(4):
@@ -59,11 +61,12 @@ def s2(z, x0, y0, x1, y1):
                 except rasterio.errors.RasterioIOError as e:
                     if "404" in str(e) or "not recognized" in str(e) or "does not exist" in str(e): break
             np.save(p + f".{os.getpid()}.npy", r); os.replace(p + f".{os.getpid()}.npy", p)
-        if r.size: big[(B1 - 1 - la) * n:(B1 - la) * n, (lo - L0) * n:(lo - L0 + 1) * n] = r
+        if r.size:
+            X, Y = (lo - L0) * n, (B1 - 1 - la) * n; a0, b0, a1, b1 = max(X, cx), max(Y, cy), min(X + n, dx), min(Y + n, dy)
+            if a1 > a0 and b1 > b0: big[b0 - cy:b1 - cy, a0 - cx:a1 - cx] = r[b0 - Y:b1 - Y, a0 - X:a1 - X]
     with ThreadPoolExecutor(12) as ex: list(ex.map(one, [(i, j) for j in range(B0, B1) for i in range(L0, L1)]))
-    lon, _ = inv((np.arange(x0, x1) + .5) / N, .5); _, lat = inv(0, (np.arange(y0, y1) + .5) / N)
-    mapx = np.broadcast_to(((lon - L0) * n - .5).astype(np.float32), (y1 - y0, x1 - x0)); mapy = np.broadcast_to(((B1 - lat) * n - .5).astype(np.float32)[:, None], mapx.shape)
-    r = cv2.remap(big.astype(np.float32), mapx, mapy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    mapx = np.broadcast_to((fx - cx).astype(np.float32), (y1 - y0, x1 - x0)); mapy = np.broadcast_to((fy - cy).astype(np.float32)[:, None], mapx.shape)
+    big = big.astype(np.float32); r = cv2.remap(big, mapx, mapy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
     return r, (r[..., :3].min(2) > 1).astype(np.float32)
 
 def ancho(a, r):
@@ -152,7 +155,7 @@ def _level(z, x0, y0, x1, y1):
     if os.path.exists(p): d = np.load(p); return d["c"], d["h"]
     N = 256 << z; W, H = x1 - x0, y1 - y0; hz = min(z, 13); k = 1 << (z - hz); wm = 1080 / N
     h = mosaic("te", hz, x0 // k, y0 // k, -(-x1 // k), -(-y1 // k))
-    if k > 1: h = cv2.resize(h, (W, H), interpolation=cv2.INTER_CUBIC)
+    if k > 1: h = cv2.resize(np.maximum(h, -1.).astype(np.float32), (W, H), interpolation=cv2.INTER_CUBIC)      # el fondo del mar no cuenta: al ampliar levantaba muros junto a los arrecifes
     lat = float(inv(0, (y0 + y1) / 2 / N)[1]); sh = luces(np.maximum(h, 0), 40075016 * math.cos(math.radians(lat)) / N, 1.15); zb = min(z, 8); kb = 1 << (z - zb)
     bm = mosaic("bm", zb, x0 // kb, y0 // kb, -(-x1 // kb), -(-y1 // kb))
     if kb > 1: bm = cv2.resize(bm, (W, H), interpolation=cv2.INTER_CUBIC)

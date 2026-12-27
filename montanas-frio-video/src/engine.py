@@ -1,5 +1,5 @@
 """Motor de mapas: plano mercator con relieve real, cámara cenital o inclinada, países que se levantan y rotulación."""
-import math, os, re, pickle, numpy as np, moderngl, shapely, cv2
+import json, math, os, re, pickle, numpy as np, moderngl, shapely, cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import geo
 W, H, FPS = 1080, 1920, int(os.environ.get("FPS", 60)); ESC = float(os.environ.get("ESC", 1)); FOV = math.radians(34); ASP = H / W; DIST = ASP / 2 / math.tan(FOV / 2); HERE = os.path.dirname(__file__)
@@ -95,7 +95,9 @@ def plan(cam, t0, t1):
     r = []
     for z, b in sorted(box.items()):
         z = int(max(2, min(z, 14))); N = 256 << z; g = 512 if z > 8 else 128; q = [math.floor(b[0] * N / g) * g, max(0, math.floor(b[1] * N / g) * g), math.ceil(b[2] * N / g) * g, min(N, math.ceil(b[3] * N / g) * g)]; r.append((z, *q))
-    return r
+    u = {}      # el nivel 15 no existe: si se pide, es otra vez el 14; queda un solo recorte por nivel
+    for z, a, b, c, d in r: o = u.get(z, (a, b, c, d)); u[z] = (min(o[0], a), min(o[1], b), max(o[2], c), max(o[3], d))
+    return [(z, *q) for z, q in sorted(u.items())]
 
 COMMON = """
 #version 330
@@ -344,8 +346,8 @@ class Engine:
             f = f.replace(a, "void main(){ vec4 g_=texelFetch(gbu,ivec2(gl_FragCoord.xy),0); if(g_.w<.5) discard; p0=g_.xy; z=g_.z; P=esf(vec3(p0,z)); p=p0; "
                 "ivec2 I0=ivec2(gl_FragCoord.xy),M0=textureSize(gbu,0)-1; vec2 gx_=vec2(1e3),gy_=vec2(1e3); for(int i=-1;i<2;i+=2){vec4 q=texelFetch(gbu,clamp(I0+ivec2(i,0),ivec2(0),M0),0); vec2 e=q.xy-p0; if(q.w>.5&&dot(e,e)>0.&&dot(e,e)<dot(gx_,gx_)) gx_=e; q=texelFetch(gbu,clamp(I0+ivec2(0,i),ivec2(0),M0),0); e=q.xy-p0; if(q.w>.5&&dot(e,e)>0.&&dot(e,e)<dot(gy_,gy_)) gy_=e;} "
                 "{float l1=length(gx_),l2=length(gy_); if(l1>1e2) l1=l2; if(l2>1e2) l2=l1; float m=min(max(l1,l2),min(l1,l2)*6.); if(m>1e2) m=1e-3; lA=log2(m*uA.z*float(textureSize(cA,0).x)); lB=log2(m*uB.z*float(textureSize(cB,0).x)); lC=log2(m*uC.z*float(textureSize(cC,0).x));}")      # detalle de textura medido solo dentro de la misma ladera: sin puntos oscuros en los bordes
-            n0 = f.count("texture(hB,"); f = f.replace("texture(cA,", "tA_(").replace("texture(cB,", "tB_(").replace("texture(cC,", "tC_(").replace("texture(hB,", "tH_("); a = "vec2 mundo(vec2 q)"; assert a in f and n0
-            f = f.replace("uniform sampler2D gbu;", "uniform sampler2D gbu,hA; float lA=0.,lB=0.,lC=0.;").replace(a, "vec4 tA_(vec2 q){return textureLod(cA,q,lA);} vec4 tB_(vec2 q){return textureLod(cB,q,lB);} vec4 tC_(vec2 q){return textureLod(cC,q,lC);} vec4 tH_(vec2 q){vec4 h=textureLod(hB,q,lB); if(wA<=0.) return h; vec2 e=(q-uB.xy)/uB.zw*uA.zw+uA.xy,k=min(e,1.-e); return mix(h,textureLod(hA,e,lA),smoothstep(0.,.03,min(k.x,k.y))*wA);}\n" + a, 1); p = s.c.program(vertex_shader=LLENO, fragment_shader=f); s.var[k] = p, s.c.vertex_array(p, [])
+            n0 = f.count("texture(hB,"); f = f.replace("textureLod(cA,", "tA_(").replace("textureLod(cB,", "tB_(").replace("textureLod(cC,", "tC_(").replace("texture(cA,", "tA_(").replace("texture(cB,", "tB_(").replace("texture(cC,", "tC_(").replace("texture(hB,", "tH_("); a = "vec2 mundo(vec2 q)"; assert a in f and n0
+            f = f.replace("uniform sampler2D gbu;", "uniform sampler2D gbu,hA,hC; float lA=0.,lB=0.,lC=0.;").replace(a, "uniform vec3 eA0,eA1,eB0,eB1,eC0,eC1; vec4 em(vec4 q,vec3 g,vec3 o){return vec4(mix(clamp(q.rgb*g+o,0.,1.),q.rgb,smoothstep(.03,.10,q.b-q.r)),q.a);}   // empalme de color entre recortes, solo en tierra\nvec4 tA_(vec2 q){return em(textureLod(cA,q,lA),eA0,eA1);} vec4 tB_(vec2 q){return em(textureLod(cB,q,lB),eB0,eB1);} vec4 tC_(vec2 q){return em(textureLod(cC,q,lC),eC0,eC1);} vec4 tA_(vec2 q,float l){return em(textureLod(cA,q,l),eA0,eA1);} vec4 tB_(vec2 q,float l){return em(textureLod(cB,q,l),eB0,eB1);} vec4 tC_(vec2 q,float l){return em(textureLod(cC,q,l),eC0,eC1);} vec4 tH_(vec2 q){vec4 h=textureLod(hB,q,lB); vec2 k=min(q,1.-q); float m=smoothstep(0.,.03,min(k.x,k.y)); if(m<1.) h=mix(textureLod(hC,(q-uB.xy)/uB.zw*uC.zw+uC.xy,lC),h,m); if(wA<=0.) return h; vec2 e=(q-uB.xy)/uB.zw*uA.zw+uA.xy; k=min(e,1.-e); return mix(h,textureLod(hA,e,lA),smoothstep(0.,.03,min(k.x,k.y))*wA);}\n" + a, 1); p = s.c.program(vertex_shader=LLENO, fragment_shader=f); s.var[k] = p, s.c.vertex_array(p, [])
             if not hasattr(s, "pge"): s.pge = s.c.program(vertex_shader=fija(TER_V, ap), fragment_shader=fija(GEO_F, ap)); s.vge = s.c.vertex_array(s.pge, [(s.mb[0], "2f", "g")], s.mb[1])
         return s.var[k]
     def set(s, p, **k):
@@ -356,7 +358,7 @@ class Engine:
     def load(s, cam, t0, t1, fuente=None):
         fuente = fuente or geo.level
         for l in s.lev: l["c"].release(); l["h"].release()
-        s.lev = []; pl = plan(cam, t0, t1)
+        s.lev = []; pl = plan(cam, t0, t1); p = f"{geo.CACHE}/empalme_{ESC}.json"; s.emp = (json.load(open(p)) if os.path.exists(p) else {}).get(f"{t0:.3f}", {}); s.seg = (t0, t1)
         for z, x0, y0, x1, y1 in pl:
             c, h = fuente(z, x0, y0, x1, y1); h = liso_alt(h); N = 256 << z; a = s.c.texture((c.shape[1], c.shape[0]), 4, c.tobytes()); a.build_mipmaps(); a.filter = (moderngl.LINEAR_MIPMAP_LINEAR, moderngl.LINEAR); b = s.c.texture((h.shape[1], h.shape[0]), 1, h.tobytes(), dtype="f4", alignment=1); b.build_mipmaps(); b.filter = (moderngl.LINEAR_MIPMAP_LINEAR, moderngl.LINEAR)
             for q in (a, b): q.repeat_x = q.repeat_y = False
@@ -456,6 +458,8 @@ class Engine:
         if fr.noche > 0: s.campo(gs, mk)
         c.blend_func = moderngl.SRC_ALPHA, moderngl.ONE_MINUS_SRC_ALPHA; s.fm.use(); s.fm.clear(.02, .05, .08, 1, depth=1); c.disable(moderngl.DEPTH_TEST | moderngl.BLEND); s.set(s.pcielo, rayo=v.ray, ojo=tuple(v.eye), solL=sL, glo=v.glo, baja=float(cm["h0"] * v.kz), exo=float(s.exo)); s.vcielo.render(moderngl.TRIANGLES, vertices=3); c.enable(moderngl.DEPTH_TEST); c.disable(moderngl.BLEND); pad = lambda q, d: q + [d] * (12 - len(q))
         ub.update(cA=0, cB=1, cC=2, m0=6, m1=7, m2=9, mk=mk, sesgo=0., dim=fr.dim, desat=fr.desat, ng=len(gs), tint=pad([(*g["col"], g["on"]) for g in gs], (0, 0, 0, 0)), lifts=pad([g["lift"] for g in gs], 0.), glow=pad([g["k"] for g in gs], 0.), luz=pad([g.get("luz", 0.) for g in gs], 0.), noche=fr.noche, campo=11, kfoc=(6.5, .84), eye=tuple(v.eye), haze=.075 * math.sin(v.p) ** 1.5, gq=(v.x, v.y, v.w, 0.), capa=tuple(fr.capa), lift=0.)
+        w = clamp((t - s.seg[0]) / (s.seg[1] - s.seg[0])); w = 1 - w * w * (3 - 2 * w)
+        for l, n in ((A, "A"), (B, "B"), (far, "C")): g, o = s.emp.get(str(l["z"]), ((1,) * 3, (0,) * 3)); ub[f"e{n}0"], ub[f"e{n}1"] = tuple(1 + (q - 1) * w for q in g), tuple(q * w for q in o)
         ub.update(paso=(1.12 / s.gx / DIST, 1.17 * ASP / s.gy / DIST), trui=17, tlst=16, blst=s.blst, klst=fr.klst, kalt=fr.kalt, t0=fr.t0, lnoc=fr.lnoc, nev=fr.nev, cota=fr.cota); ub.update(solido=.62, tie=t, hielo=fr.hielo, mar0=fr.mar0, exo=float(s.exo), corte=co)
         base = (len(gs), fr.noche > 0, tuple(i for i, g in enumerate(gs) if g["lift"] > 0)); assert not (fr.bultos or fr.corte or fr.losa or fr.pas or fr.mar0 or s.exo), 'efecto quitado de este motor'; pt, vt = s.terreno(-1, *base, tuple(q for q, x in (('nube', fr.nube), ('hielo', fr.hielo), ('klst', fr.klst), ('kalt', fr.kalt), ('nev', fr.nev)) if x <= .003))
         if fr.losa > 0: ub["ivi"] = (*ub["ivi"][:3], 0.)

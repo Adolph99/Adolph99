@@ -1,10 +1,10 @@
 #!/bin/bash
 # tools/render.sh salida.mp4      ESC=.5 FPS=30 ligera (por defecto) | ESC=1 FPS=60 CRF=17 final. SEGUIR=1 retoma los tramos que falten.
-cd "$(dirname "$0")/.." && export ESC=${ESC:-.5} FPS=${FPS:-30} LP_NUM_THREADS=1 OMP_NUM_THREADS=1; D=out/r_${ESC}_$FPS; mkdir -p $D; [ -n "$SEGUIR" ] || rm -f $D/*; python3 src/precarga.py ${P:-4} && python3 tools/mezcla.py || exit 1
+cd "$(dirname "$0")/.." && export ESC=${ESC:-.5} FPS=${FPS:-30} LP_NUM_THREADS=1 OMP_NUM_THREADS=1; D=out/r_${ESC}_$FPS; mkdir -p $D; [ -n "$SEGUIR" ] || rm -f $D/*; python3 src/precarga.py ${P:-4} && python3 src/empalme.py 3 && python3 tools/mezcla.py || exit 1
 python3 - $D > $D/lista <<'PY'
-import sys; sys.path.insert(0, "src"); from escenas import CORTES, FIN; from engine import FPS      # los tramos acaban donde se cambian las texturas; los largos se parten
+import sys, os; sys.path.insert(0, "src"); from escenas import CORTES, FIN; from engine import FPS      # los tramos acaban donde se cambian las texturas; los largos se parten
 F = int(FIN * FPS); c = [0]
-for a, b in zip(CORTES, CORTES[1:]): n = max(1, round((b - a) / 3)); c += [min(F, round((a + (b - a) * (i + 1) / n) * FPS)) for i in range(n)]
+for a, b in zip(CORTES, CORTES[1:]): n = max(1, round((b - a) / float(os.environ.get('TRAMO', 3)))); c += [min(F, round((a + (b - a) * (i + 1) / n) * FPS)) for i in range(n)]
 c = sorted(set(c)); g = [0]
 for x in c[1:]:
     if x - g[-1] >= 1.4 * FPS or x == F: g.append(x)
