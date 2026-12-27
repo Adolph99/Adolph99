@@ -33,10 +33,10 @@ class Vista:
         Q = Q[:, :2] / Q[:, 3:]; Z = np.zeros((len(G), 3)); g = np.c_[G, np.ones(len(G))]; A = np.r_[np.c_[g, Z, -Q[:, :1] * g], np.c_[Z, g, -Q[:, 1:] * g]]; return np.linalg.svd(A)[2][-1].reshape(3, 3)
 class Camara:
     """claves: (t, lon, lat, w, inclinación°, giro°, altura en vueltas al mundo, 'v'iaje o 'l'ento)"""
-    def __init__(s, k): s.k = [(q[0], np.array([float(mx(q[1])), float(my(q[2])), q[3], math.radians(q[4]), math.radians(q[5]), q[6]]), q[7]) for q in k]
+    def __init__(s, k): s.k = [(q[0], np.array([float(mx(q[1])), float(my(q[2])), q[3], math.radians(q[4]), math.radians(q[5]), q[6] / q[3]]), q[7]) for q in k]
     def crudo(s, t):
         k = s.k; i = max(0, min(len(k) - 2, sum(t >= q[0] for q in k) - 1)); (t0, a, _), (t1, b, e) = k[i], k[i + 1]; u = clamp((t - t0) / (t1 - t0)); v = u if e == "l" else u * u * (3 - 2 * u)
         x, y, w = vuelo(a, b, v); alto = clamp(math.log(max(1., w / max(a[2], b[2]))) / 1.4); g = a[3:] + (b[3:] - a[3:]) * v; return np.array([x, y, math.log(w), g[0] * (1 - .72 * alto), g[1], g[2]])
     def at(s, t, v=.16):
         """media suave en el tiempo: sin tirones al salir ni al llegar"""
-        n = 6; q = [(math.cos(math.pi * j / (2 * n + 2)) ** 2, s.crudo(t + v * j / n)) for j in range(-n, n + 1)]; G = sum(a for a, _ in q); W = np.array([a for a, _ in q]); C = np.array([c for _, c in q]); I = W * np.exp(-C[:, 2]); m = (W[:, None] * C).sum(0) / G; m[:2] = (I[:, None] * C[:, :2]).sum(0) / I.sum(); w = math.exp(m[2]); return Vista(m[0], m[1], w, m[3], m[4], m[5] / w)
+        n = 6; q = [(math.cos(math.pi * j / (2 * n + 2)) ** 2, s.crudo(t + v * j / n)) for j in range(-n, n + 1)]; G = sum(a for a, _ in q); W = np.array([a for a, _ in q]); C = np.array([c for _, c in q]); I = W * np.exp(-C[:, 2]); m = (W[:, None] * C).sum(0) / G; m[:2] = (I[:, None] * C[:, :2]).sum(0) / I.sum(); w = math.exp(m[2]); return Vista(m[0], m[1], w, m[3], m[4], m[5])

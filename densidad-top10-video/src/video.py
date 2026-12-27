@@ -19,8 +19,8 @@ def claves():
         lo, la, w, p, g = casa(k); alto = -.13 * w if DEN[k] < 4000 else -.06 * w; f = (INI[ORD[i + 1]] - b(1.95)) if k != "SGP" else b(54.8)
         K += [(INI[k] + .10, lo, la, w * 1.03, p, g - 9, alto, "v"), (f, lo, la, w * .93, p + 2.5, g + 12, alto, "l")]
     lo, la, w, p, g = casa("MCO"); h = KH * DEN["MCO"] * w
-    for t, dx, z, p_, g_, alto, q in ((b(58), .0, 1.04, p, g - 6, -.10 * w, "v"), (LANZA, .0, 1., p, g, -.10 * w, "l"), (LANZA + b(1.8), .02, 1.15, 66, g + 10, .20 * h, "v"), (CIMA - b(3.4), 0, 1.32, 77, g + 50, .84 * h, "v"), (CIMA - b(.6), 0, 1.95, 78, g + 74, .40 * h, "v"), (CIMA + b(.6), 0, 2.0, 78, g + 80, .40 * h, "l")): K.append((t, *al_lado(lo, la, w * z, g_, dx), w * z, p_, g_, alto, q))
-    K += [(GLOBO + b(2.0), 44, 5, .44, 0, 0, 0, "v"), (FIN + 1, 64, 5, .42, 0, 0, 0, "l")]
+    for t, dx, z, p_, g_, alto, q in ((b(58), .0, 1.04, p, g - 6, -.10 * w, "v"), (LANZA, .0, 1., p, g, -.10 * w, "l"), (LANZA + b(1.8), .09, 1.15, 66, g + 10, .20 * h, "v"), (CIMA - b(3.4), .10, 1.32, 77, g + 50, .84 * h, "v"), (CIMA - b(.6), .09, 1.95, 78, g + 74, .40 * h, "v"), (CIMA + b(.6), .09, 2.0, 78, g + 80, .40 * h, "l")): K.append((t, *al_lado(lo, la, w * z, g_, dx), w * z, p_, g_, alto, q))
+    K += [(GLOBO + b(2.0), 54, 5, .47, 0, 0, 0, "v"), (FIN + 1, 63, 5, .455, 0, 0, 0, "l")]
     return K
 CAM = Camara(claves())
 def torre(k, t):
@@ -59,9 +59,11 @@ def estado(t):
         if k == "ESP": h, p = (.022 * sale(t, SUBE_ESP, .5), math.exp(-max(0, t - SUBE_ESP) * 3)) if t > SUBE_ESP else (0., 0.); h *= 1 - ss(t, b(6.4), b(7.2)); return (k, h, 9000., .6 * ss(t, .2, 2), .42 * ss(t, .6, b(4)), .5 * ss(t, 0, b(4)), p * .5)
         h, p = torre(k, t); T0 = SUBE[k]; y = ss(t, T0 - (.55 if k != 'MCO' else 1.5), T0) * (1 - .55 * ss(t, T0, T0 + .6)); return (k, h, DEN[k], y, .10 * y + .55 * min(1., h / .05) ** .5 * (1 + .5 * p), .25 * y, p)
     A, B = q(a), q(o[i2]); v = CAM.at(t); lw = math.log(v.w)
-    f = dict(t=t, A=A, B=B, porH=1 / KH, nlu=.05 + 1.5 * ss(lw, math.log(.004), math.log(.03)), dia=.14 + .16 * ss(t, b(56), b(58)) * (1 - ss(t, LANZA + 1, LANZA + 3)), hmax=1500 if P[a][6] >= 9 or P[o[i2]][6] >= 9 else 0, exag=1.7, temblor=temblor(t), velo=1. + ss(t, LANZA + .4, LANZA + 1.6) * (1 - ss(t, GLOBO - .5, GLOBO + .3)), expo=ss(t, -.25, .25) * (1 - ss(t, FIN - .7, FIN - .05)))
+    from geo import mx, my; lejos = lambda k: (lambda c: math.hypot((v.x - float(mx(c[0])) + .5) % 1 - .5, v.y - float(my(c[1]))))(casa(k))
+    if lejos(B[0]) < lejos(A[0]): A, B = B, A      # manda el suelo del país más cercano: sus fotos finas
+    f = dict(t=t, A=A, B=B, porH=1 / KH, nlu=.05 + 1.5 * ss(lw, math.log(.004), math.log(.03)), dia=.14 + .16 * ss(t, b(56), b(58)) * (1 - ss(t, LANZA + 1, LANZA + 3)), hmax=1500 if P[a][6] >= 9 or P[o[i2]][6] >= 9 else 0, exag=1.7, temblor=temblor(t), velo=1. + ss(t, LANZA + .4, LANZA + 1.6) * (1 - ss(t, GLOBO - .5, GLOBO + .3)) + .9 * ss(t, INI["MDV"] - .3, INI["MDV"] + .3) * (1 - ss(t, INI["MDV"] + b(3.3), INI["MDV"] + b(4))), expo=ss(t, -.25, .25) * (1 - ss(t, FIN - .7, FIN - .05)))
     if t < b(7.4): f["gente"] = (GENTE, t, 2.0, 1.); f["apaga"] = 1 - .80 * ss(t, .6, b(4)) * (1 - ss(t, b(5.5), b(7))); f["solo"] = 1.
-    if t > GLOBO - .3: u = lambda i: 1 - (1 - clamp((t - GLOBO - .12 * i) / 1.0)) ** 3; esc = 1.0 / DEN["MCO"]; f["haces"] = [(P[k][1], P[k][2], esc * DEN[k] * u(i) + 1e-4, DEN[k] * u(i) + 1, .013 + .006 * (k == "MCO")) for i, k in enumerate(ORD)]; f["velo"] = .6; f["nlu"] = .8
+    if t > GLOBO - .3: u = lambda i: 1 - (1 - clamp((t - GLOBO - .45 - .12 * i) / 1.0)) ** 3; fi = min(1., v.w / .40); esc = 1.0 / DEN["MCO"]; f["haces"] = [(P[k][1], P[k][2], esc * DEN[k] * u(i) + 1e-4, DEN[k] * u(i) + 1, (.013 + .006 * (k == "MCO")) * fi) for i, k in enumerate(ORD)]; f["velo"] += (.6 - f["velo"]) * ss(t, GLOBO - .3, GLOBO + .8); f["nlu"] = min(f["nlu"], 1.55 - .75 * ss(t, GLOBO - .3, GLOBO + .8))
     if LANZA < t < LANZA + 2.2: f["polvo"] = polvo(v, "MCO", t, LANZA)
     if SUBE_ESP < t < SUBE_ESP + 2: f["polvo"] = polvo(v, "ESP", t, SUBE_ESP, .7)
     return v, f
@@ -118,11 +120,11 @@ def textos(im, t, v):
             if k == "BGD": a *= 1 - ss(v.w / w, 1.35, 1.7)
             if a > .01: linea(im, x - 8, y, x - 62, y, (1, 1, 1), a * .8); rotulo(im, P[k][0], x - 76, y, 50, (1, 1, 1), a, 600, 1.)
     if t > GLOBO:
-        a = ss(t, GLOBO + b(2.2), GLOBO + b(3)) * (1 - ss(t, FIN - .9, FIN - .4))
+        a = ss(t, GLOBO + b(2.9), GLOBO + b(3.6)) * (1 - ss(t, FIN - .9, FIN - .4))
         for k, dy in (("MCO", 0), ("SGP", 0)):
             esc = 1.0 / DEN["MCO"]; R = 1 / (2 * math.pi); la = P[k][2]; x, y, ok = v.punto(P[k][1], la, esc * DEN[k] / (2 * math.pi * math.cos(v.lat))); vis = ss(v.punto(P[k][1], la, 0)[0], 60, 140) * (1 - ss(v.punto(P[k][1], la, 0)[0], 860, 930))
-            q = clamp(x, 200, 800); rotulo(im, P[k][0], q, y - 88, 54, (1, 1, 1), a * vis, 600, .5); rotulo(im, miles(DEN[k]), q, y - 42, 46, ORO, a * vis, 700, .5)
-        a2 = ss(t, GLOBO + b(3), GLOBO + b(3.8)) * (1 - ss(t, FIN - .9, FIN - .4)); rotulo(im, f"El mundo promedia {D['mundo']} hab./km²", 502, 1190, 62, (1, 1, 1), a2, 600, .5); a3 = ss(t, GLOBO + b(5), GLOBO + b(5.8)) * (1 - ss(t, FIN - .9, FIN - .4)); rotulo(im, "Mónaco, casi 300 veces eso", 502, 1268, 62, ORO, a3, 700, .5)
+            q = clamp(x, 200, 800); y = max(y, 462) - 12 * (k == "SGP"); rotulo(im, P[k][0], q, y - 88, 54, (1, 1, 1), a * vis, 600, .5); rotulo(im, miles(DEN[k]), q, y - 42, 46, ORO, a * vis, 700, .5)
+        a2 = ss(t, GLOBO + b(3.8), GLOBO + b(4.6)) * (1 - ss(t, FIN - .9, FIN - .4)); rotulo(im, f"El mundo promedia {D['mundo']} hab./km²", 502, 1190, 62, (1, 1, 1), a2, 600, .5); a3 = ss(t, GLOBO + b(5.6), GLOBO + b(6.4)) * (1 - ss(t, FIN - .9, FIN - .4)); rotulo(im, "Mónaco, casi 300 veces eso", 502, 1268, 62, ORO, a3, 700, .5)
     return im
 E_ = None
 def cuadro(t):

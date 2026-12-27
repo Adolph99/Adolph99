@@ -146,7 +146,7 @@ class Motor:
         s.pon("suelo", **com, dia=f.get("dia", .1), nlu=f.get("nlu", 1.), apaga=f.get("apaga", 1.), tA=tor(f["A"], A), tB=tor(f["B"], B), esA=(math.cos(esp), math.sin(esp), float(f.get("solo", 0)), 0.), faroI=0.); s.fm.use(); s.fm.clear(0, 0, 0, 1, depth=1); s.va["suelo"].render(moderngl.TRIANGLES, vertices=3)
         for j, (L, q) in enumerate(((A, f["A"]), (B, f["B"]))):     # q: código, altura (anchos del encuadre), densidad que marca, contorno, luz, resalte, pulso
             k = L["w"] / v.w; dx = L["x"] - v.x; dx -= round(dx); loc = (dx / v.w, (v.y - L["y"]) / v.w, k)
-            if L["edi"] is not None and v.w < 6 * L["w"]: m = k; s.pon("edi", **com, loc=loc, alt_=q[1] * k, mzk={"MCO": 1.7, "VAT": 1.05}.get((f["A"], f["B"])[j][0], 1.4), hz=q[1], porH=f["porH"], luzT=q[4], mk=1.5e-0 * 7.6 / lugares.P[(f["A"], f["B"])[j][0]][3] / 1.5, fin=1., quien=0.); L["edi"].render()
+            if L["edi"] is not None and v.w < 6 * L["w"]: m = k; ba = 1 - ss(v.w / L["w"], 1.9, 5.); s.pon("edi", **com, loc=loc, alt_=q[1] * k, mzk={"MCO": 1.7, "VAT": 1.05}.get((f["A"], f["B"])[j][0], 1.4) * (1.15 * ba - .15), hz=q[1], porH=f["porH"], luzT=q[4], mk=1.5e-0 * 7.6 / lugares.P[(f["A"], f["B"])[j][0]][3] / 1.5, fin=1., quien=0.); L["edi"].render()
             if q[1] <= 1e-5: continue
             b = dict(loc=loc, alt_=q[1] * k, hz=q[1], porH=f["porH"], pulso=q[6], fin=1.); s.pon("muro", **com, **b, celda=f.get("celda", (.0085, .0105))); L["muro"].render(); s.pon("tapa", **com, **b, cual=j); L["tapa"].render()
         if f.get("haces"): s.haces(v, f["haces"], com)
