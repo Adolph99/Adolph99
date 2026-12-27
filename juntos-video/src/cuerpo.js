@@ -91,5 +91,11 @@ module.exports = n => {
   };
   /** Huella de una manita: rechoncha, dedos hacia arriba. */
   const huella = (c, x, y, s, col, r = 0) => {c.save(); c.translate(x, y); c.rotate(r); mano(c, 0, 2 * s, Math.PI, 'abi', -1, {s: 1.18 * s, sil: col, mas: 1.1}); c.restore();};
-  return {miembro, brazo, mano, enMano, pinta, brazoSobre, roce, dentroF, dentroLado, pierna, zapato, zapatoF, cuello, torsoLado, torsoF, manoGrande, huella, muneca, BRAZO, DEDOS};
+  // ---------- el modelo sencillo, que es el que se usa ----------
+  /** Brazo de cápsula con mano de bola. */
+  const brazoB = (c, raiz, codo, h, col, k = 1) => {n.limb(c, [raiz, codo, [h.x, h.y]], 20 * k, col); if (h.t) circ(c, h.x, h.y, 11.5 * (h.s || 1), h.col || PIEL, 4);};
+  const bola = (c, h) => circ(c, h.x, h.y, 11.5 * (h.s || 1), h.col || PIEL, 4);
+  const zapatoB = (c, f, a, col, sil, suela) => {const h = [f[0] - Math.sin(a) * 4, f[1] - Math.cos(a) * 4], t = [f[0] + Math.sin(a) * 22, f[1] + Math.cos(a) * 22], m = [Math.cos(a), -Math.sin(a)]; line(c, [h, t], 25, INK); line(c, [h, t], 16, col); if (suela) line(c, [[h[0] - m[0] * 6, h[1] - m[1] * 6], [t[0] - m[0] * 6, t[1] - m[1] * 6]], 3.2, suela);};
+  const dentroB = (c, J, T, o, f) => {const a = Math.atan2(J.hip[0] - J.sh[0], J.hip[1] - J.sh[1]), w = 17 * (o.k || 1); c.save(); c.translate(...J.sh); c.rotate(-a); n.rr(c, -w, 4 - w, 2 * w, T + 2 * w - 4, w); c.rotate(a); c.translate(-J.sh[0], -J.sh[1]); c.clip(); f(); c.restore();};
+  return {zapatoDet: zapato, zapato: zapatoB, brazo: brazoB, pinta: bola, dentroLado: dentroB, miembro, mano, enMano, brazoSobre, roce, dentroF, pierna, zapatoF, cuello, torsoLado, torsoF, manoGrande, huella, muneca, BRAZO, DEDOS};
 };

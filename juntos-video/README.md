@@ -1,15 +1,15 @@
 # «Juntos»
 
-Historia corta (35,7 s, 9:16), sin voces, inspirada en la estructura del reel DhavaYtgbIq (allí son dos hermanos; aquí, un
-padre y su hijo). Un niño empuja el bote «él solo»: «¡No me ayudes, papá!». La cámara se aleja y se ve que el papá tiraba de
-la cuerda desde el agua: «Sí, hijo. Tú solito». Tras una vida de ayudas calladas, es el papá quien empuja el bote, y el hijo
-quien tira de la cuerda sin decirlo. Lo entiende, recuerda aquella mañana y se abrazan.
+Historia corta (47,6 s, 9:16), sin voces ni diálogos, inspirada en la estructura del reel DhavaYtgbIq (allí son dos hermanos;
+aquí, un padre y su hijo). Un niño empuja el bote «él solo» y la cámara se aleja: el papá tiraba de la cuerda desde el agua.
+Años después es el papá quien empuja, y el hijo quien tira de la cuerda sin decirlo. Lo entiende y se abrazan.
+El bote se llama MARINA, como la mamá, que muere al principio.
 
-- El pañuelo rojo pasa del papá al hijo: envuelve el almuerzo en el bus, está en su escritorio y vuelve en su cuello.
+- El pañuelo rojo de Marina pasa al papá, al hijo y a la nieta: envuelve el almuerzo en el bus, está en su escritorio y vuelve en su cuello.
 - Música: la del reel de referencia. El audio no está en el repositorio porque es de terceros. Pulso .6545 s; la explosión
   entra en 10,42 s, el último golpe en 24,15 s (se mueve el bote) y otro suave en 29,37 s (entiende y lo abraza).
 - `src/escenas.js` historia, tiempos y luces · `src/lugares.js` fondos · `src/cosas.js` bote, bici, bus y utilería ·
-  `src/reparto.js` el papá y el hijo a cualquier edad, de perfil y de frente, y sus posturas.
+  `src/reparto.js` la familia a cualquier edad, de perfil, y sus posturas.
 - `src/nucleo.js`, `cuerpo.js`, `luz.js`, `escena.js`, `gente.js`, `frente.js`, `cuadro.js`: motor de `papa-video`.
 
 ```
@@ -20,9 +20,16 @@ sh tools/render.sh out/final.mp4 1080 1 16           # versión final, 60 fps
 node tools/hoja.js out/hoja.jpg 6 330 1 5.6 13.3     # fotogramas en esos segundos (NIVEL=.2, más rápido)
 ```
 
-## Segunda vuelta del golpe (34,6 s al final)
+## Versión 3: MARINA, sin diálogos
 
-Pedida por el usuario tras ver la primera versión: después del abrazo vuelve el golpe fuerte de la canción.
-`V1` los dos saltando olas, `V2` el hijo devuelve el «Yo ya comí» y parten el pescado, `V3` el papá en la bici
-(«¡No me sueltes!»), `E4` la nieta empuja el bote y papá y abuelo tiran juntos: «Sí, hija. Tú solita».
-La música la monta `tools/musica.py`: principio de la canción otra vez, 8 pulsos, salto a los 5 últimos y cierre.
+Pedida por el usuario: sin una sola palabra, la mamá muere, el bote lleva su nombre, la tormenta del final la pasan juntos,
+y los personajes usan el modelo de `solo-una-mama-video` (reel DhYGQHpuXYP).
+
+- **0 a 10,4 s**: la familia en la playa. El niño no quiere ayuda; Marina anima desde el bote; el papá tira de la cuerda a escondidas y pide silencio.
+- **10,4 s (golpe)** `M.madre`: la tumba de MARINA con su pañuelo rojo. La cámara se sacude en cada pulso.
+- **13 a 22,2 s**: `bici, cena, mar, zapatos, bus, llamada, corre`, dos pulsos cada una. El papá lleva el pañuelo; el retrato de ella está en la cocina.
+- **22,2 a 34,6 s** `E2`, `E3`: el papá empuja, el hijo tira a escondidas; el recuerdo con Marina a bordo; el abrazo.
+- **34,6 s (golpe)** `V1`: la misma tormenta, ahora juntos; el hijo sujeta al papá. `V2` parten el pescado, `V3` la bici, `E4` la nieta hereda el pañuelo.
+
+`sacude()` (núcleo) mueve la cámara; cada escena declara sus golpes en `sac: [[segundo, fuerza]…]`. `tools/mira.sh` saca hojas de fotogramas en paralelo.
+La música de la segunda vuelta la monta `tools/musica.py`: principio de la canción otra vez, 8 pulsos, salto a los 5 últimos y cierre.
