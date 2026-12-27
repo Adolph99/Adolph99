@@ -3,4 +3,4 @@
 - Fronteras: Natural Earth (dominio público).
 - Luna: color de CelestiaContent y relieve (normales) de Stellarium, a partir de datos de la sonda LRO de la NASA.
 - Música: «The Hope», CC0, https://opengameart.org/content/the-hope (desde el segundo 64). Golpe: CC0, el de `granjero-omaha-video`. Tonos y graves: sintetizados en `tools/mezcla.py`.
-- Tipografía: Barlow Condensed (OFL). Voz provisional: Piper, es_MX «claude» (rhasspy/piper-voices).
+- Tipografía: Barlow Condensed (OFL). Voz: generada por el autor del canal con TTS.

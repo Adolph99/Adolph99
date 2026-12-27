@@ -46,7 +46,7 @@ void main(){ vec2 s=(uv*res*.5-vec2(cam.z,0.))/zoom; vec3 ro=vec3(cam.xy,DD),rd=
     b=b*(1.-ov.a)+ov.rgb; float fr=pow(clamp(1.-dot(n,-rd),0.,1.),3.); vec3 q2=b*(.10+1.12*df)+vec3(.10,.34,.85)*fr*.75; c=mix(q2,c,smoothstep(-.012,0.,mE)); c*=1.-.0*oscE; z=1.; gl_FragDepth=.5+.45*(-p.z/60.);} else gl_FragDepth=.9999;
   if(verL>0.){ float ag=max(mL,0.); vec3 gl=mix(vec3(.55,.68,1.),vec3(1.,.13,.07),rojo); if(!(tE_>0.&&tE_<length(ro-Mp)-RL)) c+=gl*(exp(-ag*7.)*(.40+.9*rojo)+exp(-ag*1.9)*(.10+.32*rojo))*verL;
     if(polvo>0.&&polvo<1.){vec2 q=(ro+rd*dot(Mp-ro,rd)-Mp).xy; float r=length(q)/RL,a=atan(q.y,q.x); float R=1.+polvoS*(1.-pow(1.-polvo,2.6)); float nz=fbm(q*2.3+vec2(polvo*1.2,7.)); float an=ns(vec2(cos(a),sin(a))*3.1+11.); R*=.93+.22*an; float m=smoothstep(R,R-.24-.18*polvo,r)*smoothstep(.72,1.02,r); c=mix(c,vec3(.66,.67,.70)*(.35+.9*nz),m*smoothstep(.22,.72,nz+.22*(1.-polvo))*pow(1.-polvo,1.3)*.92);}
-    if(tM>0.&&(tE_<0.||tM<tE_)){vec3 p=ro+rd*tM,n=(p-Mp)/RL; vec3 k=luna(transpose(Qm)*n,n,-rd,vec3(0)); float fr=pow(clamp(1.-dot(n,-rd),0.,1.),2.6); k+=mix(vec3(.36,.45,.66),vec3(1.,.15,.08),rojo)*fr*(.55+.9*rojo); k=mix(k,k*vec3(1.35,.45,.4),rojo*.45); c=mix(c,k,smoothstep(0.,-.010,mL)*verL); gl_FragDepth=.5+.45*(-p.z/60.);}}
+    if(tM>0.&&(tE_<0.||tM<tE_)){vec3 p=ro+rd*tM,n=(p-Mp)/RL; vec3 k=luna(transpose(Qm)*n,n,-rd,vec3(0)); float fr=pow(clamp(1.-dot(n,-rd),0.,1.),2.6); k+=mix(vec3(.36,.45,.66),vec3(1.,.15,.08),rojo)*fr*(.55+.9*rojo); k=mix(k,k*vec3(1.35,.45,.4),rojo*.28); c=mix(c,k,smoothstep(0.,-.010,mL)*verL); gl_FragDepth=.5+.45*(-p.z/60.);}}
   o=vec4(c,1.);}"""
 LAM=COMUN+"""uniform mat3 Fm,Qe,Qm,Qb; uniform vec3 P,Mp; uniform float k0,k1,frente,rmax,se,mc,alt,gro,ond;
 vec3 pos(vec2 xy,vec3 ll,vec3 lu,float lev,out vec3 n){ float r=length(xy); float q=smoothstep(0.,1.,clamp(frente*1.7-.7*r/rmax,0.,1.)); float k=mix(k0,k1,q); float s=clamp(r*k*.5,-1.,1.),co=sqrt(1.-s*s); vec3 c=vec3(xy*co,-r*s); vec3 nl=vec3(xy*co*k,1.-2.*s*s);
@@ -54,9 +54,9 @@ vec3 pos(vec2 xy,vec3 ll,vec3 lu,float lev,out vec3 n){ float r=length(xy); floa
   if(mc>0.){vec3 d=normalize(mix(na,Qm*lu,mc)); p=Mp+d*(1.7374+h); n=d;} return p;}
 """
 VS_L=LAM+"""in vec2 xy;in vec3 ll;in vec3 lu;in float pa; out vec3 vn,vl;out vec2 vx;flat out int id;out float vz; void main(){vec3 n;vec3 p=pos(xy,ll,lu,0.,n);vn=n;vl=ll;vx=xy;id=int(pa+.5);gl_Position=proy(p);}"""
-FS_L=COMUN+"""in vec3 vn,vl;in vec2 vx;flat in int id;out vec4 o;uniform sampler2D tT;uniform vec3 cc[64];uniform float dis,brillo,ban,alfa;
+FS_L=COMUN+"""in vec3 vn,vl;in vec2 vx;flat in int id;out vec4 o;uniform sampler2D tT;uniform vec3 cc[64];uniform float dis,brillo,ban,alfa,ro;
 void main(){vec3 d=normalize(vl),n=normalize(vn); if(dis>0.&&fbm(vx*3.5+5.)*1.25<dis*1.05)discard; vec4 t=texture(tT,eq(d),-.6); if(length(dFdx(eq(d)))>.2)t=textureLod(tT,eq(d),0.); vec3 k=cc[id]; if(ban>0.)k=abs(vx.y+.02)<.225?vec3(.99,.77,.10):vec3(.87,.17,.14);
-  float l=clamp(dot(t.rgb,vec3(.4,.45,.15))*1.5,0.,1.3); float s=t.a*2.; vec3 c=k*(.60+.46*l)*(.30+.70*s); float df=max(dot(n,Lz),0.); c=c*(.30+.92*df)+vec3(1.)*pow(max(dot(reflect(-Lz,n),vec3(0,0,1)),0.),30.)*.05; c+=k*pow(clamp(1.-n.z,0.,1.),3.)*.35; c*=1.+brillo; o=vec4(c,alfa);}"""
+  float l=clamp(dot(t.rgb,vec3(.4,.45,.15))*1.5,0.,1.3); float s=t.a*2.; vec3 c=k*(.60+.46*l)*(.30+.70*s); float df=max(dot(n,Lz),0.); c=c*(.30+.92*df)+vec3(1.)*pow(max(dot(reflect(-Lz,n),vec3(0,0,1)),0.),30.)*.05; c+=k*pow(clamp(1.-n.z,0.,1.),3.)*.35; c*=1.+brillo; c=mix(c,c*vec3(1.35,.45,.4),ro*.28); c+=mix(vec3(.36,.45,.66)*.0,vec3(1.,.15,.08),ro)*pow(clamp(1.-n.z,0.,1.),2.6)*1.45*ro; o=vec4(c,alfa);}"""
 VS_B=LAM+"""in vec4 b;in vec3 l0,l1,u0,u1; out VS_{vec2 a,b;vec3 l0,l1,u0,u1;}v; void main(){v.a=b.xy;v.b=b.zw;v.l0=l0;v.l1=l1;v.u0=u0;v.u1=u1;gl_Position=vec4(0);}"""
 GS_M="#version 330\nlayout(points) in;layout(triangle_strip,max_vertices=4) out;"+LAM.replace('#version 330','')+"""in VS_{vec2 a,b;vec3 l0,l1,u0,u1;}v[];out float lv;out vec3 gn;
 void main(){vec3 n,m;vec3 p0=pos(v[0].a,v[0].l0,v[0].u0,0.,n),p1=pos(v[0].b,v[0].l1,v[0].u1,0.,m),q0=pos(v[0].a,v[0].l0,v[0].u0,1.,n),q1=pos(v[0].b,v[0].l1,v[0].u1,1.,m);gn=normalize(cross(p1-p0,n));lv=0.;gl_Position=proy(p0);EmitVertex();gl_Position=proy(p1);EmitVertex();lv=1.;gl_Position=proy(q0);EmitVertex();gl_Position=proy(q1);EmitVertex();EndPrimitive();}"""
@@ -129,7 +129,7 @@ class Motor:
             g=l['g'];c.enable_only(moderngl.DEPTH_TEST);lam(s.pM,l);s.set(s.pM,dis=l.get('dis',0.));l.get('mc',0)<.9 and s.va[g][1].render(moderngl.POINTS)
             lam(s.pL,l);cc=np.zeros((64,3))
             for i,k in enumerate(s.G[g]['claves'][:64]): cc[i]=rgb(k,i)
-            s.set(s.pL,tT=0,cc=cc,dis=l.get('dis',0.),brillo=l.get('brillo',0.),ban=1. if g=='ESP' else 0.,alfa=1.);s.va[g][0].render(moderngl.TRIANGLES)
+            s.set(s.pL,tT=0,cc=cc,dis=l.get('dis',0.),brillo=l.get('brillo',0.),ban=1. if g=='ESP' else 0.,alfa=1.,ro=e['rojo'] if l.get('mc',0)>.5 else 0.);s.va[g][0].render(moderngl.TRIANGLES)
             if l.get('dis',0)<.3:
                 c.enable_only(moderngl.DEPTH_TEST|moderngl.BLEND);c.blend_func=(moderngl.ONE,moderngl.ONE_MINUS_SRC_ALPHA);s.fb.depth_mask=False;lam(s.pR,l);s.set(s.pR,suelo=0.,ancho=l.get('borde',2.2)*s.e,suave=0.,tinta=(1.,.95,.86,l.get('ba',.75)));s.va[g][2].render(moderngl.POINTS);s.fb.depth_mask=True
         g=e['granos']

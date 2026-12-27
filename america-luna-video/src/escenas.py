@@ -41,7 +41,7 @@ def frente(n,gx=0,gy=0): n=np.asarray(n,float);return R.from_euler('yx',[gy,gx],
 mz=lambda *k:sum(SI[q]*p for q,p in k)
 LU=[(0,frente((.1,.15,1))),(CA0,frente(mz(('CAN',1),('BRA',.45)))),(CA1+.55,frente(mz(('CAN',1),('BRA',.55)))),(w(3,'cuarta')-.1,frente(mz(('CAN',.15),('BRA',-.9),('USA',.25)))),(fin(3)+.1,frente(mz(('USA',1),('CAN',.55)))),(US1+.15,frente(mz(('USA',1),('CAN',.50)))),(BR0+.1,frente(mz(('BRA',1),('CAN',.45),('USA',.35)))),(BR1+.3,frente(mz(('BRA',1),('CAN',.55),('USA',.35)))),(ini(6)+.1,frente(mz(('BRA',1),('CAN',.75),('USA',.7)))),(fin(6)-.05,frente(mz(('ARG',1),('CAN',.5))))]
 for k,a,b in SIETE: LU.append((b-.12,frente(SI[k]+.35*HU+np.array([0,.12,0]))))
-LU+=[(fin(8),frente(HU+.1*SI['PER'])),(H0,frente(HU+.1*SI['PER'])),(H0+.4,frente(FB0+[0,.1,0])),(H2,frente(FB0+[0,.1,0])),(H3-.1,frente(FB0+[0,.1,0],0,80)),(T0+.45,frente(HU,4,0)),(L0-.02,frente(HU,4,-4)),(L0+.65,R.from_euler('z',90,degrees=True)),(Z0+.05,R.from_euler('z',90,degrees=True)),(Z0+.75,frente(mz(('CAN',.8),('USA',.9),('BRA',.9)))),(DUR,frente(mz(('CAN',.6),('USA',.5),('BRA',1.)),0,-14))]
+LU+=[(fin(8),frente(HU+.1*SI['PER'])),(H0,frente(HU+.1*SI['PER'])),(H0+.4,frente(FB0+[0,.1,0])),(H2,frente(FB0+[0,.1,0])),(H3-.1,frente(FB0+[0,.1,0],0,80)),(T0+.45,frente(HU,4,0)),(L0-.02,frente(HU,4,-4)),(L0+.65,R.from_euler('z',90,degrees=True)),(Z0+.05,R.from_euler('z',90,degrees=True)),(Z0+.75,frente(mz(('CAN',.8),('USA',.9),('BRA',.9)))),(DUR,frente(mz(('CAN',.6),('USA',.5),('BRA',1.)),0,-3))]
 def luna(t):
     for (a,u),(b,v) in zip(LU,LU[1:]):
         if t<b: return Slerp([0,1],R.concatenate([u,v]))(es((t-a)/(b-a))).as_matrix() if t>a else u.as_matrix()
@@ -103,7 +103,7 @@ def estado(t):
         e['lleno'][j]=ss(mc,.72,1.)*(1-dis);l['dis']=dis
         if mc>.55: l['brillo']=.25*(1-ss(t,sig+.4,sig+1.))*(j<3)
         e['lam'].append(l)
-        q=Qm@SI[k]+[0,.05,.55*(j<3)];q/=np.linalg.norm(q);n=q[2] if u>=1 else 1.;c=l['P'] if u<1 else Mp+q*1.02*RL
+        q=Qm@SI[k]+[0,.05,.55*(j<3)];q/=np.linalg.norm(q);n=q[2] if u>=1 else 1.;c=l['P'] if u<1 else Mp+q*1.02*RL+np.array([.06,.42,0])*(k=='USA' and t>Z0)
         e['rot'].append((k,c,ss(n,.30,.42)*ss(t,t0,t0+.15)*(1-ss(dis,0,.4))*(1. if u<1.1 else ss(z,130,175)*(1-ss(t,T0-.1,T0)+ss(t,Z0,Z0+.1))),u<1))
     # ---- los que rebotan
     def rebota(g,t0,ti,desde=None,lado=-1,esc=1.):

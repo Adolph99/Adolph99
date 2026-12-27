@@ -42,7 +42,7 @@ def cuadro(M,t):
     for al,n,v,(q,) in e['dato']:
         x=192 if q=='A' else e['mxy'][0];y=850 if q=='A' else 990;v=v.split('|');texto(d,x,y,n,fu(700,50),(1,1,1),al);texto(d,x,y+50,v[0],fu(700,50),(1.,.86,.12),al);texto(d,x,y+94,v[1],fu(600,40),(1.,.86,.12),al)
     for i,c in enumerate(TR):
-        a0=c[0]['a']-.10;a1=min(c[-1]['b']+.35,TR[i+1][0]['a']-.10 if i+1<len(TR) else 99)
+        a0=c[0]['a']-.10;sg=TR[i+1][0]['a']-.10 if i+1<len(TR) else 99;a1=sg if sg-c[-1]['b']<.9 else c[-1]['b']+.35
         if a0<=t<a1:
             f=fu(600,66);sp=f.getlength(' ');L=[f.getlength(p['p']) for p in c];x=502*ESC-(sum(L)+sp*(len(c)-1))/2
             for p,l in zip(c,L):
