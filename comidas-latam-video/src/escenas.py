@@ -93,7 +93,7 @@ def pinta(f, t):
         pon(c, .92 * k, col, up); rr = L(a - .1, a + .25, t) * (1 - L(60, 75, gr)); ys = px(lo, la)[1]; hs = s / gr * W * .5
         if not rot: rr *= 1 - .85 * L(1190 - hs, 1225 - hs, ys) * (1 - L(1300 + hs, 1335 + hs, ys))      # no se cruza con los subtítulos (y 1262)
         if rr > .01: f.spr(e.text(st, track=.42 if len(st) < 12 else .22, shadow=.3), lo, la, s / gr, .62 * rr, 0, rot=math.radians(rot))
-        i_ = [q[0] for q in P].index(c); sale = T[P[i_ + 1][0]] if c in ("PAN", "CRI", "NIC", "HND", "SLV", "GTM") else 99.      # en Centroamérica no caben todos a la vez
+        i_ = [q[0] for q in P].index(c); sale = T[P[i_ + 1][0]] if c in ("PAN", "CRI", "NIC", "HND", "SLV", "GTM") else T["PAN"] if c == "COL" else 99.      # en Centroamérica no caben todos a la vez
         for n, _, x, y, an in M: b = T[n] - .10; plato(n, x, y, an, L(b, b + .10, t) * lejos * (1 - L(sale - .05, sale + .30, t)), .55 + .45 * brote(t, b))
     for j, (n, x, y, an) in enumerate(CORO):      # vista de toda Latinoamérica: un plato grande por zona
         d = T_TODAS + .22 + .06 * j; t < T1 + .5 and plato(n, x, y, an, L(d, d + .10, t) * (1 - L(T1 - .28, T1 - .02, t)), .55 + .45 * brote(t, d))
