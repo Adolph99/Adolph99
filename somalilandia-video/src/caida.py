@@ -1,8 +1,9 @@
 """Un país levantado cae: polvo alrededor de su contorno y un temblor breve de cámara. CAIDAS = (segundo en que toca el suelo, quiénes)."""
-import math, numpy as np, cv2
+import math, os, numpy as np, cv2
 from PIL import Image
 import geo
-CAIDAS = [(4.15, "SOL"), (37.7, "SOL"), (92.55, "SOL")]      # solo en los tres momentos clave: si se repite, pierde la magia
+GANCHO = bool(os.environ.get("GANCHO")); DG = 4 / 3 if GANCHO else 0.      # GANCHO=1: otro principio (public/voz_gancho.wav), 1,333 s más largo; el resto es igual
+CAIDAS = [(1.24 if GANCHO else 4.15, "SOL"), (37.7 + DG, "SOL"), (92.55 + DG, "SOL")]      # solo en los tres momentos clave: si se repite, pierde la magia
 DUR = 1.5; TAR = .36
 def baja(t, t0):
     """1 mientras está arriba; cae acelerando y llega a 0 en t0"""

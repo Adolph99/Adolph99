@@ -1,8 +1,9 @@
 """publicar/palabras.json (palabra, segundo) → publicar/subtitulos.ass (incrustados, palabra a palabra) y subtitulos.srt. Uso: python3 tools/subtitulos.py"""
-import json, re
+import json, re, os
+SUF = "_gancho" if os.environ.get("GANCHO") else ""; DG = 4 / 3 if SUF else 0      # GANCHO=1: la versión con el otro principio
 from PIL import ImageFont
 EM = 78; FU = ImageFont.truetype("public/fonts/barlow-condensed-latin-600-normal.ttf", EM); ancho = lambda s: FU.getlength(s) / 32.5      # la línea nunca pasa de 800 px: cabe en la zona segura
-W = json.load(open("publicar/palabras.json")); FIN = 93.3; MAX = 23; X, Y = 502, 1246      # posición fija, algo por debajo del centro
+W = json.load(open(f"publicar/palabras{SUF}.json")); FIN = 93.3 + DG; MAX = 23; X, Y = 502, 1246      # posición fija, algo por debajo del centro
 FLOJAS = set("este a al con contra de del desde el en ese esa es está están la las lo los más muy ni no o para pero por que qué se si sin su tan te tu un una unos y ¿quién entonces, unas dos hay ¿y ¿has casi cada todos todo donde porque hasta hacia cerca otra san su sus treinta catorce más ese grandes agua así seis diez grandes son tiene va uno 195 193 34 1960 26 solo otro estados reino unión mar embajada llegó sigue".split())
 # ---------- trozos de una línea ----------
 F = []; f = []
@@ -22,7 +23,7 @@ def parte(f):
     r = []; b = n
     while b: a = best[b][1]; r.append(f[a:b]); b = a
     return r[::-1]
-MANO = ["Un año después, | ya tiene embajada | en Jerusalén | y ha convertido | el 26 de diciembre | en día festivo.", "Entonces, | ¿cuántos países | hay en el mundo?"]      # frases partidas a mano
+MANO = ["Este país cometió un error | a los cinco días | de nacer.", "Un año después, | ya tiene embajada | en Jerusalén | y ha convertido | el 26 de diciembre | en día festivo.", "Entonces, | ¿cuántos países | hay en el mundo?"]      # frases partidas a mano
 def parte_(f):
     st = " ".join(W[j][0] for j in f)
     for m in MANO:
@@ -44,5 +45,5 @@ for k, p in enumerate(T):
         u = W[j][1]; v = W[p[n + 1]][1] if n + 1 < len(p) else b
         x = " ".join(tono(W[q][0], q == j) for q in p); e = ("\\fad(70,0)" if n == 0 else "") + ("\\fad(0,90)" if n == len(p) - 1 and b < sig and n else "")
         A.append(f"Dialogue: 0,{h(u)},{h(v)},S,,0,0,0,,{{\\pos({X},{y}){e}}}{x}")
-open("publicar/subtitulos.ass", "w").write("\n".join(A).replace("SemiBold,%d", f"SemiBold,{round(EM * 1.2)}") + "\n"); open("publicar/subtitulos.srt", "w").write("\n".join(f"{i}\n{s(a)} --> {s(b)}\n{x}\n" for i, (a, b, x) in enumerate(R, 1)))
+open(f"publicar/subtitulos{SUF}.ass", "w").write("\n".join(A).replace("SemiBold,%d", f"SemiBold,{round(EM * 1.2)}") + "\n"); open(f"publicar/subtitulos{SUF}.srt", "w").write("\n".join(f"{i}\n{s(a)} --> {s(b)}\n{x}\n" for i, (a, b, x) in enumerate(R, 1)))
 print(len(R), "líneas; la más larga:", max((len(x), x) for *_, x in R)); print(" | ".join(x for *_, x in R)); print("más breves:", sorted((round(b - a, 2), x) for a, b, x in R)[:6])

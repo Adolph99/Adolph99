@@ -22,3 +22,10 @@ P=4 CRF=20 ESC=1 FPS=60 tools/render_todo.sh out/somalilandia.mp4           # fi
 - Las fronteras de los demás países, Israel incluido, son las de OpenStreetMap.
 - La línea que sale de EE. UU. y no llega es un símbolo: no lo ha reconocido.
 - Las explosiones de Hargeisa son un símbolo, no lugares exactos.
+
+## Versión con el otro gancho
+«Este país cometió un error a los cinco días de nacer…» (`guion_tts_gancho_error.txt`, `public/voz_gancho.wav`). Con `GANCHO=1` cambian solo los primeros 5,8 s y el resto va 1,333 s más tarde. `tools/gancho.sh` genera ese principio y lo une a los tramos ya hechos del vídeo completo:
+```
+GANCHO=1 python3 tools/mezcla.py; GANCHO=1 python3 tools/subtitulos.py
+ESC=1 FPS=60 CRF=20 tools/gancho.sh out/somalilandia_gancho.mp4
+```

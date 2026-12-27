@@ -2,10 +2,10 @@
 import math, os, json, numpy as np
 from PIL import Image, ImageDraw, ImageFont
 import geo, capas
-from caida import baja, polvo
+from caida import baja, polvo, GANCHO, DG
 from engine import *
 from engine import _agrupa
-DUR = 94.2
+DUR = 94.2 + DG
 v_ = lambda t, a, b, e=.6, s=.6: float(liso(a, a + e, t) * (1 - liso(b - s, b, t)))
 L = lambda a, b, t: float(liso(a, b, t)); li = lambda a, b, k: a + (b - a) * k
 mez = lambda a, b, k: tuple(li(p, q, k) for p, q in zip(a, b))
@@ -14,14 +14,16 @@ BL, OR, CEL, SAL = (.97, .96, .93), (1., .80, .40), (.66, .84, 1.), (1., .58, .5
 AFR = "DZA AGO BEN BWA BFA BDI CMR CPV CAF TCD COM COG COD CIV DJI EGY GNQ ERI SWZ ETH GAB GMB GHA GIN GNB KEN LSO LBR LBY MDG MWI MLI MRT MUS MAR MOZ NAM NER NGA RWA ESH STP SEN SYC SLE ZAF SDS SDN TZA TGO TUN UGA ZMB ZWE".split()
 MUNDO = [c for c in geo.countries() if c not in ("ATA", "_CAS", "SOM", "ISR")]
 HARG, JERU, ANOD, WASH, BAB = (44.065, 9.560), (35.22, 31.775), (47.36, 8.477), (-77.03, 38.90), (43.33, 12.57)
-CAM = Cam([
+CAM_ = [
  (-.6, 43, 11, 78, 0, 0), (1.3, 43.5, 10.5, 72, 0, 0, "l"), (3.0, 46.2, 8.0, 25, 8, 0), (4.0, 46.2, 8.0, 24, 10, 0, "l"), (5.3, 45.9, 9.7, 10.6, 16, 0), (8.6, 45.9, 9.7, 9.8, 22, 0, "l"),
  (10.6, 42, 17, 108, 0, 0), (13.65, 42, 17, 98.7, 0, 0, "l"), (15.4, 45.9, 9.7, 11.515, 8.57, 0), (22.0, 45.9, 9.7, 10.2, 18, 0, "l"), (23.7, 46.2, 6.6, 24, 8, 0), (26.6, 46.2, 6.6, 23, 10, 0, "l"),
  (28.9, 44.2, 9.60, 4.6, 10, 0), (32.3, 44.15, 9.57, 4.0, 20, 0, "l"), (34.2, 45.9, 9.7, 11.0, 12, 0), (38.4, 45.9, 9.7, 10.2, 20, 0, "l"), (40.4, 42, 22, 104, 0, 0), (45.2, 42, 23, 96, 0, 0, "l"),
  (47.4, 47.3, 13.3, 18.5, 12, 0), (50.6, 47.3, 13.3, 17.6, 18, 0, "l"), (52.0, 43.6, 12.9, 8.6, 12, 0), (52.9, 43.5, 12.9, 8.2, 16, 0, "l"), (54.3, 46.2, 5.5, 24, 8, 0), (55.5, 46.2, 5.5, 23.4, 10, 0, "l"),
  (57.2, 20, 1.5, 95, 0, 0), (60.7, 21, 1.5, 90, 0, 0, "l"), (62.4, 45.9, 9.7, 10.8, 10, 0), (66.0, 45.9, 9.7, 10.0, 20, 0, "l"), (68.6, 47.3, 9.1, 7.6, 12, 0), (73.9, 47.3, 9.0, 6.8, 20, 0, "l"),
  (75.9, 35.2, 31.7, 9.5, 8, 0), (77.1, 35.2, 31.7, 9.0, 12, 0, "l"), (78.8, 45.2, 9.7, 10.4, 10, 0), (80.2, 45.2, 9.7, 10.0, 14, 0, "l"), (81.8, -96, 39, 72, 0, 0), (83.2, -95.5, 39, 68, 0, 0, "l"), (84.7, -24, 24, 170, 0, 0), (85.8, -24, 24, 167, 0, 0, "l"),
- (87.6, 30, 17, 122, 0, 0), (90.4, 32, 17, 116, 0, 0, "l"), (92.0, 45.9, 9.6, 13.4, 8, 0), (95.0, 45.9, 9.6, 12.2, 14, 0, "l")])
+ (87.6, 30, 17, 122, 0, 0), (90.4, 32, 17, 116, 0, 0, "l"), (92.0, 45.9, 9.6, 13.4, 8, 0), (95.0, 45.9, 9.6, 12.2, 14, 0, "l")]
+CAM = Cam(CAM_)
+if GANCHO: CAM = Cam([(-.6, 45.9, 9.5, 14.2, 6, 0), (1.55, 45.9, 9.5, 13.4, 9, 0, "l"), (2.9, 46.3, 7.6, 22.5, 6, 0), (4.95, 46.3, 7.7, 21.2, 9, 0, "l")] + [(q[0] + DG, *q[1:]) for q in CAM_ if q[0] > 5])
 def _cortes():
     """parte el recorrido en tomas cuyas texturas caben en memoria"""
     import hashlib; p = f"{geo.CACHE}/cortes_{hashlib.md5(repr((CAM.k, ESC)).encode()).hexdigest()[:10]}.json"
@@ -73,7 +75,7 @@ ROJO = _spl(ROJO)
 _c = {c: geo.countries()[c][3].representative_point() for c in AFR}; _s = (float(geo.mx(46)), float(geo.my(9.7))); DIST_ = {c: math.hypot(p.x - _s[0], p.y - _s[1]) for c, p in _c.items()}; _o = sorted(AFR, key=DIST_.get); ONDA = {c: i * 8 // len(_o) for i, c in enumerate(_o)}      # ocho oleadas, de cerca a lejos
 
 def pinta(f, t):
-    e = f.e; f.borders = 0.; f.dim, f.desat = .80, .12; f.fade = L(-.2, .0, t) * (1 - L(93.65, 94.15, t)); G = {}; CAJAS.clear(); polvo(f, t, CAM); v = f.v
+    tn, t = t, t - DG; e = f.e; f.borders = 0.; f.dim, f.desat = .80, .12; f.fade = L(-.2, .0, tn) * (1 - L(93.65, 94.15, t)); G = {}; CAJAS.clear(); polvo(f, tn, CAM); v = f.v
     def pon(who, k, lift=0., col=ORO, edge=None, ecol=None, w=3.2):
         for c in (who.split() if isinstance(who, str) else who):
             if k > .004 or (edge or 0) > .01:
@@ -95,7 +97,15 @@ def pinta(f, t):
     def punto_(P, a, col, px=26): luz(*P, a, px * 5, col); f.spr(e.img("punto", punto), *P, px, a, 1, mez(col, (1, 1, 1), .6))
 
     # ---------- 1 · ¿uno más? ----------
-    if t < 9.9:
+    if GANCHO and tn < 6.9:      # el error: unirse a Somalia al quinto día; después, treinta y cinco años intentando salir
+        ab = L(1.0, 1.42, tn); fin = L(5.7, 6.5, tn); q = 1 - L(5.8, 6.7, tn); sr = L(.92, 1.35, tn) * q; pon([c for c in MUNDO if c != "YEM"], 0, 0, PIZ, edge=.42 * q, w=1.6)
+        la = math.sin(math.pi * min(1., max(0., (tn - 3.15) / .76))) ** 2 + math.sin(math.pi * min(1., max(0., (tn - 3.95) / .76))) ** 2 + math.sin(math.pi * min(1., max(0., (tn - 4.75) / .76))) ** 2; g = max(1 - ab, .88 * la, fin)      # tres intentos: se enciende, sube un poco y vuelve a hundirse
+        pon("SOMR", .86 * sr, 0, AZUL, edge=.9 * sr, w=2.8); pon("SOL", li(.92, .82, fin), .016 * baja(tn, 1.24) + .009 * la * q, mez(AZUL, ORO, g), edge=.9 * max(g, .25), w=3.4)
+        d = min(5, 1 + int(max(0., tn - .06) / .2)); duo([(f"DÍA {d}", OR)], 502, 432, 160 * (1 + .10 * math.exp(-max(0., tn - .86) * 7) * (tn > .86)), 1 - L(2.55, 2.85, tn), geo_=False, caja=False)
+        an_ = int(round(1991 + 35 * float(np.clip((tn - 3.1) / 1.75, 0, 1))))
+        for n, c in enumerate(str(an_)): duo([(c, BL)], 502 + (n - 1.5) * 81, 432, 160, vis(tn, 2.95, 5.75, .35), geo_=False, caja=False)
+        pill("SOMALILANDIA", 45.95, 9.45, 92, 4.95, 8.75)
+    elif t < 9.9:
         z = 1 - L(2.0, 3.2, t); pon(MUNDO, .30 * z * L(-.2, .6, t), 0, PIZ, edge=.75 * z, w=1.7); u = L(2.45, 3.2, t); q = 1 - L(4.7, 5.4, t)
         pon("SOMR", li(.30 * z, 1., u) * q, 0, mez(PIZ, AZUL, u), edge=li(.75 * z, .9, u) * q, w=li(1.7, 2.8, u)); s = L(2.75, 3.1, t); no = L(3.95, 4.3, t); si = L(4.75, 5.3, t); m = max(s * (1 - no), si)
         up = .016 * pop(t, 2.8, .55) * baja(t, 4.15); pon("SOL", max(li(.30 * z, .62, u) * q, .82 * m) * (1 - L(9.0, 9.9, t)), up, mez(mez(PIZ, AZUL, u), ORO, m), edge=li(.75 * z, .9, u) * (1 - L(9.0, 9.9, t)), w=li(1.7, 3.4, u))
