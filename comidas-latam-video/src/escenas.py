@@ -16,7 +16,7 @@ P = [
  ("CHL", AZU, "Chile", "CHILE", -77.4, -31.0, 1.7, 83, (-71.5, -31, 27), 13, [("pastel", "pastel", -70.6, -25.0, 5.8), ("completo", "completos.", -72.0, -36.4, 5.8)]),
  ("ARG", CEL, "Argentina", "ARGENTINA", -64.6, -30.4, 1.4, 0, (-64.5, -36, 33), 14.5, [("asado", "asado,", -63.6, -26.0, 6.4), ("milanesa", "milanesas", -64.4, -34.8, 6.4), ("choripan", "choripán.", -68.4, -41.6, 6.4)]),
  ("URY", MOR, "Uruguay", "URUGUAY", -56.0, -32.7, .72, 0, (-53.9, -33.6, 13), 0, [("chivito", "chivito.", -52.0, -35.3, 4.8)]),
- ("PRY", MAG, "Paraguay", "PARAGUAY", -58.9, -20.7, .8, 0, (-58.4, -23.4, 17), 0, [("sopa", "sopa", -57.6, -24.4, 6.0)]),
+ ("PRY", MAG, "Paraguay", "PARAGUAY", -58.9, -20.7, .8, 0, (-58.4, -23.4, 17), 0, [("sopa", "sopa", -56.9, -24.2, 5.7)]),
  ("BRA", VER, "Brasil", "BRASIL", -52.0, -11.9, 2.6, 0, (-53, -14, 50), 22, [("feijoada", "feijoada", -58.0, -6.2, 9.6), ("queso", "pan", -47.6, -17.6, 9.6)]),
  ("VEN", MAG, "Venezuela", "VENEZUELA", -66.3, 12.3, 1.15, 0, (-66.2, 7.6, 16), 0, [("pabellon", "pabellón", -68.7, 8.0, 5.2), ("hallaca", "hallacas.", -63.6, 6.0, 5.2)]),
  ("COL", MOR, "Colombia", "COLOMBIA", -69.5, 4.9, .9, 0, (-73.2, 4.2, 17), 0, [("bandeja", "bandeja", -75.0, 7.2, 5.9), ("ajiaco", "ajiaco.", -72.0, 1.7, 5.9)]),
@@ -78,6 +78,10 @@ def _plato(n):
 def tam(n, ancho): w, h = Image.open(HERE + f"/../public/platos/{n}.png").size; m = int(max(w, h) * .09); ancho *= 1.12 * clamp((w / h) ** .5, .95, 1.22); return ancho / w * (h + 2 * m)      # alto en grados del dibujo con margen
 CAJAS = []
 def brote(t, b, d=.32): q = clamp((t - b) / d); return 1 + 2.2 * (q - 1) ** 3 + 1.2 * (q - 1) ** 2 if q > 0 else 0.
+CHICO, CHICO_CORO = .64, .70
+def talla(t, b, chico, d0=.44, d1=.88):
+    """el plato entra grande, se ve grande mientras se nombra y se encoge a su sitio para no amontonarse con los demás"""
+    return (.55 + .50 * brote(t, b)) * li(1., chico / 1.05, float(ss(t, b + d0, b + d1)))
 def pinta(f, t):
     e = f.e; v = f.v; f.borders = 0.; f.dim, f.desat = .95, .02; f.fade = 1 - L(DUR - .45, DUR - .05, t); G = {}; CAJAS.clear(); polvo(f, t, CAM); gr = v.w * 360
     def px(lo, la, z=0.): p = v.vp @ np.array([(float(geo.mx(lo)) - v.x) / v.w, -(float(geo.my(la)) - v.y) / v.w, z, 1.]); return (p[0] / p[3] * .5 + .5) * W, (.5 - p[1] / p[3] * .5) * H
@@ -94,10 +98,10 @@ def pinta(f, t):
         if not rot: rr *= 1 - .85 * L(1190 - hs, 1225 - hs, ys) * (1 - L(1300 + hs, 1335 + hs, ys))      # no se cruza con los subtítulos (y 1262)
         if rr > .01: f.spr(e.text(st, track=.42 if len(st) < 12 else .22, shadow=.3), lo, la, s / gr, .62 * rr, 0, rot=math.radians(rot))
         i_ = [q[0] for q in P].index(c); sale = T[P[i_ + 1][0]] if c in ("PAN", "CRI", "NIC", "HND", "SLV", "GTM") else T["PAN"] if c == "COL" else 99.      # en Centroamérica no caben todos a la vez
-        for n, _, x, y, an in M: b = T[n] - .10; plato(n, x, y, an, L(b, b + .10, t) * lejos * (1 - L(sale - .05, sale + .30, t)), .55 + .45 * brote(t, b))
+        for n, _, x, y, an in M: b = T[n] - .10; plato(n, x, y, an, L(b, b + .10, t) * lejos * (1 - L(sale - .05, sale + .30, t)), talla(t, b, CHICO))
     for j, (n, x, y, an) in enumerate(CORO):      # vista de toda Latinoamérica: un plato grande por zona
-        d = T_TODAS + .22 + .06 * j; t < T1 + .5 and plato(n, x, y, an, L(d, d + .10, t) * (1 - L(T1 - .28, T1 - .02, t)), .55 + .45 * brote(t, d))
-        d = T_FIN + .28 + .05 * j; u = T_COM + .12 * j; plato(n, x, y, an, L(d, d + .10, t), (.55 + .45 * brote(t, d)) * (1 + .13 * math.sin(math.pi * clamp((t - u) / .45))))
+        d = T_TODAS + .22 + .06 * j; t < T1 + .5 and plato(n, x, y, an, L(d, d + .10, t) * (1 - L(T1 - .28, T1 - .02, t)), talla(t, d, CHICO_CORO))
+        d = T_FIN + .28 + .05 * j; u = T_COM + .12 * j; plato(n, x, y, an, L(d, d + .10, t), talla(t, d, CHICO_CORO) * (1 + .13 * math.sin(math.pi * clamp((t - u) / .45))))
     # ---------- el gancho: la papa sobre Irlanda, que se apaga; viaja con la cámara y cae en Perú ----------
     if t < T_TODAS: no = L(.45, .75, t); pon("IRL", .92 * (1 - .55 * no) * (1 - L(1.1, 1.5, t)), mez(VER, (.30, .33, .38), no))
     lt = .020 * baja(t, CAIDAS[0][0]) * L(1.0, 1.35, t)

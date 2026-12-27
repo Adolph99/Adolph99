@@ -10,6 +10,7 @@ P=4 ESC=.5 FPS=30 CRF=25 tools/render_todo.sh out/comidas_ligera.mp4   # revisi�
 P=3 ESC=1 FPS=60 CRF=20 tools/render_todo.sh out/comidas.mp4           # final
 ```
 - `src/escenas.py`: países, colores, posición de cada plato y cámara. Todo sale de `datos/palabras.json`: con otra voz basta con volver a alinear (y ajustar `DUR` y la duración en `tools/`).
+- Cada plato entra grande y se encoge (`talla`, `CHICO`, `CHICO_CORO`); `python3 tools/choques.py` comprueba que no se encimen.
 - `src/engine.py`, `src/geo.py`, `src/caida.py`: el motor de `marcas-latam-video`; `cache/` es un enlace a la suya.
 - `guion_tts.txt`: texto para la voz. `fuentes.md`: datos. `public/CREDITOS.md`: autor y licencia de cada foto (hay que citarlos al publicar).
 - Hace falta: `moderngl opencv-python-headless shapely scipy scikit-image rasterio onnxruntime sherpa-onnx==1.12.28 soundfile` y los paquetes `libegl1 libgl1-mesa-dri libegl-dev`.
