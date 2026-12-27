@@ -21,9 +21,10 @@ P = [
  ("PER", TUR, "PERÚ", -81.0, -11.8, 2.1, 0, (-75, -10, 26), 10.5, [("topitop", "Topitop,", -77.4, -6.2, 3.7), ("platanitos", "Platanitos", -73.6, -10.6, 3.3), ("renzocosta", "Renzo", -73.2, -14.9, 5.4)]),
  ("CHL", AZU, "CHILE", -74.6, -33.0, 1.6, 83, (-71, -37, 32), 10.5, [("lippi", "Lippi,", -69.2, -22.4, 4.6), ("tricot", "Tricot", -70.4, -28.8, 5.2), ("guante", "Guante.", -71.5, -37.4, 5.4)]),
  ("ARG", CEL, "ARGENTINA", -63.6, -34.6, 1.7, 0, (-64.5, -37.5, 34), 13, [("topper", "Topper,", -63.2, -26.8, 4.8), ("lamartina", "La", -62.6, -32.2, 5.2), ("rapsodia", "Rapsodia,", -65.0, -37.2, 6.2), ("prune", "Prüne", -62.9, -39.9, 5.6), ("kosiuko", "Kosiuko.", -68.4, -44.6, 6.4)]),
- ("URY", MOR, "URUGUAY", -54.4, -35.55, .62, 0, (-55.9, -32.9, 11), 6.2, [("indian", "Indian", -57.0, -31.6, 1.7), ("manos", "Manos", -55.0, -33.3, 2.2)]),
+ ("URY", MOR, "URUGUAY", -55.8, -33.55, .6, 0, (-55.9, -32.9, 11), 6.2, [("indian", "Indian", -57.0, -31.6, 1.7), ("manos", "Manos", -55.0, -33.3, 2.2)]),
  ("PRY", ROJ, "PARAGUAY", -58.2, -21.6, .95, 0, (-58.4, -23.8, 16), 8.6, [("martel", "Martel.", -58.0, -23.7, 4.6)]),
  ("BRA", VER, "BRASIL", -52.4, -10.6, 4.2, 0, (-53, -14, 52), 16.5, [("havaianas", "Havaianas,", -62.5, -5.2, 5.0), ("melissa", "Melissa,", -52.6, -4.6, 7.6), ("olympikus", "Olympikus,", -42.6, -8.6, 7.6), ("hering", "Hering,", -53.4, -14.6, 6.0), ("osklen", "Osklen", -44.4, -17.6, 5.2), ("farmrio", "Farm", -51.0, -23.6, 8.0)])]
+COLS = [MOR, VER, NAR, CEL, ROJ, TUR, MAG, AZU]      # se encienden por colores: el motor admite 12 grupos distintos a la vez
 OTROS = "HND NIC CRI PAN DOM HTI PRI BOL".split()
 _w = [w for w, _ in PAL]
 CORO = [("ovejita", -62.5, 8.6, 6.6), ("deprati", -84.6, -3.6, 6.4), ("platanitos", -75.4, -9.6, 6.2), ("havaianas", -52.5, -9.5, 10.5), ("clandestina", -71.5, 26.2, 6.6), ("charly", -102.6, 24.2, 7.8), ("topper", -64.2, -31.5, 9.4), ("lippi", -79.5, -33.0, 10.5)]
@@ -81,9 +82,12 @@ def pinta(f, t):
         p = v.vp @ np.array([(float(geo.mx(lo)) - v.x) / v.w, -(float(geo.my(la)) - v.y) / v.w, lift, 1.]); X, Y = (p[0] / p[3] * .5 + .5) * W, (.5 - p[1] / p[3] * .5) * H; an = ancho * esc / gr * W; al = an * tam(n, 1) ; CAJAS.append((n, X - an / 2, Y - al / 2, X + an / 2, Y + al / 2, a))
     coro = L(T_TODAS + .05, T_TODAS + .5, t) * (1 - L(T["COL"] - .05, T["COL"] + .35, t)); fin = L(T_FIN - .1, T_FIN + .5, t)
     for j, (c, col, st, lo, la, s, rot, vis_, z, M) in enumerate(P):      # el país se enciende al nombrarlo y se queda encendido
-        a = T[c]; on = L(a - .28, a + .10, t); k = max(on, L(T_TODAS + .04 * j, T_TODAS + .35 + .04 * j, t) * (1 - L(T["COL"] - .05, T["COL"] + .35, t))); up = 0.
+        a = T[c]; on = L(a - .28, a + .10, t); k = max(on, L(T_TODAS + .06 * COLS.index(col), T_TODAS + .35 + .06 * COLS.index(col), t) * (1 - L(T["COL"] - .05, T["COL"] + .35, t))); up = 0.
         if c == "COL": k = max(L(.75, 1.2, t) * (1 - L(T_TODAS + .6, T_TODAS + 1., t)), k, 0); up = .020 * L(1.0, 1.35, t) * baja(t, CAIDAS[0][0])
         pon(c, .92 * k, col, up); r = max(on, 0) * (1 - .0 * fin); rr = L(a - .1, a + .25, t)
+        p = v.vp @ np.array([(float(geo.mx(lo)) - v.x) / v.w, -(float(geo.my(la)) - v.y) / v.w, 0., 1.]); ys = (.5 - p[1] / p[3] * .5) * H; hs = s / gr * W * .5
+        if not rot: rr *= 1 - .85 * L(1190 - hs, 1225 - hs, ys) * (1 - L(1300 + hs, 1335 + hs, ys))      # no se cruza con los subtítulos (y 1262)
+        if c == "URY": rr *= 1 - L(T["manos"] - .35, T["manos"] - .1, t)      # deja su sitio a la mano
         if rr > .01 and gr < 75: f.spr(e.text(st, track=.42, shadow=.12), lo, la, s / gr, .40 * rr * (1 - L(60, 75, gr)), 0, rot=math.radians(rot))
         for n, _, x, y, an in M:
             b = T[n] - .10; q = clamp((t - b) / .30); q = 1 + 2.2 * (q - 1) ** 3 + 1.2 * (q - 1) ** 2 if q > 0 else 0.; logo(n, x, y, an, L(b, b + .12, t) * (1 - L(56, 72, gr)), .55 + .45 * q)
