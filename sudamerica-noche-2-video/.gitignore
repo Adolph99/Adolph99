@@ -2,3 +2,6 @@ out/
 cache/
 __pycache__/
 public/mezcla.wav
+
+public/mezcla_youtube.wav
+public/musica_propia.wav

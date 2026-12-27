@@ -33,3 +33,13 @@ ffmpeg -f concat -safe 0 -i out/tramos_1_60/concat -i out/final.mp4 -map 0:v -ma
 ```
 VISTA=cerca OSC=.3 RAMPA=1.6 ESC=1 FPS=60 CRF=21 PRE=veryslow tools/render_todo.sh out/final_cerca.mp4
 ```
+
+## Versión para YouTube (música propia)
+
+Misma imagen que `final_cerca.mp4`; solo cambia la música.
+
+```
+python3 tools/musica_propia.py 170 public/musica_propia.wav
+MUSICA=musica_propia.wav SALIDA=mezcla_youtube.wav python3 tools/mezcla.py
+ffmpeg -i out/final_cerca.mp4 -i public/mezcla_youtube.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -movflags +faststart out/parte2_youtube.mp4
+```

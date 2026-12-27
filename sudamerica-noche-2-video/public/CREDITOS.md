@@ -7,3 +7,4 @@
 - Banderas: flag-icons 7.2.3 (MIT). Tipografía: Montserrat (OFL). Satélite: dibujo propio.
 - Música: «Inspirational Cinematic Ambient – After the Storm», CC0, opengameart.org/content/inspirational-cinematic-ambient-after-the-storm
 - Voz: generada por el autor del canal con TTS.
+- Música de la versión para YouTube: compuesta y sintetizada para este vídeo con `tools/musica_propia.py`, sin muestras ajenas. Se hizo porque la pista CC0 anterior recibió una reclamación de derechos en YouTube.
