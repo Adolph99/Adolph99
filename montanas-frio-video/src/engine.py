@@ -306,6 +306,20 @@ def liso_alt(h):
     for k in (5., 2.5, 1.2): g = np.clip(cv2.GaussianBlur(g, (0, 0), k), o - q, o + q)
     return g
 GEO_F = TER_F[:TER_F.index(" uniform sampler2D cA,cB,cC")].replace("//DEFS", "") + "void main(){ o=vec4(redondo>.5?plano(P-normalize(vec3(P.xy,P.z+glo.w))*z):p0,z,1.);}"
+# relieve de cerca, sin malla: cada píxel sigue su rayo hasta tocar el terreno. El punto hallado solo depende del mapa, así que las laderas no pueden ondular al mover la cámara
+RAYO_F = COMMON + """in vec2 u; out vec4 o; uniform mat3 rayo; uniform float zmax,zmin,pix; uniform sampler2D gru; const float margen=MARGEN;
+float zz(vec3 l){float R=glo.w; return (2.*R*l.z+dot(l,l))/(length(vec3(l.xy,l.z+R))+R);}
+float F(vec3 d,float t){vec3 l=ojo+d*t; celda=t*pix; return zz(l)-alt(plano(l));}
+void main(){ vec3 d=normalize(rayo*vec3(u*2.-1.,1.)); float R=glo.w,b=dot(ojo,d)+R*d.z,c=2.*R*ojo.z+dot(ojo,ojo),D=b*b-(c-zmax*(2.*R+zmax)); if(D<=0.){ if(margen>0.){o=vec4(0.); return;} discard; }
+ float q=sqrt(D),t0=max(-b-q,.02),t1=-b+q,Di=b*b-(c-zmin*(2.*R+zmin)); if(t1<=t0){ if(margen>0.){o=vec4(0.); return;} discard; } if(Di>0.&&-b-sqrt(Di)>0.) t1=min(t1,-b-sqrt(Di)+1e-3);
+ if(margen<=0.){ivec2 I=ivec2(gl_FragCoord.xy)/8,M=textureSize(gru,0)-1; float m=1e9; for(int y=-1;y<2;y++) for(int x=-1;x<2;x++) m=min(m,texelFetch(gru,clamp(I+ivec2(x,y),ivec2(0),M),0).r); t0=max(t0,m); if(t0>=t1) discard;}
+ float t=t0,f=F(d,t)-margen*t*pix,a=t,fa=f; bool ok=f<=0.; vec3 n=vec3(0.);
+ for(int i=0;i<PASOS&&!ok;i++){ a=t; fa=f; n=normalize(vec3(ojo.xy+d.xy*t,ojo.z+d.z*t+R)); t+=max(f/(max(-dot(n,d),0.)+1.15),t*pix*.75); if(t>t1){t=t1; f=F(d,t)-margen*t*pix; ok=f<=0.; break;} f=F(d,t)-margen*t*pix; ok=f<=0.; }
+ if(margen>0.){o=vec4(ok?a:t); return;}
+ if(!ok) discard;
+ float e=t,fe=f; for(int i=0;i<5;i++){ float m=mix(a,e,clamp(fa/max(fa-fe,1e-9),.08,.92)),fm=F(d,m); if(fm>0.){a=m;fa=fm;}else{e=m;fe=fm;} } t=mix(a,e,clamp(fa/max(fa-fe,1e-9),0.,1.));
+ vec3 l=ojo+d*t; o=vec4(plano(l),zz(l),1.); vec4 k=vp*vec4(l,1.); gl_FragDepth=k.z/k.w*.5+.5; }""".replace("PASOS", "400")
+CERCA = .03      # ancho de cuadro (en vueltas al mundo) por debajo del cual se usa el rayo
 LLENO = "#version 330\nout vec2 u; void main(){u=vec2(gl_VertexID&1,(gl_VertexID>>1)&1)*2.; gl_Position=vec4(u*2.-1.,0.,1.);}"
 JUNTA = "#version 330\nin vec2 u; out vec4 o; uniform sampler2D tx,pr; void main(){vec2 n=vec2(textureSize(tx,0)),e=n/vec2(textureSize(tx,0).xy); vec2 c=u*n; float R=ESC_*.5; vec4 s=vec4(0.); float w=0.,d=1.; ivec2 a=ivec2(floor(c-R-.5)); for(int y=0;y<4;y++) for(int x=0;x<4;x++){ivec2 q=a+ivec2(x,y); vec2 v=max(1.-abs(vec2(q)+.5-c)/(R+.35),0.); float g=v.x*v.y; if(g<=0.) continue; q=clamp(q,ivec2(0),ivec2(n)-1); vec4 t=texelFetch(tx,q,0); s+=vec4(t.rgb,1.)*t.a*g; w+=g; if(t.a>.5) d=min(d,texelFetch(pr,q,0).r);} if(s.a<=0.) discard; o=vec4(s.rgb/s.a,s.a/w); gl_FragDepth=d;}"
 SOBRE = 1.5      # muestras por lado de cada píxel del mapa
@@ -331,7 +345,7 @@ class Engine:
                 "ivec2 I0=ivec2(gl_FragCoord.xy),M0=textureSize(gbu,0)-1; vec2 gx_=vec2(1e3),gy_=vec2(1e3); for(int i=-1;i<2;i+=2){vec4 q=texelFetch(gbu,clamp(I0+ivec2(i,0),ivec2(0),M0),0); vec2 e=q.xy-p0; if(q.w>.5&&dot(e,e)>0.&&dot(e,e)<dot(gx_,gx_)) gx_=e; q=texelFetch(gbu,clamp(I0+ivec2(0,i),ivec2(0),M0),0); e=q.xy-p0; if(q.w>.5&&dot(e,e)>0.&&dot(e,e)<dot(gy_,gy_)) gy_=e;} "
                 "{float l1=length(gx_),l2=length(gy_); if(l1>1e2) l1=l2; if(l2>1e2) l2=l1; float m=min(max(l1,l2),min(l1,l2)*6.); if(m>1e2) m=1e-3; lA=log2(m*uA.z*float(textureSize(cA,0).x)); lB=log2(m*uB.z*float(textureSize(cB,0).x)); lC=log2(m*uC.z*float(textureSize(cC,0).x));}")      # detalle de textura medido solo dentro de la misma ladera: sin puntos oscuros en los bordes
             n0 = f.count("texture(hB,"); f = f.replace("texture(cA,", "tA_(").replace("texture(cB,", "tB_(").replace("texture(cC,", "tC_(").replace("texture(hB,", "tH_("); a = "vec2 mundo(vec2 q)"; assert a in f and n0
-            f = f.replace("uniform sampler2D gbu;", "uniform sampler2D gbu; float lA=0.,lB=0.,lC=0.;").replace(a, "vec4 tA_(vec2 q){return textureLod(cA,q,lA);} vec4 tB_(vec2 q){return textureLod(cB,q,lB);} vec4 tC_(vec2 q){return textureLod(cC,q,lC);} vec4 tH_(vec2 q){return textureLod(hB,q,lB);}\n" + a, 1); p = s.c.program(vertex_shader=LLENO, fragment_shader=f); s.var[k] = p, s.c.vertex_array(p, [])
+            f = f.replace("uniform sampler2D gbu;", "uniform sampler2D gbu,hA; float lA=0.,lB=0.,lC=0.;").replace(a, "vec4 tA_(vec2 q){return textureLod(cA,q,lA);} vec4 tB_(vec2 q){return textureLod(cB,q,lB);} vec4 tC_(vec2 q){return textureLod(cC,q,lC);} vec4 tH_(vec2 q){vec4 h=textureLod(hB,q,lB); if(wA<=0.) return h; vec2 e=(q-uB.xy)/uB.zw*uA.zw+uA.xy,k=min(e,1.-e); return mix(h,textureLod(hA,e,lA),smoothstep(0.,.03,min(k.x,k.y))*wA);}\n" + a, 1); p = s.c.program(vertex_shader=LLENO, fragment_shader=f); s.var[k] = p, s.c.vertex_array(p, [])
             if not hasattr(s, "pge"): s.pge = s.c.program(vertex_shader=fija(TER_V, ap), fragment_shader=fija(GEO_F, ap)); s.vge = s.c.vertex_array(s.pge, [(s.mb[0], "2f", "g")], s.mb[1])
         return s.var[k]
     def set(s, p, **k):
@@ -445,7 +459,15 @@ class Engine:
         ub.update(paso=(1.12 / s.gx / DIST, 1.17 * ASP / s.gy / DIST), trui=17, tlst=16, blst=s.blst, klst=fr.klst, kalt=fr.kalt, t0=fr.t0, lnoc=fr.lnoc, nev=fr.nev, cota=fr.cota); ub.update(solido=.62, tie=t, hielo=fr.hielo, mar0=fr.mar0, exo=float(s.exo), corte=co)
         base = (len(gs), fr.noche > 0, tuple(i for i, g in enumerate(gs) if g["lift"] > 0)); assert not (fr.bultos or fr.corte or fr.losa or fr.pas or fr.mar0 or s.exo), 'efecto quitado de este motor'; pt, vt = s.terreno(-1, *base, tuple(q for q, x in (('nube', fr.nube), ('hielo', fr.hielo), ('klst', fr.klst), ('kalt', fr.kalt), ('nev', fr.nev)) if x <= .003))
         if fr.losa > 0: ub["ivi"] = (*ub["ivi"][:3], 0.)
-        s.fg.use(); s.fg.clear(0, 0, 0, 0, depth=1.); c.enable(moderngl.DEPTH_TEST); c.disable(moderngl.BLEND); s.set(s.pge, **ub); s.vge.render()
+        s.fg.use(); s.fg.clear(0, 0, 0, 0, depth=1.); c.enable(moderngl.DEPTH_TEST); c.disable(moderngl.BLEND)
+        if v.w < CERCA:
+            if not hasattr(s, "pra"): s.pra, s.prg = (c.program(vertex_shader=LLENO, fragment_shader=fija(RAYO_F, ()).replace("MARGEN", m)) for m in ("0.", "16.")); s.vra, s.vrg = c.vertex_array(s.pra, []), c.vertex_array(s.prg, []); s.tgr = c.texture((-(-s.rg[0] // 8), -(-s.rg[1] // 8)), 1, dtype="f4"); s.tgr.filter = moderngl.NEAREST, moderngl.NEAREST; s.fgr = c.framebuffer([s.tgr])
+            if "hz" not in s.lev[0]:
+                for l in s.lev: l["hz"] = (float(l["hf"].min()), float(l["hf"].max()))
+            rr = dict(zmin=(min(l["hz"][0] for l in s.lev) - cm["h0"]) * v.kz - 1e-4, zmax=(max(l["hz"][1] for l in s.lev) - cm["h0"]) * v.kz + 1e-4, pix=2 * float(np.linalg.norm(v.ray[:, 0])) / 810)      # detalle del relieve: el mismo en la versión ligera y en la final
+            s.fgr.use(); c.disable(moderngl.DEPTH_TEST); s.set(s.prg, **ub, **rr); s.vrg.render(moderngl.TRIANGLES, vertices=3); s.tgr.use(21)      # pasada gruesa: hasta dónde puede avanzar cada rayo sin tocar nada
+            s.fg.use(); c.enable(moderngl.DEPTH_TEST); s.set(s.pra, **ub, **rr, gru=21); s.vra.render(moderngl.TRIANGLES, vertices=3)
+        else: s.set(s.pge, **ub); s.vge.render()
         s.fk.use(); s.fk.clear(0, 0, 0, 0); c.disable(moderngl.DEPTH_TEST); s.tg.use(18); s.set(pt, **{**ub, "gbu": 18}); vt.render(moderngl.TRIANGLES, vertices=3)
         s.fm.use(); c.enable(moderngl.DEPTH_TEST | moderngl.BLEND); c.blend_func = moderngl.SRC_ALPHA, moderngl.ONE_MINUS_SRC_ALPHA; s.tk.use(19); s.dg.use(20); s.set(s.pju, tx=19, pr=20); s.vju.render(moderngl.TRIANGLES, vertices=3); c.disable(moderngl.BLEND)
         if fr.losa > 0:     # la placa como bloque: tapa levantada y paredes de roca
