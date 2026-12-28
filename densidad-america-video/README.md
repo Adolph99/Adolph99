@@ -2,7 +2,7 @@
 
 Vídeo vertical 1080×1920 para @ge0mad_, continuación de `densidad-video/` (rama `claude/quirky-tesla-54qu52`, reel DheTKgntbmp). Mismo mapa 3D de densidad y misma escala de alturas; al final aparece India al lado, también a la misma escala.
 
-- `src/guion.py`: guion y tiempos (estimados hasta que exista `publicar/palabras.json`). `guion_tts.txt`: texto para la voz.
+- `src/guion.py`: guion y tiempos (atados a la voz por `publicar/palabras.json`). `guion_tts.txt`: texto para la voz.
 - `src/prep.py` → `src/paises.py` → `tools/cifras.py` (escribe `data/india.json`) → `src/capas.py` (luz, costas, lagos, India) → `src/grupos.py` (zonas resaltadas y ríos). `src/motor.py`: motor OpenGL. `src/escenas.py`: cámara, resaltados, rótulos (todo dentro de la zona segura 8-85 % × 18-70 %).
 
 ```

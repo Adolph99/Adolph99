@@ -37,11 +37,11 @@ def lineas(M, rios):
 TINTA = (.24, .24, .30); AZUL = (.20, .52, .80)
 def estado(t):
     e = [vent(T["b1"] + 1.8, F["b1"] + .7, t, .8), vent(T["c2"] + 1.7, F["c2"] + .4, t), max(vent(T["d1"] + .7, F["d1"] + .4, t), vent(T["g1"] + .7, F["g1"] + .4, t)), max(vent(T["e1"] + .8, F["e1"] + .4, t), vent(T["a2"] + .3, F["a2"] + .55, t)),
-         vent(T["f1"] + .8, F["f1"] + .5, t), vent(T["h2"] + .4, F["h2"] + .4, t), vent(T["h1"] + 1.4, T["h2"] + .5, t), vent(T["k1"] + .8, F["k1"] + .5, t)]
+         vent(T["f1"] + .8, F["f1"] + .5, t), vent(T["h2"] + .4, F["h2"] + .4, t), vent(T["h1"] + 1.1, T["h2"] + .5, t), vent(T["k1"] + .8, F["k1"] + .5, t)]
     L = []; q = vent(T["c2"] + 1.6, F["c2"] + .4, t); v = vent(TR, T["h2"] + .9, t)
     if q > 0: L.append(("seattle", float(sm(T["c2"] + 1.6, T["c2"] + 3.4, t)), .95 * q, TINTA, 4., 0.))
     if v > 0: L += [(r, float(sm(TR, TR + 1.6, t)), .6 * v, AZUL, 3., 0.) for r in NR]
-    return dict(tcre=t * 1.6 + .55 if t < 9 else 99., ola=(*P(-74.1, 4.7), 14.), osc=float(max(e)), grupos=e, tind=float(max(0, t - T["i2"] - 1.1)), zona=max(vent(T["c1"] + .8, F["c1"] + .4, t, .7), .8 * vent(T["k1"] + 1., F["k1"] + .5, t, .7)), lineas=L)
+    return dict(tcre=t * 1.6 + .55 if t < 9 else 99., ola=(*P(-74.1, 4.7), 14.), osc=float(max(e)), grupos=e, tind=float(max(0, t - T["i2"] - .55)), zona=max(vent(T["c1"] + .8, F["c1"] + .4, t, .7), .8 * vent(T["k1"] + 1., F["k1"] + .5, t, .7)), lineas=L)
 # ---------- rótulos ----------
 INK = (52, 54, 60); CREMA = (255, 247, 242); ROS = (214, 24, 104)
 _c = {}
@@ -53,7 +53,7 @@ def fu(n, s, w=None):
     return _c[k]
 BC = "barlow-condensed-latin-700-normal"
 LUG = [("MEDELLÍN", -75.56, 6.25, 1, F["a2"] + .3, F["a4"]), ("CALI", -76.53, 3.47, 1, F["a2"] + .3, F["a4"]), ("BOGOTÁ", -74.08, 4.71, 1, F["a2"] + .5, F["a4"]), ("CARACAS", -66.89, 10.49, 1, F["a3"], F["a4"]),
-       ("NUNAVUT", -95, 66.5, 0, T["c1"] + 1.2, F["c1"] + .3), ("SEATTLE", -122.3, 47.6, 1, T["c2"] + 2., F["c2"] + .3), ("TORONTO", -79.4, 43.7, 1, T["c2"] + 2., F["c2"] + .3), ("MONTREAL", -73.6, 45.5, 1, T["c2"] + 2., F["c2"] + .3),
+       ("NUNAVUT", -95, 66.5, 0, T["c1"] + 1.2, F["c1"] + .3), ("SEATTLE", -122.3, 47.6, 1, T["c2"] + 2., F["c2"] + .3), ("MONTREAL", -73.6, 45.5, 1, T["c2"] + 2., F["c2"] + .3),
        ("BOSTON", -71.1, 42.35, 1, T["d1"] + 1.3, F["d1"] + .3), ("NUEVA YORK", -73.92, 40.84, 1, T["d1"] + 1.3, F["d1"] + .3), ("WASHINGTON", -77.0, 38.9, 1, T["d1"] + 1.3, F["d1"] + .3),
        ("CIUDAD DE MÉXICO", -99.0, 19.36, 1, T["e1"] + 1.5, F["e1"] + .3), ("GUADALAJARA", -103.27, 20.64, 1, T["e1"] + 1.5, F["e1"] + .3), ("PUEBLA", -98.2, 19.04, 1, T["e1"] + 1.5, F["e1"] + .3),
        ("PUERTO PRÍNCIPE", -72.35, 18.53, 1, T["f1"] + 1.5, F["f1"] + .4), ("SANTO DOMINGO", -69.92, 18.48, 1, T["f1"] + 1.5, F["f1"] + .4),
