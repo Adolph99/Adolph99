@@ -19,6 +19,8 @@ ESC=1 FPS=60 CRF=18 tools/render_todo.sh final.mp4
 ```
 Con la voz: guardarla en `public/voz.wav`, `tools/reconocer.py` + `tools/sincronizar.py` → `publicar/palabras.json`, y volver a renderizar.
 
+Pausas: `public/voz_original.wav` es la voz del autor tal cual (1:15). `python3 tools/pausas.py publicar/palabras_original.json 90` alarga las pausas hasta 1:30 y escribe `public/voz.wav` y `publicar/palabras.json`.
+
 ## Cifras (Kontur Population, noviembre de 2023)
 - Bogotá: 30.307 hab./km² en su celda más densa (unos 36 km²), la mayor de América; después, Nueva York (23.719), Puerto Príncipe (23.692) y Buenos Aires (23.578).
 - América sin Hawái: 1.037 M de 8.032 M (12,9 %). India sin islas: 1.439 M.

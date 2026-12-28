@@ -12,7 +12,7 @@ float rgb1(float c){return c<=.04045?c/12.92:pow((c+.055)/1.055,2.4);} vec3 hx(i
 vec3 rampa(float t){ float p[8]=float[8](.02,.06,.13,.24,.38,.55,.75,1.); int c[8]=int[8](0xFBF1EE,0xE9E3F1,0xC6C1EA,0xA9A0E0,0xC48FDC,0xF08FCB,0xFF5FA8,0xE8206F);
   if(t<=p[0]) return hx(c[0]); for(int i=1;i<8;i++) if(t<=p[i]) return mix(hx(c[i-1]),hx(c[i]),(t-p[i-1])/(p[i]-p[i-1])); return hx(c[7]); }
 vec3 multi(float a,vec3 al){ vec3 x=2.0404*al-.3324, y=-4.7951*al+.6417, z=2.7552*al+.6903; return max(vec3(a),((a*x+y)*a+z)*a); }
-vec3 luz(vec3 al,float sol,float cie,float nds){ return al*(.45*mix(.35,1.,nds)+.55*multi(clamp(cie,0.,1.),al)); }
+vec3 luz(vec3 al,float sol,float cie,float nds){ return al*(.45*mix(.55,1.,nds)+.55*multi(clamp(cie,0.,1.),al)); }
 float grupo(int g,vec2 p){ float r=0.; for(int i=0;i<8;i++) if((g&(1<<i))!=0) r=max(r,gru[i/4][i%%4]); return r; }
 float sube(vec2 p){ float d=length(p-ola.xy); float x=clamp((tcre-d/ola.z)/1.1,0.,1.); return x>=1.?1.:1.-pow(1.-x,3.)*cos(x*5.5); }
 float subeI(vec2 p){ float x=clamp((tind-length(p-cind)/16.)/1.1,0.,1.); return tind<=0.?0.:(x>=1.?1.:1.-pow(1.-x,3.)*cos(x*5.5)); }
@@ -21,7 +21,7 @@ vec3 apaga(vec3 c,float h){ float k=osc*(1.-h); float l=dot(c,vec3(.3,.55,.15));
 uniform sampler2DShadow som; uniform mat4 vpl; uniform float rad, texs, fsom;
 float sombra(vec3 w,vec3 n){ vec4 q=vpl*vec4(w+n*texs*1.6+SOL*texs*1.2,1.); vec3 u=q.xyz*.5+.5; vec2 m=min(u.xy,1.-u.xy); float b=smoothstep(0.,.08,min(m.x,m.y)); if(b<=0.) return 1.;
   float a=0.; for(int i=-1;i<=1;i++) for(int j=-1;j<=1;j++) a+=texture(som,vec3(u.xy+vec2(i,j)*rad,u.z)); return mix(1.,a/9.,b); }
-vec3 oscurece(vec3 c,float s){ return c*mix(vec3(1.),vec3(.40,.35,.56),(1.-s)*fsom); }
+vec3 oscurece(vec3 c,float s){ return c*mix(vec3(1.),vec3(.46,.38,.60),(1.-s)*fsom); }
 uniform float lejos; vec4 salida(vec3 c){ c=mix(clamp(c,0.,1.),FONDO,smoothstep(1.7,4.2,1./gl_FragCoord.w/lejos)); return vec4(mix(c*12.92,1.055*pow(max(c,vec3(1e-5)),vec3(1./2.4))-.055,step(.0031308,c)),1.); }
 """ % tuple(SOL)
 COMUN = COMUN.replace("float rgb1", "const vec3 FONDO=vec3(1.,.9216,.8714);\nfloat rgb1", 1)
@@ -38,7 +38,7 @@ void main(){ int i=int(e.x); vec2 o=esq(i); float s=circulo==1?subeI(c):sube(c);
 FS = COMUN + """in float t,z; in vec2 qp; flat in vec4 fl; flat in float fh,fhn,hi,cr; in vec3 nn, wp; uniform float hmax; out vec4 o;
 void main(){ vec3 al=rampa(pow(clamp(z/hmax,0.,1.),.35)); vec2 l; float nds;
   if(nn.z>.5){ l=fl.xy; nds=1.; } else { float a=clamp(z/fhn,0.,1.); a=a*a*(3.-2.*a); l=mix(fl.zw*vec2(1.,.85),vec2(1.),a); l.y*=.60; nds=clamp(dot(nn,SOL)*1.25,0.,1.); }
-  l=mix(vec2(1.),l,cr); vec3 c=apaga(luz(al,1.,l.y,nds),hi); float s=min(sombra(wp,nn),nn.z>.5?1.:smoothstep(-.05,.2,dot(nn,SOL))); o=salida(oscurece(c,mix(1.,s,nn.z>.5?.8:.40*(1.-.55*osc*(1.-hi))))); }"""
+  l=mix(vec2(1.),l,cr); vec3 c=apaga(luz(al,1.,l.y,nds),hi); float s=min(sombra(wp,nn),nn.z>.5?1.:smoothstep(-.05,.2,dot(nn,SOL))); o=salida(oscurece(c,mix(1.,s,nn.z>.5?.8*(1.-.3*osc):.20*(1.-.55*osc*(1.-hi))))); }"""
 VG = COMUNV + """uniform mat4 vp; in vec2 e; out vec2 p; void main(){ p=e*400.; gl_Position=vp*vec4(p,-.004,1.); }"""
 FG = COMUN + """in vec2 p; uniform sampler2D dens, lz, sd; uniform usampler2D gr; uniform vec4 marco; uniform float hmax, dmax, zona; out vec4 o;
 void main(){ vec2 u=vec2((p.x-marco.x)/marco.z,(marco.y-p.y)/marco.w); bool f=any(lessThan(u,vec2(.002)))||any(greaterThan(u,vec2(.998)));
@@ -47,7 +47,7 @@ void main(){ vec2 u=vec2((p.x-marco.x)/marco.z,(marco.y-p.y)/marco.w); bool f=an
   float d=f?0.:texture(dens,u).r; vec2 l=f?vec2(1.):texture(lz,u).rg; float k=clamp(enI(p)?subeI(p):sube(p),0.,1.)*crece; l=mix(vec2(1.),l,k); uint g=f?0u:texture(gr,u).r;
   float h=enI(p)?1.:grupo(int(g),p);
   if(d>1.) al=mix(al,rampa(pow(clamp(d*k/dmax,0.,1.),.35)),smoothstep(1.,4.,d)*smoothstep(0.,.05,k));
-  vec3 c=luz(al,1.,l.y,1.); if(d>1.) c=apaga(c,h); o=salida(oscurece(c,mix(1.,sombra(vec3(p,0.),vec3(0,0,1)),.8))); }"""
+  vec3 c=luz(al,1.,l.y,1.); if(d>1.) c=apaga(c,h); o=salida(oscurece(c,mix(1.,sombra(vec3(p,0.),vec3(0,0,1)),.8*(1.-.3*osc)))); }"""
 VL = """#version 330
 uniform mat4 vp; uniform float pxu, ancho; uniform vec2 pant; in vec2 a,b,n; in float s,lado; out float ss,la; out float d;
 void main(){ vec4 q=vp*vec4(a,.02,1.); float w=max(ancho*q.w/pxu,.0); vec2 p=a+n*lado*w; gl_Position=vp*vec4(p,.02,1.); ss=s; la=lado; d=0.; }"""
