@@ -1,0 +1,210 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: S,Barlow Condensed,110,&H00FFFFFF,&H00FFFFFF,&H00140E0A,&H70000000,-1,0,0,0,100,100,0,0,1,5,3,5,20,20,40,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.48,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}Este{\1c&HFFFFFF&} hilo
+Dialogue: 0,0:00:00.48,0:00:00.80,S,,0,0,0,,{\pos(502,1246)}Este {\1c&H4CCBFF&}hilo{\1c&HFFFFFF&}
+Dialogue: 0,0:00:00.80,0:00:00.88,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}de{\1c&HFFFFFF&} agua provocó
+Dialogue: 0,0:00:00.88,0:00:01.20,S,,0,0,0,,{\pos(502,1246)}de {\1c&H4CCBFF&}agua{\1c&HFFFFFF&} provocó
+Dialogue: 0,0:00:01.20,0:00:01.68,S,,0,0,0,,{\pos(502,1246)}de agua {\1c&H4CCBFF&}provocó{\1c&HFFFFFF&}
+Dialogue: 0,0:00:04.64,0:00:04.80,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}El{\1c&HFFFFFF&} {\1c&H5A5AFF&}peor{\1c&HFFFFFF&} es diez veces
+Dialogue: 0,0:00:04.80,0:00:05.04,S,,0,0,0,,{\pos(502,1246)}El {\1c&H5A5AFF&}peor{\1c&HFFFFFF&} es diez veces
+Dialogue: 0,0:00:05.04,0:00:05.20,S,,0,0,0,,{\pos(502,1246)}El {\1c&H5A5AFF&}peor{\1c&HFFFFFF&} {\1c&H4CCBFF&}es{\1c&HFFFFFF&} diez veces
+Dialogue: 0,0:00:05.20,0:00:05.52,S,,0,0,0,,{\pos(502,1246)}El {\1c&H5A5AFF&}peor{\1c&HFFFFFF&} es {\1c&H4CCBFF&}diez{\1c&HFFFFFF&} veces
+Dialogue: 0,0:00:05.52,0:00:05.84,S,,0,0,0,,{\pos(502,1246)}El {\1c&H5A5AFF&}peor{\1c&HFFFFFF&} es diez {\1c&H4CCBFF&}veces{\1c&HFFFFFF&}
+Dialogue: 0,0:00:05.84,0:00:06.16,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}más{\1c&HFFFFFF&} angosto…
+Dialogue: 0,0:00:06.16,0:00:06.88,S,,0,0,0,,{\pos(502,1246)}más {\1c&H4CCBFF&}angosto…{\1c&HFFFFFF&}
+Dialogue: 0,0:00:06.88,0:00:07.36,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}mueve{\1c&HFFFFFF&} todavía
+Dialogue: 0,0:00:07.36,0:00:07.92,S,,0,0,0,,{\pos(502,1246)}mueve {\1c&H4CCBFF&}todavía{\1c&HFFFFFF&}
+Dialogue: 0,0:00:07.92,0:00:08.16,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}más{\1c&HFFFFFF&} petróleo…
+Dialogue: 0,0:00:08.16,0:00:08.88,S,,0,0,0,,{\pos(502,1246)}más {\1c&H4CCBFF&}petróleo…{\1c&HFFFFFF&}
+Dialogue: 0,0:00:10.20,0:00:10.40,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}Es{\1c&HFFFFFF&} {\1c&H9BE1FF&}Ormuz.{\1c&HFFFFFF&}
+Dialogue: 0,0:00:10.40,0:00:11.04,S,,0,0,0,,{\pos(502,1246)}Es {\1c&H9BE1FF&}Ormuz.{\1c&HFFFFFF&}
+Dialogue: 0,0:00:11.04,0:00:11.20,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}Por{\1c&HFFFFFF&} aquí salía
+Dialogue: 0,0:00:11.20,0:00:11.36,S,,0,0,0,,{\pos(502,1246)}Por {\1c&H4CCBFF&}aquí{\1c&HFFFFFF&} salía
+Dialogue: 0,0:00:11.36,0:00:11.84,S,,0,0,0,,{\pos(502,1246)}Por aquí {\1c&H4CCBFF&}salía{\1c&HFFFFFF&}
+Dialogue: 0,0:00:14.32,0:00:14.48,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}En{\1c&HFFFFFF&} febrero,
+Dialogue: 0,0:00:14.48,0:00:15.12,S,,0,0,0,,{\pos(502,1246)}En {\1c&H4CCBFF&}febrero,{\1c&HFFFFFF&}
+Dialogue: 0,0:00:15.12,0:00:15.44,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}Estados{\1c&HFFFFFF&} Unidos e Israel
+Dialogue: 0,0:00:15.44,0:00:15.76,S,,0,0,0,,{\pos(502,1246)}Estados {\1c&H4CCBFF&}Unidos{\1c&HFFFFFF&} e Israel
+Dialogue: 0,0:00:15.76,0:00:15.92,S,,0,0,0,,{\pos(502,1246)}Estados Unidos {\1c&H4CCBFF&}e{\1c&HFFFFFF&} Israel
+Dialogue: 0,0:00:15.92,0:00:16.32,S,,0,0,0,,{\pos(502,1246)}Estados Unidos e {\1c&H4CCBFF&}Israel{\1c&HFFFFFF&}
+Dialogue: 0,0:00:16.32,0:00:16.80,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}atacaron{\1c&HFFFFFF&} {\1c&H5A5AFF&}Irán.{\1c&HFFFFFF&}
+Dialogue: 0,0:00:16.80,0:00:17.12,S,,0,0,0,,{\pos(502,1246)}atacaron {\1c&H5A5AFF&}Irán.{\1c&HFFFFFF&}
+Dialogue: 0,0:00:17.12,0:00:17.28,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}Y{\1c&HFFFFFF&} a {\1c&H5A5AFF&}Irán{\1c&HFFFFFF&} le bastó
+Dialogue: 0,0:00:17.28,0:00:17.44,S,,0,0,0,,{\pos(502,1246)}Y {\1c&H4CCBFF&}a{\1c&HFFFFFF&} {\1c&H5A5AFF&}Irán{\1c&HFFFFFF&} le bastó
+Dialogue: 0,0:00:17.44,0:00:17.68,S,,0,0,0,,{\pos(502,1246)}Y a {\1c&H5A5AFF&}Irán{\1c&HFFFFFF&} le bastó
+Dialogue: 0,0:00:17.68,0:00:17.84,S,,0,0,0,,{\pos(502,1246)}Y a {\1c&H5A5AFF&}Irán{\1c&HFFFFFF&} {\1c&H4CCBFF&}le{\1c&HFFFFFF&} bastó
+Dialogue: 0,0:00:17.84,0:00:18.24,S,,0,0,0,,{\pos(502,1246)}Y a {\1c&H5A5AFF&}Irán{\1c&HFFFFFF&} le {\1c&H4CCBFF&}bastó{\1c&HFFFFFF&}
+Dialogue: 0,0:00:18.24,0:00:18.40,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}con{\1c&HFFFFFF&} cerrar la puerta.
+Dialogue: 0,0:00:18.40,0:00:18.72,S,,0,0,0,,{\pos(502,1246)}con {\1c&H4CCBFF&}cerrar{\1c&HFFFFFF&} la puerta.
+Dialogue: 0,0:00:18.72,0:00:18.80,S,,0,0,0,,{\pos(502,1246)}con cerrar {\1c&H4CCBFF&}la{\1c&HFFFFFF&} puerta.
+Dialogue: 0,0:00:18.80,0:00:19.28,S,,0,0,0,,{\pos(502,1246)}con cerrar la {\1c&H4CCBFF&}puerta.{\1c&HFFFFFF&}
+Dialogue: 0,0:00:21.46,0:00:21.60,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}Y{\1c&HFFFFFF&} a casi
+Dialogue: 0,0:00:21.60,0:00:21.68,S,,0,0,0,,{\pos(502,1246)}Y {\1c&H4CCBFF&}a{\1c&HFFFFFF&} casi
+Dialogue: 0,0:00:21.68,0:00:21.92,S,,0,0,0,,{\pos(502,1246)}Y a {\1c&H4CCBFF&}casi{\1c&HFFFFFF&}
+Dialogue: 0,0:00:21.92,0:00:22.48,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}7.000{\1c&HFFFFFF&} kilómetros,
+Dialogue: 0,0:00:22.48,0:00:23.04,S,,0,0,0,,{\pos(502,1246)}7.000 {\1c&H4CCBFF&}kilómetros,{\1c&HFFFFFF&}
+Dialogue: 0,0:00:23.04,0:00:23.60,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}Filipinas{\1c&HFFFFFF&} se declaró
+Dialogue: 0,0:00:23.60,0:00:23.68,S,,0,0,0,,{\pos(502,1246)}Filipinas {\1c&H4CCBFF&}se{\1c&HFFFFFF&} declaró
+Dialogue: 0,0:00:23.68,0:00:24.16,S,,0,0,0,,{\pos(502,1246)}Filipinas se {\1c&H4CCBFF&}declaró{\1c&HFFFFFF&}
+Dialogue: 0,0:00:24.16,0:00:24.32,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}en{\1c&HFFFFFF&} emergencia:
+Dialogue: 0,0:00:24.32,0:00:25.06,S,,0,0,0,,{\pos(502,1246)}en {\1c&H4CCBFF&}emergencia:{\1c&HFFFFFF&}
+Dialogue: 0,0:00:25.06,0:00:25.20,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}le{\1c&HFFFFFF&} quedaban
+Dialogue: 0,0:00:25.20,0:00:25.68,S,,0,0,0,,{\pos(502,1246)}le {\1c&H4CCBFF&}quedaban{\1c&HFFFFFF&}
+Dialogue: 0,0:00:28.77,0:00:29.12,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}esto{\1c&HFFFFFF&} todavía
+Dialogue: 0,0:00:29.12,0:00:29.52,S,,0,0,0,,{\pos(502,1246)}esto {\1c&H4CCBFF&}todavía{\1c&HFFFFFF&}
+Dialogue: 0,0:00:29.52,0:00:29.76,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}no{\1c&HFFFFFF&} termina.
+Dialogue: 0,0:00:29.76,0:00:30.45,S,,0,0,0,,{\pos(502,1246)}no {\1c&H4CCBFF&}termina.{\1c&HFFFFFF&}
+Dialogue: 0,0:00:30.45,0:00:30.56,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}¿La{\1c&HFFFFFF&} salida
+Dialogue: 0,0:00:30.56,0:00:30.96,S,,0,0,0,,{\pos(502,1246)}¿La {\1c&H4CCBFF&}salida{\1c&HFFFFFF&}
+Dialogue: 0,0:00:30.96,0:00:31.12,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}de{\1c&HFFFFFF&} emergencia?
+Dialogue: 0,0:00:31.12,0:00:31.76,S,,0,0,0,,{\pos(502,1246)}de {\1c&H4CCBFF&}emergencia?{\1c&HFFFFFF&}
+Dialogue: 0,0:00:31.76,0:00:31.92,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}Un{\1c&HFFFFFF&} tubo que cruza
+Dialogue: 0,0:00:31.92,0:00:32.16,S,,0,0,0,,{\pos(502,1246)}Un {\1c&H4CCBFF&}tubo{\1c&HFFFFFF&} que cruza
+Dialogue: 0,0:00:32.16,0:00:32.32,S,,0,0,0,,{\pos(502,1246)}Un tubo {\1c&H4CCBFF&}que{\1c&HFFFFFF&} cruza
+Dialogue: 0,0:00:32.32,0:00:32.72,S,,0,0,0,,{\pos(502,1246)}Un tubo que {\1c&H4CCBFF&}cruza{\1c&HFFFFFF&}
+Dialogue: 0,0:00:32.72,0:00:33.28,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}Arabia{\1c&HFFFFFF&} hasta
+Dialogue: 0,0:00:33.28,0:00:33.44,S,,0,0,0,,{\pos(502,1246)}Arabia {\1c&H4CCBFF&}hasta{\1c&HFFFFFF&}
+Dialogue: 0,0:00:33.44,0:00:33.60,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}el{\1c&HFFFFFF&} mar Rojo…
+Dialogue: 0,0:00:33.60,0:00:33.76,S,,0,0,0,,{\pos(502,1246)}el {\1c&H4CCBFF&}mar{\1c&HFFFFFF&} Rojo…
+Dialogue: 0,0:00:33.76,0:00:34.32,S,,0,0,0,,{\pos(502,1246)}el mar {\1c&H4CCBFF&}Rojo…{\1c&HFFFFFF&}
+Dialogue: 0,0:00:34.32,0:00:34.56,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}donde{\1c&HFFFFFF&} espera
+Dialogue: 0,0:00:34.56,0:00:35.04,S,,0,0,0,,{\pos(502,1246)}donde {\1c&H4CCBFF&}espera{\1c&HFFFFFF&}
+Dialogue: 0,0:00:35.04,0:00:35.28,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}otra{\1c&HFFFFFF&} trampa.
+Dialogue: 0,0:00:35.28,0:00:35.76,S,,0,0,0,,{\pos(502,1246)}otra {\1c&H4CCBFF&}trampa.{\1c&HFFFFFF&}
+Dialogue: 0,0:00:35.76,0:00:36.24,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}Bab{\1c&HFFFFFF&} el-Mandeb:
+Dialogue: 0,0:00:36.24,0:00:36.80,S,,0,0,0,,{\pos(502,1246)}Bab {\1c&H4CCBFF&}el-Mandeb:{\1c&HFFFFFF&}
+Dialogue: 0,0:00:38.08,0:00:38.32,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}Aquí{\1c&HFFFFFF&} la amenaza
+Dialogue: 0,0:00:38.32,0:00:38.48,S,,0,0,0,,{\pos(502,1246)}Aquí {\1c&H4CCBFF&}la{\1c&HFFFFFF&} amenaza
+Dialogue: 0,0:00:38.48,0:00:38.96,S,,0,0,0,,{\pos(502,1246)}Aquí la {\1c&H4CCBFF&}amenaza{\1c&HFFFFFF&}
+Dialogue: 0,0:00:38.96,0:00:39.12,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}ni{\1c&HFFFFFF&} siquiera es un país:
+Dialogue: 0,0:00:39.12,0:00:39.52,S,,0,0,0,,{\pos(502,1246)}ni {\1c&H4CCBFF&}siquiera{\1c&HFFFFFF&} es un país:
+Dialogue: 0,0:00:39.52,0:00:39.68,S,,0,0,0,,{\pos(502,1246)}ni siquiera {\1c&H4CCBFF&}es{\1c&HFFFFFF&} un país:
+Dialogue: 0,0:00:39.68,0:00:39.84,S,,0,0,0,,{\pos(502,1246)}ni siquiera es {\1c&H4CCBFF&}un{\1c&HFFFFFF&} país:
+Dialogue: 0,0:00:39.84,0:00:40.16,S,,0,0,0,,{\pos(502,1246)}ni siquiera es un {\1c&H4CCBFF&}país:{\1c&HFFFFFF&}
+Dialogue: 0,0:00:40.16,0:00:40.32,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}es{\1c&HFFFFFF&} un grupo armado,
+Dialogue: 0,0:00:40.32,0:00:40.56,S,,0,0,0,,{\pos(502,1246)}es {\1c&H4CCBFF&}un{\1c&HFFFFFF&} grupo armado,
+Dialogue: 0,0:00:40.56,0:00:40.96,S,,0,0,0,,{\pos(502,1246)}es un {\1c&H4CCBFF&}grupo{\1c&HFFFFFF&} armado,
+Dialogue: 0,0:00:40.96,0:00:41.68,S,,0,0,0,,{\pos(502,1246)}es un grupo {\1c&H4CCBFF&}armado,{\1c&HFFFFFF&}
+Dialogue: 0,0:00:41.68,0:00:41.76,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}los{\1c&HFFFFFF&} {\1c&H5A5AFF&}hutíes.{\1c&HFFFFFF&}
+Dialogue: 0,0:00:41.76,0:00:42.48,S,,0,0,0,,{\pos(502,1246)}los {\1c&H5A5AFF&}hutíes.{\1c&HFFFFFF&}
+Dialogue: 0,0:00:42.48,0:00:42.56,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}Con{\1c&HFFFFFF&} misiles y drones
+Dialogue: 0,0:00:42.56,0:00:43.04,S,,0,0,0,,{\pos(502,1246)}Con {\1c&H4CCBFF&}misiles{\1c&HFFFFFF&} y drones
+Dialogue: 0,0:00:43.04,0:00:43.20,S,,0,0,0,,{\pos(502,1246)}Con misiles {\1c&H4CCBFF&}y{\1c&HFFFFFF&} drones
+Dialogue: 0,0:00:43.20,0:00:43.76,S,,0,0,0,,{\pos(502,1246)}Con misiles y {\1c&H4CCBFF&}drones{\1c&HFFFFFF&}
+Dialogue: 0,0:00:43.76,0:00:43.92,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}han{\1c&HFFFFFF&} logrado
+Dialogue: 0,0:00:43.92,0:00:44.40,S,,0,0,0,,{\pos(502,1246)}han {\1c&H4CCBFF&}logrado{\1c&HFFFFFF&}
+Dialogue: 0,0:00:44.40,0:00:44.56,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}que{\1c&HFFFFFF&} muchos barcos
+Dialogue: 0,0:00:44.56,0:00:44.88,S,,0,0,0,,{\pos(502,1246)}que {\1c&H4CCBFF&}muchos{\1c&HFFFFFF&} barcos
+Dialogue: 0,0:00:44.88,0:00:45.36,S,,0,0,0,,{\pos(502,1246)}que muchos {\1c&H4CCBFF&}barcos{\1c&HFFFFFF&}
+Dialogue: 0,0:00:45.36,0:00:45.84,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}prefieran{\1c&HFFFFFF&} rodear
+Dialogue: 0,0:00:45.84,0:00:46.32,S,,0,0,0,,{\pos(502,1246)}prefieran {\1c&H4CCBFF&}rodear{\1c&HFFFFFF&}
+Dialogue: 0,0:00:46.32,0:00:46.64,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}África{\1c&HFFFFFF&} entera.
+Dialogue: 0,0:00:46.64,0:00:47.34,S,,0,0,0,,{\pos(502,1246)}África {\1c&H4CCBFF&}entera.{\1c&HFFFFFF&}
+Dialogue: 0,0:00:49.20,0:00:49.44,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}Menos{\1c&HFFFFFF&} de tres
+Dialogue: 0,0:00:49.44,0:00:49.60,S,,0,0,0,,{\pos(502,1246)}Menos {\1c&H4CCBFF&}de{\1c&HFFFFFF&} tres
+Dialogue: 0,0:00:49.60,0:00:49.84,S,,0,0,0,,{\pos(502,1246)}Menos de {\1c&H4CCBFF&}tres{\1c&HFFFFFF&}
+Dialogue: 0,0:00:49.84,0:00:50.32,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}kilómetros{\1c&HFFFFFF&} en su
+Dialogue: 0,0:00:50.32,0:00:50.48,S,,0,0,0,,{\pos(502,1246)}kilómetros {\1c&H4CCBFF&}en{\1c&HFFFFFF&} su
+Dialogue: 0,0:00:50.48,0:00:50.64,S,,0,0,0,,{\pos(502,1246)}kilómetros en {\1c&H4CCBFF&}su{\1c&HFFFFFF&}
+Dialogue: 0,0:00:50.64,0:00:50.88,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}punto{\1c&HFFFFFF&} más angosto.
+Dialogue: 0,0:00:50.88,0:00:51.20,S,,0,0,0,,{\pos(502,1246)}punto {\1c&H4CCBFF&}más{\1c&HFFFFFF&} angosto.
+Dialogue: 0,0:00:51.20,0:00:51.84,S,,0,0,0,,{\pos(502,1246)}punto más {\1c&H4CCBFF&}angosto.{\1c&HFFFFFF&}
+Dialogue: 0,0:00:51.84,0:00:52.08,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}Un{\1c&HFFFFFF&} barco
+Dialogue: 0,0:00:52.08,0:00:52.48,S,,0,0,0,,{\pos(502,1246)}Un {\1c&H4CCBFF&}barco{\1c&HFFFFFF&}
+Dialogue: 0,0:00:52.48,0:00:52.80,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}cada{\1c&HFFFFFF&} cinco minutos.
+Dialogue: 0,0:00:52.80,0:00:53.12,S,,0,0,0,,{\pos(502,1246)}cada {\1c&H4CCBFF&}cinco{\1c&HFFFFFF&} minutos.
+Dialogue: 0,0:00:53.12,0:00:53.72,S,,0,0,0,,{\pos(502,1246)}cada cinco {\1c&H4CCBFF&}minutos.{\1c&HFFFFFF&}
+Dialogue: 0,0:00:53.72,0:00:53.84,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}Y{\1c&HFFFFFF&} por aquí
+Dialogue: 0,0:00:53.84,0:00:54.00,S,,0,0,0,,{\pos(502,1246)}Y {\1c&H4CCBFF&}por{\1c&HFFFFFF&} aquí
+Dialogue: 0,0:00:54.00,0:00:54.32,S,,0,0,0,,{\pos(502,1246)}Y por {\1c&H4CCBFF&}aquí{\1c&HFFFFFF&}
+Dialogue: 0,0:00:54.32,0:00:54.72,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}entra{\1c&HFFFFFF&} la mayor parte
+Dialogue: 0,0:00:54.72,0:00:54.88,S,,0,0,0,,{\pos(502,1246)}entra {\1c&H4CCBFF&}la{\1c&HFFFFFF&} mayor parte
+Dialogue: 0,0:00:54.88,0:00:55.12,S,,0,0,0,,{\pos(502,1246)}entra la {\1c&H4CCBFF&}mayor{\1c&HFFFFFF&} parte
+Dialogue: 0,0:00:55.12,0:00:55.28,S,,0,0,0,,{\pos(502,1246)}entra la mayor {\1c&H4CCBFF&}parte{\1c&HFFFFFF&}
+Dialogue: 0,0:00:55.28,0:00:55.44,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}del{\1c&HFFFFFF&} petróleo que {\1c&H3CB4FF&}China{\1c&HFFFFFF&}
+Dialogue: 0,0:00:55.44,0:00:56.00,S,,0,0,0,,{\pos(502,1246)}del {\1c&H4CCBFF&}petróleo{\1c&HFFFFFF&} que {\1c&H3CB4FF&}China{\1c&HFFFFFF&}
+Dialogue: 0,0:00:56.00,0:00:56.16,S,,0,0,0,,{\pos(502,1246)}del petróleo {\1c&H4CCBFF&}que{\1c&HFFFFFF&} {\1c&H3CB4FF&}China{\1c&HFFFFFF&}
+Dialogue: 0,0:00:56.16,0:00:56.48,S,,0,0,0,,{\pos(502,1246)}del petróleo que {\1c&H3CB4FF&}China{\1c&HFFFFFF&}
+Dialogue: 0,0:00:56.48,0:00:56.88,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}compra{\1c&HFFFFFF&} fuera.
+Dialogue: 0,0:00:56.88,0:00:57.28,S,,0,0,0,,{\pos(502,1246)}compra {\1c&H4CCBFF&}fuera.{\1c&HFFFFFF&}
+Dialogue: 0,0:00:57.28,0:00:57.34,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}Pekín{\1c&HFFFFFF&} lleva
+Dialogue: 0,0:00:57.34,0:00:58.16,S,,0,0,0,,{\pos(502,1246)}Pekín {\1c&H4CCBFF&}lleva{\1c&HFFFFFF&}
+Dialogue: 0,0:00:58.16,0:00:58.32,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}más{\1c&HFFFFFF&} de veinte años
+Dialogue: 0,0:00:58.32,0:00:58.40,S,,0,0,0,,{\pos(502,1246)}más {\1c&H4CCBFF&}de{\1c&HFFFFFF&} veinte años
+Dialogue: 0,0:00:58.40,0:00:58.72,S,,0,0,0,,{\pos(502,1246)}más de {\1c&H4CCBFF&}veinte{\1c&HFFFFFF&} años
+Dialogue: 0,0:00:58.72,0:00:59.04,S,,0,0,0,,{\pos(502,1246)}más de veinte {\1c&H4CCBFF&}años{\1c&HFFFFFF&}
+Dialogue: 0,0:00:59.04,0:00:59.20,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}con{\1c&HFFFFFF&} la misma pesadilla:
+Dialogue: 0,0:00:59.20,0:00:59.28,S,,0,0,0,,{\pos(502,1246)}con {\1c&H4CCBFF&}la{\1c&HFFFFFF&} misma pesadilla:
+Dialogue: 0,0:00:59.28,0:00:59.60,S,,0,0,0,,{\pos(502,1246)}con la {\1c&H4CCBFF&}misma{\1c&HFFFFFF&} pesadilla:
+Dialogue: 0,0:00:59.60,0:01:00.24,S,,0,0,0,,{\pos(502,1246)}con la misma {\1c&H4CCBFF&}pesadilla:{\1c&HFFFFFF&}
+Dialogue: 0,0:01:00.24,0:01:00.48,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}que,{\1c&HFFFFFF&} en una guerra,
+Dialogue: 0,0:01:00.48,0:01:00.64,S,,0,0,0,,{\pos(502,1246)}que, {\1c&H4CCBFF&}en{\1c&HFFFFFF&} una guerra,
+Dialogue: 0,0:01:00.64,0:01:00.88,S,,0,0,0,,{\pos(502,1246)}que, en {\1c&H4CCBFF&}una{\1c&HFFFFFF&} guerra,
+Dialogue: 0,0:01:00.88,0:01:01.28,S,,0,0,0,,{\pos(502,1246)}que, en una {\1c&H4CCBFF&}guerra,{\1c&HFFFFFF&}
+Dialogue: 0,0:01:01.28,0:01:01.44,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}la{\1c&HFFFFFF&} marina de Estados
+Dialogue: 0,0:01:01.44,0:01:01.76,S,,0,0,0,,{\pos(502,1246)}la {\1c&H4CCBFF&}marina{\1c&HFFFFFF&} de Estados
+Dialogue: 0,0:01:01.76,0:01:01.92,S,,0,0,0,,{\pos(502,1246)}la marina {\1c&H4CCBFF&}de{\1c&HFFFFFF&} Estados
+Dialogue: 0,0:01:01.92,0:01:02.24,S,,0,0,0,,{\pos(502,1246)}la marina de {\1c&H4CCBFF&}Estados{\1c&HFFFFFF&}
+Dialogue: 0,0:01:02.24,0:01:02.64,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}Unidos{\1c&HFFFFFF&} le cierre el paso.
+Dialogue: 0,0:01:02.64,0:01:02.80,S,,0,0,0,,{\pos(502,1246)}Unidos {\1c&H4CCBFF&}le{\1c&HFFFFFF&} cierre el paso.
+Dialogue: 0,0:01:02.80,0:01:03.28,S,,0,0,0,,{\pos(502,1246)}Unidos le {\1c&H4CCBFF&}cierre{\1c&HFFFFFF&} el paso.
+Dialogue: 0,0:01:03.28,0:01:03.36,S,,0,0,0,,{\pos(502,1246)}Unidos le cierre {\1c&H4CCBFF&}el{\1c&HFFFFFF&} paso.
+Dialogue: 0,0:01:03.36,0:01:03.93,S,,0,0,0,,{\pos(502,1246)}Unidos le cierre el {\1c&H4CCBFF&}paso.{\1c&HFFFFFF&}
+Dialogue: 0,0:01:03.93,0:01:04.24,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}Ahora{\1c&HFFFFFF&} imagina los tres
+Dialogue: 0,0:01:04.24,0:01:04.72,S,,0,0,0,,{\pos(502,1246)}Ahora {\1c&H4CCBFF&}imagina{\1c&HFFFFFF&} los tres
+Dialogue: 0,0:01:04.72,0:01:04.88,S,,0,0,0,,{\pos(502,1246)}Ahora imagina {\1c&H4CCBFF&}los{\1c&HFFFFFF&} tres
+Dialogue: 0,0:01:04.88,0:01:05.12,S,,0,0,0,,{\pos(502,1246)}Ahora imagina los {\1c&H4CCBFF&}tres{\1c&HFFFFFF&}
+Dialogue: 0,0:01:05.12,0:01:05.60,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}cerrados{\1c&HFFFFFF&} a la vez.
+Dialogue: 0,0:01:05.60,0:01:05.68,S,,0,0,0,,{\pos(502,1246)}cerrados {\1c&H4CCBFF&}a{\1c&HFFFFFF&} la vez.
+Dialogue: 0,0:01:05.68,0:01:05.76,S,,0,0,0,,{\pos(502,1246)}cerrados a {\1c&H4CCBFF&}la{\1c&HFFFFFF&} vez.
+Dialogue: 0,0:01:05.76,0:01:06.08,S,,0,0,0,,{\pos(502,1246)}cerrados a la {\1c&H4CCBFF&}vez.{\1c&HFFFFFF&}
+Dialogue: 0,0:01:06.08,0:01:06.24,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}El{\1c&HFFFFFF&} petróleo del Golfo,
+Dialogue: 0,0:01:06.24,0:01:06.64,S,,0,0,0,,{\pos(502,1246)}El {\1c&H4CCBFF&}petróleo{\1c&HFFFFFF&} del Golfo,
+Dialogue: 0,0:01:06.64,0:01:06.80,S,,0,0,0,,{\pos(502,1246)}El petróleo {\1c&H4CCBFF&}del{\1c&HFFFFFF&} Golfo,
+Dialogue: 0,0:01:06.80,0:01:07.36,S,,0,0,0,,{\pos(502,1246)}El petróleo del {\1c&H4CCBFF&}Golfo,{\1c&HFFFFFF&}
+Dialogue: 0,0:01:07.36,0:01:07.92,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}atrapado.{\1c&HFFFFFF&}
+Dialogue: 0,0:01:07.92,0:01:08.16,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}Los{\1c&HFFFFFF&} barcos
+Dialogue: 0,0:01:08.16,0:01:08.56,S,,0,0,0,,{\pos(502,1246)}Los {\1c&H4CCBFF&}barcos{\1c&HFFFFFF&}
+Dialogue: 0,0:01:08.56,0:01:08.96,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}hacia{\1c&HFFFFFF&} Europa,
+Dialogue: 0,0:01:08.96,0:01:09.28,S,,0,0,0,,{\pos(502,1246)}hacia {\1c&H4CCBFF&}Europa,{\1c&HFFFFFF&}
+Dialogue: 0,0:01:09.28,0:01:09.92,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}rodeando{\1c&HFFFFFF&} África.
+Dialogue: 0,0:01:09.92,0:01:10.40,S,,0,0,0,,{\pos(502,1246)}rodeando {\1c&H4CCBFF&}África.{\1c&HFFFFFF&}
+Dialogue: 0,0:01:10.40,0:01:10.56,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}Y{\1c&HFFFFFF&} {\1c&H3CB4FF&}China{\1c&HFFFFFF&} y Japón,
+Dialogue: 0,0:01:10.56,0:01:10.88,S,,0,0,0,,{\pos(502,1246)}Y {\1c&H3CB4FF&}China{\1c&HFFFFFF&} y Japón,
+Dialogue: 0,0:01:10.88,0:01:10.96,S,,0,0,0,,{\pos(502,1246)}Y {\1c&H3CB4FF&}China{\1c&HFFFFFF&} {\1c&H4CCBFF&}y{\1c&HFFFFFF&} Japón,
+Dialogue: 0,0:01:10.96,0:01:11.45,S,,0,0,0,,{\pos(502,1246)}Y {\1c&H3CB4FF&}China{\1c&HFFFFFF&} y {\1c&H4CCBFF&}Japón,{\1c&HFFFFFF&}
+Dialogue: 0,0:01:11.45,0:01:12.08,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}dependiendo{\1c&HFFFFFF&}
+Dialogue: 0,0:01:12.08,0:01:12.16,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}de{\1c&HFFFFFF&} un solo país:
+Dialogue: 0,0:01:12.16,0:01:12.32,S,,0,0,0,,{\pos(502,1246)}de {\1c&H4CCBFF&}un{\1c&HFFFFFF&} solo país:
+Dialogue: 0,0:01:12.32,0:01:12.56,S,,0,0,0,,{\pos(502,1246)}de un {\1c&H4CCBFF&}solo{\1c&HFFFFFF&} país:
+Dialogue: 0,0:01:12.56,0:01:12.88,S,,0,0,0,,{\pos(502,1246)}de un solo {\1c&H4CCBFF&}país:{\1c&HFFFFFF&}
+Dialogue: 0,0:01:12.88,0:01:13.60,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H6EDC78&}Indonesia,{\1c&HFFFFFF&}
+Dialogue: 0,0:01:13.60,0:01:13.92,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}dueña{\1c&HFFFFFF&} de los desvíos
+Dialogue: 0,0:01:13.92,0:01:14.00,S,,0,0,0,,{\pos(502,1246)}dueña {\1c&H4CCBFF&}de{\1c&HFFFFFF&} los desvíos
+Dialogue: 0,0:01:14.00,0:01:14.16,S,,0,0,0,,{\pos(502,1246)}dueña de {\1c&H4CCBFF&}los{\1c&HFFFFFF&} desvíos
+Dialogue: 0,0:01:14.16,0:01:14.72,S,,0,0,0,,{\pos(502,1246)}dueña de los {\1c&H4CCBFF&}desvíos{\1c&HFFFFFF&}
+Dialogue: 0,0:01:14.72,0:01:14.88,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}más{\1c&HFFFFFF&} cercanos.
+Dialogue: 0,0:01:14.88,0:01:15.64,S,,0,0,0,,{\pos(502,1246)}más {\1c&H4CCBFF&}cercanos.{\1c&HFFFFFF&}
+Dialogue: 0,0:01:15.64,0:01:15.84,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}Una{\1c&HFFFFFF&} puerta ya se cerró.
+Dialogue: 0,0:01:15.84,0:01:16.16,S,,0,0,0,,{\pos(502,1246)}Una {\1c&H4CCBFF&}puerta{\1c&HFFFFFF&} ya se cerró.
+Dialogue: 0,0:01:16.16,0:01:16.40,S,,0,0,0,,{\pos(502,1246)}Una puerta {\1c&H4CCBFF&}ya{\1c&HFFFFFF&} se cerró.
+Dialogue: 0,0:01:16.40,0:01:16.56,S,,0,0,0,,{\pos(502,1246)}Una puerta ya {\1c&H4CCBFF&}se{\1c&HFFFFFF&} cerró.
+Dialogue: 0,0:01:16.56,0:01:17.04,S,,0,0,0,,{\pos(502,1246)}Una puerta ya se {\1c&H4CCBFF&}cerró.{\1c&HFFFFFF&}
+Dialogue: 0,0:01:17.04,0:01:17.36,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}Otra{\1c&HFFFFFF&} vive bajo amenaza.
+Dialogue: 0,0:01:17.36,0:01:17.68,S,,0,0,0,,{\pos(502,1246)}Otra {\1c&H4CCBFF&}vive{\1c&HFFFFFF&} bajo amenaza.
+Dialogue: 0,0:01:17.68,0:01:18.00,S,,0,0,0,,{\pos(502,1246)}Otra vive {\1c&H4CCBFF&}bajo{\1c&HFFFFFF&} amenaza.
+Dialogue: 0,0:01:18.00,0:01:18.56,S,,0,0,0,,{\pos(502,1246)}Otra vive bajo {\1c&H4CCBFF&}amenaza.{\1c&HFFFFFF&}
+Dialogue: 0,0:01:18.56,0:01:18.72,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H4CCBFF&}Y{\1c&HFFFFFF&} la {\1c&H5A5AFF&}peor…{\1c&HFFFFFF&}
+Dialogue: 0,0:01:18.72,0:01:18.80,S,,0,0,0,,{\pos(502,1246)}Y {\1c&H4CCBFF&}la{\1c&HFFFFFF&} {\1c&H5A5AFF&}peor…{\1c&HFFFFFF&}
+Dialogue: 0,0:01:18.80,0:01:19.36,S,,0,0,0,,{\pos(502,1246)}Y la {\1c&H5A5AFF&}peor…{\1c&HFFFFFF&}
