@@ -16,13 +16,13 @@ const tablas = new Map();
 const tabla = tono => {const k = JSON.stringify(tono); let T = tablas.get(k); if (!T) {T = [0, 1, 2].map(ch => Uint8ClampedArray.from({length: 256}, (_, i) => {const v = i / 255, s = v * v * (3 - 2 * v), y = v + (s - v) * .42; return 255 * y + tono[0][ch] * Math.pow(1 - v, 2) * Math.min(1, v * 9) + tono[1][ch] * v * v * (1 - .55 * v);})); tablas.set(k, T);} return T;};
 const etalonar = (c, tono) => {const im = c.getImageData(0, 0, W, H), d = im.data, [r, g, b] = tabla(tono); for (let i = 0; i < d.length; i += 4) {d[i] = r[d[i]]; d[i + 1] = g[d[i + 1]]; d[i + 2] = b[d[i + 2]];} c.putImageData(im, 0, 0);};
 /** La imagen late con la canción: cada pulso empuja la cámara y enciende un poco el cuadro, tanto como golpea de verdad (tools/pulsos.py). */
-const PUL = require('./pulsos.json'), late = t => {let i = -1; while (i + 1 < PUL.length && PUL[i + 1][0] <= t + .004) i++; if (i < 0) return [0, 1]; const [t0, w] = PUL[i]; return [Math.pow(w, 1.5) * Math.exp(-(t - t0) * 7.5), i % 2 ? 1 : -1];};
+const PUL = require('./pulsos.json'), late = t => {let i = -1; while (i + 1 < PUL.length && PUL[i + 1][0] <= t + .004) i++; if (i < 0) return [0, 1]; const [t0, w] = PUL[i]; return [Math.pow(w, 1.35) * Math.exp(-(t - t0) * 7), i % 2 ? 1 : -1, t - t0];};
 /** nivel: 1 = calidad final; <1 = menos muestras para pruebas. */
 const cuadro = (f, nivel = 1) => {
   const T = (f + .5) / FPS, e = ESC.find(s => T >= s.a && T < s.b) || ESC[ESC.length - 1], N = Math.max(1, Math.round(e.N * .7 * nivel)), sh = .5 / Math.max(60, FPS);
   for (let i = 0; i < N; i++) {
     const t = Math.min(e.b - 1e-4, Math.max(e.a, T + ((i + .5) / N - .5) * sh)); ct.save(); ct.globalAlpha = 1; ct.globalCompositeOperation = 'source-over'; ct.fillStyle = '#000'; ct.fillRect(0, 0, W, H);
-    LUZ.aire = LUZ.suelo = null; Object.assign(LUZ, e.luces(t)); nuevo(); const [w, s] = late(t); LAT.w = w; if (w > .004) {ct.translate(502, 930 + 9 * w); ct.scale(1 + .06 * w, 1 + .06 * w); ct.rotate(.007 * s * w); ct.translate(-502, -930);} if (e.sac) sacude(ct, t, e.sac); e.f(ct, t); ct.restore(); ca.globalAlpha = 1 / (i + 1); ca.drawImage(tmp, 0, 0);
+    LUZ.aire = LUZ.suelo = null; Object.assign(LUZ, e.luces(t)); nuevo(); const [w, s, a0] = late(t); LAT.w = w; if (w > .004) {const m = e.k === 'E3' ? .45 : 1, g = a0 * 6.283; ct.translate(502 + s * m * w * 27 * Math.sin(g * 8 + .9), 930 + m * w * 34 * Math.cos(g * 7.1)); ct.scale(1 + .085 * w, 1 + .085 * w); ct.rotate(.013 * s * m * w * Math.cos(g * 5.2)); ct.translate(-502, -930);} if (e.sac) sacude(ct, t, e.sac); e.f(ct, t); ct.restore(); ca.globalAlpha = 1 / (i + 1); ca.drawImage(tmp, 0, 0);
   }
   ca.globalAlpha = 1; const L = e.luces(Math.min(e.b - 1e-4, Math.max(e.a, T))); ambiente(ca, L, T);
   // resplandor: sólo las luces altas

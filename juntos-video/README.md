@@ -13,7 +13,8 @@ El bote se llama MARINA, como la mamá, que muere al principio.
   `src/reparto.js` la familia a cualquier edad, de perfil, y sus posturas.
 - Todo a escala: un adulto mide 640 px (1,75 m), el bote 3,9 m con una caseta en la que cabe de pie, el bus 2,8 m. `K.pon` pinta el bote con la popa y la quilla en el origen.
 - En la tormenta (`temporal`) el bote flota sobre la misma ola que después lo tapa por delante.
-- La imagen late con la canción: `tools/pulsos.py` mide cada pulso y deja `src/pulsos.json`; `cuadro.js` empuja la cámara con esa fuerza.
+- Escenas de carrera (`bici`, `bus`, `corre`, `V3`): `esprint` da tres apoyos por pulso y `camara` corre con ellos (latigazo al entrar, temblor e inclinación).
+- La imagen late con la canción: `tools/pulsos.py` mide cada pulso y deja `src/pulsos.json`; `cuadro.js` empuja y sacude la cámara con esa fuerza (más suave en el abrazo).
 - `src/nucleo.js`, `cuerpo.js`, `luz.js`, `escena.js`, `gente.js`, `frente.js`, `cuadro.js`: motor de `papa-video`.
 - Luz (`luz.js`): `iluminar` da volumen, filo de luz y tres sombras a cada figura: la proyectada (nítida en los pies, difusa a lo lejos), la de contacto
   con el suelo y la que un cuerpo echa sobre el de detrás. `oclu` (`nucleo.js`) oscurece dentro de la figura lo que queda bajo la cabeza, los brazos y el pelo.
