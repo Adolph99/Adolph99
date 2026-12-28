@@ -15,7 +15,9 @@ vec3 suelo(vec3 p,vec3 rd,float t){vec3 nw=normalize(p-cen),n=M*nw;vec2 q=lonlat
     c+=mar*es*vec3(1.,.93,.8)*.55*(1.-so);c*=1.-.72*so;
     float na=textureLod(nub,q+vec2(ta*.0006,0.)-ds*.6,max(l-1.,0.)).r*nv;float cl=smoothstep(.04,.85,nb);c=mix(c,vec3(.86)*(.72+.28*clamp(1.+(nb-na)*1.8,0.,1.6)),cl*.94);nn=normalize(mix(nn,n,cl*.8));ao=mix(ao,1.,cl*.6);
     vec3 cn=textureLod(noc,q,max(l,0.)).rgb;ciudad=kn*(1.-cl*.75)*(1.-seco);lz=cn*cn*vec3(1.25,.80,.42)*ciudad*smoothstep(.10,-.16,nd0);}
-  else{ao=k.a*k.a;float d=fbm(n*70.,4)*.5+fbm(n*190.,3)*.5;c*=.80+.42*d;}}
+  else{ao=k.a*k.a;float d=fbm(n*70.,4)*.5+fbm(n*190.,3)*.5;c*=.80+.42*d;
+   // mares antiguos de Marte: las llanuras bajas del norte y la cuenca de Hellas
+   if(tipo==1&&seco>0.){float f=fbm(n*5.,5);vec3 he=vec3(sin(1.22+PI)*.74,-.67,cos(1.22+PI)*.74);float w=max(smoothstep(.12,.20,n.y+.55*(f-.5)),smoothstep(.36,.28,length(n-he)+.2*(f-.5)));w*=seco;vec3 r=reflect(v,n);c=mix(c,vec3(.010,.060,.17)+pow(max(dot(r,s),0.),60.)*.7,w);nn=normalize(mix(nn,n,w));ao=mix(ao,1.,w);c=mix(c,vec3(.8),seco*.8*smoothstep(.55,.75,fbm(n*vec3(4.,9.,4.)+3.,5)));}}}
  float nd=dot(nn,s);float dir=max(nd,0.)*smoothstep(-.02,.10,nd0);vec3 ba=mix(vec3(1.),vec3(1.,.50,.22),(1.-smoothstep(.0,.30,nd0))*min(Ka*1.2,1.));
  vec3 I=luz*dir*ba*mix(1.,ao,.55)+relleno*ao*(.45+.55*smoothstep(-.8,.9,nd0));
  if(luC.r+luC.g+luC.b>0.){vec3 w=luP-p;float dd=dot(w,w);I+=luC*max(dot(normalize(M*w),nn)+.15,0.)*ao/(dd+.02);}

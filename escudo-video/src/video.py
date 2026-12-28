@@ -6,35 +6,31 @@ from motor import Motor, suave
 from textos import Hoja
 from PIL import Image, ImageDraw
 # escena, inicio, fin, fundido de entrada (s)
-# Pulsos de la canción: 129 por minuto; se queda casi muda de 18,3 a 25,6 y vuelve de golpe en el pulso 55 (25,66 s)
-def b(n): return .13 + .4642 * n
-PLAN = [('sol', 0, b(6) + .1, 0), ('viento', b(6) - .1, b(10), .2), ('venus', b(10), b(13), 0), ('marte', b(13), b(16), 0), ('escudo', b(16), b(22), 0), ('polon', b(22), b(24), 0), ('polos', b(24), b(26), 0), ('cuelan', b(26), b(30), 0),
-        ('orbita', b(30), b(33), 0), ('aurora', b(33), b(37) + .06, 0), ('cola', b(37) - .06, b(41) + .06, .12), ('nucleo', b(41) - .06, b(45), .12), ('doble', b(45), b(48) + .1, 0), ('final', b(48) - .1, b(55), .2), ('cosmicos', b(55), b(60), 0), ('burbuja', b(60), 35.0, 0)]
-FIN = 35.0
-FN = dict(sol=E.e_sol, viento=E.e_viento, venus=E.e_venus, marte=E.e_marte, escudo=E.e_escudo, polon=lambda m, t, D: E.e_polo(m, t, D, 1), polos=lambda m, t, D: E.e_polo(m, t, D, -1), cuelan=E.e_cuelan, orbita=E.e_orbita, aurora=E.e_aurora, cola=E.e_cola, nucleo=E.e_nucleo, doble=E.e_doble, final=E.e_final, cosmicos=E.e_cosmicos, burbuja=E.e_burbuja)
+# Primera parte: cortes del reel original, con su audio. Desde 25,5: la canción (su golpe, 25,66 s de la canción, cae en 30,16 del vídeo)
+PLAN = [('sol', 0, 3.4, 0), ('viento', 3.4, 4.83, 0), ('venus', 4.83, 6.0, 0), ('marte', 6.0, 6.8, 0), ('nada', 6.8, 7.33, 0), ('escudo', 7.33, 9.57, 0), ('polon', 9.57, 10.93, 0), ('polos', 10.93, 11.73, 0), ('cuelan', 11.73, 13.93, 0), ('aurora', 13.93, 15.3, 0), ('orbita', 15.3, 16.1, 0),
+        ('cola', 16.1, 18.3, 0), ('nucleo', 18.3, 19.67, 0), ('vanallen', 19.67, 20.47, 0), ('doble', 20.47, 21.83, 0), ('ancho', 21.83, 22.7, 0), ('final', 22.7, 25.5, 0), ('lejos', 25.5, 39.5, 0)]
+FIN = 39.5; CORTES = [p[1] for p in PLAN[1:-1]] + [2.9]
+FN = dict(sol=E.e_sol, viento=E.e_viento, venus=E.e_venus, marte=E.e_marte, escudo=E.e_escudo, polon=lambda m, t, D: E.e_polo(m, t, D, 1), polos=lambda m, t, D: E.e_polo(m, t, D, -1), cuelan=E.e_cuelan, orbita=E.e_orbita, aurora=E.e_aurora, cola=E.e_cola, nucleo=E.e_nucleo, doble=E.e_doble, final=E.e_final, nada=E.e_nada, vanallen=E.e_vanallen, ancho=E.e_ancho, lejos=E.e_lejos)
 B = (1., 1., 1.); OR = (1., .80, .48); AZ = (.62, .87, 1.); RO = (1., .58, .44); VE = (.50, 1., .72); VI = (.80, .74, 1.); GR = (.90, .92, .96)
 # inicio, fin, línea base (px de 1920), tamaño, color, peso, texto
-_T = [('sol', .35, 0, [(1100, 108, B, 1, 'EL SOL')]), ('sol', .60, 0, [(1162, 48, B, 0, 'lanza un millón de toneladas'), (1214, 48, B, 0, 'de plasma cada segundo')]), ('sol', 0, 0, [(1312, 62, B, 1, '@km')]),
-      ('viento', .2, 0, [(1110, 104, OR, 1, 'VIENTO SOLAR')]), ('viento', .42, 0, [(1180, 56, B, 0, '1.500.000 km/h')]),
-      ('venus', .04, 0, [(1110, 104, OR, 1, 'VENUS'), (1172, 48, GR, 0, 'sin escudo magnético')]), ('marte', .04, 0, [(1110, 104, RO, 1, 'MARTE'), (1172, 48, GR, 0, 'lo perdió, y casi todo su aire')]),
-      ('escudo', .46, 0, [(1110, 104, AZ, 1, 'ESCUDO MAGNÉTICO')]), ('escudo', .93, 0, [(1172, 48, GR, 0, 'la Tierra desvía el golpe')]), ('polon', .03, 0, [(1130, 92, AZ, 1, 'POLO NORTE')]), ('polos', .03, 0, [(1130, 92, AZ, 1, 'POLO SUR')]),
-      ('cuelan', .10, 0, [(1130, 92, B, 1, 'ALGUNAS SE CUELAN')]), ('cuelan', .46, 0, [(1190, 48, AZ, 0, 'bajan en espiral por el campo')]), ('orbita', .10, b(37) - b(33) - .1, [(1110, 104, VE, 1, 'AURORA')]),
-      ('cola', .15, 0, [(1110, 104, AZ, 1, 'COLA MAGNÉTICA'), (1172, 48, GR, 0, 'llega más allá de la Luna')]), ('nucleo', .15, 0, [(1130, 104, OR, 1, 'EL GENERADOR'), (1192, 48, GR, 0, 'hierro líquido en movimiento')]),
-      ('doble', .03, 0, [(812, 78, AZ, 1, 'CON ESCUDO'), (1322, 78, RO, 1, 'SIN ESCUDO')]), ('final', .25, -1.05, [(1110, 84, B, 1, 'EL ESCUDO DE LA TIERRA')]), ('final', .75, -1.05, [(1172, 48, RO, 0, 'se debilitó un 9 % en 200 años')]),
-      ('cosmicos', .46, 0, [(1110, 104, VI, 1, 'RAYOS CÓSMICOS')]), ('cosmicos', .80, 0, [(1172, 48, GR, 0, 'restos de estrellas que explotaron')]), ('burbuja', .10, -5.25, [(1130, 92, VI, 1, '¿QUIÉN LOS FRENA?')]),
-      ('burbuja', 4 * .4642, -1.0, [(1130, 104, OR, 1, 'EL SOL NOS PROTEGE')]), ('burbuja', 5 * .4642, -1.0, [(1192, 48, GR, 0, 'su viento infla una burbuja'), (1244, 48, GR, 0, 'que frena unos 3 de cada 4')])]
+_T = [('sol', .55, -.55, [(1100, 108, B, 1, 'EL SOL')]), ('sol', .85, -.55, [(1162, 48, B, 0, 'lanza un millón de toneladas'), (1214, 48, B, 0, 'de plasma cada segundo')]), ('sol', 0, -.55, [(1312, 62, B, 1, '@km')]), ('sol', 2.93, 0, [(1110, 104, OR, 1, 'TORMENTA SOLAR')]),
+      ('viento', .05, 0, [(1110, 104, OR, 1, 'VIENTO SOLAR')]), ('viento', .22, 0, [(1180, 56, B, 0, '1.500.000 km/h')]), ('venus', .04, 0, [(1110, 104, OR, 1, 'VENUS'), (1172, 48, GR, 0, 'sin escudo magnético')]), ('marte', .02, 0, [(1110, 104, RO, 1, 'MARTE'), (1172, 48, GR, 0, 'perdió su escudo y sus mares')]),
+      ('nada', .03, 0, [(980, 104, B, 1, '¿Y LA TIERRA?')]), ('escudo', .30, 0, [(1110, 104, AZ, 1, 'ESCUDO MAGNÉTICO')]), ('escudo', .75, 0, [(1172, 48, GR, 0, 'desvía el golpe')]), ('polon', .25, 0, [(1130, 92, AZ, 1, 'POLO NORTE')]), ('polos', .05, 0, [(1130, 92, AZ, 1, 'POLO SUR')]),
+      ('cuelan', .10, 0, [(1130, 92, B, 1, 'ALGUNAS SE CUELAN')]), ('cuelan', .50, 0, [(1190, 48, AZ, 0, 'bajan en espiral por el campo')]), ('aurora', .05, .8, [(1110, 104, VE, 1, 'AURORA')]), ('cola', .12, 0, [(1110, 104, AZ, 1, 'COLA MAGNÉTICA'), (1172, 48, GR, 0, 'llega más allá de la Luna')]),
+      ('nucleo', .05, 0, [(1130, 104, OR, 1, 'EL GENERADOR'), (1192, 48, GR, 0, 'hierro líquido en movimiento')]), ('vanallen', .03, 0, [(1130, 104, VI, 1, 'VAN ALLEN'), (1192, 48, GR, 0, 'cinturones de partículas atrapadas')]), ('doble', .03, 0, [(812, 78, AZ, 1, 'CON ESCUDO'), (1322, 78, RO, 1, 'SIN ESCUDO')]),
+      ('final', .10, -.35, [(1110, 84, B, 1, 'EL ESCUDO DE LA TIERRA')]), ('final', .95, -.35, [(1172, 48, RO, 0, 'se debilitó un 9 % en 200 años')]), ('lejos', E.GOLPE + .46, -5.6, [(1240, 96, VI, 1, 'RAYOS CÓSMICOS')])]
 _P = {p[0]: p for p in PLAN}
-TXT = [(_P[e][1] + a, _P[e][2] + z - (.12 if e in ('sol', 'cola', 'doble') else 0), *l) for e, a, z, L in _T for l in L]
+TXT = [(_P[e][1] + a, _P[e][2] + z, *l) for e, a, z, L in _T for l in L]
 def rotulos(W, H, t):
     h = Hoja(W, H)
     for a, z, y, tam, col, p, s in TXT:
         if not a - .02 <= t <= z: continue
         k = suave(a, a + .24, t) if a > 0 else 1.; o = k * suave(z, z - .14, t); tr = tam * .035 if p else 1.
-        if s == '@km': v = np.exp(np.log(149_600_000) * (1 - suave(0, 2.85, t) ** 1.1) + np.log(1_440_000) * suave(0, 2.85, t) ** 1.1); s = f'{int(v):,} km'.replace(',', '.')
+        if s == '@km': v = np.exp(np.log(149_600_000) * (1 - suave(0, 2.75, t) ** 1.1) + np.log(1_440_000) * suave(0, 2.75, t) ** 1.1); s = f'{int(v):,} km'.replace(',', '.')
         h.linea(s, y, tam, col, o, p, tr, dy=(1 - k) * 14, cort=1.)
     return h
 def cuadro(m, t, sub=1, fps=30):
-    m.vista = (0, 0, m.W, m.H); t = min(t, FIN - 1e-3); act = [p for p in PLAN if p[1] <= t < p[2]]; O = {}; m.acum.use(); m.acum.clear(0, 0, 0, 1); n = sub
+    m.vista = (0, 0, m.W, m.H); t = min(t, FIN - 1e-3); act = [p for p in PLAN if p[1] <= t < p[2]]; O = {}; m.acum.use(); m.acum.clear(0, 0, 0, 1); n = sub; tags = []
     for j in range(n):
         ts = min(t + j / n * .5 / fps, FIN - 1e-3); w = 1.
         for i, (id_, a, z, f) in reversed(list(enumerate(act))):
@@ -42,10 +38,13 @@ def cuadro(m, t, sub=1, fps=30):
             if pe < .002: continue
             m.limpia(); o = FN[id_](m, ts - a, z - a); m.suma(pe / n)
             if j == 0:
+                tags += [(*q[:4], q[4] * pe) for q in o.pop('_tag', [])]
                 for c, v in o.items(): O[c] = O.get(c, 0) + np.asarray(v, float) * pe
                 O['_' + id_] = pe
-    lim = dict(kana=0., kdest=0., negro=0.); O = {c: (tuple(v) if np.ndim(v) else float(v)) for c, v in O.items() if c[0] != '_'}; O['semi'] = (t * 7.13) % 5; go = np.exp(-(((t - .13) / .4642) % 1) * 4.5) * (t < 18.3 or t > 25.6); O['expo'] = O.get('expo', 1.) * (1 + .07 * go); O['gan'] = O.get('gan', .2) + .035 * go
-    h = rotulos(*m.sal, t); return m.revela(h.rgba(), **O), h
+    lim = dict(kana=0., kdest=0., negro=0.); O = {c: (tuple(v) if np.ndim(v) else float(v)) for c, v in O.items() if c[0] != '_'}; O['semi'] = (t * 7.13) % 5; pu, dd = ((t - 7.36) / .5455, 7.3 < t < 25) if t < 25.5 else ((t - 30.14) / .4642, t > 30.6); go = np.exp(-(pu % 1) * 4.5) * dd; fl = sum(np.exp(-(t - x) * 13) for x in CORTES if 0 <= t - x < .4); O['expo'] = O.get('expo', 1.) * (1 + .06 * go + .45 * fl); O['gan'] = O.get('gan', .2) + .03 * go + .08 * fl
+    h = rotulos(*m.sal, t)
+    for s, x, y, tam, op in tags: h.linea(s, y, tam, B, op, 0, 1., x=x, sombra=.8)
+    return m.revela(h.rgba(), **O), h
 if __name__ == '__main__':
     q = sys.argv[1]
     if q == 'hoja':

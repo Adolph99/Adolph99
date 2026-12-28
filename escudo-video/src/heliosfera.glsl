@@ -8,5 +8,5 @@ void main(){vec3 rd=rayo();vec2 b=esfera(ojo+vec3(.55*ab,0.,0.),rd,2.35*ab+.6);i
   float ola=pow(.5+.5*sin((r*9.-t*2.6)*2.),6.)*exp(-r*1.4)*smoothstep(1.,.75,e);
   float g3=(e-1.25)/.12;float arco=exp(-g3*g3)*smoothstep(-.2,.9,n.x)*(.5+on);
   s+=dt*(vec3(.18,.50,1.)*sh*ca*bo*2.2+vec3(1.,.55,.22)*ts*bo*.22+vec3(1.,.62,.28)*(.009/(r*r+.02)+ola*.075)*smoothstep(1.02,.9,e)+vec3(.55,.25,.95)*arco*.11*kg);
-  for(int m=0;m<8;m++){if(gol[m].w<=0.)continue;float D=length(p-gol[m].xyz)/ab,a=gol[m].w;s+=dt*vec3(.62,.72,1.)*exp(-g*g*.8)*(exp(-D*D*260.)*exp(-a*7.)*14.+exp(-pow((D-a*.75)*13.,2.))*exp(-a*4.5)*4.5);}}
+  for(int m=0;m<8;m++){if(gol[m].w<=0.)continue;float D=length(p-gol[m].xyz)/ab,a=gol[m].w;s+=dt*vec3(.62,.72,1.)*exp(-g*g*.8)*(exp(-D*D*260.)*exp(-a*7.)*6.+exp(-pow((D-a*.75)*13.,2.))*exp(-a*4.5)*2.6);}}
  sal=vec4(s*k/ab,1.);}
