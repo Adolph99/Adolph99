@@ -14,9 +14,9 @@ def viento(n, r, x0, x1, sem=1, rmin=0.):
     k = (n, r, x0, x1, sem, rmin)
     if k not in _v: _v[k] = Viento(*k[:4], sem, rmin)
     return _v[k]
-def cielo(m, c, kv=.55, ke=.5, tinte=(.0018, .0030, .0075)): m.fondo('cielo', c, via='via', kv=kv * .5, ke=ke, tinte=tinte, M=ry(70) @ rx(35))
+def cielo(m, c, kv=.55, ke=.5, tinte=(.0018, .0030, .0075)): m._c, m._b = c, []; m.fondo('cielo', c, via='via', kv=kv * .5, ke=ke, tinte=tinte, M=ry(70) @ rx(35))
 def tierra(m, c, lon=-60, incl=12, t=0., cen=(0, 0, 0), R=1., sol=SOL, luz=LUZ, Ha=.011, Ka=1.15, kn=1.6, kb=.30, seco=0., relleno=(.010, .016, .032), corte=0, esp=0., luP=(0, 0, 0), luC=(0, 0, 0), lat=0.):
-    M = ry(lon) @ rx(-lat) @ rz(incl); m.fondo('planeta', c, suma=True, col='tierra', rel='relieve', noc='noche', nub='nubes', cen=cen, R=R, sol=sol, luz=luz, relleno=relleno, atm=AIRE, Ha=Ha, Ka=Ka, kn=kn, kb=kb, seco=seco, ta=t, tipo=0, corte=corte, esp=esp, M=M, luP=luP, luC=luC); return M
+    M = ry(lon) @ rx(-lat) @ rz(incl); m._b.append((cen, R)); m.fondo('planeta', c, suma=True, col='tierra', rel='relieve', noc='noche', nub='nubes', cen=cen, R=R, sol=sol, luz=luz, relleno=relleno, atm=AIRE, Ha=Ha, Ka=Ka, kn=kn, kb=kb, seco=seco, ta=t, tipo=0, corte=corte, esp=esp, M=M, luP=luP, luC=luC); return M
 def astro(m, c, tipo, lon=0, incl=0, t=0., cen=(0, 0, 0), R=1., sol=SOL, luz=LUZ, kb=.5, atm=(1, .6, .3), Ka=0., Ha=.01, relleno=(.012, .014, .022), luP=(0, 0, 0), luC=(0, 0, 0), agua=0.):
     n = {1: 'marte', 2: 'luna', 3: 'venus'}[tipo]; m.fondo('planeta', c, suma=True, col=n, rel=n + '_h', noc='noche', nub='nubes', cen=cen, R=R, sol=sol, luz=luz, relleno=relleno, atm=atm, Ha=Ha, Ka=Ka, kn=0., kb=kb, seco=agua, ta=t, tipo=tipo, corte=0, esp=0., M=ry(lon) @ rz(incl), luP=luP, luC=luC)
 def soplo(m, c, t, d, n=2600, rmax=11, x0=-17, x1=14, vel=9., largo=1.1, k=1., an=1.5, bolas=((0, 0, 0, 1),), sem=1, e0=None, esc=1., cen=(0, 0, 0), choque=True):
@@ -37,8 +37,10 @@ def campo(m, c, t, d=3., k=1., an=1.3, incl=0., nl=16, vis=1., bolas=((0, 0, 0, 
     L = lineas(d, nl, lats); n, M, _ = L.shape; s = np.linspace(0, 1, M)[None]; h = (np.arange(n) * .618) % 1; pu = np.exp(-(((s - t * .32 - h[:, None] + 5) % 1 - .5) * 11) ** 2) * puls
     r = np.linalg.norm(L, axis=-1); g = (.20 + 1.7 * pu) * np.exp(-np.maximum(r - 2, 0) * .10) * suave(0, .05, s) * suave(1.0, .90, s) * suave(vis + .08, vis - .02, s); col = AZUL * .8 * (1 - pu[..., None]) + CIAN * pu[..., None]
     m.cintas(c, np.asarray(cen) + (L @ rz(incl)) * esc, col * (g * k)[..., None], an, bolas)
+    if d == 3. and nl >= 16: granos(m, c, t, d, .8 * k * suave(.8, 1, vis), incl, cen, esc, bolas)
 def escudo(m, c, t, d=3., kp=1., kc=.4, ks=.10, gol=(), cen=(0, 0, 0), esc=1., anc=.036, Rp=1., colP=(.16, .50, 1.), colC=(.55, .62, .85), lej=0.):
     g = list(gol)[:4] + [(0, 0, 0, 0)] * (4 - len(gol)); m.fondo('escudo', c, medio=True, cen=cen, d=d, e0=obst(d), t=t, kp=kp * .55, kc=kc * .16, ks=ks * .5, Rp=Rp, esc=esc, anc=anc, lej=lej, colP=colP, colC=colC, gol=g)
+    if d > 1.24: chispas(m, c, t, d, .55 * kp, cen, esc)
 def golpes(t, d=3., n=4, sem=9):
     """Sacudidas que recorren el escudo cuando el viento aprieta."""
     r = np.random.default_rng(sem); P = []; e0 = obst(d)
@@ -46,9 +48,26 @@ def golpes(t, d=3., n=4, sem=9):
     return P
 
 def toma(t, D, L, cen=(.465, .40)):
-    """Ángulos encadenados al ritmo: L = [(inicio, (az0, az1), (el0, el1), (dist0, dist1), mira, abertura, giro)]. Cada corte entra con un tirón."""
-    i = max(j for j, q in enumerate(L) if q[0] <= t + 1e-6); a, az, el, d, mi, fov, gi = L[i]; b = L[i + 1][0] if i + 1 < len(L) else D; u = t - a; q = min(u / (b - a), 1); e = .45 * q + .55 * (1 - (1 - q) ** 3)
-    return Camara(orbita(mez(*d, e) * (1 + .14 * np.exp(-u * 15)), mez(*az, e), mez(*el, e), mi), mi, fov, gi * (1 + .5 * np.exp(-u * 12)), cen=cen)
+    """Ángulos encadenados al ritmo: L = [(inicio, (az0, az1), (el0, el1), (dist0, dist1), mira, abertura, giro[, centro de giro])]. Cada uno entra de latigazo y sigue flotando."""
+    i = max(j for j, q in enumerate(L) if q[0] <= t + 1e-6); a, az, el, d, mi, fov, gi = L[i][:7]; org = L[i][7] if len(L[i]) > 7 else mi; b = L[i + 1][0] if i + 1 < len(L) else D; u = t - a; q = min(u / (b - a), 1); e = .55 * (1 - np.exp(-u * 13)) + .45 * q; e /= .55 * (1 - np.exp(-(b - a) * 13)) + .45
+    return Camara(orbita(mez(*d, e) * (1 + .10 * np.exp(-u * 15)), mez(*az, e), mez(*el, e), org), mi, fov + 5 * np.exp(-u * 11), gi * (1 + .6 * np.exp(-u * 10)), cen=cen)
+def polvo(m, c, t, k=1.):
+    """Polvo y chispas en todo el cuadro, con profundidad: las cercanas grandes y desenfocadas. Cajas de tamaño 4^j que se relevan, así vale a cualquier escala."""
+    x = np.log(max(c.dist, 1e-3) * 1.5) / np.log(4.); B = [(*b[0], b[1]) for b in m._b][:3]
+    for j in range(int(np.floor(x)) - 2, int(np.floor(x)) + 2):
+        w = float(np.clip(1.5 - abs(x - .5 - j), 0, 1)); La = 4. ** j; n = 4200
+        if w < .02: continue
+        r = np.random.default_rng(200 + j % 9); p = r.random((n, 3)); v = np.array([.085, .008, .004]) * (.5 + r.random((n, 1))); b = r.random(n) ** 3.5; tono = r.random(n)[:, None]; q = c.pos + c.f * La * .42
+        P = ((p + v * t) * La - q) % La - La / 2 + np.sin(t * 1.3 + p * 40) * La * .004; ed = np.abs(P).max(1) / (La / 2); P = P + q; u = ((P - c.pos) @ c.f) / La; rb = np.clip(2.1 / (np.maximum(u, 0) + .045), 2.6, 34) * (.7 + .6 * p[:, 1])
+        g = suave(.015, .07, u) * suave(1, .72, ed) * (.20 + 6.5 * b) * (2.6 / rb) ** .95 * (.75 + .25 * np.sin(t * 5 + p[:, 0] * 90)) * w * k; ve = (u > .015) & (g > .012); m.puntos(c, P[ve], ((np.array([1., .62, .24]) * (tono > .42) + np.array([.26, .62, 1.]) * (tono <= .42)) * g[:, None])[ve], rb[ve], B)
+def granos(m, c, t, d, k, incl, cen, esc, bolas, n=1500):
+    """Partículas que corren por las líneas del campo hacia los polos."""
+    L = lineas(d, 16); r = np.random.default_rng(14); i = r.integers(0, len(L), n); M_ = L.shape[1] - 1; u = (1 - (r.random(n) + t * (.13 + .10 * r.random(n))) % 1) * M_; o = np.maximum(u[:, None] + np.linspace(0, .9, 4)[None], 0); o = np.minimum(o, M_ - 1e-3); q0 = o.astype(int); f = (o - q0)[..., None]; P = L[i[:, None], q0] * (1 - f) + L[i[:, None], q0 + 1] * f; R = np.linalg.norm(P[:, 0], axis=1)
+    m.cintas(c, np.asarray(cen) + (P @ rz(incl)) * esc, np.array([.78, .95, 1.]) * ((.25 + 2.6 * r.random(n) ** 3) * np.exp(-np.maximum(R - 3, 0) * .06) * suave(M_, M_ * .9, u) * k)[:, None, None] * cola(4)[None, :, None], 2.4, bolas)
+def chispas(m, c, t, d, k, cen, esc, n=1300):
+    """Viento que resbala por la pared del escudo, encendido."""
+    r = np.random.default_rng(15); e0 = obst(d); ph = r.random(n) * 6.2832; b = r.random(n) ** 3; a = (r.random(n) + t * (.30 + .22 * r.random(n))) % 1; s = np.maximum(a[:, None] - np.linspace(0, .022, 6)[None], 0); xi = .08 + 5.6 * s ** 1.25; eta = e0 * (1.015 + .16 * r.random(n) ** 2)[:, None]; ro = xi * eta; X = (xi ** 2 - eta ** 2) / 2 - d + e0 * e0 / 2
+    m.cintas(c, np.asarray(cen) + np.stack([X, ro * np.sin(ph)[:, None], ro * np.cos(ph)[:, None]], -1) * esc, np.array([.72, .88, 1.]) * ((.12 + 2.4 * b) * suave(0, .04, a) * (1 - a) ** 1.2 * k)[:, None, None] * cola(6)[None, :, None], (1.3 + 1.2 * b)[:, None], [(*np.asarray(cen, float), esc)])
 # ---------------------------------------------------------------- 1. el Sol
 def e_sol(m, t, D):
     k = suave(0, 1, t / 2.75) ** .9; dist = ex(46, 2.15, k) * (1 + .03 * max(t - 2.75, 0)); q = suave(.45, 1., t / 2.75); c = Camara((0.62 * q * 1.5, .05 * q, dist), (.98 * q, .06 * q, 0), 40, giro=-5 * q); cielo(m, c, .8, .8); br = 2.3
@@ -91,15 +110,15 @@ def e_marte(m, t, D):
 # ---------------------------------------------------------------- 3. el escudo
 def solecito(m, c, x=-34., R=2.2): m.fondo('sol', c, suma=True, cen=(x, 1.5, -9), R=R, t=0., br=3., cor=1.7, det=9.)
 def e_escudo(m, t, D):
-    ab = suave(.05, .62, t); c = toma(t, D, [(0, (-16, -4), (13, 11), (30, 19), (-4.2, 0, 0), 42, 0), (.86, (-66, -52), (-13, -9), (10.5, 9), (-1.2, 0, 0), 46, -14), (1.40, (6, 16), (66, 60), (13, 11.5), (.2, 0, 0), 44, 10), (1.68, (34, 24), (-12, -6), (6.2, 5.3), (-.2, 0, 0), 46, 13)]); cielo(m, c, .6, .5); solecito(m, c)
+    ab = suave(.05, .62, t); c = toma(t, D, [(0, (-26, -8), (6, 10), (38, 18), (-4.2, 0, 0), 42, 0), (.86, (-86, -66), (-21, -13), (8.8, 7.2), (-.9, .1, 0), 60, -12), (1.40, (-6, 38), (74, 64), (11, 9), (.6, 0, 0), 54, 16), (1.68, (50, 70), (8, 3), (5.8, 4.5), (0, .1, 0), 56, 8)]); cielo(m, c, .6, .5); solecito(m, c)
     tierra(m, c, -75 + 14 * t, 12, t, luP=(-2.6, .2, 1), luC=AZUL * .35 * ab); d = 1.25 + 1.75 * ab
     escudo(m, c, t, d, kp=1.5 * ab + .9 * np.exp(-((t - .8) * 5) ** 2), kc=.75, ks=.35, gol=golpes(t, d)); soplo(m, c, t + 2, d, 13000, 25, -26, 18, 11, 1.25, 1.0, 1.35); campo(m, c, t, k=1.05 * suave(.3, .9, t), incl=12, vis=suave(.3, 1.0, t)); return dict(expo=1.05, gan=.21, kana=.25)
 # ---------------------------------------------------------------- 4. polos
 def e_polo(m, t, D, s=1):
     """Las líneas entran por los polos: óvalo de aurora visto desde arriba (s=1) o desde abajo (s=-1)."""
-    c = toma(t, D, [(0, (30, 18), (52, 48), (6.9, 6.4), (0, 0, 0), 40, 0), (.40, (64, 48), (17, 21), (3.5, 3.1), (0, .95, 0), 52, -15), (.81, (-20, 10), (80, 74), (8.2, 7.2), (0, .5, 0), 42, 0)] if s > 0 else [(0, (-24, -14), (-50, -46), (6.8, 6.3), (0, 0, 0), 40, 0), (.25, (52, 36), (-19, -24), (3.7, 3.2), (0, -.9, 0), 52, 14)]); cielo(m, c, .5, .5); sol = uni((-1, s * -.12, .15)); M = tierra(m, c, -60 if s > 0 else 100, 0, t, sol=sol, relleno=(.014, .024, .045), Ka=1.0, luP=(0, s * 1.25, 0), luC=np.array([.1, 1., .5]) * .05)
+    c = toma(t, D, [(0, (70, 38), (26, 46), (5.6, 4.7), (0, .3, 0), 50, -8), (.40, (90, 70), (22, 30), (2.9, 2.4), (0, 1.12, 0), 64, -12), (.81, (0, 84), (82, 75), (6.8, 5.3), (0, .6, 0), 58, 0)] if s > 0 else [(0, (-46, -14), (-60, -48), (5.9, 5.0), (0, -.3, 0), 50, 6), (.25, (92, 70), (-24, -32), (3.0, 2.45), (0, -1.12, 0), 64, 12)]); cielo(m, c, .5, .5); solecito(m, c); sol = uni((-1, s * -.12, .15)); M = tierra(m, c, -60 if s > 0 else 100, 0, t, sol=sol, relleno=(.014, .024, .045), Ka=1.0, luP=(0, s * 1.25, 0), luC=np.array([.1, 1., .5]) * .05)
     m.fondo('aurora', c, medio=True, cen=(0, 0, 0), eje=(0, 1, 0), R=1., t=t * 1.6, k=1.5, la0=.37, an=.034, h0=.012, h1=.10, fr=11.)
-    campo(m, c, t * 1.6, k=.9, nl=20, puls=1.5, an=1.4); soplo(m, c, t + 9, 3., 1500, 11, -17, 14, 9, 1.0, .55)
+    campo(m, c, t * 1.6, k=.9, nl=20, puls=1.5, an=1.4); soplo(m, c, t + 9, 3., 6000, 16, -17, 14, 9, 1.0, .55)
     L = lineas(3., 20); j = np.arange(len(L)); r = np.random.default_rng(4); n = 520; i = r.choice(j, n); u = 1 - (r.random(n) + t * .55) % 1; u = u * .55; M_ = L.shape[1] - 1; q = u * M_; q0 = q.astype(int); P = L[i, q0] * (1 - (q - q0))[:, None] + L[i, np.minimum(q0 + 1, M_)] * (q - q0)[:, None]; P[:, 1] = np.abs(P[:, 1]) * s
     m.puntos(c, P + r.normal(size=(n, 3)) * .012, np.array([.80, .95, 1.]) * (suave(0, .03, u) * suave(.55, .4, u) * (.4 + 2.2 * r.random(n) ** 2))[:, None], 3.2, [(0, 0, 0, 1)]); return dict(expo=1.1, gan=.22)
 # ---------------------------------------------------------------- 5. algunas se cuelan
@@ -124,7 +143,7 @@ def e_aurora(m, t, D):
     a = t / D; c = Camara((-.1 + .25 * a, .16 + .10 * a, -.6 + .5 * a), (-.05, 1.30 + .1 * a, 5), 74, cen=(.465, .44)); m.fondo('sierra', c, montes='montes', t=t * 1.6 + 5, k=1.0 + .25 * suave(0, .4, a)); return dict(expo=1.25, gan=.26, vin=.35)
 # ---------------------------------------------------------------- 6. la cola y la Luna
 def e_cola(m, t, D):
-    c = toma(t, D, [(0, (-10, 4), (8, 11), (11, 13), (mez(0, 3.5, suave(0, .82, t)), 0, 0), 46, 0), (.82, (-58, -50), (12, 16), (9, 12), (7, 0, 0), 52, -10), (1.36, (-14, -4), (-7, -4), (7.5, 6.2), (14.6, -.2, 1.6), 46, 8)]); cielo(m, c, .7, .5); tierra(m, c, 0, 12, t); escudo(m, c, t, 3., kp=1.5, kc=.6, ks=.2, gol=golpes(t)); soplo(m, c, t + 5, 3., 4200, 15, -17, 34, 12, 1.4, .95, 1.4)
+    c = toma(t, D, [(0, (-30, 2), (4, 10), (10, 12.5), (mez(0, 3.5, suave(0, .82, t)), 0, 0), 46, 0), (.82, (-74, -60), (20, 14), (4.6, 3.7), (5, 0, .2), 62, -10, (0, 0, 0)), (1.36, (66, 54), (3, 7), (3.9, 3.3), (8, 0, .6), 54, 8, (14.6, -.2, 1.6))]); cielo(m, c, .7, .5); tierra(m, c, 0, 12, t); escudo(m, c, t, 3., kp=1.5, kc=.6, ks=.2, gol=golpes(t)); soplo(m, c, t + 5, 3., 11000, 22, -17, 34, 12, 1.4, .95, 1.4)
     campo(m, c, t * 1.4, k=1.15, incl=0, nl=18, an=1.5, puls=1.4)
     astro(m, c, 2, lon=20, cen=(14.6, -.2, 1.6), R=.62, kb=.75, luz=LUZ * 1.15, relleno=(.012, .020, .040)); return dict(expo=1.08, gan=.21)
 # ---------------------------------------------------------------- 7. el generador
@@ -142,13 +161,13 @@ def e_doble(m, t, D):
     m.vista = ab; return dict(expo=1.05, gan=.20, vin=.3)
 # ---------------------------------------------------------------- 9. falso final
 def e_final(m, t, D):
-    c = toma(t, D, [(0, (26, 14), (-16, -11), (8.6, 7.4), (-.5, 0, 0), 46, -11), (.75, (-34, -26), (48, 42), (10, 8.6), (-.4, 0, 0), 44, 9)]); cielo(m, c, .6, .5); de = 1 - .35 * suave(.5, .9, t)
-    tierra(m, c, -92 + 7 * t, 12, t, luP=(-2.6, .2, 1), luC=AZUL * .3 * de); escudo(m, c, t, 3., kp=1.5 * de * (1 - .25 * suave(.5, 1, t / D) * (.5 + .5 * np.sin(t * 19))), kc=.6, ks=.25, gol=golpes(t)); soplo(m, c, t + 1, 3., 3200, 12, -17, 14, 9, 1.1, .85); campo(m, c, t, k=.9 * de, incl=12); return dict(expo=1.05, gan=.21)
+    c = toma(t, D, [(0, (54, 30), (-25, -16), (6.2, 5.0), (-.2, 0, 0), 60, -12), (.75, (-66, -44), (32, 18), (10, 8.2), (-.4, 0, 0), 50, 9)]); cielo(m, c, .6, .5); de = 1 - .35 * suave(.5, .9, t)
+    tierra(m, c, -92 + 7 * t, 12, t, luP=(-2.6, .2, 1), luC=AZUL * .3 * de); escudo(m, c, t, 3., kp=1.5 * de * (1 - .25 * suave(.5, 1, t / D) * (.5 + .5 * np.sin(t * 19))), kc=.6, ks=.25, gol=golpes(t)); soplo(m, c, t + 1, 3., 11000, 22, -22, 18, 9, 1.1, .85); campo(m, c, t, k=.9 * de, incl=12); return dict(expo=1.05, gan=.21)
 def e_nada(m, t, D):
     """Un respiro a oscuras antes de la Tierra."""
     c = Camara((0, 0, 9), (0, 0, 0), 44); cielo(m, c, .3, .35); soplo(m, c, t + 11, .01, 500, 9, -12, 12, 7, 1.4, .30, 1.2, bolas=(), e0=.05, choque=False); return dict(expo=.9)
 def e_ancho(m, t, D):
-    c = toma(t, D, [(0, (6, 2), (12, 12), (30, 27), (-5.2, 0, 0), 42, 0), (.26, (-72, -60), (15, 12), (21, 17), (-1.5, 0, 0), 46, 12)]); cielo(m, c, .6, .5); solecito(m, c); tierra(m, c, -80 + 7 * t, 12, t); escudo(m, c, t, 3., kp=1.7, kc=.7, ks=.3, gol=golpes(t)); soplo(m, c, t + 6, 3., 13000, 25, -26, 18, 11, 1.25, 1.05, 1.35); campo(m, c, t, k=.8, incl=12); return dict(expo=1.05, gan=.21, kana=.25)
+    c = toma(t, D, [(0, (12, 0), (9, 12), (33, 27), (-5.2, 0, 0), 42, 0), (.26, (-88, -64), (24, 14), (24, 16.5), (-1.5, 0, 0), 52, 14)]); cielo(m, c, .6, .5); solecito(m, c); tierra(m, c, -80 + 7 * t, 12, t); escudo(m, c, t, 3., kp=1.7, kc=.7, ks=.3, gol=golpes(t)); soplo(m, c, t + 6, 3., 13000, 25, -26, 18, 11, 1.25, 1.05, 1.35); campo(m, c, t, k=.8, incl=12); return dict(expo=1.05, gan=.21, kana=.25)
 def e_vanallen(m, t, D):
     a = t / D; c = Camara(orbita(14.6 - 1.2 * a, -14 + 16 * a, 13 - 4 * a), (0, 0, 0), 42); cielo(m, c, .5, .5); tierra(m, c, -70 + 6 * t, 0, t); m.fondo('cinturon', c, medio=True, t=t * 2, k=1.15)
     r = np.random.default_rng(31); n = 620; L = np.where(r.random(n) < .25, 1.75 + .18 * r.normal(size=n), 4.1 + .42 * r.normal(size=n)); w = np.linspace(0, .10, 5)[None]; la = .75 * np.sin((r.random(n)[:, None] * 6.28 + t * (5 + 3 * r.random(n))[:, None]) - w * 3); ph = r.random(n)[:, None] * 6.28 + (t * .9 - w * .2) * np.sign(L - 3)[:, None]; R = L[:, None] * np.cos(la) ** 2; P = np.stack([R * np.cos(la) * np.cos(ph), R * np.sin(la), R * np.cos(la) * np.sin(ph)], -1); co = np.where(L[:, None] < 3, [[1., .66, .38]], [[.74, .66, 1.]]); m.cintas(c, P, co[:, None] * ((R[:, :1] > 1.04) * (.25 + 1.9 * r.random((n, 1)) ** 2) * cola(5)[None])[..., None], 2.2, [(0, 0, 0, 1)])
@@ -184,11 +203,11 @@ def e_lejos(m, t, D):
         m.cintas(c, (np.stack([np.cos(A), 0 * A, np.sin(A)], -1) * ra)[None], np.array([.40, .60, 1.]) * (.62 if ra == .42 else .26) * og, 1.3, B)
         if ta: m.puntos(c, [[np.cos(ph) * ra, 0, np.sin(ph) * ra]], np.array([co]) * 1.7 * og, ta, B)
     L, C = espiral(t); en = suave(.10, .7, dist) * (1 - .97 * z); m.cintas(c, L, C * en * (1.15 + .45 * go + .5 * de), 1.6, B)
-    r = np.random.default_rng(1); n = 1000; di = r.normal(size=(n, 3)); di /= np.linalg.norm(di, axis=1)[:, None]; a = (r.random(n) + t * .42) % 1; s = np.maximum(a[:, None] - np.linspace(0, .06, 6)[None], 0); lim = .74 * (1 + 1.25 * (.5 - .5 * di[:, 0]) ** 2.2); m.cintas(c, di[:, None] * (.036 + lim[:, None] * s)[..., None], ORO * ((.10 + .8 * r.random(n) ** 3) * (1 - a) ** .7 * suave(0, .05, a) * suave(.15, .6, dist))[:, None, None] * cola(6)[None, :, None], 1.3, B)
+    r = np.random.default_rng(1); n = 2600; di = r.normal(size=(n, 3)); di /= np.linalg.norm(di, axis=1)[:, None]; a = (r.random(n) + t * .42) % 1; s = np.maximum(a[:, None] - np.linspace(0, .06, 6)[None], 0); lim = .74 * (1 + 1.25 * (.5 - .5 * di[:, 0]) ** 2.2); m.cintas(c, di[:, None] * (.036 + lim[:, None] * s)[..., None], ORO * ((.10 + .8 * r.random(n) ** 3) * (1 - a) ** .7 * suave(0, .05, a) * suave(.15, .6, dist))[:, None, None] * cola(6)[None, :, None], 1.3, B)
     # el golpe: la galaxia dispara y la burbuja lo para
     vis = max(suave(1.9, 3.8, dist), go) * f; G = [(0, 0, 0, 0)] * 8
     if go > .01:
-        R = _r[0]; P, viva, tras = R.tiras(t + .6, largo=.85); ch = np.where(R.pasa, .8, .5 + .5 * np.exp(-np.maximum(tras, 0) * 2)); u = R.H / np.linalg.norm(R.H, axis=1)[:, None]; ch = ch * (1 - .85 * suave(.25, .7, np.abs(u @ c.f))); m.cintas(c, P, (VIO * .55 + np.array([1., .86, 1.]) * .45) * ((R.br * viva * ch)[:, None] * cola(12)[None] * 2.6 * go * f)[..., None], 2.1); e = (tras > 0) & (tras < .6) & ~R.pasa; o = np.argsort(np.where(e, tras, 9)); ga = suave(2., 4., dist) * go > .5
+        R = _r[0]; P, viva, tras = R.tiras(t + .6, largo=.85); ch = np.where(R.pasa, .8, .5 + .5 * np.exp(-np.maximum(tras, 0) * 2)); u = R.H / np.linalg.norm(R.H, axis=1)[:, None]; ch = ch * (1 - .85 * suave(.25, .7, np.abs(u @ c.f))); co_ = (VIO * .55 + np.array([1., .86, 1.]) * .45); m.cintas(c, P, co_ * ((R.br * viva * ch)[:, None] * cola(12)[None] * 2.6 * go * f)[..., None], 2.1); P2, v2, _ = R.tiras(t + 1.7, largo=.6); P2 = P2 @ rx(97); m.cintas(c, P2, co_ * ((R.br * v2 * (1 - .85 * suave(.25, .7, np.abs(u @ rx(97) @ c.f))))[:, None] * cola(12)[None] * 1.7 * go * f)[..., None], 1.6); e = (tras > 0) & (tras < .6) & ~R.pasa; o = np.argsort(np.where(e, tras, 9)); ga = suave(2., 4., dist) * go > .5
         m.puntos(c, R.H[e], np.array([.72, .80, 1.]) * (5 * np.exp(-tras[e] * 9) * vis * go)[:, None], 4 + 14 * tras[e]); G = [(*R.H[i], tras[i] + .001) if e[i] and ga else (0, 0, 0, 0) for i in o[:8]]
     m.fondo('heliosfera', c, medio=True, t=t, k=1.5 * vis * (.30 + .70 * go + .9 * de), ab=1., kg=go, gol=G); tg = []; op = float(suave(1.35, 1.7, dist) * f)
     for s_, p, dx, dy, k_ in (('Tierra', PT, 0, 62, op), ('Sol', (0, 0, 0), 0, -34 - RS / dist * 2500, op)): x, y = pant(c, p); tg.append((s_, x * 1080 + dx, (1 - y) * 1920 + dy, 42, k_))

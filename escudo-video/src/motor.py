@@ -12,7 +12,7 @@ def uni(v): v = np.asarray(v, float); return v / np.linalg.norm(v)
 class Camara:
     """pos, mira, abertura horizontal en grados. El punto mirado cae en cen (fracción del cuadro, desde arriba a la izquierda)."""
     def __init__(s, pos, mira, fov=40, giro=0, cen=(.465, .40), arriba=(0, 1, 0)):
-        s.pos = np.asarray(pos, float); s.f = uni(np.asarray(mira, float) - s.pos); s.r = uni(np.cross(s.f, arriba)); s.u = np.cross(s.r, s.f)
+        s.pos = np.asarray(pos, float); s.dist = float(np.linalg.norm(np.asarray(mira, float) - s.pos)); s.f = uni(np.asarray(mira, float) - s.pos); s.r = uni(np.cross(s.f, arriba)); s.u = np.cross(s.r, s.f)
         g = np.radians(giro); s.r, s.u = s.r * np.cos(g) + s.u * np.sin(g), s.u * np.cos(g) - s.r * np.sin(g)
         s.cerca = 1e-2; s.t = np.tan(np.radians(fov) / 2); s.des = (cen[0] * 2 - 1, 1 - cen[1] * 2)
 
