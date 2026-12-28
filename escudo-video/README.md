@@ -1,5 +1,5 @@
 # El escudo (y el otro escudo)
-Vertical de 39,5 s, 9:16. Primera parte (0–25,5 s): rehace en código el reel Dfx9OjcRDZI (curioframefacts, «Earth has an invisible shield») con luz calculada, con sus mismos cortes y su audio, y se va a negro como él. Segunda parte: cambia la música y, en una sola toma, la cámara se aleja de la Tierra hasta ver al Sol con su campo magnético, la burbuja que forma y la Tierra adentro. No se explica con texto: lo deduce quien mira. El último cuadro enlaza con el primero.
+Vertical de 41,2 s, 9:16. Primera parte (0–24 s): rehace en código el reel Dfx9OjcRDZI (curioframefacts, «Earth has an invisible shield») con luz calculada, con sus mismos cortes y su audio, y con cambios de ángulo de la Tierra y su campo en los golpes del ritmo (`toma` en `src/escenas.py`). Segunda parte, una sola toma sin cortes ni negro: la música calla, la cámara gira hasta la cola magnética con la Tierra detrás, el Sol queda eclipsado y asoma por el otro lado, entra la otra música y la cámara se aleja hasta ver al Sol con su campo magnético, la burbuja que forma y la Tierra adentro. No se explica con texto: lo deduce quien mira. El último cuadro enlaza con el primero.
 
 ```
 apt-get install -y libegl1 libegl-mesa0 libgl1-mesa-dri libegl-dev && pip install moderngl opencv-python-headless scipy pillow
@@ -9,7 +9,7 @@ tools/mezcla.sh                                                             # la
 tools/render.sh out/escudo_ligera.mp4 540 30 1.5 2 19                       # ligera
 tools/render.sh out/escudo.mp4 1080 60 1.25 2 16                            # final
 ```
-- **Audio** (nada de esto es nuestro ni se guarda aquí): `public/reel.mp4`, el reel original, suena de 0 a 25,6 s; `public/musica.m4a`, audio de «El Campo Magnetico de la Tierra» (youtu.be/dam09SGUHwA), entra desde su segundo 20,92: unos 4,7 s casi muda y el golpe (25,66 s de la canción) en 30,16 s del vídeo, que es cuando se enciende la burbuja (`GOLPE` en `src/escenas.py`). Los cortes de `PLAN` (`src/video.py`) son los del reel.
+- **Audio** (nada de esto es nuestro ni se guarda aquí): `public/reel.mp4`, el reel original, suena de 0 a 25,2 s; silencio hasta 27,8 s; `public/musica.m4a`, audio de «El Campo Magnetico de la Tierra» (youtu.be/dam09SGUHwA), entra desde su segundo 21,56: unos 4,1 s casi muda y el golpe (25,66 s de la canción) en 31,9 s del vídeo, que es cuando se enciende la burbuja (`GOLPE` en `src/escenas.py`). Los cortes de `PLAN` (`src/video.py`) son los del reel.
 - `src/motor.py`: OpenGL sin pantalla, luz HDR, cintas y chispas, bloom en siete niveles, revelado ACES. `src/planeta.glsl`: relieve, oclusión ambiental (horneada en `hornea.py`), sombra de nubes, brillo del mar, atmósfera y corte del núcleo. `src/fisica.py`: viento alrededor del escudo (flujo potencial en torno a un paraboloide), líneas de campo (dipolo + imagen + cola) y rayos cósmicos. `src/escenas.py`: las escenas. `src/textos.py`: rótulos dentro de la zona segura.
 
 ## Datos

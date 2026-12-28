@@ -14,7 +14,7 @@ class Camara:
     def __init__(s, pos, mira, fov=40, giro=0, cen=(.465, .40), arriba=(0, 1, 0)):
         s.pos = np.asarray(pos, float); s.f = uni(np.asarray(mira, float) - s.pos); s.r = uni(np.cross(s.f, arriba)); s.u = np.cross(s.r, s.f)
         g = np.radians(giro); s.r, s.u = s.r * np.cos(g) + s.u * np.sin(g), s.u * np.cos(g) - s.r * np.sin(g)
-        s.t = np.tan(np.radians(fov) / 2); s.des = (cen[0] * 2 - 1, 1 - cen[1] * 2)
+        s.cerca = 1e-2; s.t = np.tan(np.radians(fov) / 2); s.des = (cen[0] * 2 - 1, 1 - cen[1] * 2)
 
 class Motor:
     def __init__(s, W, H, ss=1.0):
@@ -76,14 +76,17 @@ class Motor:
         if n == 0: return
         vx, vy, vw, vh = s.vista; asp = vh / vw; d = P - cam.pos.astype('f4'); z = d @ cam.f.astype('f4'); zs = np.maximum(z, 1e-3)
         x = d @ cam.r.astype('f4') / (zs * cam.t); y = d @ cam.u.astype('f4') / (zs * cam.t); e = vw / 1080.
+        ok = z > cam.cerca; mal = ~ok.all(1) & ok.any(1)
+        if mal.any():
+            io = np.arange(m)[None]; ok_ = ok[mal]; ade = np.maximum.accumulate(np.where(ok_, io, -1), 1); atr = np.minimum.accumulate(np.where(ok_, io, m)[:, ::-1], 1)[:, ::-1]; j = np.where(ade >= 0, ade, atr); x[mal] = np.take_along_axis(x[mal], j, 1); y[mal] = np.take_along_axis(y[mal], j, 1)
         sx = x * vw / 2; sy = y * vw / 2; T = np.empty((n, m, 2), 'f4'); T[..., 0] = np.gradient(sx, axis=1); T[..., 1] = np.gradient(sy, axis=1); T /= np.maximum(np.linalg.norm(T, axis=-1, keepdims=True), 1e-6)
         a = np.broadcast_to(np.asarray(ancho, 'f4'), (n, m)) * (e if not pers else 0) + (np.broadcast_to(np.asarray(ancho, 'f4'), (n, m)) * pers / (zs * cam.t) * vw / 2 if pers else 0)
-        mi = 1.15; k = np.minimum(a / mi, 1.); a = np.maximum(a, mi); co = np.broadcast_to(np.asarray(col, 'f4'), (n, m, 3)) * (k * (z > 1e-2))[..., None]
+        mi = 1.15; k = np.minimum(a / mi, 1.); a = np.maximum(a, mi); co = np.broadcast_to(np.asarray(col, 'f4'), (n, m, 3)) * (k * ok)[..., None]
         V = np.zeros((n, m, 2, 13), 'f4')
         for j, sg in enumerate((-1, 1)):
             px = sx - T[..., 1] * a * sg; py = sy + T[..., 0] * a * sg
             V[..., j, 0] = px / (vw / 2) + cam.des[0]; V[..., j, 1] = py / (vh / 2) + cam.des[1]; V[..., j, 3] = 1; V[..., j, 4:7] = P; V[..., j, 7:10] = co; V[..., j, 11] = sg
-        viva = (z > 1e-2).all(1) & (co.max((1, 2)) > 1e-5) & (np.abs(x + cam.des[0]).min(1) < 1.4) & (np.abs(y / asp + cam.des[1]).min(1) < 1.4); V = V[viva]; n = len(V)
+        viva = ok.any(1) & (co.max((1, 2)) > 1e-5) & (np.abs(x + cam.des[0]).min(1) < 1.4) & (np.abs(y / asp + cam.des[1]).min(1) < 1.4); V = V[viva]; n = len(V)
         if not n: return
         b = np.arange(m - 1)[None, :, None] * 2 + np.arange(n)[:, None, None] * 2 * m; I = (b + np.array([0, 1, 2, 2, 1, 3])[None, None]).astype('u4'); s._dibuja(V, I, cam, bolas)
     def _dibuja(s, V, I, cam, bolas):

@@ -11,7 +11,7 @@ class Viento:
         return np.stack([X, r * np.sin(s.ph)[:, None], r * np.cos(s.ph)[:, None]], -1), eta / e0, f, X
 def cola(m): return (1 - np.linspace(0, 1, m)) ** 1.6
 @lru_cache(8)
-def lineas(d=3., nl=16, lats=(60, 65, 69, 72.5, 76, 80), xm=26., M=72):
+def lineas(d=3., nl=16, lats=(60, 65, 69, 72.5, 76, 80), xm=26., M=150):
     """Dipolo + dipolo imagen (lado del Sol) + láminas de la cola. Eje +y, Sol en -x. Devuelve (n,M,3) desde el polo norte."""
     P = []; e0 = obst(d)
     for la in lats:
