@@ -34,7 +34,7 @@ def lineas(M, frontera):
     M.linea("frontera", [P(*q) for q in frontera]); M.linea("m100", [P(-100, l) for l in np.linspace(49, 28.2, 200)])
 ROSA = (.89, .10, .42); TINTA = (.24, .24, .30)
 def estado(t):
-    e = [vent(T["c1"] + .5, T["c2"] + .6, t), vent(T["c2"] + .2, F["c2"] + .4, t), vent(T["d2"] + .5, F["d2"] + .4, t), max(vent(T["e1"] + .7, F["e2"] + .4, t), vent(T["a2"] + .3, F["a2"] + .55, t)), vent(T["f1"] + .7, F["f2"] + .4, t), vent(T["g3"] + .4, F["g3"] + .4, t), vent(T["h1"] + .6, F["h1"] + .4, t), vent(T["h2"] + .6, F["h2"] + .5, t)]
+    e = [vent(T["c1"] + .5, T["c2"] + 1.3, t), vent(T["c2"] + .2, T["d1"] + .3, t), vent(T["d2"] + .5, F["d2"] + .4, t), max(vent(T["e1"] + .7, F["e2"] + .4, t), vent(T["a2"] + .3, F["a2"] + .55, t)), vent(T["f1"] + .7, F["f2"] + .4, t), vent(T["g3"] + .4, F["g3"] + .4, t), vent(T["h1"] + .6, F["h1"] + .4, t), vent(T["h2"] + .6, F["h2"] + .5, t)]
     L = []; v = vent(T["c2"] + .9, F["c2"] + .4, t); q = vent(T["d1"] + .8, F["d2"] + .4, t)
     if v > 0: L.append(("frontera", float(sm(T["c2"] + .9, T["c2"] + 2.8, t)), .9 * v, ROSA, 3.2, 0.))
     if q > 0: L.append(("m100", float(sm(T["d1"] + .9, T["d1"] + 2.4, t)), .95 * q, TINTA, 4., 0.))
