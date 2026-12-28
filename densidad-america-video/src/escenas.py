@@ -1,7 +1,7 @@
 """Cámara, resaltados y rótulos de cada momento. Todo va atado a las frases de guion.py."""
 import numpy as np, os
 from PIL import Image, ImageDraw, ImageFont
-from guion import T, F, FIN, PAL
+from guion import T, F, H, FIN, PAL
 from motor import P
 Q = os.path.join(os.path.dirname(__file__), "../public/fonts/")
 sm = lambda a, b, t: (lambda x: x * x * (3 - 2 * x))(np.clip((t - a) / (b - a), 0, 1))
@@ -60,10 +60,10 @@ LUG = [("MEDELLÍN", -75.56, 6.25, 1, F["a2"] + .3, F["a4"]), ("CALI", -76.53, 3
        ("LIMA", -77.07, -12.03, 1, T["g1"] + 1.3, F["g1"] + .3), ("RÍO AMAZONAS", -57.2, -1.9, 0, TR + 1, F["h1"] + .3), ("RÍO NEGRO", -63.6, -.7, 0, TR + 1, F["h1"] + .3), ("MANAUS", -59.96, -3.05, 1, T["h2"] + 1.2, F["h2"] + .3),
        ("CHACO", -60.3, -21.8, 0, T["k1"] + 1.4, F["k1"] + .4), ("ASUNCIÓN", -57.6, -25.3, 1, T["k1"] + 1.4, F["k1"] + .4)]
 ANC = {"MEDELLÍN": ("rs", 6), "PUEBLA": ("ls", 14), "MONTREAL": ("ms", 0), "TORONTO": ("rs", 10), "CALI": ("rs", 10), "BOSTON": ("rs", 20), "SEATTLE": ("ls", 0), "ASUNCIÓN": ("ls", 14)}
-GRA = [("Bogotá", "más de 30 000 habitantes por km²", T["a2"] + .5, F["a2"] + .5), ("La mitad", "en menos del 1 % del suelo", T["b1"] + 2.6, F["b1"] + .6), ("40 000 personas", "en todo Nunavut", F["c1"] - 2.2, F["c1"] + .4),
+GRA = [("Bogotá", "más de 30 000 habitantes por km²", T["a2"] + .5, F["a2"] + .5), ("La mitad", "en menos del 1 % del suelo", T["b1"] + 2.6, F["b1"] + .6), ("40 000 personas", "en todo Nunavut", H["c1"] - 2.2, F["c1"] + .4),
        ("6 de cada 10", "canadienses, al sur de esta línea", T["c2"] + 2.4, F["c2"] + .4), ("48 millones", "de Boston a Washington", T["d1"] + 1.8, F["d1"] + .4), ("66 millones", "franja central de México", T["e1"] + 2.4, F["e1"] + .4),
-       ("23 millones", "La Española", T["f1"] + 1.8, F["f1"] + .5), ("1 de cada 3", "peruanos vive en Lima", F["g1"] - 2., F["g1"] + .4), ("Más de la mitad", "del territorio de Paraguay", T["k1"] + .8, T["k1"] + 3.6), ("Menos del 4 %", "de su población", T["k1"] + 3.8, F["k1"] + .5),
-       ("+1000 millones", "toda América", F["i1"] - 1.6, F["i1"] + .5), ("+1400 millones", "solo India", T["i3"] + .5, F["i3"] + .7)]
+       ("23 millones", "La Española", T["f1"] + 1.8, F["f1"] + .5), ("1 de cada 3", "peruanos vive en Lima", H["g1"] - 2., F["g1"] + .4), ("Más de la mitad", "del territorio de Paraguay", T["k1"] + .8, T["k1"] + 3.6), ("Menos del 4 %", "de su población", T["k1"] + 3.8, F["k1"] + .5),
+       ("+1000 millones", "toda América", H["i1"] - 1.6, F["i1"] + .5), ("+1400 millones", "solo India", T["i3"] + .5, F["i3"] + .7)]
 def _lineas_sub():
     R = []; cur = []
     n = lambda c: len(" ".join(x[0] for x in c))
