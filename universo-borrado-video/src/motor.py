@@ -83,6 +83,15 @@ def acaba(C,f,brillo=.5,vin=.32,grano=.014):
     C=1-np.exp(-np.clip(C,0,None)*1.25);o=np.clip(np.clip(C,0,1)**(1/2.2)-.022,0,1)*1.022;Y,X=np.mgrid[-1:1:L.H*1j,-1:1:L.W*1j];o=o*(1-vin*np.clip(np.hypot(X*.75,Y)-.5,0,1)**1.5)[...,None]
     if grano: o=o+np.random.default_rng(f).normal(0,grano,(L.H,L.W,1))*(1.15-o.mean(-1,keepdims=True))
     return o.astype(np.float32)
+def fondo(C,cx,cy,r,col):
+    """resplandor de color muy ancho, para que el espacio no sea un negro plano"""
+    Y,X=np.mgrid[:L.H,:L.W].astype(np.float32);C+=np.exp(-(((X/L.K-cx)/r)**2+((Y/L.K-cy)/(r*1.35))**2))[...,None]*np.asarray(col,np.float32);return C
+# color por escena: (viveza, contraste, luz)
+COL=dict(apaga=(.55,.30,1.08),luz=(.50,.28,1.08),camino=(.50,.25,1.10),malla=(.60,.25,1.12),cien=(.65,.25,1.12),foto=(.60,.34,1.06),sol=(.30,.30,1.04),otro1=(.50,.28,1.12),otro2=(.50,.28,1.12),ocular=(.45,.20,1.12),pizarra=(.55,.22,1.16),placa=(.40,.26,1.12),pruebas=(.60,.34,1.06),otro3=(.50,.28,1.12),noche=(.55,.26,1.16))
+def gradua(o,n):
+    """viveza (sube más lo apagado), curva suave, sombras azuladas y luces cálidas"""
+    v,c,g=COL[n];o=np.clip(o*g,0,1.2);o=np.where(o>.8,.8+.2*np.tanh((o-.8)/.2),o);y=(o@np.array([.25,.62,.13],np.float32))[...,None];s=o.max(-1,keepdims=True)-o.min(-1,keepdims=True);o=y+(o-y)*(1+v*(1-np.clip(s,0,1))*np.clip(y*9,.25,1))
+    o=np.clip(o,0,1);o=o+c*o*(1-o)*(o-.36);y=np.clip(y,0,1);o=o+np.array([-.006,.000,.016],np.float32)*(1-y)**4*np.clip(y*14,0,1)+np.array([.016,.005,-.012],np.float32)*y*y;return np.clip(o,0,1)
 S_=[]
 FL={'el','la','los','las','un','una','de','del','al','a','en','y','que','no','se','tu','ni','por','es','para','con','su','esa','esta','lo','ha','más','le','te','qué'}
 def _sub():

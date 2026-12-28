@@ -10,7 +10,7 @@ def cuadro(f):
     if act[0]!=n[0]: act[0]=n[0];act[1]=FN[n[0]]()
     o=act[1](t)
     if not getattr(act[1],'listo',False): o=M.acaba(o,f)
-    o=np.clip(M.subtitula(o,t),0,1)
+    o=np.clip(M.subtitula(M.gradua(o,n[0]),t),0,1)
     if a.zona: z=np.full((M.L.H,M.L.W,1),.5);z[int(.18*M.L.H):int(.70*M.L.H),int(.08*M.L.W):int(.85*M.L.W)]=1;o=o*z
     return (o*255+.5).astype(np.uint8)
 if a.cuadros:

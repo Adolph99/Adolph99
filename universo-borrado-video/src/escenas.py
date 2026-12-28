@@ -6,7 +6,7 @@ def e_apaga():
     z=recursos();G=z['gal'];g=np.random.default_rng(4);n=1150;p=g.normal(size=(n,3));p=p/np.linalg.norm(p,axis=1)[:,None]*(g.random(n)**.42)[:,None]*np.array([30,46,30]);r=np.linalg.norm(p/np.array([.72,1.,.72]),axis=1);o=np.argsort(np.argsort(-r))/n;ix=(np.abs(g.normal(0,.35,n))*len(G)).astype(int)%len(G);gi=g.uniform(0,6.28,n);tm=g.lognormal(-.05,.55,n)*(1.35-.6*ix/len(G))
     te=o*1.;a,b=-1.2,T('para siempre',True)+.1;te=a+(b-a)*(te/.95)**.80;q=g.normal(size=(2600,3));q=q/np.linalg.norm(q,axis=1)[:,None]*g.uniform(40,120,2600)[:,None];cq=paleta(2600,g)*g.lognormal(-2.6,.8,(2600,1))
     def pinta(t):
-        C=lienzo();C+=np.array([.0004,.0008,.0022],np.float32);an=.20+t*.045;c,s=math.cos(an),math.sin(an);cz=-62+t*2.1;f=1250
+        C=fondo(lienzo(),500,800,760,(.004,.006,.026));an=.20+t*.045;c,s=math.cos(an),math.sin(an);cz=-62+t*2.1;f=1250
         X=p[:,0]*c+p[:,2]*s;Z=-p[:,0]*s+p[:,2]*c-cz;X2=q[:,0]*c+q[:,2]*s;Z2=-q[:,0]*s+q[:,2]*c-cz;k=Z2>5;estrellas(C,np.c_[500+f*X2[k]/Z2[k],800+f*q[k,1]/Z2[k]],cq[k],1.8)
         for i in np.argsort(-Z):
             if Z[i]<8: continue
@@ -21,7 +21,7 @@ def e_luz():
     """no explotaron: siguen ahí, y su luz viene de camino"""
     z=recursos();g=np.random.default_rng(6);n=900;d=g.normal(size=(n,2));d/=np.linalg.norm(d,axis=1)[:,None];ro=g.uniform(.4,5,n)[:,None];ph=g.random(n);v=g.uniform(.16,.34,n);co=mix(paleta(n,g),np.array([1,.8,.62]),.4);bx=np.c_[g.uniform(0,1080,700),g.uniform(0,1920,700)];cb=paleta(700,g)*g.lognormal(-2.6,.9,(700,1));a=T('No explotaron');s1=T('Siguen ahí');s2=T('Su luz todavía');fin=T('Pero aunque')
     def pinta(t):
-        C=lienzo(.001);k=(t-a)/(fin-a);estrellas(C,(bx-[500,760])*(1+.05*k)+[500,760],cb,2.);v0=.07+.93*ss(t,s1-.1,s1+.9);w=1000*(1+.10*k);pon(C,z['m83'],500,760,w,.3+.02*k,1.25*v0,color=mix(AZ*1.3,np.ones(3),ss(t,s1,s1+.9)));l=ss(t,s2-.1,s2+.5)
+        C=fondo(lienzo(.0008),500,760,620,(.012,.007,.034));k=(t-a)/(fin-a);estrellas(C,(bx-[500,760])*(1+.05*k)+[500,760],cb,2.);v0=.07+.93*ss(t,s1-.1,s1+.9);w=1000*(1+.10*k);pon(C,z['m83'],500,760,w,.3+.02*k,1.25*v0,color=mix(AZ*1.3,np.ones(3),ss(t,s1,s1+.9)));l=ss(t,s2-.1,s2+.5)
         if l>0:
             u=((t-s2)*v+ph)%1.;zz=(1-u)*9+.35;zp=zz+.55*v*2.2;A=np.array([500,760])+d*ro*300/zz[:,None];B=np.array([500,760])+d*ro*300/zp[:,None];w_=np.clip(u*3,0,1)*np.clip((1-u)*8,0,1)*l
             rayas(C,A+(B-A)*1.5,A,co*(w_*.13)[:,None],1.6);rayas(C,A+(B-A)*.6,A,co*(w_*.30)[:,None],2.2)
@@ -31,7 +31,7 @@ def e_camino():
     """un rayo de luz persigue a una galaxia y el camino crece"""
     z=recursos();g=np.random.default_rng(9);sx=np.c_[g.uniform(0,1080,900),g.uniform(0,1100,900)];cs=paleta(900,g)*g.lognormal(-2.5,.9,(900,1));a=T('Pero aunque');s1=T('a la velocidad de la luz');nu=T('no llegarías');fin=T('Porque el espacio');HZ=640;F=1150;h=1.45
     def pinta(t):
-        C=lienzo(.001);k=(t-a)/(fin-a);estrellas(C,sx,cs*np.clip((1000-sx[:,1:])/300,0,1),2.);halo(C,500,HZ,900,(.05,.09,.20),.12,2.)
+        C=lienzo(.001);k=(t-a)/(fin-a);estrellas(C,sx,cs*np.clip((1000-sx[:,1:])/300,0,1),2.);fondo(C,500,HZ,560,(.010,.012,.050));fondo(C,500,HZ+420,420,(.010,.004,.020))
         e=math.exp(1.55*max(0,(t-a-.4))/(fin-a));N=44;zg=7.2*e;P_=lambda x,zz:(500+F*x/zz,HZ+F*h/zz)
         for sg in(-1,1): trazo(C,[P_(sg*.8,q) for q in np.geomspace(1.15,min(zg,60),40)],1.6,(.40,.50,.72),.16)
         for i in range(1,N+1):
@@ -50,11 +50,11 @@ def e_malla():
     """el espacio se estira: la malla crece, las galaxias no"""
     z=recursos();G=z['gal'];g=np.random.default_rng(3);I=[(i+g.uniform(-.28,.28),j+g.uniform(-.28,.28)) for i in range(-7,8) for j in range(-10,11) if (i or j)];I=np.array(I);n=len(I);ix=g.integers(0,70,n);gi=g.uniform(0,6.28,n);tm=g.uniform(46,92,n);a=T('Porque el espacio');s1=T('A partir de cierta');s2=T('el camino crece más');fin=T('De cada cien');RH=395;ry=g.uniform(0,6.28,16)
     def pinta(t):
-        C=lienzo(.0003);e=mix(118,300,((t-a+.4)/(fin-a+.4))**1.25);cx,cy=500,770;m=int(1000/e)+2;B=lienzo()
+        C=fondo(lienzo(.0003),500,770,640,(.003,.008,.034));e=mix(118,300,((t-a+.4)/(fin-a+.4))**1.25);cx,cy=500,770;m=int(1000/e)+2;B=lienzo()
         for i in range(-m,m+1):
             trazo(B,[(cx+i*e,0),(cx+i*e,1920)],2,(.16,.27,.62),.7)
         for j in range(-int(1200/e)-2,int(1200/e)+3): trazo(B,[(0,cy+j*e),(1080,cy+j*e)],2,(.16,.27,.62),.7)
-        C+=B*.42;h=ss(t,s1,s1+.9);d=np.hypot(I[:,0],I[:,1])*e
+        C+=B*.60;h=ss(t,s1,s1+.9);d=np.hypot(I[:,0],I[:,1])*e
         for i in range(n):
             x,y=cx+I[i,0]*e,cy+I[i,1]*e;v=1.05*(1-h*.90*ss(d[i],RH-25,RH+35));pon(C,G[ix[i]],x,y,tm[i],gi[i],v,color=mix(np.ones(3),AZ,h*ss(d[i],RH-20,RH+40)))
         halo(C,cx,cy,120,CA,.10);pon(C,z['m83'],cx,cy,150,t*.05,1.5)
@@ -72,7 +72,7 @@ def e_cien():
     for k,i in enumerate(or_): te[i]=s1-.05+1.75*(k/95)**.85
     ne=np.argsort(np.argsort(g.random(100)))
     def pinta(t):
-        C=lienzo(.0003);k=(t-a)/(fin-a);es=1+.045*k
+        C=fondo(lienzo(.0003),500,745,560,(.007,.006,.032));k=(t-a)/(fin-a);es=1+.045*k
         for i in range(100):
             x=500+((i%10)-4.5)*cel*es;y=745+((i//10)-4.5)*cel*es;ap=sal(t,a-.15+.012*(i%10+i//10),a+.35+.012*(i%10+i//10));im=G[i];w=96*es*(im.w/max(im.w,im.h));u=t-te[i]
             if u<0:
@@ -108,11 +108,11 @@ def e_foto():
 def e_sol():
     a=T('Y ahora viene');s0=T('Mucho después');s1=T('muera el Sol');fin=T('las galaxias lejanas');N1=ruido(1000,1000,(26,60,120,240,480),5);N2=ruido(1000,1000,(34,80,170,340),8);N1/=N1.std();N2/=N2.std();g=np.random.default_rng(1);sx=np.c_[g.uniform(0,1080,900),g.uniform(0,1920,900)];cs=paleta(900,g)*g.lognormal(-2.5,.9,(900,1));cap=ruido(L.H,L.W,(5,11,24,50),4);cap/=cap.std()
     def pinta(t):
-        C=lienzo(.0008);gi=ss(t,s0-.55,fin-.75);co=ss(t,fin-.80,fin-.32);r=mix(mix(215,900,gi**1.7),13,co)*1.;cx,cy=500,mix(740,900,gi*(1-co))-0*co;estrellas(C,sx,cs*(1-.75*gi*(1-co)),2.)
+        C=fondo(lienzo(.0005),500,760,700,(.010,.003,.012));gi=ss(t,s0-.55,fin-.75);co=ss(t,fin-.80,fin-.32);r=mix(mix(215,900,gi**1.7),13,co)*1.;cx,cy=500,mix(740,900,gi*(1-co))-0*co;estrellas(C,sx,cs*(1-.75*gi*(1-co)),2.)
         T_=gi*(1-co);c1=mix(np.array([1.,.80,.42]),np.array([1.,.23,.06]),T_);c2=mix(np.array([1.,.42,.10]),np.array([.42,.035,.01]),T_)
         if co<1:
             Y,X=np.mgrid[:L.H,:L.W].astype(np.float32);u=(X/L.K-cx)/r;v=(Y/L.K-cy)/r;d2=u*u+v*v;m=np.clip((1-np.sqrt(d2))*r*L.K+.5,0,1);w=np.sqrt(np.clip(1-d2,0,1));ra=np.sqrt(np.clip(d2,1e-9,1));bu=np.arcsin(ra)/ra/np.pi;lo=u*bu;la=v*bu
-            h_=t-a;bz=.008*np.sin(la*22+h_*.9);q=cv2.remap(N1,((lo*.72+.5+h_*.010+bz)*999).astype(np.float32),((la*.72+.5)*999).astype(np.float32),cv2.INTER_LINEAR)*.5+cv2.remap(N2,((lo*.72+.52-h_*.012)*999).astype(np.float32),((la*.72+.5+bz)*999).astype(np.float32),cv2.INTER_LINEAR)*.5;q=q+.35*(np.abs(q)<.22)*(1-np.abs(q)/.22)
+            h_=t-a;bz=.008*np.sin(la*22+h_*.9);q=cv2.remap(N1,((lo*.72+.5+h_*.010+bz)*999).astype(np.float32),((la*.72+.5)*999).astype(np.float32),cv2.INTER_LINEAR)*.5+cv2.remap(N2,((lo*.72+.52-h_*.012)*999).astype(np.float32),((la*.72+.5+bz)*999).astype(np.float32),cv2.INTER_LINEAR)*.5;q=q+.16*np.exp(-(q/.30)**2)
             q=np.clip(.55+.24*q,0,1.35);im=(c2+(c1-c2)*q[...,None]**1.4)*(q[...,None]*1.7+.25)*(.30+.70*w[...,None]**.75);C=C*(1-m[...,None])+im.astype(np.float32)*m[...,None]*(1-co)**1.5
             d=np.sqrt(d2);C+=(np.exp(-np.clip(d-1,0,9)*mix(5.5,9,T_))*(1-m)*(1-co)**2)[...,None].astype(np.float32)*c1.astype(np.float32)*.55
         if t>fin-.78:                                             # capas que se van y la enana blanca
@@ -134,9 +134,9 @@ def e_otro(modo):
     A=T('las galaxias lejanas');s1=T('desaparecerán del');s2=T('Si entonces');s3=T('construye el mejor');s4=T('mirará más allá');c0=T('Porque a esa civilización');c1=T('le falta algo');c2=T('no habrá un hueco');c3=T('Así que esta noche');te=s1-.5+(s2-s1-.05)*g.random(n)
     a,b={'apaga':(A,s2),'abre':(s2,s4),'calma':(c0,c3)}[modo]
     def pinta(t):
-        k=(t-a)/(b-a);C=lienzo();Y=np.linspace(0,1,L.H)[:,None,None];C+=(np.array([.0010,.0024,.0080])*(1-Y)+np.array([.006,.015,.034])*Y**2.5).astype(np.float32);es={'apaga':1.+.05*k,'abre':1.14+.14*ss(k,0,1),'calma':1.10-.06*k}[modo];ox,oy=(500,1205)
+        k=(t-a)/(b-a);C=lienzo();Y=np.linspace(0,1,L.H)[:,None,None];C+=(np.array([.0010,.0026,.0125])*(1-Y)+np.array([.008,.016,.052])*Y**2.2).astype(np.float32);es={'apaga':1.+.05*k,'abre':1.14+.14*ss(k,0,1),'calma':1.10-.06*k}[modo];ox,oy=(500,1205)
         # la única galaxia que queda: su propio cielo, visto desde dentro
-        halo(C,650,520,1150,(.20,.125,.07),.075,1.6);halo(C,650,520,520,(.42,.27,.15),.085,1.5);q=(xy-[ox,oy])*(1+(es-1)*.35)+[ox,oy];estrellas(C,q,co*(1+.22*np.sin(t*2.2+ph))[:,None],tm)
+        halo(C,650,520,1150,(.22,.10,.10),.075,1.6);halo(C,650,520,520,(.50,.26,.11),.10,1.5);q=(xy-[ox,oy])*(1+(es-1)*.35)+[ox,oy];estrellas(C,q,co*(1+.22*np.sin(t*2.2+ph))[:,None],tm)
         if modo=='apaga':
             for i in range(n):
                 u=t-te[i];v=.95 if u<0 else .95*math.exp(-u*3.6);x,y=(gp[i]-[ox,oy])*(1+(es-1)*.35)+[ox,oy];pon(C,G[ix[i]],x,y,gt[i],gi[i],v)
@@ -146,7 +146,7 @@ def e_otro(modo):
             if v>0:
                 for i in range(n): x,y=(gp[i]-[ox,oy])*(1+(es-1)*.35)+[ox,oy];pon(C,G[ix[i]],x,y,gt[i],gi[i],.20*v,color=AZ*1.2)
         o=acaba(C,int(t*1000),.45);j=0. if modo=='apaga' else 15. if modo=='calma' else 15*ss(t,s3-.3,s3+1.6);X0,Y0,W_=(540-ox)*es+ox,(960-oy)*es+oy,1080*es;encima(o,la,X0,Y0,W_)
-        dx,dy=(DX-ox)*es+ox,(DY-oy)*es+oy;encima(o,dom[int(round(j))],dx,dy,DW*es);return o
+        dx,dy=(DX-ox)*es+ox,(DY-oy)*es+oy;j0=min(int(j),14);f=j-j0;c_=dom[j0] if f<1e-3 else dom[j0+1] if f>1-1e-3 else Img(dom[j0].n[0]*(1-f)+dom[j0+1].n[0]*f);encima(o,c_,dx,dy,DW*es);return o
     pinta.listo=True;return pinta
 def e_ocular():
     """por el ocular: pasan las estrellas propias y después no hay nada"""
@@ -157,7 +157,7 @@ def e_ocular():
         m=ss(t,s2-.6,s2+.1)*(1-ss(t,s2+.55,s2+1.5))
         if m>0: C+=((.05+.016*nb).clip(0)[...,None]*np.array([1.,.42,.16])*m*.55).astype(np.float32)
         Y,Xx=np.mgrid[:L.H,:L.W];r=np.hypot(Xx/L.K-CX,Y/L.K-CY);C*=np.clip((RR-r)/14,0,1)[...,None]*(1-.45*np.clip(r/RR,0,1)[...,None]**4);an=np.arctan2(Y/L.K-CY,Xx/L.K-CX)
-        br=np.exp(-((r-RR-15)/9)**2)*(.10+.5*np.clip(np.cos(an+2.2),0,1)**5+.22*np.clip(np.cos(an-.8),0,1)**8);C+=(br[...,None]*np.array([.95,.62,.28])*.75).astype(np.float32);C+=(np.exp(-((r-RR-46)/16)**2)*(.02+.07*np.clip(np.cos(an+2.0),0,1)**3))[...,None].astype(np.float32)*np.array([.9,.6,.3],np.float32);return C*ss(t,a-.12,a+.15)
+        br=np.exp(-((r-RR-15)/9)**2)*(.10+.5*np.clip(np.cos(an+2.2),0,1)**5+.22*np.clip(np.cos(an-.8),0,1)**8);C+=(br[...,None]*np.array([.95,.62,.28])*.75).astype(np.float32);C+=(np.exp(-((r-RR-46)/16)**2)*(.02+.07*np.clip(np.cos(an+2.0),0,1)**3))[...,None].astype(np.float32)*np.array([.9,.6,.3],np.float32);C+=(np.exp(-(((r-RR-60)/330).clip(0))**2)*(r>RR+6))[...,None].astype(np.float32)*np.array([.0025,.003,.011],np.float32);return C*ss(t,a-.12,a+.15)
     return pinta
 def tiza(g,pts,am=1.6):
     pts=np.asarray(pts,float);return pts+g.normal(0,am,pts.shape)*.5
@@ -180,14 +180,14 @@ def e_pizarra():
         for e in esp: trazo(D,tiza(np.random.default_rng(1),e[:max(2,int(260*v))]),6,(1,1,1),.95)
         for i,(x,y) in enumerate(pt[:int(240*v2)]): halo(D,x,y,5.5,(1,1,1),.8,.8)
         u=cl((t-s2-.3)/1.5);u>0 and trazo(D,cir[:max(2,int(180*u))],7,(1.,.80,.45),1.);dy=mix(880,700,sub)-690;M=np.float32([[1,0,0],[0,1,dy*L.K]]);D=cv2.warpAffine(D,M,(L.W,L.H));B+=D;aw=TT.h/2*TT.w/TT.h;B+=rev(TT,t,T('su galaxia es'),1.35,500-aw/2,1010,TT.h/2)*np.array([1.,.86,.6],np.float32)
-        o=lienzo();o+=np.array([.085,.115,.122],np.float32);o*=(1+.10*gr[...,None]);es=1+.03*k;B=cv2.warpAffine(B,np.float32([[es,0,(1-es)*250],[0,es,(1-es)*375]]) if L.W==540 else np.float32([[es,0,(1-es)*500*L.K],[0,es,(1-es)*750*L.K]]),(L.W,L.H));B=np.clip(B,0,1)*gf[...,None];Y,X=np.mgrid[:L.H,:L.W];o*=(.35+1.1*np.exp(-((X/L.K-330)**2+(Y/L.K-520)**2)/820**2))[...,None];o=o+B*np.array([.80,.82,.78],np.float32);return np.clip(o+np.random.default_rng(int(t*1000)).normal(0,.012,(L.H,L.W,1)),0,1).astype(np.float32)
+        o=lienzo();o+=np.array([.050,.125,.130],np.float32);o*=(1+.10*gr[...,None]);es=1+.03*k;B=cv2.warpAffine(B,np.float32([[es,0,(1-es)*250],[0,es,(1-es)*375]]) if L.W==540 else np.float32([[es,0,(1-es)*500*L.K],[0,es,(1-es)*750*L.K]]),(L.W,L.H));B=np.clip(B,0,1)*gf[...,None];Y,X=np.mgrid[:L.H,:L.W];o*=(.35+1.1*np.exp(-((X/L.K-330)**2+(Y/L.K-520)**2)/820**2))[...,None];o=o+B*np.array([.80,.82,.78],np.float32);return np.clip(o+np.random.default_rng(int(t*1000)).normal(0,.012,(L.H,L.W,1)),0,1).astype(np.float32)
     pinta.listo=True;return pinta
 def e_placa():
     """hace cien años: una galaxia, M83, tomada por una nube cercana"""
     z=recursos();a=T('Te parece absurdo');s0=T('Hace apenas');s1=T('muchos de nuestros');s2=T('creían exactamente');fin=T('Nosotros tuvimos');gr=ruido(L.H,L.W,(5,12,40,160,420),16);gr/=gr.std();g=np.random.default_rng(7);T1=tex('Nebulosa espiral M 83',58,'caveat600');T2=tex('¿una nube de la Vía Láctea?',58,'caveat600');n=700;sx=np.c_[g.uniform(150,850,n),g.uniform(400,1080,n)];cs=g.lognormal(-1.9,.9,(n,1)).repeat(3,1).astype(np.float32);x0,x1,y0,y1=140,860,372,1104
     def rev(B,im,t,t0,d,x,y,al): an=al*im.w/im.h;D=lienzo();pon(D,im,x+an/2,y,an);X=np.arange(L.W)/L.K;B+=D*np.clip((x+an*1.03*cl((t-t0)/d)-X)/12,0,1)[None,:,None]
     def pinta(t):
-        k=(t-a)/(fin-a);es=1+.05*k;c=ss(t,s2+.35,s2+1.25);Y,X=np.mgrid[:L.H,:L.W].astype(np.float32);X=(X/L.K-500)/es+500;Y=(Y/L.K-738)/es+738;mad=lienzo();mad+=np.array([.115,.062,.034],np.float32);mad*=(1+.16*np.sin(X*.011+gr*.9)[...,None]+.10*gr[...,None]);lz=np.exp(-((X-420)**2+(Y-620)**2)/760**2)[...,None];o=np.clip(mad,0,1)*(.20+1.15*lz)
+        k=(t-a)/(fin-a);es=1+.05*k;c=ss(t,s2+.35,s2+1.25);Y,X=np.mgrid[:L.H,:L.W].astype(np.float32);X=(X/L.K-500)/es+500;Y=(Y/L.K-738)/es+738;mad=lienzo();mad+=np.array([.165,.072,.034],np.float32);mad*=(1+.16*np.sin(X*.011+gr*.9)[...,None]+.10*gr[...,None]);lz=np.exp(-((X-420)**2+(Y-620)**2)/760**2)[...,None];o=np.clip(mad,0,1)*(.20+1.15*lz)
         def dent(m,s=3): return np.clip(np.minimum(np.minimum(X-x0-m,x1-m-X),np.minimum(Y-y0-m,y1-m-Y))/s+.5,0,1)[...,None]
         so=cv2.GaussianBlur(dent(-6,20),(0,0),16*L.K);so=so[...,None] if so.ndim==2 else so;o=o*(1-.72*so);C=lienzo(.018);q=(sx-[500,738])*es+[500,738];estrellas(C,q,cs,2.2);C2=C-.018;pon(C,z['m83'],500,745,930*es,.4,1.5);pon(C2,z['m83'],500,745,930*es,.4,1.3);gris=C.mean(-1,keepdims=True)
         pl=1-np.exp(-gris*2.3);pl=np.clip(pl,0,1)**.5*(1+.05*gr[...,None])*.92+.05*np.random.default_rng(int(t*1000)).normal(size=(L.H,L.W,1));pl=np.clip(pl,0,1)*np.array([.90,.80,.63],np.float32)+np.array([.045,.036,.024],np.float32);cc=np.clip(1-np.exp(-C2*1.7),0,1)**(1/2.2)
@@ -206,10 +206,10 @@ def e_pruebas():
 def e_noche():
     """esta noche: alguien mira el cielo"""
     z=recursos();G=z['gal'];xy,co,tm,ph=cielo(77,6500);g=np.random.default_rng(8);la=capa('colina');a=T('Así que esta noche');s1=T('Piensa en lo');s2=T('pudo borrar');s3=T('antes de que');fin=T('llegáramos',True)+1.0
-    H2,W2=960,540;Y,X=np.mgrid[:H2,:W2].astype(np.float32);u=((X*2-620)*.86-(Y*2-420)*.50);v=((X*2-620)*.50+(Y*2-420)*.86);N=ruido(H2,W2,(5,12,28,60,120),9);N/=N.std();N3=ruido(H2,W2,(4,9,20,45,100),19);N3/=N3.std();u2=u+28*N;b=np.exp(-(u2/185)**2)*(1+.42*N)*np.exp(-(v/1300)**2);pol=np.exp(-((u2+18+30*N3)/52)**2)*np.clip(.72+.35*N3,0,1);mw=np.clip(b*(1-.80*pol),0,None);col=mix(np.array([.30,.36,.55]),np.array([.72,.52,.38]),np.exp(-(v/520)**2)[...,None]);VL=((mw[...,None]**1.5)*col*.25).astype(np.float32);nd=int(9000);dv=g.normal(0,1,nd);du=g.normal(0,150,nd);vv=dv*620;xd=np.c_[620+du*.86+vv*.50,420-du*.50+vv*.86];cd=paleta(nd,g)*g.lognormal(-3.2,.8,(nd,1))
+    H2,W2=960,540;Y,X=np.mgrid[:H2,:W2].astype(np.float32);u=((X*2-620)*.86-(Y*2-420)*.50);v=((X*2-620)*.50+(Y*2-420)*.86);N=ruido(H2,W2,(5,12,28,60,120),9);N/=N.std();N3=ruido(H2,W2,(4,9,20,45,100),19);N3/=N3.std();u2=u+28*N;b=np.exp(-(u2/185)**2)*(1+.42*N)*np.exp(-(v/1300)**2);pol=np.exp(-((u2+18+30*N3)/52)**2)*np.clip(.72+.35*N3,0,1);mw=np.clip(b*(1-.80*pol),0,None);col=mix(np.array([.30,.34,.78]),np.array([.92,.50,.36]),np.exp(-(v/520)**2)[...,None]);VL=((mw[...,None]**1.5)*col*.25).astype(np.float32);nd=int(9000);dv=g.normal(0,1,nd);du=g.normal(0,150,nd);vv=dv*620;xd=np.c_[620+du*.86+vv*.50,420-du*.50+vv*.86];cd=paleta(nd,g)*g.lognormal(-3.2,.8,(nd,1))
     m=46;fp=np.c_[g.uniform(40,1040,m),g.uniform(90,1080,m)];fi=g.permutation(120)[:m];ft=g.uniform(70,230,m);fg=g.uniform(0,6.28,m);td=s2+.15+1.5*g.random(m)
     def pinta(t):
-        k=(t-a)/(fin-a);C=lienzo();y=np.linspace(0,1,L.H)[:,None,None];C+=(np.array([.0010,.0024,.0080])*(1-y)+np.array([.008,.015,.030])*y**2.5).astype(np.float32);es=1.04+.05*k;C+=cv2.resize(VL,(L.W,L.H))
+        k=(t-a)/(fin-a);C=lienzo();y=np.linspace(0,1,L.H)[:,None,None];C+=(np.array([.0012,.0026,.0130])*(1-y)+np.array([.010,.018,.050])*y**2.2).astype(np.float32);es=1.04+.05*k;C+=cv2.resize(VL,(L.W,L.H))
         q=lambda p:(p-[500,1200])*es+[500,1200];estrellas(C,q(xd),cd,1.5);estrellas(C,q(xy),co*(1+.25*np.sin(t*2.4+ph))[:,None],tm);w=ss(t,s1,s2+.1)
         for i in range(m):
             if w<=0: break

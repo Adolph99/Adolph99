@@ -25,7 +25,7 @@ if a.que in('observatorio','cupula'):
     for i in range(24): q=i*math.pi/12;caja('ner',(2.06*math.cos(q),2.06*math.sin(q),Z0+.75),(.03,.05,1.5),me,.005,q)
     # casa anexa con ventana y puerta encendidas
     caja('casa',(3.1,-.35,Z0+.45),(1.7,1.3,1.3),bl,.03);caja('tejado',(3.1,-.35,Z0+1.14),(1.86,1.46,.09),me,.02);caja('ven',(3.35,-1.008,Z0+.62),(.46,.02,.34),luz,.004);caja('ven2',(2.72,-1.008,Z0+.5),(.26,.02,.62),luz,.004);punto((3.2,-1.7,Z0+.5),32,'#ffab5e',.12)
-    for i in range(9): x=3.3+i*.55;y=-1.5-i*.95;z=float(f(np.array([x]),np.array([y]))[0]);bola('b',(x,y,z+.16),.045,luz,12);punto((x,y,z+.3),2.2,'#ffab5e',.04)
+    for i in range(1,9): x=3.3+i*.55;y=-1.5-i*.95;z=float(f(np.array([x]),np.array([y]))[0]);bola('b',(x,y,z+.16),.045,luz,12);punto((x,y,z+.3),2.2,'#ffab5e',.04)
     # cúpula con ranura de verdad: dos hojas que se separan
     RD=2.02;n1,n2=72,40;hojas=[]
     def casco(q0,q1,mat,rad,nm):
