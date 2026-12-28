@@ -7,7 +7,8 @@ src/baja.sh && (cd src && python3 hornea.py tierra otros montes)            # te
 tools/ver.sh /tmp/h 540 2.5 9 17 30                                         # hojas de cuadros sueltos; MARCO=1 pinta la zona segura
 tools/mezcla.py                                                             # audio del reel remontado -> out/mezcla.wav
 tools/render.sh out/escudo_ligera.mp4 540 30 1.5 2 19                       # ligera
-tools/render.sh out/escudo.mp4 1080 60 1.25 2 16                            # final
+tools/render.sh out/escudo_final.mp4 1080 60 1.25 2 18                      # final (unos 45 min)
+ffmpeg -i out/escudo_final.mp4 -c:v libx264 -preset slow -crf 23 -pix_fmt yuv420p -c:a copy -movflags +faststart out/escudo_final_menos_peso.mp4
 ```
 - **Audio** (no es nuestro ni se guarda aquí): solo el del reel original, `public/reel.mp4`. Suena tal cual hasta 24,9 s; luego su ambiente inicial casi inaudible, creciendo, y en 31,9 s (`GOLPE` en `src/escenas.py`, cuando se enciende la burbuja) vuelve el ritmo por su quinto compás y acaba a compás. Compases de 2,18 s desde 7,367 s. Los cortes de `PLAN` y los ángulos de `toma` caen en golpes medidos del reel. La canción de YouTube dam09SGUHwA se probó y se descartó.
 - Partículas: `polvo` (en todo el cuadro, con profundidad), `granos` (por las líneas del campo) y `chispas` (por la pared del escudo), en `src/escenas.py`.
