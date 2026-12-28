@@ -37,8 +37,8 @@ def campo(m, c, t, d=3., k=1., an=1.3, incl=0., nl=16, vis=1., bolas=((0, 0, 0, 
     L = lineas(d, nl, lats); n, M, _ = L.shape; s = np.linspace(0, 1, M)[None]; h = (np.arange(n) * .618) % 1; pu = np.exp(-(((s - t * .32 - h[:, None] + 5) % 1 - .5) * 11) ** 2) * puls
     r = np.linalg.norm(L, axis=-1); g = (.20 + 1.7 * pu) * np.exp(-np.maximum(r - 2, 0) * .10) * suave(0, .05, s) * suave(1.0, .90, s) * suave(vis + .08, vis - .02, s); col = AZUL * .8 * (1 - pu[..., None]) + CIAN * pu[..., None]
     m.cintas(c, np.asarray(cen) + (L @ rz(incl)) * esc, col * (g * k)[..., None], an, bolas)
-def escudo(m, c, t, d=3., kp=1., kc=.4, ks=.10, gol=(), cen=(0, 0, 0), esc=1., anc=.036, Rp=1., colP=(.16, .50, 1.), colC=(.55, .62, .85)):
-    g = list(gol)[:4] + [(0, 0, 0, 0)] * (4 - len(gol)); m.fondo('escudo', c, medio=True, cen=cen, d=d, e0=obst(d), t=t, kp=kp * .55, kc=kc * .16, ks=ks * .5, Rp=Rp, esc=esc, anc=anc, colP=colP, colC=colC, gol=g)
+def escudo(m, c, t, d=3., kp=1., kc=.4, ks=.10, gol=(), cen=(0, 0, 0), esc=1., anc=.036, Rp=1., colP=(.16, .50, 1.), colC=(.55, .62, .85), lej=0.):
+    g = list(gol)[:4] + [(0, 0, 0, 0)] * (4 - len(gol)); m.fondo('escudo', c, medio=True, cen=cen, d=d, e0=obst(d), t=t, kp=kp * .55, kc=kc * .16, ks=ks * .5, Rp=Rp, esc=esc, anc=anc, lej=lej, colP=colP, colC=colC, gol=g)
 def golpes(t, d=3., n=4, sem=9):
     """Sacudidas que recorren el escudo cuando el viento aprieta."""
     r = np.random.default_rng(sem); P = []; e0 = obst(d)
@@ -176,14 +176,14 @@ def e_lejos(m, t, D):
     tierra(m, c, -40 + 5 * t, 12, t, cen=PT, R=RT, Ha=.011 * RT, kn=1.6 + 9 * col_, Ka=1.15 + 1.6 * col_ * cerca); B = [(*PT, RT), (0, 0, 0, RS)]
     if cerca > .01:
         if col_ > .01: m.fondo('aurora', c, medio=True, cen=PT, eje=(0, 1, 0), R=RT, t=t * 1.6, k=1.0 * col_ * cerca, la0=.37, an=.05, h0=.012, h1=.12, fr=11.)
-        escudo(m, c, t, 3., kp=1.6 * cerca, kc=.6 * cerca, ks=.25 * cerca, cen=PT, esc=RT, Rp=RT); campo(m, c, t, k=(1. + .8 * col_) * cerca, incl=12, cen=PT, esc=RT, bolas=B, puls=1 + .8 * col_); soplo(m, c, t + 1, 3., 11000, 26, -26, 20, 9, 1.1, .85 * cerca, cen=PT, esc=RT, bolas=B)
-    lj = suave(.35, 1.1, dist); fin = lj * (1 - z * .6); m.puntos(c, [PT], np.array([[.30, .62, 1.]]) * 3.4 * fin, 9); an = np.linspace(-1.9, 1.9, 24) + np.pi; q = PT + (c.r[None] * np.cos(an)[:, None] + c.u[None] * np.sin(an)[:, None]) * (dist * .0135); m.cintas(c, q[None], np.array([.30, .68, 1.]) * (1.7 * fin * np.cos(np.linspace(-1.35, 1.35, 24)))[None, :, None], 2.4)
+        escudo(m, c, t, 3., kp=1.6 * cerca, kc=.6 * cerca, ks=.25 * cerca, cen=PT, esc=RT, Rp=RT, lej=15 * float(suave(.7, 1.9, t))); campo(m, c, t, k=(1. + .8 * col_) * cerca, incl=12, cen=PT, esc=RT, bolas=B, puls=1 + .8 * col_); soplo(m, c, t + 1, 3., 11000, 26, -26, 20, 9, 1.1, .85 * cerca, cen=PT, esc=RT, bolas=B)
+    lj = suave(.35, 1.1, dist); fin = lj * (1 - z * .97); m.puntos(c, [PT], np.array([[.30, .62, 1.]]) * 3.4 * fin, 9); an = np.linspace(-1.9, 1.9, 24) + np.pi; q = PT + (c.r[None] * np.cos(an)[:, None] + c.u[None] * np.sin(an)[:, None]) * (dist * .0135); m.cintas(c, q[None], np.array([.30, .68, 1.]) * (1.7 * fin * np.cos(np.linspace(-1.35, 1.35, 24)))[None, :, None], 2.4)
     # planetas y órbitas
-    A = np.linspace(0, 2 * np.pi, 200); og = suave(.12, .5, dist) * (1 - .8 * z)
+    A = np.linspace(0, 2 * np.pi, 200); og = suave(.12, .5, dist) * (1 - .97 * z)
     for ra, ph, co, ta in ((.13, 2.3, (.8, .7, .6), 2.4), (.26, 4.0, (1., .85, .6), 3.2), (.42, 0., (0, 0, 0), 0), (.50, 1.9, (1., .45, .25), 2.8), (.585, 3.5, (1., .78, .58), 5.), (.665, 5.4, (.95, .82, .55), 4.4)):
         m.cintas(c, (np.stack([np.cos(A), 0 * A, np.sin(A)], -1) * ra)[None], np.array([.40, .60, 1.]) * (.62 if ra == .42 else .26) * og, 1.3, B)
         if ta: m.puntos(c, [[np.cos(ph) * ra, 0, np.sin(ph) * ra]], np.array([co]) * 1.7 * og, ta, B)
-    L, C = espiral(t); en = suave(.10, .7, dist) * (1 - .75 * z); m.cintas(c, L, C * en * (1.15 + .45 * go + .5 * de), 1.6, B)
+    L, C = espiral(t); en = suave(.10, .7, dist) * (1 - .97 * z); m.cintas(c, L, C * en * (1.15 + .45 * go + .5 * de), 1.6, B)
     r = np.random.default_rng(1); n = 1000; di = r.normal(size=(n, 3)); di /= np.linalg.norm(di, axis=1)[:, None]; a = (r.random(n) + t * .42) % 1; s = np.maximum(a[:, None] - np.linspace(0, .06, 6)[None], 0); lim = .74 * (1 + 1.25 * (.5 - .5 * di[:, 0]) ** 2.2); m.cintas(c, di[:, None] * (.036 + lim[:, None] * s)[..., None], ORO * ((.10 + .8 * r.random(n) ** 3) * (1 - a) ** .7 * suave(0, .05, a) * suave(.15, .6, dist))[:, None, None] * cola(6)[None, :, None], 1.3, B)
     # el golpe: la galaxia dispara y la burbuja lo para
     vis = max(suave(1.9, 3.8, dist), go) * f; G = [(0, 0, 0, 0)] * 8
