@@ -151,6 +151,9 @@ def e_vanallen(m, t, D):
     campo(m, c, t, k=.35, nl=14, lats=(60, 65), puls=.6); return dict(expo=1.06, gan=.23)
 # ---------------------------------------------------------------- 10. una sola toma: de la Tierra a la burbuja del Sol, con la Tierra adentro
 _r = []; PT = np.array([.42, 0., 0.]); RT = .012; GOLPE = 4.64
+# distancia de la cámara: sale de la Tierra, se detiene con el Sol y su campo a la vista, y con el golpe se abre hasta ver la burbuja
+from scipy.interpolate import PchipInterpolator
+RUTA = PchipInterpolator([0, .5, 2.6, 4.35, 5.5, 14], np.log([.118, .124, 1.62, 2.35, 4.9, 4.55]))
 def espiral(t, nl=10, lats=(-58, -30, -9, 9, 30, 58), M=70):
     """Campo del Sol: líneas que el giro enrolla en espiral, hasta el borde de la burbuja."""
     s = np.linspace(0, 1, M); L, G, K = [], [], []
@@ -162,7 +165,7 @@ def espiral(t, nl=10, lats=(-58, -30, -9, 9, 30, 58), M=70):
     w = np.array(K)[..., None]; return np.array(L), (np.array([1., .62, .24]) * (1 - w) + np.array([.30, .62, 1.]) * w) * np.array(G)[..., None]
 def e_lejos(m, t, D):
     if not _r: _r.append(Rayos(720))
-    F = 5.9; k = suave(.25, 6.6, t); z = suave(D - 1.35, D, t); dist = ex(.118, F, k) * (1 - .17 * suave(6.0, D + 1, t)); dist = ex(dist, 1.25, z ** 1.3); mi = PT - np.array([min(.128 * dist, .74) * suave(.25, 1.3, dist), 0, 0]); mi = mi * (1 - z); RS = .034 + .024 * suave(1.6, 5, dist) * (1 - z); c = Camara(orbita(dist, -2 + 16 * t / D, 9 + 15 * suave(.1, .8, k) - 4 * z, mi), mi, 42, cen=(.465, .40 - .035 * k * (1 - z)))
+    F = 4.9; z = suave(D - 1.35, D, t); dist = float(np.exp(RUTA(t))); k = float(np.clip(np.log(dist / .118) / np.log(F / .118), 0, 1)); dist = ex(dist, 1.25, z ** 1.3); mi = PT - np.array([mez(.128 * dist, .365, suave(2.2, 4.6, dist)) * suave(.25, 1.3, dist), 0, 0]); mi = mi * (1 - z); RS = .034 + .024 * suave(1.6, 5, dist) * (1 - z); c = Camara(orbita(dist, -2 + 16 * t / D, 9 + 15 * suave(.1, .8, k) - 4 * z, mi), mi, 42, cen=(.465, .40 - .035 * k * (1 - z)))
     f = 1 - suave(.3, .95, z); cerca = suave(.75, .22, dist); go = suave(GOLPE - .30, GOLPE + .02, t); de = float(np.exp(-max(t - GOLPE, 0) * 3.2)) * (t >= GOLPE - .01); cielo(m, c, .6 + .9 * go * f, .6, tinte=np.array([.0030, .0020, .0075]) * go * f)
     m.fondo('sol', c, suma=True, cen=(0, 0, 0), R=RS, t=t, br=2.6 + 1.2 * f * suave(2, 5, dist), cor=1.15, det=17.)
     # la Tierra con su propio escudo
@@ -175,13 +178,13 @@ def e_lejos(m, t, D):
     for ra, ph, co, ta in ((.13, 2.3, (.8, .7, .6), 2.4), (.26, 4.0, (1., .85, .6), 3.2), (.42, 0., (0, 0, 0), 0), (.50, 1.9, (1., .45, .25), 2.8), (.585, 3.5, (1., .78, .58), 5.), (.665, 5.4, (.95, .82, .55), 4.4)):
         m.cintas(c, (np.stack([np.cos(A), 0 * A, np.sin(A)], -1) * ra)[None], np.array([.40, .60, 1.]) * (.62 if ra == .42 else .26) * og, 1.3, B)
         if ta: m.puntos(c, [[np.cos(ph) * ra, 0, np.sin(ph) * ra]], np.array([co]) * 1.7 * og, ta, B)
-    L, C = espiral(t); en = suave(.10, .7, dist) * (1 - .75 * z); m.cintas(c, L, C * en * (1.0 + .5 * de), 1.6, B)
+    L, C = espiral(t); en = suave(.10, .7, dist) * (1 - .75 * z); m.cintas(c, L, C * en * (1.15 + .45 * go + .5 * de), 1.6, B)
     r = np.random.default_rng(1); n = 1000; di = r.normal(size=(n, 3)); di /= np.linalg.norm(di, axis=1)[:, None]; a = (r.random(n) + t * .42) % 1; s = np.maximum(a[:, None] - np.linspace(0, .06, 6)[None], 0); lim = .74 * (1 + 1.25 * (.5 - .5 * di[:, 0]) ** 2.2); m.cintas(c, di[:, None] * (.036 + lim[:, None] * s)[..., None], ORO * ((.10 + .8 * r.random(n) ** 3) * (1 - a) ** .7 * suave(0, .05, a) * suave(.15, .6, dist))[:, None, None] * cola(6)[None, :, None], 1.3, B)
     # el golpe: la galaxia dispara y la burbuja lo para
-    vis = suave(.7, 2.2, dist) * f; G = [(0, 0, 0, 0)] * 8
+    vis = max(suave(1.9, 3.8, dist), go) * f; G = [(0, 0, 0, 0)] * 8
     if go > .01:
-        R = _r[0]; P, viva, tras = R.tiras(t + .6, largo=.85); ch = np.where(R.pasa, .8, .5 + .5 * np.exp(-np.maximum(tras, 0) * 2)); m.cintas(c, P, (VIO * .55 + np.array([1., .86, 1.]) * .45) * ((R.br * viva * ch)[:, None] * cola(12)[None] * 2.6 * go * f)[..., None], 2.1); e = (tras > 0) & (tras < .6) & ~R.pasa; o = np.argsort(np.where(e, tras, 9)); ga = suave(2., 4., dist) * go > .5
+        R = _r[0]; P, viva, tras = R.tiras(t + .6, largo=.85); ch = np.where(R.pasa, .8, .5 + .5 * np.exp(-np.maximum(tras, 0) * 2)); u = R.H / np.linalg.norm(R.H, axis=1)[:, None]; ch = ch * (1 - .85 * suave(.25, .7, np.abs(u @ c.f))); m.cintas(c, P, (VIO * .55 + np.array([1., .86, 1.]) * .45) * ((R.br * viva * ch)[:, None] * cola(12)[None] * 2.6 * go * f)[..., None], 2.1); e = (tras > 0) & (tras < .6) & ~R.pasa; o = np.argsort(np.where(e, tras, 9)); ga = suave(2., 4., dist) * go > .5
         m.puntos(c, R.H[e], np.array([.72, .80, 1.]) * (5 * np.exp(-tras[e] * 9) * vis * go)[:, None], 4 + 14 * tras[e]); G = [(*R.H[i], tras[i] + .001) if e[i] and ga else (0, 0, 0, 0) for i in o[:8]]
-    m.fondo('heliosfera', c, medio=True, t=t, k=1.5 * vis * (.30 + .70 * go + .9 * de), ab=1., kg=go, gol=G); tg = []; op = float(suave(1.6, 2.6, dist) * f)
-    for s_, p, dx, dy, k_ in (('Tierra', PT, 0, 62, op), ('Sol', (0, 0, 0), 0, -64, op)): x, y = pant(c, p); tg.append((s_, x * 1080 + dx, (1 - y) * 1920 + dy, 42, k_))
+    m.fondo('heliosfera', c, medio=True, t=t, k=1.5 * vis * (.30 + .70 * go + .9 * de), ab=1., kg=go, gol=G); tg = []; op = float(suave(1.35, 1.7, dist) * f)
+    for s_, p, dx, dy, k_ in (('Tierra', PT, 0, 62, op), ('Sol', (0, 0, 0), 0, -34 - RS / dist * 2500, op)): x, y = pant(c, p); tg.append((s_, x * 1080 + dx, (1 - y) * 1920 + dy, 42, k_))
     return dict(expo=1.06 * (1 + .9 * de), gan=.22 + .16 * de, kana=.35 + 1. * de, ca=.0010 + .0025 * de, kdest=z, dest=pant(c, (0, 0, 0)), negro=1 - suave(.05, .75, t), _tag=tg)
