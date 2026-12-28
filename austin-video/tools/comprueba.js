@@ -1,0 +1,4 @@
+// Comprobaciones automáticas: bordes sin pintar, negros, tramos quietos y respuesta a cada pulso. node tools/comprueba.js [parte de partes]
+const {cuadro, FPS} = require('../src/cuadro'), P = require('../src/pulsos.json'); const N = .1, px = f => {const c = cuadro(f, N); return {w: c.width, h: c.height, d: c.getContext('2d').getImageData(0, 0, c.width, c.height).data};}; const [i0, n] = process.argv.slice(2).map(Number);
+const dif = (a, b) => {let s = 0; for (let i = 0; i < a.d.length; i += 4) s += Math.abs(a.d[i] - b.d[i]) + Math.abs(a.d[i + 1] - b.d[i + 1]) + Math.abs(a.d[i + 2] - b.d[i + 2]); return s / a.d.length;};
+P.forEach(([t, v], k) => {if (k % n !== i0) return; const f = Math.round(t * FPS), A = px(f - 1), Z = px(f + 1), q = px(f + 14), r = px(f + 16); console.log(t.toFixed(2), 'fuerza', v, 'pulso', dif(A, Z).toFixed(1), 'reposo', dif(q, r).toFixed(1));});
