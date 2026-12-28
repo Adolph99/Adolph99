@@ -1,11 +1,22 @@
-# El universo borra sus pruebas: fuentes
+# Comprobación de datos: «El universo borra sus pruebas»
 
-| Frase | Fuente |
-|---|---|
-| Miles de estrellas por frase quedan fuera de alcance | E. Siegel, Big Think: estimaciones de 20 000 a 60 000 estrellas por segundo. Es orden de magnitud, por eso el guion dice «miles». https://bigthink.com/starts-with-a-bang/universe-disappearing/ |
-| Más de nueve de cada diez galaxias visibles, inalcanzables | Mismo autor: entre el 94 % y el 98 % según el artículo. https://bigthink.com/starts-with-a-bang/universes-galaxies-unreachable/ |
-| Astrónomos futuros sin galaxias ni rastro del Big Bang | L. Krauss y R. Scherrer, *The Return of a Static Universe and the End of Cosmology* (2007). https://arxiv.org/abs/0704.0221v2 . Supone que la expansión sigue acelerándose |
-| Hace cien años muchos creían que la Vía Láctea era todo | Hubble, 1924-1925. https://courses.lumenlearning.com/suny-astronomy/chapter/the-discovery-of-galaxies/ |
+| Frase del guion | Qué dice el estudio | Fuente |
+|---|---|---|
+| «miles de estrellas quedan fuera de nuestro alcance… para siempre» | Cada año de retraso perdemos unas 3 galaxias alcanzables: «thousands of stars every second» | T. Ord (2021), *The Edges of Our Universe*, arXiv:2104.01191 |
+| «De cada cien galaxias que alcanzamos a ver, noventa y cinco ya son imposibles de visitar» | «Less than 5% of the galaxies we can currently observe could ever be affected by us» | Ord (2021). Cálculo propio con Planck 2018: 4,6 % alcanzable, 95,4 % no |
+| «las galaxias lejanas también desaparecerán del cielo» | Todo lo que no está ligado a nuestro grupo cruza el horizonte en unos 100.000 millones de años; su luz se apaga y se enrojece hasta ser indetectable | L. Krauss y R. Scherrer (2007), *The Return of a Static Universe and the End of Cosmology*, arXiv:0704.0221; A. Loeb (2002), arXiv:astro-ph/0107568 |
+| «Ni una galaxia. Ni rastro del Big Bang» | Sin galaxias externas no se ve la expansión, y el fondo de microondas se vuelve indetectable | Krauss y Scherrer (2007) |
+| «su conclusión será falsa: que su galaxia es todo lo que existe» | Deducirán un «island universe» estático, como el modelo de hacia 1900 | Krauss y Scherrer (2007) |
+| «Hace apenas cien años, muchos de nuestros mejores astrónomos creían exactamente eso» | Hasta 1924-25 la visión dominante era que el universo era solo la Vía Láctea | Historia del Gran Debate (1920) y de E. Hubble. Comprobado en fuentes divulgativas, no en un artículo original |
 
-- Que ya se haya borrado algo antes de nosotros es una pregunta, no un dato.
-- Comprobado con resúmenes de búsqueda, no leyendo los artículos completos.
+## Matices
+- Todo lo que habla del futuro supone que la expansión sigue acelerándose como hoy (modelo ΛCDM).
+- «Una sola galaxia»: la Vía Láctea y sus vecinas del Grupo Local, que para entonces se habrán fusionado.
+- El final («lo que el universo pudo borrar… antes de que llegáramos») es una pregunta abierta, no un dato.
+- El cambio hecho al comprobar: el guion pasó a decir «noventa y cinco de cada cien», que es la cifra que sostienen el estudio y el cálculo.
+
+## Imágenes
+- Galaxias: Hubble eXtreme Deep Field, recortadas una a una de la foto real. NASA, ESA, G. Illingworth, D. Magee, P. Oesch, R. Bouwens y el equipo HUDF09.
+- Galaxia espiral: M83. NASA, ESA y Hubble Heritage Team (STScI/AURA).
+- La placa antigua es una recreación con la foto moderna de M83; no es una foto de archivo. En las escenas estilizadas las galaxias están colocadas a mano, no en su posición real.
+- Sol, paisajes, observatorio, pizarra y música: creación propia. Letras: Barlow Condensed y Caveat (OFL).
