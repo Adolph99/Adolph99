@@ -25,7 +25,5 @@ for c, f, p in G:
     F[c] = t; t += p
 FIN = t
 if voz:                           # una frase no puede acabar después de que empiece la siguiente
-    H = dict(F)                  # H: fin real de la voz; F: lo resaltado aguanta durante la pausa, hasta que la cámara sale
-    for (a, *_), (b, *_) in zip(G, G[1:]): F[a] = min(max(F[a], T[b] - .6), T[b] - .05)
-else: H = dict(F)
+    for (a, *_), (b, *_) in zip(G, G[1:]): F[a] = min(F[a], T[b] - .05)
 if __name__ == "__main__": print("\n\n".join(hablado(f) for _, f, _ in G)); print(FIN)
