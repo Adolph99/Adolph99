@@ -5,7 +5,7 @@ S, modo, sal = sys.argv[1:4]
 from motor import Motor
 import escenas as E
 def prepara(esc, ss=2):
-    M = Motor(S, round(1080 * esc) // 2 * 2, round(1920 * esc) // 2 * 2, ss); g = np.load(S + "/cache/grupos.npz"); M.grupos(list(g["m"])); E.lineas(M, g["frontera"]); return M
+    M = Motor(S, round(1080 * esc) // 2 * 2, round(1920 * esc) // 2 * 2, ss); g = np.load(S + "/cache/grupos.npz", allow_pickle=True); M.grupos(list(g["m"])); E.lineas(M, g["rios"]); return M
 def cuadro(M, t): c = E.camara(t); M.camara(*c[:5]); a = M.pinta(esc=c[5], **E.estado(t)); return E.rotula(Image.fromarray((a * 255 + .5).astype("u1")), t, M)
 if modo == "hoja":
     M = prepara(.35); f = [cuadro(M, float(t)) for t in sys.argv[4:]]; n = min(8, len(f)); w, h = f[0].size; R = Image.new("RGB", (w * n, h * -(-len(f) // n)))

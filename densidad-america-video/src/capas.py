@@ -61,7 +61,11 @@ if __name__ == "__main__":
             if g.bounds[2] > -40: continue
             for n, an in enumerate([g.exterior, *g.interiors]): c = shapely.get_coordinates(an); x, y = laea(c[:, 0], c[:, 1]); a, b = px(x / 100, y / 100); cv2.fillPoly(T, [np.round(np.stack([a, b], 1) * 16).astype("i4")], 1 if n else 0, shift=4)
     TI = np.zeros((NY, NX), "u1"); a, b = px(ci[:, 0], ci[:, 1]); cv2.fillPoly(TI, [np.round(np.stack([a, b], 1) * 16).astype("i4")], 1, shift=4)
-    dist = lambda T: np.clip((cv2.distanceTransform(T, cv2.DIST_L2, 5) - cv2.distanceTransform(1 - T, cv2.DIST_L2, 5)) * 8 + 128, 0, 255).astype("u1"); sd = np.dstack([dist(T), dist(TI)])
+    dist = lambda T: np.clip((cv2.distanceTransform(T, cv2.DIST_L2, 5) - cv2.distanceTransform(1 - T, cv2.DIST_L2, 5)) * 8 + 128, 0, 255).astype("u1"); TZ = np.zeros((NY, NX), "u1")      # superficie de Nunavut y del Chaco paraguayo, para teñirla
+    for f in json.load(open(S + "/data/adm1.geojson"))["features"]:
+        if f["properties"]["name"] != "Nunavut" and not (f["properties"]["admin"] == "Paraguay" and f["properties"]["name"] in ("Alto Paraguay", "Boquerón", "Presidente Hayes")): continue
+        for g in shapely.get_parts(shapely.geometry.shape(f["geometry"])): c = shapely.get_coordinates(shapely.segmentize(g.exterior, .3)); x, y = laea(c[:, 0], c[:, 1]); a, b = px(x / 100, y / 100); cv2.fillPoly(TZ, [np.round(np.stack([a, b], 1) * 16).astype("i4")], 1, shift=4)
+    TZ &= T; sd = np.dstack([dist(T), dist(TI), dist(TZ)])
     # atributos por celda
     c = v.mean(1); a, b = px(c[:, 0], c[:, 1]); a = np.clip(np.round(a), 0, NX - 1).astype(int); b = np.clip(np.round(b), 0, NY - 1).astype(int)
     G = lambda A: cv2.GaussianBlur(A.astype("f4"), (0, 0), 3.5); H = dens / DM * HM

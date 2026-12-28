@@ -9,14 +9,14 @@ vent = lambda a, b, t, e=.5: float(sm(a, a + e, t) * (1 - sm(b - e, b, t)))
 XY = lambda x, y: ("xy", x, y)       # posición directa en el mapa (India no está en su sitio)
 # (segundo, lon, lat | XY, distancia, elevación, rumbo, escala de altura); entre dos claves la cámara va suave y sube si el salto es largo
 K = [(0, -74.6, 7.4, 30, 24, -16, .6), (F["a2"], -74.2, 7.9, 34, 26, -4, .6), (F["a4"], -73.8, 7.5, 58, 34, 4, .8),
-     (T["b1"] + 1.7, -82, 12, 262, 62, 0, 1.3), (F["b1"] + .3, -82, 12, 254, 62, 0, 1.3),
-     (T["c1"] + 1.7, -95, 55, 104, 50, -4, .8), (F["c1"], -94, 54, 100, 50, -2, .8), (T["c2"] + 1.6, -90, 48.5, 92, 44, 0, .7), (F["c2"] + .1, -80, 47.5, 76, 42, 2, .7),
-     (T["d1"] + 1.4, -95, 41.5, 96, 50, 0, .7), (F["d2"] + .2, -92, 41.5, 92, 47, 4, .7),
-     (T["e1"] + 1.6, -100.2, 21.4, 29, 40, 2, .5), (F["e2"] + .1, -99.9, 21.4, 26, 36, -6, .5),
-     (T["f1"] + 1.6, -71.4, 19.9, 18, 40, 6, .24), (F["f2"] + .1, -71.2, 20.0, 16, 36, -4, .24),
-     (T["g1"] + 1.7, -74.5, 1, 50, 44, 6, .5), (F["g1"], -72, -4.5, 58, 46, 2, .5),
-     (T["g2"] + 1.4, -63.5, -5, 62, 46, 0, .55), (F["g2"], -62.5, -4.6, 56, 44, 0, .55), (T["g3"] + 1.4, -60.2, -1.6, 25, 32, -6, .6), (F["g3"] + .1, -60.1, -1.8, 21, 30, 4, .6),
-     (T["h1"] + 1.7, -46.5, -11.5, 88, 46, 4, .7), (F["h1"] + .1, -46.5, -12.5, 84, 44, 0, .7), (T["h2"] + 1.6, -61, -34, 58, 42, -4, .55), (F["h2"] + .2, -61, -35, 54, 40, 2, .55),
+     (T["b1"] + 1.8, *XY(-1, -2), 262, 62, 0, 1.3), (F["b1"] + .4, *XY(0, -3), 252, 62, 0, 1.3),
+     (T["c1"] + 1.6, -90, 68, 104, 54, 0, .6), (F["c1"] + .1, -90, 68.5, 96, 52, 0, .6), (T["c2"] + 2., -96, 51.5, 130, 50, 0, .8), (F["c2"] + .1, -94.5, 50, 120, 48, 0, .8),
+     (T["d1"] + 1.5, -73.8, 43.6, 26, 38, 8, .42), (F["d1"] + .1, -73.9, 43.4, 24, 35, -2, .42),
+     (T["e1"] + 1.8, -100.2, 21.4, 29, 40, 2, .5), (F["e1"] + .1, -99.9, 21.4, 26, 36, -6, .5),
+     (T["f1"] + 1.7, -71.4, 19.9, 18, 40, 6, .24), (F["f1"] + .2, -71.2, 20.0, 16, 36, -4, .24),
+     (T["g1"] + 1.7, -76.2, -9.8, 28, 34, 12, .55), (F["g1"] + .1, -76.2, -10.2, 24, 32, 4, .55),
+     (T["h1"] + 1.8, -62, -2.2, 35, 48, 0, .5), (F["h1"], -60, -2.2, 34, 46, 0, .5), (T["h2"] + 1.5, -60.2, -1.6, 25, 32, -6, .6), (F["h2"] + .1, -60.1, -1.8, 21, 30, 4, .6),
+     (T["k1"] + 1.7, -58.6, -21, 32, 46, 0, .4), (F["k1"] + .2, -58.4, -21.2, 28, 43, 3, .4),
      (T["i1"] + 1.8, *XY(2, -4), 262, 62, 0, 1.3), (F["i1"], *XY(1, -4), 258, 62, 0, 1.3), (T["i2"] + 2.4, *XY(0, -23), 208, 52, 0, 1.2), (F["i3"] + .4, *XY(-1, -22), 200, 50, 0, 1.2),
      (T["j1"] + 2., *XY(1, -4), 256, 60, 0, 1.3), (FIN, *XY(1, -4), 246, 58, 0, 1.3)]
 K = [(k[0], *(k[2:4] if k[1] == "xy" else P(k[1], k[2])), *k[-4:]) for k in K]
@@ -30,15 +30,18 @@ def _pista():
     g = np.exp(-.5 * (np.arange(-90, 91) * dt / .26) ** 2); g /= g.sum(); return tt, np.stack([np.convolve(np.pad(o[:, i], 90, "edge"), g, "valid") for i in range(6)], 1)
 _tt, _o = _pista()
 def camara(t): v = [np.interp(t, _tt, _o[:, i]) for i in range(6)]; return v[0], v[1], float(np.exp(v[2])), v[3], v[4], v[5]
-def lineas(M, frontera):
-    M.linea("frontera", [P(*q) for q in frontera]); M.linea("m100", [P(-100, l) for l in np.linspace(49, 28.2, 200)])
-ROSA = (.89, .10, .42); TINTA = (.24, .24, .30)
+NR = []; TR = next(q[1] for q in PAL if q[0] == "Son" and q[2] == "h1") - .1      # los ríos se dibujan al decir «Son ríos»
+def lineas(M, rios):
+    M.linea("seattle", [P(l, 47.6) for l in np.linspace(-124.5, -61, 400)])
+    for i, r in enumerate(rios): M.linea(f"rio{i}", [P(*q) for q in np.asarray(r, float)]); NR.append(f"rio{i}")
+TINTA = (.24, .24, .30); AZUL = (.20, .52, .80)
 def estado(t):
-    e = [vent(T["c1"] + .5, T["c2"] + .6, t), vent(T["c2"] + .2, F["c2"] + .4, t), vent(T["d2"] + .5, F["d2"] + .4, t), max(vent(T["e1"] + .7, F["e2"] + .4, t), vent(T["a2"] + .3, F["a2"] + .55, t)), vent(T["f1"] + .7, F["f2"] + .4, t), vent(T["g3"] + .4, F["g3"] + .4, t), vent(T["h1"] + .6, F["h1"] + .4, t), vent(T["h2"] + .6, F["h2"] + .5, t)]
-    L = []; v = vent(T["c2"] + .9, F["c2"] + .4, t); q = vent(T["d1"] + .8, F["d2"] + .4, t)
-    if v > 0: L.append(("frontera", float(sm(T["c2"] + .9, T["c2"] + 2.8, t)), .9 * v, ROSA, 3.2, 0.))
-    if q > 0: L.append(("m100", float(sm(T["d1"] + .9, T["d1"] + 2.4, t)), .95 * q, TINTA, 4., 0.))
-    return dict(tcre=t * 1.6 + .55 if t < 9 else 99., ola=(*P(-74.1, 4.7), 14.), osc=float(max(e)), grupos=e, tind=float(max(0, t - T["i2"] - 1.1)), lineas=L)
+    e = [vent(T["b1"] + 1.8, F["b1"] + .7, t, .8), vent(T["c2"] + 1.7, F["c2"] + .4, t), max(vent(T["d1"] + .7, F["d1"] + .4, t), vent(T["g1"] + .7, F["g1"] + .4, t)), max(vent(T["e1"] + .8, F["e1"] + .4, t), vent(T["a2"] + .3, F["a2"] + .55, t)),
+         vent(T["f1"] + .8, F["f1"] + .5, t), vent(T["h2"] + .4, F["h2"] + .4, t), vent(T["h1"] + 1.4, T["h2"] + .5, t), vent(T["k1"] + .8, F["k1"] + .5, t)]
+    L = []; q = vent(T["c2"] + 1.6, F["c2"] + .4, t); v = vent(TR, T["h2"] + .9, t)
+    if q > 0: L.append(("seattle", float(sm(T["c2"] + 1.6, T["c2"] + 3.4, t)), .95 * q, TINTA, 4., 0.))
+    if v > 0: L += [(r, float(sm(TR, TR + 1.6, t)), .6 * v, AZUL, 3., 0.) for r in NR]
+    return dict(tcre=t * 1.6 + .55 if t < 9 else 99., ola=(*P(-74.1, 4.7), 14.), osc=float(max(e)), grupos=e, tind=float(max(0, t - T["i2"] - 1.1)), zona=max(vent(T["c1"] + .8, F["c1"] + .4, t, .7), .8 * vent(T["k1"] + 1., F["k1"] + .5, t, .7)), lineas=L)
 # ---------- rótulos ----------
 INK = (52, 54, 60); CREMA = (255, 247, 242); ROS = (214, 24, 104)
 _c = {}
@@ -50,18 +53,17 @@ def fu(n, s, w=None):
     return _c[k]
 BC = "barlow-condensed-latin-700-normal"
 LUG = [("MEDELLÍN", -75.56, 6.25, 1, F["a2"] + .3, F["a4"]), ("CALI", -76.53, 3.47, 1, F["a2"] + .3, F["a4"]), ("BOGOTÁ", -74.08, 4.71, 1, F["a2"] + .5, F["a4"]), ("CARACAS", -66.89, 10.49, 1, F["a3"], F["a4"]),
-       ("VANCOUVER", -123.1, 49.2, 1, T["c2"] + 1.4, F["c2"] + .2), ("TORONTO", -79.4, 43.7, 1, T["c2"] + 1.4, F["c2"] + .2), ("MONTREAL", -73.6, 45.5, 1, T["c2"] + 1.4, F["c2"] + .2),
-       ("NUEVA YORK", -73.92, 40.84, 1, T["d1"] + 1.2, F["d2"] + .2), ("CHICAGO", -87.7, 41.9, 1, T["d1"] + 1.2, F["d2"] + .2), ("MIAMI", -80.3, 25.8, 1, T["d1"] + 1.2, F["d2"] + .2),
-       ("CIUDAD DE MÉXICO", -99.0, 19.36, 1, T["e1"] + 1.4, F["e2"] + .2), ("GUADALAJARA", -103.27, 20.64, 1, T["e1"] + 1.4, F["e2"] + .2), ("PUEBLA", -98.2, 19.04, 1, T["e1"] + 1.4, F["e2"] + .2),
-       ("PUERTO PRÍNCIPE", -72.35, 18.53, 1, T["f1"] + 1.5, F["f2"] + .2), ("SANTO DOMINGO", -69.92, 18.48, 1, T["f1"] + 1.5, F["f2"] + .2),
-       ("BOGOTÁ", -74.08, 4.71, 1, T["g1"] + 1.4, F["g1"] + .4), ("QUITO", -78.5, -.2, 1, T["g1"] + 1.8, F["g1"] + .4), ("LIMA", -77.07, -12.03, 1, T["g1"] + 2.4, F["g1"] + .4), ("LA PAZ", -68.15, -16.5, 1, F["g1"] - 1.1, F["g1"] + .4),
-       ("AMAZONIA", -65, -5.5, 0, T["g2"] + .9, F["g2"] + .4), ("MANAUS", -59.96, -3.05, 1, T["g3"] + 1.2, F["g3"] + .2),
-       ("SÃO PAULO", -46.6, -23.55, 1, T["h1"] + 1.4, F["h1"] + .2), ("SALVADOR", -38.46, -12.98, 1, T["h1"] + 1.4, F["h1"] + .2), ("FORTALEZA", -38.56, -3.76, 1, T["h1"] + 1.4, F["h1"] + .2),
-       ("BUENOS AIRES", -58.44, -34.63, 1, T["h2"] + 1.3, F["h2"] + .3), ("PATAGONIA", -69, -44, 0, T["h2"] + 1.6, F["h2"] + .3)]
-ANC = {"MEDELLÍN": ("rs", 6), "NUEVA YORK": ("rs", 20), "SALVADOR": ("rs", 20), "FORTALEZA": ("rs", 20), "PUEBLA": ("ls", 14), "MONTREAL": ("ls", -10), "TORONTO": ("rs", 10), "CALI": ("rs", 10)}
-GRA = [("Bogotá", "más de 30 000 habitantes por km²", T["a2"] + .5, F["a2"] + .5), ("13 de cada 100", "habitantes del planeta", T["b1"] + 2.2, F["b1"] + .5), ("2 de cada 3", "a menos de 100 km de EE. UU.", T["c2"] + .4, F["c2"] + .4),
-       ("3 de cada 4", "viven al este de esta línea", T["d2"] + .3, F["d2"] + .4), ("66 millones", "franja central de México", T["e2"] + .3, F["e2"] + .4), ("23 millones", "La Española", T["f2"] + .3, F["f2"] + .4),
-       ("Más de la mitad", "a menos de 150 km del mar", T["h1"] + .4, F["h1"] + .4), ("1 de cada 3", "Buenos Aires y alrededores", T["h2"] + 1., F["h2"] + .4), ("+1000 millones", "toda América", F["i1"] - 1.6, F["i1"] + .5), ("+1400 millones", "solo India", T["i3"] + .5, F["i3"] + .7)]
+       ("NUNAVUT", -95, 66.5, 0, T["c1"] + 1.2, F["c1"] + .3), ("SEATTLE", -122.3, 47.6, 1, T["c2"] + 2., F["c2"] + .3), ("TORONTO", -79.4, 43.7, 1, T["c2"] + 2., F["c2"] + .3), ("MONTREAL", -73.6, 45.5, 1, T["c2"] + 2., F["c2"] + .3),
+       ("BOSTON", -71.1, 42.35, 1, T["d1"] + 1.3, F["d1"] + .3), ("NUEVA YORK", -73.92, 40.84, 1, T["d1"] + 1.3, F["d1"] + .3), ("WASHINGTON", -77.0, 38.9, 1, T["d1"] + 1.3, F["d1"] + .3),
+       ("CIUDAD DE MÉXICO", -99.0, 19.36, 1, T["e1"] + 1.5, F["e1"] + .3), ("GUADALAJARA", -103.27, 20.64, 1, T["e1"] + 1.5, F["e1"] + .3), ("PUEBLA", -98.2, 19.04, 1, T["e1"] + 1.5, F["e1"] + .3),
+       ("PUERTO PRÍNCIPE", -72.35, 18.53, 1, T["f1"] + 1.5, F["f1"] + .4), ("SANTO DOMINGO", -69.92, 18.48, 1, T["f1"] + 1.5, F["f1"] + .4),
+       ("LIMA", -77.07, -12.03, 1, T["g1"] + 1.3, F["g1"] + .3), ("RÍO AMAZONAS", -57.2, -1.9, 0, TR + 1, F["h1"] + .3), ("RÍO NEGRO", -63.6, -.7, 0, TR + 1, F["h1"] + .3), ("MANAUS", -59.96, -3.05, 1, T["h2"] + 1.2, F["h2"] + .3),
+       ("CHACO", -60.3, -21.8, 0, T["k1"] + 1.4, F["k1"] + .4), ("ASUNCIÓN", -57.6, -25.3, 1, T["k1"] + 1.4, F["k1"] + .4)]
+ANC = {"MEDELLÍN": ("rs", 6), "PUEBLA": ("ls", 14), "MONTREAL": ("ms", 0), "TORONTO": ("rs", 10), "CALI": ("rs", 10), "BOSTON": ("rs", 20), "SEATTLE": ("ls", 0), "ASUNCIÓN": ("ls", 14)}
+GRA = [("Bogotá", "más de 30 000 habitantes por km²", T["a2"] + .5, F["a2"] + .5), ("La mitad", "en menos del 1 % del suelo", T["b1"] + 2.6, F["b1"] + .6), ("40 000 personas", "en todo Nunavut", F["c1"] - 2.2, F["c1"] + .4),
+       ("6 de cada 10", "canadienses, al sur de esta línea", T["c2"] + 2.4, F["c2"] + .4), ("48 millones", "de Boston a Washington", T["d1"] + 1.8, F["d1"] + .4), ("66 millones", "franja central de México", T["e1"] + 2.4, F["e1"] + .4),
+       ("23 millones", "La Española", T["f1"] + 1.8, F["f1"] + .5), ("1 de cada 3", "peruanos vive en Lima", F["g1"] - 2., F["g1"] + .4), ("Más de la mitad", "del territorio de Paraguay", T["k1"] + .8, T["k1"] + 3.6), ("Menos del 4 %", "de su población", T["k1"] + 3.8, F["k1"] + .5),
+       ("+1000 millones", "toda América", F["i1"] - 1.6, F["i1"] + .5), ("+1400 millones", "solo India", T["i3"] + .5, F["i3"] + .7)]
 def _lineas_sub():
     R = []; cur = []
     n = lambda c: len(" ".join(x[0] for x in c))

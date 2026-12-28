@@ -35,10 +35,10 @@ void main(){ vec3 al=rampa(pow(clamp(z/hmax,0.,1.),.35)); vec2 l; float nds;
   if(nn.z>.5){ l=fl.xy; nds=SOL.z; } else { float a=clamp(z/fhn,0.,1.); a=a*a*(3.-2.*a); l=mix(fl.zw*vec2(1.,.85),vec2(1.),a); l.y*=.60; nds=max(dot(nn,SOL),0.); }
   l=mix(vec2(1.),l,cr); vec3 c=luz(al,l.x,l.y,nds); o=salida(apaga(c,hi)); }"""
 VG = COMUNV + """uniform mat4 vp; in vec2 e; out vec2 p; void main(){ p=e*400.; gl_Position=vp*vec4(p,-.004,1.); }"""
-FG = COMUN + """in vec2 p; uniform sampler2D dens, lz, sd; uniform usampler2D gr; uniform vec4 marco; uniform float hmax, dmax; out vec4 o;
+FG = COMUN + """in vec2 p; uniform sampler2D dens, lz, sd; uniform usampler2D gr; uniform vec4 marco; uniform float hmax, dmax, zona; out vec4 o;
 void main(){ vec2 u=vec2((p.x-marco.x)/marco.z,(marco.y-p.y)/marco.w); bool f=any(lessThan(u,vec2(.002)))||any(greaterThan(u,vec2(.998)));
-  vec2 q=texture(sd,u).rg; float s=f?-9.:(q.r*255.-128.)/8.*.03, si=f?-9.:(q.g*255.-128.)/8.*.03; float aa=max(fwidth(p.x),fwidth(p.y))*.9; float vi=smoothstep(0.,.7,tind), tie=max(smoothstep(-aa,aa,s),smoothstep(-aa,aa,si)*vi);
-  vec3 al=mix(hx(0xEFE9EE),hx(0xFFF6F0),tie); al=mix(al,hx(0xCFC5D6),.55*max(smoothstep(aa*1.6,0.,abs(s)),smoothstep(aa*1.6,0.,abs(si))*vi)*(f?0.:1.));
+  vec3 q=texture(sd,u).rgb; float s=f?-9.:(q.r*255.-128.)/8.*.03, si=f?-9.:(q.g*255.-128.)/8.*.03; float aa=max(fwidth(p.x),fwidth(p.y))*.9; float vi=smoothstep(0.,.7,tind), tie=max(smoothstep(-aa,aa,s),smoothstep(-aa,aa,si)*vi);
+  vec3 al=mix(hx(0xEFE9EE),hx(0xFFF6F0),tie); float sz=f?-9.:(q.b*255.-128.)/8.*.03; al=mix(al,hx(0xF7B9D2),zona*smoothstep(-aa,aa,sz)); al=mix(al,hx(0xCFC5D6),.55*max(smoothstep(aa*1.6,0.,abs(s)),smoothstep(aa*1.6,0.,abs(si))*vi)*(f?0.:1.));
   float d=f?0.:texture(dens,u).r; vec2 l=f?vec2(1.):texture(lz,u).rg; float k=clamp(enI(p)?subeI(p):sube(p),0.,1.)*crece; l=mix(vec2(1.),l,k); uint g=f?0u:texture(gr,u).r;
   float h=enI(p)?1.:grupo(int(g),p);
   if(d>1.) al=mix(al,rampa(pow(clamp(d*k/dmax,0.,1.),.35)),smoothstep(1.,4.,d)*smoothstep(0.,.05,k));
@@ -55,7 +55,7 @@ class Motor:
         s.W, s.H, s.ss = W, H, ss; C = s.C = moderngl.create_context(standalone=True, backend="egl"); z = np.load(S + "/cache/capas.npz")
         T = lambda a, n, dt, f: (lambda t: (setattr(t, "filter", f), t)[1])(C.texture((NX, NY), n, a.tobytes(), dtype=dt, alignment=1))
         s.lon, s.lat, s.c, d = z["lon"], z["lat"], z["c"], z["d"]; s.d = d
-        L = moderngl.LINEAR; s.tex = [T(z["dens"], 1, "f2", (L, L)), T(np.dstack([z["ls"], z["lk"]]), 2, "f1", (L, L)), T(z["sd"], 2, "f1", (L, L))]
+        L = moderngl.LINEAR; s.tex = [T(z["dens"], 1, "f2", (L, L)), T(np.dstack([z["ls"], z["lk"]]), 2, "f1", (L, L)), T(z["sd"], 3, "f1", (L, L))]
         for t in s.tex: t.build_mipmaps(); t.filter = (moderngl.LINEAR_MIPMAP_LINEAR, L); t.anisotropy = 4
         # celdas por casillas de 6×6, de mayor a menor densidad
         k = (np.floor((s.c[:, 0] + 90) / 6).astype(int) * 100 + np.floor((s.c[:, 1] + 90) / 6).astype(int)); s.o = np.lexsort((-d, k)); ks = k[s.o]
@@ -93,12 +93,12 @@ class Motor:
         s.vp = Pm @ V; s.pxu = a * s.W * s.ss / 2; s.dist = dist; return s.vp
     def pantalla(s, p):
         q = s.vp @ np.array([*p, 1.]); return ((q[0] / q[3] + 1) / 2 * s.W, (1 - q[1] / q[3]) / 2 * s.H, q[3])
-    def pinta(s, crece=1., esc=1., osc=0., grupos=(), tind=0., tcre=99., ola=(0, 0, 60), lineas=()):
+    def pinta(s, crece=1., esc=1., osc=0., grupos=(), tind=0., zona=0., tcre=99., ola=(0, 0, 60), lineas=()):
         C = s.C; s.fb.use(); s.fb.clear(1, .965, .941, 1); C.enable(moderngl.DEPTH_TEST); C.disable(moderngl.BLEND); g = np.zeros(8, "f4"); g[:len(grupos)] = grupos; vp = s.vp.T.astype("f4").tobytes()
         def u(p, **k):
             for a, b in k.items():
                 if a in p: p[a].write(b) if isinstance(b, bytes) else setattr(p[a], "value", b)
-        com = dict(vp=vp, crece=crece, osc=osc, tcre=tcre, ola=tuple(ola), gru=g.tobytes(), tind=tind, cind=tuple(map(float, s.cind)), pxu=s.pxu, esc=esc, hmax=HM, dmax=DM, lejos=s.dist)
+        com = dict(vp=vp, crece=crece, osc=osc, tcre=tcre, ola=tuple(ola), gru=g.tobytes(), tind=tind, zona=zona, cind=tuple(map(float, s.cind)), pxu=s.pxu, esc=esc, hmax=HM, dmax=DM, lejos=s.dist)
         for i, t in enumerate([*s.tex, s.tg]): t.use(i)
         u(s.pg, dens=0, lz=1, sd=2, gr=3, marco=(X0, Y1, NX * RES, NY * RES), **com); s.suelo.render(moderngl.TRIANGLE_STRIP)
         # solo casillas visibles y celdas cuya altura se note en pantalla
