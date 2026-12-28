@@ -7,4 +7,4 @@ Vídeo vertical (~87 s). Guion: `guion_tts.txt`. Datos comprobados: `FUENTES.md`
 3. `tools/musica.py musica.wav [voz.wav]`.
 4. `src/video.py salida.mp4 --ancho 540 --fps 30 [--parte i/n]`. Con `--cuadros 1,2,3` saca fotos sueltas y con `--zona` marca la zona segura.
 
-Los tiempos salen de `datos/palabras.json`. Ahora son provisionales; con la voz real se rehace ese archivo y todo se recoloca solo.
+Los tiempos salen de `datos/palabras.json`, sacados de la voz real con `tools/alinea.py public/voz.wav`. Con otra grabación se repite ese paso y todo se recoloca solo.

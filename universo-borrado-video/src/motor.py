@@ -106,6 +106,12 @@ def _sub():
         a,b=S_[i],S_[i+1]
         if len(a[2])<=9 and a[2][-1] not in '.,?!…:' and len(a[2])+len(b[2])<25: b[0]=a[0];b[2]=a[2]+' '+b[2];S_.pop(i)
         else: i+=1
+    k=0                                                        # un subtítulo de menos de 0,35 s se reparte con el siguiente
+    for i in range(len(S_)-1):
+        a,b=S_[i],S_[i+1];na,nb=len(a[2].split()),len(b[2].split())
+        if b[0]-a[0]<.35 and a[2][-1] not in '.,?!…:':
+            w=(a[2]+' '+b[2]).split();c=min(range(1,len(w)),key=lambda c:abs(len(' '.join(w[:c]))-len(' '.join(w[c:]))));a[2]=' '.join(w[:c]);b[2]=' '.join(w[c:]);a[1]=P[k+c-1]['b'];b[0]=P[k+c]['a']-.05;na=c
+        k+=na
     for i,s in enumerate(S_): s[1]=min(s[1]+.45,S_[i+1][0]) if i+1<len(S_) else s[1]+.35
 _sub();_c={}
 def subtitula(o,t):

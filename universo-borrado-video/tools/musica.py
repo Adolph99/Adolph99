@@ -35,6 +35,10 @@ aire(T('mirará más allá')-.2,T('y no verá nada')+.5,.16);aire(T('Mucho despu
 G=np.ones(N)
 for a,z,q in((T('y no verá nada')+.55,T('Ni rastro',True)+.25,1.4),): G*=1-(1-.035)*np.clip((t-a)/.10,0,1)*np.clip((z+q-t)/q,0,1)
 M*=(G*np.clip(t/.25,0,1)*np.clip((DUR-t)/1.1,0,1)**1.3)[:,None]
-if len(sys.argv)>2:
-    v,sr=sf.read(sys.argv[2]);v=v if v.ndim==1 else v.mean(1);v=np.interp(np.arange(int(len(v)*SR/sr))/SR,np.arange(len(v))/sr,v);v=np.pad(v,(0,max(0,N-len(v))))[:N];r=lambda x:np.sqrt((x**2).mean());M*=10**(-27/20)/r(M);M+=(v*10**(-17/20)/r(v[abs(v)>.02]))[:,None]
-M=np.tanh(M/np.abs(M).max()*1.15)*.8;sf.write(sys.argv[1],M,SR);print('dur',DUR,'rms',20*np.log10(np.sqrt((M**2).mean())))
+if len(sys.argv)>2:                                          # voz delante; la música baja un poco más mientras habla
+    from scipy.signal import resample_poly
+    v,sr=sf.read(sys.argv[2]);v=v if v.ndim==1 else v.mean(1);v=resample_poly(v,SR//np.gcd(SR,sr),sr//np.gcd(SR,sr));v=sosfilt(butter(2,70/(SR/2),'high',output='sos'),v);v=np.pad(v,(0,max(0,N-len(v))))[:N];r=lambda x:np.sqrt((x**2).mean())
+    e=np.sqrt(np.maximum(sosfilt(butter(1,3/(SR/2),output='sos'),v**2),0));e=np.clip(e/np.percentile(e,80),0,1);M*=10**(-29/20)/r(M);M*=(1.35-.45*e)[:,None];M+=(v*10**(-17/20)/r(v[abs(v)>.02]))[:,None]
+    sf.write(sys.argv[1],M/max(1,np.abs(M).max()/.97),SR)
+else: M=np.tanh(M/np.abs(M).max()*1.15)*.8;sf.write(sys.argv[1],M,SR)
+print('dur',DUR,'rms',20*np.log10(np.sqrt((M**2).mean())))

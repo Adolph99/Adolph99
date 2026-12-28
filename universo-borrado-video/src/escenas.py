@@ -108,15 +108,15 @@ def e_foto():
 def e_sol():
     a=T('Y ahora viene');s0=T('Mucho después');s1=T('muera el Sol');fin=T('las galaxias lejanas');N1=ruido(1000,1000,(26,60,120,240,480),5);N2=ruido(1000,1000,(34,80,170,340),8);N1/=N1.std();N2/=N2.std();g=np.random.default_rng(1);sx=np.c_[g.uniform(0,1080,900),g.uniform(0,1920,900)];cs=paleta(900,g)*g.lognormal(-2.5,.9,(900,1));cap=ruido(L.H,L.W,(5,11,24,50),4);cap/=cap.std()
     def pinta(t):
-        C=lienzo(.0008);gi=ss(t,s0-.5,s1+.25);co=ss(t,s1+.28,s1+.75);r=mix(mix(215,900,gi**1.7),13,co)*1.;cx,cy=500,mix(740,900,gi*(1-co))-0*co;estrellas(C,sx,cs*(1-.75*gi*(1-co)),2.)
+        C=lienzo(.0008);gi=ss(t,s0-.55,fin-.75);co=ss(t,fin-.80,fin-.32);r=mix(mix(215,900,gi**1.7),13,co)*1.;cx,cy=500,mix(740,900,gi*(1-co))-0*co;estrellas(C,sx,cs*(1-.75*gi*(1-co)),2.)
         T_=gi*(1-co);c1=mix(np.array([1.,.80,.42]),np.array([1.,.23,.06]),T_);c2=mix(np.array([1.,.42,.10]),np.array([.42,.035,.01]),T_)
         if co<1:
             Y,X=np.mgrid[:L.H,:L.W].astype(np.float32);u=(X/L.K-cx)/r;v=(Y/L.K-cy)/r;d2=u*u+v*v;m=np.clip((1-np.sqrt(d2))*r*L.K+.5,0,1);w=np.sqrt(np.clip(1-d2,0,1));ra=np.sqrt(np.clip(d2,1e-9,1));bu=np.arcsin(ra)/ra/np.pi;lo=u*bu;la=v*bu
             h_=t-a;bz=.008*np.sin(la*22+h_*.9);q=cv2.remap(N1,((lo*.72+.5+h_*.010+bz)*999).astype(np.float32),((la*.72+.5)*999).astype(np.float32),cv2.INTER_LINEAR)*.5+cv2.remap(N2,((lo*.72+.52-h_*.012)*999).astype(np.float32),((la*.72+.5+bz)*999).astype(np.float32),cv2.INTER_LINEAR)*.5;q=q+.35*(np.abs(q)<.22)*(1-np.abs(q)/.22)
             q=np.clip(.55+.24*q,0,1.35);im=(c2+(c1-c2)*q[...,None]**1.4)*(q[...,None]*1.7+.25)*(.30+.70*w[...,None]**.75);C=C*(1-m[...,None])+im.astype(np.float32)*m[...,None]*(1-co)**1.5
             d=np.sqrt(d2);C+=(np.exp(-np.clip(d-1,0,9)*mix(5.5,9,T_))*(1-m)*(1-co)**2)[...,None].astype(np.float32)*c1.astype(np.float32)*.55
-        if t>s1+.3:                                             # capas que se van y la enana blanca
-            u=t-s1-.35;Y,X=np.mgrid[:L.H,:L.W];d=np.hypot(X/L.K-cx,Y/L.K-cy);R_=150+1300*(1-math.exp(-max(u,0)*1.1));b=np.exp(-((d*(1+.05*cap)-R_)/(70+.16*R_))**2)*np.logaddexp(0,(.5+.32*cap)*5)/5*math.exp(-max(u,0)*1.0);C+=(b[...,None]*np.array([.9,.32,.30])*.75).astype(np.float32);b2=np.exp(-((d*(1+.06*cap)-R_*.62)/(50+.18*R_))**2)*np.logaddexp(0,(.4-.3*cap)*4)/5*math.exp(-max(u,0)*1.0);C+=(b2[...,None]*np.array([.22,.62,.70])*.6).astype(np.float32)
+        if t>fin-.78:                                             # capas que se van y la enana blanca
+            u=(t-fin+.74)*1.5;Y,X=np.mgrid[:L.H,:L.W];d=np.hypot(X/L.K-cx,Y/L.K-cy);R_=150+1300*(1-math.exp(-max(u,0)*1.1));b=np.exp(-((d*(1+.05*cap)-R_)/(70+.16*R_))**2)*np.logaddexp(0,(.5+.32*cap)*5)/5*math.exp(-max(u,0)*1.0);C+=(b[...,None]*np.array([.9,.32,.30])*.75).astype(np.float32);b2=np.exp(-((d*(1+.06*cap)-R_*.62)/(50+.18*R_))**2)*np.logaddexp(0,(.4-.3*cap)*4)/5*math.exp(-max(u,0)*1.0);C+=(b2[...,None]*np.array([.22,.62,.70])*.6).astype(np.float32)
             halo(C,cx,cy,110,(.65,.82,1),1.2*co,3.);halo(C,cx,cy,15,(1,1,1),4*co,1.)
         return C*(.05+.95*ss(t,a-.1,a+.7))
     return pinta
@@ -131,7 +131,7 @@ def cielo(sem,n=5200,am=1.): g=np.random.default_rng(sem);return np.c_[g.uniform
 def e_otro(modo):
     """el observatorio de otra época. modo: 'apaga' (se van las galaxias), 'abre' (abre la cúpula), 'calma'"""
     z=recursos();G=z['gal'];xy,co,tm,ph=cielo(31);g=np.random.default_rng(12);n=150;gp=np.c_[g.uniform(20,1060,n),g.uniform(60,1150,n)];ix=g.integers(0,90,n);gi=g.uniform(0,6.28,n);gt=g.uniform(26,86,n)*g.choice([1,1,1.5],n);la=capa('observatorio');dom=[capa(f'cupula_{i:02d}') for i in range(16)];DX,DY,DW=json.load(open(R+'/recursos/cupula.json'))
-    A=T('las galaxias lejanas');s1=T('desaparecerán del');s2=T('Si entonces');s3=T('construye el mejor');s4=T('mirará más allá');c0=T('Porque a esa civilización');c1=T('le falta algo');c2=T('no habrá un hueco');c3=T('Así que esta noche');te=s1-.5+1.55*g.random(n)
+    A=T('las galaxias lejanas');s1=T('desaparecerán del');s2=T('Si entonces');s3=T('construye el mejor');s4=T('mirará más allá');c0=T('Porque a esa civilización');c1=T('le falta algo');c2=T('no habrá un hueco');c3=T('Así que esta noche');te=s1-.5+(s2-s1-.05)*g.random(n)
     a,b={'apaga':(A,s2),'abre':(s2,s4),'calma':(c0,c3)}[modo]
     def pinta(t):
         k=(t-a)/(b-a);C=lienzo();Y=np.linspace(0,1,L.H)[:,None,None];C+=(np.array([.0010,.0024,.0080])*(1-Y)+np.array([.006,.015,.034])*Y**2.5).astype(np.float32);es={'apaga':1.+.05*k,'abre':1.14+.14*ss(k,0,1),'calma':1.10-.06*k}[modo];ox,oy=(500,1205)
@@ -152,7 +152,7 @@ def e_ocular():
     """por el ocular: pasan las estrellas propias y después no hay nada"""
     g=np.random.default_rng(14);n=2600;d=g.normal(0,5.2,(n,2));z0=g.uniform(.3,30,n);co=paleta(n,g)*g.lognormal(-.6,.8,(n,1));a=T('mirará más allá');s1=T('y no verá nada');s2=T('Ni rastro del');fin=T('Hará bien todas');nb=ruido(L.H,L.W,(26,54,110,200),3);nb/=nb.std();nb=cv2.GaussianBlur(nb,(0,0),4*L.K);CX,CY,RR=500,730,372
     def pinta(t):
-        C=lienzo();u=max(t-a+.1,0);v=9*u+5.5*u*u;zz=z0*3.0-v*.95;k=(zz>.25);w=1/zz[k];X=np.c_[CX+d[k,0]*430*w,CY+d[k,1]*430*w];zt=zz[k]+.10+.02*u;Xt=np.c_[CX+d[k,0]*430/zt,CY+d[k,1]*430/zt];b=np.clip(w*2.2,.02,1.3)*np.clip((zz[k]-.25)*2,0,1)*np.clip((95-zz[k])/30,0,1)
+        C=lienzo();u=max(t-a+.1,0)*3.4/(s1+.45-a);v=9*u+5.5*u*u;zz=z0*3.0-v*.95;k=(zz>.25);w=1/zz[k];X=np.c_[CX+d[k,0]*430*w,CY+d[k,1]*430*w];zt=zz[k]+.10+.02*u;Xt=np.c_[CX+d[k,0]*430/zt,CY+d[k,1]*430/zt];b=np.clip(w*2.2,.02,1.3)*np.clip((zz[k]-.25)*2,0,1)*np.clip((95-zz[k])/30,0,1)
         for j in range(4): estrellas(C,X+(Xt-X)*j/4,co[k]*(b*.7*(1-j/4.5))[:,None],np.clip(w*7,1.5,6))
         m=ss(t,s2-.6,s2+.1)*(1-ss(t,s2+.55,s2+1.5))
         if m>0: C+=((.05+.016*nb).clip(0)[...,None]*np.array([1.,.42,.16])*m*.55).astype(np.float32)
