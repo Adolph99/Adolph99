@@ -99,7 +99,12 @@ def _sub():
             cierra();g=k
     i=0
     while i<len(S_)-1:
-        if len(S_[i+1][2])<=9 and len(S_[i][2])+len(S_[i+1][2])<22 and S_[i][2][-1] not in '.?…:': S_[i][1]=S_[i+1][1];S_[i][2]+=' '+S_.pop(i+1)[2]
+        if len(S_[i+1][2])<=9 and len(S_[i][2])+len(S_[i+1][2])<24 and S_[i][2][-1] not in '.?…:': S_[i][1]=S_[i+1][1];S_[i][2]+=' '+S_.pop(i+1)[2]
+        else: i+=1
+    i=0
+    while i<len(S_)-1:                                         # una palabra suelta se une a lo que sigue
+        a,b=S_[i],S_[i+1]
+        if len(a[2])<=9 and a[2][-1] not in '.,?!…:' and len(a[2])+len(b[2])<25: b[0]=a[0];b[2]=a[2]+' '+b[2];S_.pop(i)
         else: i+=1
     for i,s in enumerate(S_): s[1]=min(s[1]+.45,S_[i+1][0]) if i+1<len(S_) else s[1]+.35
 _sub();_c={}

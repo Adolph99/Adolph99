@@ -14,7 +14,7 @@ def e_apaga():
             if u<0: pon(C,G[ix[i]],x,y,w,gi[i],1.15*pf)
             else:
                 e=math.exp(-u*7);v=.055*pf+.75*math.exp(-u*3.2);pon(C,G[ix[i]],x,y,w,gi[i],v,color=mix(AZ,np.ones(3),e))
-                if u<.35: halo(C,x,y,w*(.55+1.1*u),(1,.90,.72),.8*(1-u/.35)**2,3.)
+                if u<.35: halo(C,x,y,min(w,70)*(.55+1.1*u),(1,.90,.72),(.8 if w<70 else .45)*(1-u/.35)**2,3.)
         return C
     return pinta
 def e_luz():
@@ -40,9 +40,10 @@ def e_camino():
             w=cl(1.6/q**.55,0,1)*.30*cl((q-.9)/1.2);trazo(C,[P_(-.8,q),P_(.8,q)],max(1.4,3./q),(.52,.62,.88),w)
         pon(C,z['m83'],500,HZ+F*(h-1.0)/zg-40/e,F*5.2/zg,.4,1.35)
         u=sal(t,s1-.35,fin+.6)*.60;zp=1.25+(zg-1.25)*u*.9;zp=max(zp,1.25)
-        if t>s1-.35:
-            for j in range(26): zj=max(zp-j*.05*(1+zp*.12),1.05);x,y=P_(0,zj);halo(C,x,y-F*.10/zj,F*.22/zj+7,(1,.78,.45),.34*(1-j/26)**2)
-            x,y=P_(0,zp);halo(C,x,y-F*.10/zp,F*.42/zp+18,(1,.86,.62),2.6,5.);halo(C,x,y,F*1.2/zp+20,(1,.6,.3),.16)
+        ap=ss(t,s1-.38,s1+.12)
+        if ap>0:
+            for j in range(26): zj=max(zp-j*.05*(1+zp*.12),1.05);x,y=P_(0,zj);halo(C,x,y-F*.10/zj,F*.22/zj+7,(1,.78,.45),.34*ap*(1-j/26)**2)
+            x,y=P_(0,zp);halo(C,x,y-F*.10/zp,F*.42/zp+18,(1,.86,.62),2.6*ap,5.);halo(C,x,y,F*1.2/zp+20,(1,.6,.3),.16*ap)
         return C
     return pinta
 def e_malla():
@@ -100,9 +101,9 @@ def foto(t,cx,cy,ancho,vis=None,resto=1.):
 _F={}
 def e_foto():
     """la foto real, que se va quedando vacía"""
-    z=recursos();n=len(z['S']);g=np.random.default_rng(2);a=T('Esas fotos');s1=T('son una despedida');fin=T('Y ahora viene');te=s1-.5+(fin+.35-s1)*g.random(n)**.9
+    z=recursos();n=len(z['S']);g=np.random.default_rng(2);a=T('Esas fotos');s1=T('son una despedida');fin=T('Y ahora viene');te=s1-.45+(fin-.35-s1)*g.random(n)**.9
     def pinta(t):
-        k=(t-a)/(fin-a);v=np.where(t<te,1.,np.exp(-np.clip(t-te,0,9)*4.));return foto(t,540+70-50*k,960+40,2360+130*k,v*1.5,1.5*(1-.93*ss(t,s1,fin+.2)))
+        k=(t-a)/(fin-a);v=np.where(t<te,1.,np.exp(-np.clip(t-te,0,9)*4.));return foto(t,540+70-50*k,960+40,2360+130*k,v*1.5,1.5*(1-.93*ss(t,s1-.1,fin-.25)))
     return pinta
 def e_sol():
     a=T('Y ahora viene');s0=T('Mucho después');s1=T('muera el Sol');fin=T('las galaxias lejanas');N1=ruido(1000,1000,(26,60,120,240,480),5);N2=ruido(1000,1000,(34,80,170,340),8);N1/=N1.std();N2/=N2.std();g=np.random.default_rng(1);sx=np.c_[g.uniform(0,1080,900),g.uniform(0,1920,900)];cs=paleta(900,g)*g.lognormal(-2.5,.9,(900,1));cap=ruido(L.H,L.W,(5,11,24,50),4);cap/=cap.std()
@@ -133,9 +134,9 @@ def e_otro(modo):
     A=T('las galaxias lejanas');s1=T('desaparecerán del');s2=T('Si entonces');s3=T('construye el mejor');s4=T('mirará más allá');c0=T('Porque a esa civilización');c1=T('le falta algo');c2=T('no habrá un hueco');c3=T('Así que esta noche');te=s1-.5+1.55*g.random(n)
     a,b={'apaga':(A,s2),'abre':(s2,s4),'calma':(c0,c3)}[modo]
     def pinta(t):
-        k=(t-a)/(b-a);C=lienzo();Y=np.linspace(0,1,L.H)[:,None,None];C+=(np.array([.0025,.005,.014])*(1-Y)+np.array([.010,.020,.040])*Y**2).astype(np.float32);es={'apaga':1.+.05*k,'abre':1.22+.16*ss(k,0,1),'calma':1.10-.06*k}[modo];ox,oy=(500,1040)
+        k=(t-a)/(b-a);C=lienzo();Y=np.linspace(0,1,L.H)[:,None,None];C+=(np.array([.0010,.0024,.0080])*(1-Y)+np.array([.006,.015,.034])*Y**2.5).astype(np.float32);es={'apaga':1.+.05*k,'abre':1.14+.14*ss(k,0,1),'calma':1.10-.06*k}[modo];ox,oy=(500,1205)
         # la única galaxia que queda: su propio cielo, visto desde dentro
-        halo(C,650,520,1150,(.20,.135,.085),.16,1.6);halo(C,650,520,520,(.40,.27,.17),.13,1.5);q=(xy-[ox,oy])*(1+(es-1)*.35)+[ox,oy];estrellas(C,q,co*(1+.22*np.sin(t*2.2+ph))[:,None],tm)
+        halo(C,650,520,1150,(.20,.125,.07),.075,1.6);halo(C,650,520,520,(.42,.27,.15),.085,1.5);q=(xy-[ox,oy])*(1+(es-1)*.35)+[ox,oy];estrellas(C,q,co*(1+.22*np.sin(t*2.2+ph))[:,None],tm)
         if modo=='apaga':
             for i in range(n):
                 u=t-te[i];v=.95 if u<0 else .95*math.exp(-u*3.6);x,y=(gp[i]-[ox,oy])*(1+(es-1)*.35)+[ox,oy];pon(C,G[ix[i]],x,y,gt[i],gi[i],v)
@@ -173,8 +174,8 @@ def e_pizarra():
         k=(t-a)/(fin-a);B=lienzo();sub=ss(t,s2-.35,s2+.45)
         for (im,_,t0),y in zip(F,Y0): B+=rev(im,t,t0,.75,150,y,im.h/2)*(1-sub)
         for i,y in enumerate(Y0):                               # vistos buenos
-            u=cl((t-s1-.15-i*.28)/.25)*(1-sub)
-            if u>0: p=np.array([(836,y),(856,y+24),(902,y-34)],float);n=max(2,int(2+u*30));L_=np.interp(np.linspace(0,u,n),[0,.35,1],[0,1,2]);trazo(B,np.c_[np.interp(L_,[0,1,2],p[:,0]),np.interp(L_,[0,1,2],p[:,1])],6,(1.,.80,.45),1.)
+            u=cl((t-s1-.15-i*.28)/.25)
+            if u>0: p=np.array([(812,y),(832,y+24),(878,y-34)],float);n=max(2,int(2+u*30));L_=np.interp(np.linspace(0,u,n),[0,.35,1],[0,1,2]);trazo(B,np.c_[np.interp(L_,[0,1,2],p[:,0]),np.interp(L_,[0,1,2],p[:,1])],6,(1.,.80,.45),1-sub)
         D=lienzo();v=cl((t-a-.2)/2.6);v2=cl((t-s1)/1.4)
         for e in esp: trazo(D,tiza(np.random.default_rng(1),e[:max(2,int(260*v))]),6,(1,1,1),.95)
         for i,(x,y) in enumerate(pt[:int(240*v2)]): halo(D,x,y,5.5,(1,1,1),.8,.8)
@@ -200,15 +201,15 @@ def e_pruebas():
         if ar>25: o[y+3:y+h-3,x+3:x+w-3]=0
     d=cv2.distanceTransform(o,cv2.DIST_L2,5);d[:700]=0;d[1400:]=0;d[:,:800]=0;d[:,1600:]=0;hy,hx=np.unravel_index(d.argmax(),d.shape);n=len(z['S'])
     def pinta(t):
-        k=(t-a)/(fin-a);q=ss(t,s1-.45,fin+.5);an=2380*(1.02+.05*k)*(1+2.6*q);e=an/2382;f=ss(t,s1-.6,s1+.5);cx=mix(560,500+(1191-hx)*e,f);cy=mix(960,745+(1039-hy)*e,f);C=foto(t,cx,cy,an,np.full(n,1.5*ss(t,a-.12,a+.5)),1.4);return C
+        k=(t-a)/(fin-a);q=ss(t,s1-1.7,fin+1.1);an=2380*(1.02+.05*k)*(1+1.5*q);e=an/2382;f=ss(t,s1-1.8,fin+.5);cx=mix(560,500+(1191-hx)*e,f);cy=mix(960,745+(1039-hy)*e,f);C=foto(t,cx,cy,an,np.full(n,1.5*ss(t,a-.12,a+.5)),1.4);return C
     return pinta
 def e_noche():
     """esta noche: alguien mira el cielo"""
     z=recursos();G=z['gal'];xy,co,tm,ph=cielo(77,6500);g=np.random.default_rng(8);la=capa('colina');a=T('Así que esta noche');s1=T('Piensa en lo');s2=T('pudo borrar');s3=T('antes de que');fin=T('llegáramos',True)+1.0
-    H2,W2=960,540;Y,X=np.mgrid[:H2,:W2].astype(np.float32);u=((X*2-620)*.86-(Y*2-420)*.50);v=((X*2-620)*.50+(Y*2-420)*.86);N=ruido(H2,W2,(5,12,28,60,120),9);N/=N.std();N3=ruido(H2,W2,(4,9,20,45,100),19);N3/=N3.std();u2=u+28*N;b=np.exp(-(u2/185)**2)*(1+.42*N)*np.exp(-(v/1300)**2);pol=np.exp(-((u2+18+30*N3)/52)**2)*np.clip(.72+.35*N3,0,1);mw=np.clip(b*(1-.80*pol),0,None);col=mix(np.array([.30,.36,.55]),np.array([.72,.52,.38]),np.exp(-(v/520)**2)[...,None]);VL=(mw[...,None]*col*.30).astype(np.float32);nd=int(9000);dv=g.normal(0,1,nd);du=g.normal(0,150,nd);vv=dv*620;xd=np.c_[620+du*.86+vv*.50,420-du*.50+vv*.86];cd=paleta(nd,g)*g.lognormal(-3.2,.8,(nd,1))
+    H2,W2=960,540;Y,X=np.mgrid[:H2,:W2].astype(np.float32);u=((X*2-620)*.86-(Y*2-420)*.50);v=((X*2-620)*.50+(Y*2-420)*.86);N=ruido(H2,W2,(5,12,28,60,120),9);N/=N.std();N3=ruido(H2,W2,(4,9,20,45,100),19);N3/=N3.std();u2=u+28*N;b=np.exp(-(u2/185)**2)*(1+.42*N)*np.exp(-(v/1300)**2);pol=np.exp(-((u2+18+30*N3)/52)**2)*np.clip(.72+.35*N3,0,1);mw=np.clip(b*(1-.80*pol),0,None);col=mix(np.array([.30,.36,.55]),np.array([.72,.52,.38]),np.exp(-(v/520)**2)[...,None]);VL=((mw[...,None]**1.5)*col*.25).astype(np.float32);nd=int(9000);dv=g.normal(0,1,nd);du=g.normal(0,150,nd);vv=dv*620;xd=np.c_[620+du*.86+vv*.50,420-du*.50+vv*.86];cd=paleta(nd,g)*g.lognormal(-3.2,.8,(nd,1))
     m=46;fp=np.c_[g.uniform(40,1040,m),g.uniform(90,1080,m)];fi=g.permutation(120)[:m];ft=g.uniform(70,230,m);fg=g.uniform(0,6.28,m);td=s2+.15+1.5*g.random(m)
     def pinta(t):
-        k=(t-a)/(fin-a);C=lienzo();y=np.linspace(0,1,L.H)[:,None,None];C+=(np.array([.0022,.0045,.013])*(1-y)+np.array([.014,.022,.036])*y**2).astype(np.float32);es=1.04+.05*k;C+=cv2.resize(VL,(L.W,L.H))
+        k=(t-a)/(fin-a);C=lienzo();y=np.linspace(0,1,L.H)[:,None,None];C+=(np.array([.0010,.0024,.0080])*(1-y)+np.array([.008,.015,.030])*y**2.5).astype(np.float32);es=1.04+.05*k;C+=cv2.resize(VL,(L.W,L.H))
         q=lambda p:(p-[500,1200])*es+[500,1200];estrellas(C,q(xd),cd,1.5);estrellas(C,q(xy),co*(1+.25*np.sin(t*2.4+ph))[:,None],tm);w=ss(t,s1,s2+.1)
         for i in range(m):
             if w<=0: break

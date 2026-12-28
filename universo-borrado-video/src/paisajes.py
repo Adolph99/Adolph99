@@ -16,15 +16,15 @@ def ajusta():
     s=C.scene;r=s.render;r.engine='CYCLES';c=s.cycles;c.samples=a.m;c.use_denoising=True;c.denoiser='OPENIMAGEDENOISE';c.denoising_quality='HIGH';c.max_bounces=4;c.seed=3;c.sample_clamp_indirect=3.;r.film_transparent=True;r.resolution_y=a.alto;r.resolution_x=a.alto*9//16;r.image_settings.file_format='PNG';r.image_settings.color_mode='RGBA';r.image_settings.color_depth='16';s.view_settings.view_transform='AgX';s.view_settings.look='AgX - Medium High Contrast';return s
 def guarda(n): C.scene.render.filepath=f'{a.sal}/{n}.png';bpy.ops.render.render(write_still=True);print('>>',n,flush=True)
 if a.que in('observatorio','cupula'):
-    limpia();mundo('#22304a',.28);ro=pbr('roca','#4a4a50',.95,grano=.6,esc=2.6,bump=1.);nie=pbr('nieve','#aab6c8',.9,grano=.15,esc=3,bump=.5)
+    limpia();mundo('#22304a',.28);ro=pbr('roca','#4a4a50',.95,grano=.8,esc=7.,bump=1.);nie=pbr('nieve','#aab6c8',.9,grano=.15,esc=3,bump=.5)
     def f(X,Y):
-        d=np.hypot(X*.8,(Y-0)*1.0);c=9.2*np.exp(-(d/13)**2)+4.*np.exp(-(d/34)**2);z=c+fbm(X,Y,3,9,.07,True)*1.25*np.clip(d/7,.02,1.4)-2.;return np.where(d<4.2,z*(1-np.clip((4.2-d)/1.6,0,1))+11.0*np.clip((4.2-d)/1.6,0,1),z)
-    monte(f,-42,42,-34,60,420,470,ro);Z0=11.0
+        d=np.hypot(X*.8,(Y-0)*1.0);c=9.2*np.exp(-(d/13)**2)+4.*np.exp(-(d/34)**2);z=c+fbm(X,Y,3,11,.07,True)*1.35*np.clip(d/7,.02,1.4)-2.;return np.where(d<4.2,z*(1-np.clip((4.2-d)/1.6,0,1))+11.0*np.clip((4.2-d)/1.6,0,1),z)
+    monte(f,-34,34,-30,44,640,660,ro);Z0=11.0
     bl=pbr('blanco','#d8dade',.45,capa=.2);os_=pbr('oscuro','#15181f',.5);me=pbr('metal','#8f959e',.35,.8);luz=luz_mat('calida','#ffb566',6.,muestra=False)
     torno('tambor',redondea([(2.05,0),(2.05,1.5),(2.18,1.5),(2.18,1.66),(1.98,1.66)],.03),bl,(0,0,Z0),96);torno('piso',[(1e-3,.02),(2.6,.02),(2.6,-.6)],os_,(0,0,Z0),72)
     for i in range(24): q=i*math.pi/12;caja('ner',(2.06*math.cos(q),2.06*math.sin(q),Z0+.75),(.03,.05,1.5),me,.005,q)
     # casa anexa con ventana y puerta encendidas
-    caja('casa',(3.1,-.35,Z0+.45),(1.7,1.3,1.3),bl,.03);caja('tejado',(3.1,-.35,Z0+1.14),(1.86,1.46,.09),me,.02);caja('ven',(3.35,-1.008,Z0+.62),(.46,.02,.34),luz,.004);caja('ven2',(2.72,-1.008,Z0+.5),(.26,.02,.62),luz,.004);punto((3.2,-1.7,Z0+.5),32,'#ffab5e',.12);caja('ven3',(-1.0,-1.80,Z0+.75),(.02,.02,.02),luz,0)
+    caja('casa',(3.1,-.35,Z0+.45),(1.7,1.3,1.3),bl,.03);caja('tejado',(3.1,-.35,Z0+1.14),(1.86,1.46,.09),me,.02);caja('ven',(3.35,-1.008,Z0+.62),(.46,.02,.34),luz,.004);caja('ven2',(2.72,-1.008,Z0+.5),(.26,.02,.62),luz,.004);punto((3.2,-1.7,Z0+.5),32,'#ffab5e',.12)
     for i in range(9): x=3.3+i*.55;y=-1.5-i*.95;z=float(f(np.array([x]),np.array([y]))[0]);bola('b',(x,y,z+.16),.045,luz,12);punto((x,y,z+.3),2.2,'#ffab5e',.04)
     # cúpula con ranura de verdad: dos hojas que se separan
     RD=2.02;n1,n2=72,40;hojas=[]
@@ -66,11 +66,19 @@ else:
     Vv=lambda x,y,z:(px+x,py+y,pz+z)
     for s_ in(-1,1):
         tramo('pierna',Vv(.085*s_,0,.86),Vv(.105*s_,.0,.10),[(1e-3,0),(.085,.02),(.088,.2),(.068,.55),(.060,.95),(.066,1.),(1e-3,1.)],pa,28);tramo('bota',Vv(.108*s_,.045,.055),Vv(.118*s_,-.0+.17,.045),[(1e-3,0),(.052,.05),(.055,.4),(.045,.85),(1e-3,1)],ne,24);bola('tal',Vv(.106*s_,.02,.07),.062,ne,20)
-        tramo('brazo',Vv(.195*s_,0,1.43),Vv(.235*s_,.02,1.13),[(1e-3,0),(.066,.05),(.060,.5),(.050,1.),(1e-3,1.)],ch,24);tramo('ante',Vv(.25*s_,.02,1.15),Vv(.185*s_,.12,.93),[(1e-3,0),(.050,.04),(.047,.6),(.044,1.),(1e-3,1.)],ch,24)
-    o=tramo('torso',Vv(0,0,.82),Vv(0,-.01,1.50),[(1e-3,0),(.155,.01),(.170,.12),(.165,.4),(.188,.72),(.165,.90),(.075,1.),(1e-3,1.)],ch,40);o.scale=(1.08,.72,1);tubo('capucha',[Vv(.105*math.cos(q),-.045+.075*math.sin(q),1.475+.03*math.sin(q)) for q in np.linspace(0,6.28,30)[:-1]],.034,ch,True)
+        tramo('brazo',Vv(.178*s_,0,1.415),Vv(.225*s_,.02,1.14),[(1e-3,0),(.060,.02),(.066,.25),(.058,.8),(.054,1.),(1e-3,1.)],ch,32);bola('hombro',Vv(.172*s_,-.002,1.408),.073,ch,28,(1,.95,.95));bola('codo',Vv(.225*s_,.02,1.14),.055,ch,24);tramo('ante',Vv(.225*s_,.02,1.14),Vv(.150*s_,.13,.96),[(1e-3,0),(.054,.02),(.050,.6),(.046,1.),(1e-3,1.)],ch,28)
+    h_=np.array([0,.02,.10,.25,.42,.60,.75,.86,.94,1.]);r_=np.array([.150,.165,.172,.168,.166,.176,.184,.170,.120,.055]);q=np.linspace(0,1,60);rr=np.interp(q,h_,r_);rr=np.convolve(np.pad(rr,4,'edge'),np.hanning(9)/np.hanning(9).sum(),'valid')
+    o=tramo('torso',Vv(0,0,.80),Vv(0,-.01,1.515),[(1e-3,0)]+[(float(a_),float(b_)) for a_,b_ in zip(rr,q)]+[(1e-3,1.)],ch,56);o.scale=(1.06,.74,1);tubo('cinta',[Vv(.178*math.cos(q),.128*math.sin(q),.835) for q in np.linspace(0,6.28,40)[:-1]],.012,ch,True);tubo('capucha',[Vv(.092*math.cos(q),-.05+.062*math.sin(q),1.50-.035*math.cos(q-1.57)) for q in np.linspace(0,6.28,40)[:-1]],.042,ch,True)
     tramo('cuello',Vv(0,0,1.46),Vv(0,-.015,1.57),[(.055,0),(.052,1)],pi,20);bola('cabeza',Vv(0,-.02,1.655),.105,pi,36,(.92,1.02,1.12));bola('gorro',Vv(0,-.045,1.695),.116,go,36,(.96,1.02,.98));tubo('vuelta',[Vv(.112*math.cos(q),-.03+.118*math.sin(q),1.665+.035*math.sin(q)) for q in np.linspace(0,6.28,40)[:-1]],.021,go,True);bola('pompon',Vv(0,-.09,1.805),.036,go,18)
     # tienda de campaña encendida
-    tx,ty=1.42,.3;tz=h0(tx,ty)-.06;te=pbr('lona','#e0933f',.8,emi=.55);A=[(-.75,-.6,0),(.75,-.6,0),(.75,.7,0),(-.75,.7,0),(0,-.62,1.08),(0,.72,.98)];t_=obj('tienda',A,[(0,4,5,3),(1,2,5,4),(0,1,4),(2,3,5)],te,False,(tx,ty,tz));t_.rotation_euler[2]=.42;punto((tx-.1,ty-.9,tz+.35),16,'#ffac5c',.12)
+    tx,ty=1.42,.3;tz=h0(tx,ty)-.06;te=pbr('lona','#e0933f',.8,emi=.32);nu,nv=40,30;caida=lambda s,v:.07*math.sin(math.pi*s)*(.4+.6*math.sin(math.pi*v))
+    for lado in(-1,1):                                          # dos aguas con la lona algo vencida
+        V=[(lado*(.78*(1-s)+.0*s)-lado*caida(s,v),-.62-.10*s+(1.36+.16*s)*v,1.08*s-.05*math.sin(math.pi*v)*s) for s in np.linspace(0,1,nu) for v in np.linspace(0,1,nv)];F=[(i*nv+j,(i+1)*nv+j,(i+1)*nv+j+1,i*nv+j+1) for i in range(nu-1) for j in range(nv-1)];o=obj('lona',V,F,te,True,(tx,ty,tz));o.rotation_euler[2]=.42
+    c_,s_=math.cos(.42),math.sin(.42);W=lambda x,y,z:(tx+x*c_-y*s_,ty+x*s_+y*c_,tz+z);os2=pbr('ribete','#5e3318',.8);cal=luz_mat('dentro','#ffb060',2.2,muestra=False)
+    o=obj('puerta1',[(-.76,-.60,0),(-.16,-.60,0),(-.02,-.70,1.05)],[(0,1,2)],te,False,(tx,ty,tz));o.rotation_euler[2]=.42;o=obj('puerta2',[(.76,-.60,0),(.16,-.60,0),(.02,-.70,1.05)],[(0,2,1)],te,False,(tx,ty,tz));o.rotation_euler[2]=.42;o=obj('hueco',[(-.17,-.585,0),(.17,-.585,0),(0,-.68,1.03)],[(0,1,2)],cal,False,(tx,ty,tz));o.rotation_euler[2]=.42
+    for q in([(-.78,-.62,0),(0,-.72,1.085),(.78,-.62,0)],[(0,-.72,1.085),(0,.80,1.08)],[(-.16,-.61,0),(-.01,-.71,1.05)],[(.16,-.61,0),(.01,-.71,1.05)]): tubo('rib',[W(*v) for v in q],.011,os2)
+    for a_,b_ in(((0,-.72,1.08),(.0,-1.5,.06)),): tubo('viento',[W(*a_),W(*b_)],.004,pbr('cuerda','#b9b2a0',.8))
+    punto(W(0,-1.0,.35),9,'#ffac5c',.12)
     for q in((.0,-.62),(0,.72)): pass
     foco((-7,9,6),(0,0,2),2600,'#8fb0ff',2.5);foco((5,8,7),(0,0,2),700,'#8fb0ff',2.);foco((-5,-9,7),(0,-2,1),420,'#8fa6e0',4.)
     camara((.35,-9.2,1.55),(.42,0,3.55),46,.38);ajusta();guarda('colina')
