@@ -42,6 +42,9 @@ def cuadro(f):
     l=C*np.clip((C.max(-1,keepdims=True)-.62)/.38,0,1)*B[...,None];d=l[::4,::4];bl=np.stack([zoom(G(d[...,c],9*K*2/4*1.2)*.5+G(d[...,c],34*K*2/4)*.55,4,order=1)[:H,:W] for c in range(3)],-1)
     if bl.shape[:2]!=(H,W): bl=np.pad(bl,((0,H-bl.shape[0]),(0,W-bl.shape[1]),(0,0)),mode='edge')
     C=1-(1-np.clip(C,0,1))*(1-np.clip(bl*.75,0,1));C=C*VI;g_=np.random.default_rng(f);C=C+g_.normal(0,.013,(H,W,1))*(.35+.65*(1-C.mean(-1,keepdims=True)))
+    if e[0][0]=='quiebra' and B[int(.60*H):int(.69*H),int(.15*W):int(.82*W)].mean()<.5:   # grietas finas: se apartan del subtítulo
+        for s in S:
+            if s[0]<=t<s[1]: B=B*(1-np.clip(G(rotulo(s[2])[0],9*K*2)*4,0,1)*min(1,(t-s[0])/.10+.25))
     M=B[...,None];o=C*M+NADA*(1-M)
     for s in S:
         if s[0]<=t<s[1]:
