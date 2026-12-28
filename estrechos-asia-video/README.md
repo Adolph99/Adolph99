@@ -1,7 +1,8 @@
 # Los estrechos que mueven Asia
-Vídeo vertical 9:16 de 3:01 (segunda versión: solo cambia el inicio, hasta «Fue aquí: Ormuz»; el resto conserva imagen, voz y tiempos): un solo mapa real visto desde arriba; la cámara va de Ormuz a Bab el-Mandeb y a Malaca. El texto está en `guion.md`.
+Vídeo vertical 9:16 de 2:59,8 (segunda versión: solo cambia el inicio, hasta «Fue aquí: Ormuz»; el resto conserva imagen, voz y tiempos): un solo mapa real visto desde arriba; la cámara va de Ormuz a Bab el-Mandeb y a Malaca. El texto está en `guion.md`.
 
 ```
+python3 tools/pausas.py                                                   # voz_gancho_original.wav -> voz_gancho.wav (pausas más cortas)
 python3 tools/reconocer.py CARPETA_PARAKEET public/voz_gancho.wav rec.json # segundo de cada palabra del inicio
 python3 tools/une.py rec.json                                             # inicio nuevo + voz_cuerpo.wav -> voz.wav y palabras.json
 python3 tools/subtitulos.py                                               # publicar/subtitulos.ass
@@ -15,7 +16,7 @@ tools/peso_menor.sh out/estrechos_hevc.mp4   # copia H.265: igual resolución y 
 - `src/engine.py`: motor. `src/geo.py`: imágenes y fronteras. `publicar/palabras.json`: segundo exacto de cada palabra.
 
 ## El inicio nuevo
-`guion_gancho.txt` es su texto y `public/voz_gancho.wav` su voz (ahora provisional, Piper es_MX). Para poner la definitiva se cambia ese archivo y se repiten los pasos de arriba: las escenas se ajustan solas.
+`guion_gancho.txt` es su texto y `public/voz_gancho_original.wav` la voz del autor. `tools/pausas.py` acorta sus pausas (el total no debe pasar de 3:00, límite de los Reels).
 - 20.000 marineros: cifra de la ONU al principio de la guerra (en agosto, unos 6.000). País en emergencia: Filipinas, marzo de 2026. Mayor corte: Agencia Internacional de la Energía. 21 y 23 millones de barriles al día: EIA, antes de la guerra. Fuentes en `../estrechos-peor-video/fuentes.md`.
 - «La peor» es valoración propia: Malaca mueve más petróleo y es más angosta.
 

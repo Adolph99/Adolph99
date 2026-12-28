@@ -2,7 +2,7 @@
 import json, re
 from PIL import ImageFont
 EM = 66; FU = ImageFont.truetype("public/fonts/montserrat-800.ttf", EM); ancho = lambda s: FU.getlength(s) / 32.5      # la línea nunca pasa de 800 px: cabe en la zona segura
-W = json.load(open("publicar/palabras.json")); import sys; sys.path.insert(0, "src"); from tiempos import A; FIN = 178.2 + A("Fue aquí:") - 11.84; MAX = 24.6; X, Y = 502, 1246      # posición fija, algo por debajo del centro
+W = json.load(open("publicar/palabras.json")); import sys; sys.path.insert(0, "src"); from tiempos import A; FIN = 177.05 + A("Fue aquí:") - 11.84; MAX = 24.6; X, Y = 502, 1246      # posición fija, algo por debajo del centro
 FLOJAS = set("a al con contra de del desde el en ese esa es está están la las lo los más muy ni no o para pero por que qué se si sin su tan te tu un una unos y ¿quién entonces, unas dos hay ¿y ¿has cada todos todo donde porque hasta hacia cerca otra san su sus treinta catorce más ese grandes agua así seis diez grandes son tiene va unos dos mil 7.000 e quien quién sur corea dentro junto cinco menos punto gran buenos era fue hoy".split())
 # ---------- trozos de una línea ----------
 OCULTA = ["20.000 marineros atrapados.", "El mayor corte de petróleo de la historia.", "Y no es la peor."]      # ya salen como título

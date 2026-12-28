@@ -4,4 +4,4 @@
 - Fronteras y costas: © colaboradores de OpenStreetMap (ODbL), versión de 100 m de geo-maps. Contorno del golfo Pérsico: Natural Earth (dominio público).
 - Música: «The Hope», CC0, https://opengameart.org/content/the-hope
 - Golpe suave: el mismo sonido CC0 de `linea-brasil-video`.
-- Tipografías: Montserrat, Barlow Condensed y Source Serif 4 (OFL). Voz: generada por el autor del canal con TTS; la del inicio nuevo es provisional (Piper es_MX).
+- Tipografías: Montserrat, Barlow Condensed y Source Serif 4 (OFL). Voz: generada por el autor del canal con TTS.

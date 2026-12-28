@@ -1,7 +1,7 @@
-"""Mezcla voz + música + golpes suaves -> public/mezcla.wav (178,8 s, -14 LUFS). Sin olas ni soplidos de cámara."""
+"""Mezcla voz + música + golpes suaves -> public/mezcla.wav (-14 LUFS). Sin olas ni soplidos de cámara."""
 import numpy as np, subprocess, os, sys, wave
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src")); from tiempos import A; S_ = A("Fue aquí:") - 11.84      # lo que el gancho nuevo desplaza el resto
-R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "public", ""); SR = 48000; D = 178.8 + S_; N = int(SR * D); db = lambda d: 10 ** (d / 20)
+R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "public", ""); SR = 48000; D = 177.5 + S_; N = int(SR * D); db = lambda d: 10 ** (d / 20)
 def L(f): return np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", R + f, "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"], capture_output=True, check=True).stdout, np.float32).reshape(-1, 2).astype(np.float64)
 rms = lambda x: np.sqrt((x ** 2).mean())
 def fade(x, a, b): x = x.copy(); a, b = int(a * SR), int(b * SR); x[:a] *= np.sin(np.linspace(0, np.pi / 2, a))[:, None]; x[-b:] *= np.cos(np.linspace(0, np.pi / 2, b))[:, None]; return x

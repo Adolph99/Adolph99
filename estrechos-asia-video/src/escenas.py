@@ -6,7 +6,7 @@ from tiempos import A
 from rutas import R as RU, ORMUZ, BAB, MALACA, SONDA, LOMBOK
 from engine import *
 from engine import _agrupa
-FUE = A("Fue aquí:"); S = FUE - 11.84; DUR = round(178.8 + S, 2)      # el cuerpo del vídeo conserva sus tiempos: segundo del vídeo - S
+FUE = A("Fue aquí:"); S = FUE - 11.84; DUR = round(177.5 + S, 2)      # el cuerpo del vídeo conserva sus tiempos: segundo del vídeo - S
 MARI, ATRA, PAIS, EMER, MAYO, HIST, TODO, ESTA, NOP, PORP, MASP, SIGA, DOND = A("20.000 marineros"), A("atrapados."), A("Un país"), A("emergencia."), A("El mayor"), A("historia."), A("Todo…"), A("esta línea"), A("Y no es"), A("Por la peor"), A("todavía más"), A("y sigue"), A("¿Dónde")
 GOLPES = [(ATRA + .08, .7), (EMER + .22, 1.0), (HIST + .1, .7), (ESTA + .12, 1.4), (SIGA + .3, .6)]
 v_ = lambda t, a, b, e=.6, s=.6: float(liso(a, a + e, t) * (1 - liso(b - s, b, t)))
@@ -63,7 +63,7 @@ SEG = (92, 912, 352, 1150)      # zona segura menos la franja de los subtítulos
 
 def pinta(f, T):
     gancho = T < FUE - .04; t = T if gancho else T - S
-    e = f.e; f.borders = 0.; f.dim, f.desat = .84, .12; f.fade = 1. if gancho else 1 - L(178.0, 178.7, t); G = {}; CAJAS.clear(); v = f.v
+    e = f.e; f.borders = 0.; f.dim, f.desat = .84, .12; f.fade = 1. if gancho else 1 - L(177.0, 177.45, t); G = {}; CAJAS.clear(); v = f.v
     def pon(who, k, lift=0., col=ORO, edge=None, ecol=None, w=3.2):
         for c in who.split():
             if k > .004: G[c] = dict(k=k, lift=lift, col=col, ecol=ecol or tuple(li(q, 1., .45) for q in col), edge=k if edge is None else edge, wpx=w, on=min(1., k))
