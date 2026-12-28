@@ -1,8 +1,9 @@
-"""Motor: hexágonos 3D con luz precalculada, cámara en perspectiva, líneas sobre el suelo y resaltado por grupos."""
+"""Motor: hexágonos 3D con luz de cielo precalculada, sombras de sol en tiempo real (mapa de sombras), cámara en perspectiva, líneas sobre el suelo y resaltado por grupos."""
 import numpy as np, moderngl
 from prep import laea
 HM, DM, RES, X0, Y1, NX, NY = 15., 46200., .03, -56., 76., 3700, 5050
-SOL = np.array([-.62, -.38, .9]); SOL /= np.linalg.norm(SOL)
+# sol bajo por el noroeste: las sombras caen largas hacia la derecha y hacia la cámara
+SOL = np.array([-.86, .34, .52]); SOL /= np.linalg.norm(SOL)
 P = lambda lon, lat: tuple(float(k) / 100 for k in laea(np.float64(lon), np.float64(lat)))
 COMUN = """#version 330
 uniform float crece, osc, tcre; uniform vec3 ola; uniform vec4 gru[2]; uniform float tind; uniform vec2 cind;
@@ -11,29 +12,33 @@ float rgb1(float c){return c<=.04045?c/12.92:pow((c+.055)/1.055,2.4);} vec3 hx(i
 vec3 rampa(float t){ float p[8]=float[8](.02,.06,.13,.24,.38,.55,.75,1.); int c[8]=int[8](0xFBF1EE,0xE9E3F1,0xC6C1EA,0xA9A0E0,0xC48FDC,0xF08FCB,0xFF5FA8,0xE8206F);
   if(t<=p[0]) return hx(c[0]); for(int i=1;i<8;i++) if(t<=p[i]) return mix(hx(c[i-1]),hx(c[i]),(t-p[i-1])/(p[i]-p[i-1])); return hx(c[7]); }
 vec3 multi(float a,vec3 al){ vec3 x=2.0404*al-.3324, y=-4.7951*al+.6417, z=2.7552*al+.6903; return max(vec3(a),((a*x+y)*a+z)*a); }
-vec3 luz(vec3 al,float sol,float cie,float nds){ return al*(1.6/3.14159*nds*sol+.55*multi(clamp(cie,0.,1.),al))/.9462; }
+vec3 luz(vec3 al,float sol,float cie,float nds){ return al*(.45*mix(.35,1.,nds)+.55*multi(clamp(cie,0.,1.),al)); }
 float grupo(int g,vec2 p){ float r=0.; for(int i=0;i<8;i++) if((g&(1<<i))!=0) r=max(r,gru[i/4][i%%4]); return r; }
 float sube(vec2 p){ float d=length(p-ola.xy); float x=clamp((tcre-d/ola.z)/1.1,0.,1.); return x>=1.?1.:1.-pow(1.-x,3.)*cos(x*5.5); }
 float subeI(vec2 p){ float x=clamp((tind-length(p-cind)/16.)/1.1,0.,1.); return tind<=0.?0.:(x>=1.?1.:1.-pow(1.-x,3.)*cos(x*5.5)); }
 bool enI(vec2 p){ return p.x<-5.5&&p.y<-9.&&p.x>-40.&&p.y>-44.; }
 vec3 apaga(vec3 c,float h){ float k=osc*(1.-h); float l=dot(c,vec3(.3,.55,.15)); return mix(c,mix(vec3(.93,.86,.82),vec3(l),.30),k*.93); }
+uniform sampler2DShadow som; uniform mat4 vpl; uniform float rad, texs, fsom;
+float sombra(vec3 w,vec3 n){ vec4 q=vpl*vec4(w+n*texs*1.6+SOL*texs*1.2,1.); vec3 u=q.xyz*.5+.5; vec2 m=min(u.xy,1.-u.xy); float b=smoothstep(0.,.08,min(m.x,m.y)); if(b<=0.) return 1.;
+  float a=0.; for(int i=-1;i<=1;i++) for(int j=-1;j<=1;j++) a+=texture(som,vec3(u.xy+vec2(i,j)*rad,u.z)); return mix(1.,a/9.,b); }
+vec3 oscurece(vec3 c,float s){ return c*mix(vec3(1.),vec3(.40,.35,.56),(1.-s)*fsom); }
 uniform float lejos; vec4 salida(vec3 c){ c=mix(clamp(c,0.,1.),FONDO,smoothstep(1.7,4.2,1./gl_FragCoord.w/lejos)); return vec4(mix(c*12.92,1.055*pow(max(c,vec3(1e-5)),vec3(1./2.4))-.055,step(.0031308,c)),1.); }
 """ % tuple(SOL)
 COMUN = COMUN.replace("float rgb1", "const vec3 FONDO=vec3(1.,.9216,.8714);\nfloat rgb1", 1)
 import re
-COMUNV = re.sub(r"uniform float lejos; vec4 salida.*\n", "", COMUN)
-VS = COMUNV + """uniform mat4 vp; uniform float esc, pxu, minpx; in vec2 e; in float arr; in int cara;
+COMUNV = COMUN.split("uniform sampler2DShadow")[0] + "\n"
+VS = COMUNV + """uniform mat4 vp, vpl; uniform int pase; uniform float esc, pxu, minpx; in vec2 e; in float arr; in int cara;
 in vec2 c, v0, v1; in vec4 lz; in vec2 dh; in int g; in int circulo;
-out vec2 qp; out float t, z; flat out vec4 fl; flat out float fh, fhn, hi, cr; out vec3 nn;
+out vec2 qp; out float t, z; flat out vec4 fl; flat out float fh, fhn, hi, cr; out vec3 nn, wp;
 vec2 esq(int i){ i=i%6; vec2 r=i%3==0?v0:(i%3==1?v1:v1-v0); return i<3?r:-r; }
 void main(){ int i=int(e.x); vec2 o=esq(i); float s=circulo==1?subeI(c):sube(c); float H=dh.x*esc*s*crece;
   vec4 q0=vp*vec4(c,0.,1.); float r=length(v0)*pxu/q0.w; float k=clamp(minpx/r,1.,mix(1.,3.2,smoothstep(.15,.9,dh.x)));
-  vec3 w=vec3(c+o*k,arr*H); gl_Position=vp*vec4(w,1.); z=arr*dh.x*clamp(s*crece,0.,1.); t=arr; qp=c; fl=lz; fh=dh.x*esc; cr=clamp(s*crece,0.,1.); fhn=max(dh.y*1.25,.02); 
+  vec3 w=vec3(c+o*k,arr*H); wp=w; gl_Position=(pase==1?vpl:vp)*vec4(w,1.); z=arr*dh.x*clamp(s*crece,0.,1.); t=arr; qp=c; fl=lz; fh=dh.x*esc; cr=clamp(s*crece,0.,1.); fhn=max(dh.y*1.25,.02); 
   hi=grupo(g,c); if(circulo==1){ hi=1.; if(tind<=0.) gl_Position=vec4(2.,2.,2.,1.); } vec2 a=esq(int(e.y)),b=esq(int(e.y)+1); nn=cara==0?vec3(0,0,1):vec3(normalize(a+b),0.); }"""
-FS = COMUN + """in float t,z; in vec2 qp; flat in vec4 fl; flat in float fh,fhn,hi,cr; in vec3 nn; uniform float hmax; out vec4 o;
+FS = COMUN + """in float t,z; in vec2 qp; flat in vec4 fl; flat in float fh,fhn,hi,cr; in vec3 nn, wp; uniform float hmax; out vec4 o;
 void main(){ vec3 al=rampa(pow(clamp(z/hmax,0.,1.),.35)); vec2 l; float nds;
-  if(nn.z>.5){ l=fl.xy; nds=SOL.z; } else { float a=clamp(z/fhn,0.,1.); a=a*a*(3.-2.*a); l=mix(fl.zw*vec2(1.,.85),vec2(1.),a); l.y*=.60; nds=max(dot(nn,SOL),0.); }
-  l=mix(vec2(1.),l,cr); vec3 c=luz(al,l.x,l.y,nds); o=salida(apaga(c,hi)); }"""
+  if(nn.z>.5){ l=fl.xy; nds=1.; } else { float a=clamp(z/fhn,0.,1.); a=a*a*(3.-2.*a); l=mix(fl.zw*vec2(1.,.85),vec2(1.),a); l.y*=.60; nds=clamp(dot(nn,SOL)*1.25,0.,1.); }
+  l=mix(vec2(1.),l,cr); vec3 c=apaga(luz(al,1.,l.y,nds),hi); float s=min(sombra(wp,nn),nn.z>.5?1.:smoothstep(-.05,.2,dot(nn,SOL))); o=salida(oscurece(c,mix(1.,s,nn.z>.5?.8:.40*(1.-.55*osc*(1.-hi))))); }"""
 VG = COMUNV + """uniform mat4 vp; in vec2 e; out vec2 p; void main(){ p=e*400.; gl_Position=vp*vec4(p,-.004,1.); }"""
 FG = COMUN + """in vec2 p; uniform sampler2D dens, lz, sd; uniform usampler2D gr; uniform vec4 marco; uniform float hmax, dmax, zona; out vec4 o;
 void main(){ vec2 u=vec2((p.x-marco.x)/marco.z,(marco.y-p.y)/marco.w); bool f=any(lessThan(u,vec2(.002)))||any(greaterThan(u,vec2(.998)));
@@ -42,7 +47,7 @@ void main(){ vec2 u=vec2((p.x-marco.x)/marco.z,(marco.y-p.y)/marco.w); bool f=an
   float d=f?0.:texture(dens,u).r; vec2 l=f?vec2(1.):texture(lz,u).rg; float k=clamp(enI(p)?subeI(p):sube(p),0.,1.)*crece; l=mix(vec2(1.),l,k); uint g=f?0u:texture(gr,u).r;
   float h=enI(p)?1.:grupo(int(g),p);
   if(d>1.) al=mix(al,rampa(pow(clamp(d*k/dmax,0.,1.),.35)),smoothstep(1.,4.,d)*smoothstep(0.,.05,k));
-  vec3 c=luz(al,l.x,l.y,SOL.z); if(d>1.) c=apaga(c,h); o=salida(c); }"""
+  vec3 c=luz(al,1.,l.y,1.); if(d>1.) c=apaga(c,h); o=salida(oscurece(c,mix(1.,sombra(vec3(p,0.),vec3(0,0,1)),.8))); }"""
 VL = """#version 330
 uniform mat4 vp; uniform float pxu, ancho; uniform vec2 pant; in vec2 a,b,n; in float s,lado; out float ss,la; out float d;
 void main(){ vec4 q=vp*vec4(a,.02,1.); float w=max(ancho*q.w/pxu,.0); vec2 p=a+n*lado*w; gl_Position=vp*vec4(p,.02,1.); ss=s; la=lado; d=0.; }"""
@@ -50,6 +55,7 @@ FL = """#version 330
 in float ss,la; uniform float hasta, alfa; uniform vec3 col; uniform float guion; out vec4 o;
 void main(){ float a=alfa*smoothstep(1.,.75,abs(la))*step(ss,hasta); if(guion>0.&&fract(ss/guion)>.62) a=0.; if(a<.01) discard; o=vec4(col*a,a); }"""
 
+NS = 4096                        # lado del mapa de sombras
 class Motor:
     def __init__(s, S, W, H, ss=2):
         s.W, s.H, s.ss = W, H, ss; C = s.C = moderngl.create_context(standalone=True, backend="egl"); z = np.load(S + "/cache/capas.npz")
@@ -72,6 +78,8 @@ class Motor:
         s.buf = C.buffer(reserve=len(d) * 56, dynamic=True); s.vc = C.vertex_array(s.pc, [(s.malla, "2f 1f 1i", "e", "arr", "cara"), (s.buf, "2f 2f 2f 4f 2f 1i 1i/i", "c", "v0", "v1", "lz", "dh", "g", "circulo")])
         s.suelo = C.vertex_array(s.pg, [(C.buffer(np.array([-1, -1, 1, -1, -1, 1, 1, 1], "f4")), "2f", "e")])
         s.fb = C.framebuffer([C.texture((W * ss, H * ss), 4)], C.depth_renderbuffer((W * ss, H * ss))); s.lineas = {}
+        s.ns = NS; s.ts = C.depth_texture((NS, NS)); s.ts.compare_func = "<="; s.ts.filter = (moderngl.LINEAR, moderngl.LINEAR); s.ts.repeat_x = s.ts.repeat_y = False; s.fs = C.framebuffer(depth_attachment=s.ts)
+        s.po = C.program(vertex_shader=VS, fragment_shader="#version 330\nvoid main(){}"); s.bs = C.buffer(reserve=len(d) * 56, dynamic=True); s.vs = C.vertex_array(s.po, [(s.malla, "2f 1f 1i", "e", "arr", "cara"), (s.bs, "2f 2f 2f 4f 2f 1i 1i/i", "c", "v0", "v1", "lz", "dh", "g", "circulo")], skip_errors=True)
     def grupos(s, G):
         """G: hasta 8 máscaras booleanas por celda"""
         import cv2
@@ -90,15 +98,28 @@ class Motor:
         o = np.array([x, y, 0]) - f * dist; V = np.eye(4); V[:3, :3] = [rt, up, -f]; V[:3, 3] = -V[:3, :3] @ o; n, fa = max(dist * .05, .2), dist * 6 + 60; a = 1 / np.tan(np.radians(fov) / 2)
         Pm = np.zeros((4, 4)); Pm[0, 0] = a; Pm[1, 1] = a * s.W / s.H; Pm[2, 2] = (fa + n) / (n - fa); Pm[2, 3] = 2 * fa * n / (n - fa); Pm[1, 2] = -.19; Pm[0, 2] = .07;   # centro óptico en (502, 778): zona segura
         Pm[3, 2] = -1   # fov horizontal
-        s.vp = Pm @ V; s.pxu = a * s.W * s.ss / 2; s.dist = dist; return s.vp
+        s.vp = Pm @ V; s.pxu = a * s.W * s.ss / 2; s.dist = dist; s.foco = np.array([x, y]) + f[:2] / np.hypot(*f[:2]) * dist * .22; return s.vp
     def pantalla(s, p):
         q = s.vp @ np.array([*p, 1.]); return ((q[0] / q[3] + 1) / 2 * s.W, (1 - q[1] / q[3]) / 2 * s.H, q[3])
-    def pinta(s, crece=1., esc=1., osc=0., grupos=(), tind=0., zona=0., tcre=99., ola=(0, 0, 60), lineas=()):
+    def mapa_sombras(s, esc, u, com):
+        """vista del sol: ortográfica, con el tamaño a saltos y ajustada a la rejilla para que la sombra no tiemble"""
+        R = min(2 ** (np.ceil(np.log2(s.dist * .95) * 2) / 2), 96.); c = s.foco if R < 96 else np.array([0., -4.]); t = 2 * R / s.ns
+        r = np.cross([0, 0, 1.], SOL); r /= np.linalg.norm(r); up = np.cross(SOL, r); p = np.array([*c, 0.]); M = np.eye(4); Z = R * 2 + 60
+        M[0, :3] = r / R; M[1, :3] = up / R; M[2, :3] = -SOL / Z; M[0, 3] = -np.round(r @ p / t) * t / R; M[1, 3] = -np.round(up @ p / t) * t / R; M[2, 3] = SOL @ p / Z
+        umb = max(1.5 * t, .0025 * s.dist) * .5 / (HM * esc) * DM; L = []
+        for a, b, lo, hi in s.cas:
+            if (np.maximum(lo, c - R * 1.5) > np.minimum(hi, c + R * 1.5)).any(): continue
+            n = np.searchsorted(-s.dens[a:b], -umb, side="right")
+            if n: L.append(s.raw[a:a + n])
+        s.fs.use(); s.fs.clear(depth=1.); s.C.enable(moderngl.DEPTH_TEST); s.C.disable(moderngl.BLEND); com.update(vpl=M.T.astype("f4").tobytes(), texs=t, rad=float(max(.0011 * s.dist, .6 * t) / (2 * R)))
+        if L: q = np.concatenate(L); s.bs.orphan(); s.bs.write(q.tobytes()); u(s.po, pase=1, minpx=.62 * s.ss * s.W / 1080 * 1.3, **com); s.vs.render(moderngl.TRIANGLES, vertices=s.nv, instances=len(q))
+    def pinta(s, crece=1., esc=1., osc=0., grupos=(), tind=0., zona=0., tcre=99., ola=(0, 0, 60), lineas=(), fsom=1.):
         C = s.C; s.fb.use(); s.fb.clear(1, .965, .941, 1); C.enable(moderngl.DEPTH_TEST); C.disable(moderngl.BLEND); g = np.zeros(8, "f4"); g[:len(grupos)] = grupos; vp = s.vp.T.astype("f4").tobytes()
         def u(p, **k):
             for a, b in k.items():
                 if a in p: p[a].write(b) if isinstance(b, bytes) else setattr(p[a], "value", b)
-        com = dict(vp=vp, crece=crece, osc=osc, tcre=tcre, ola=tuple(ola), gru=g.tobytes(), tind=tind, zona=zona, cind=tuple(map(float, s.cind)), pxu=s.pxu, esc=esc, hmax=HM, dmax=DM, lejos=s.dist)
+        com = dict(vp=vp, crece=crece, osc=osc, tcre=tcre, ola=tuple(ola), gru=g.tobytes(), tind=tind, zona=zona, cind=tuple(map(float, s.cind)), pxu=s.pxu, esc=esc, hmax=HM, dmax=DM, lejos=s.dist, fsom=fsom)
+        s.mapa_sombras(esc, u, com); s.fb.use(); s.ts.use(5); com["som"] = 5; com["pase"] = 0
         for i, t in enumerate([*s.tex, s.tg]): t.use(i)
         u(s.pg, dens=0, lz=1, sd=2, gr=3, marco=(X0, Y1, NX * RES, NY * RES), **com); s.suelo.render(moderngl.TRIANGLE_STRIP)
         # solo casillas visibles y celdas cuya altura se note en pantalla
