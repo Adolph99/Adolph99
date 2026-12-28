@@ -1,5 +1,5 @@
 // Compone un cuadro: muestras de desenfoque de movimiento, destellos, resplandor, viñeta y grano.
-const {sacude, createCanvas, W, H, cl, ss, layer, lg, rg, D} = require('./nucleo'); const {ESC, LUZ} = require('./escenas'); 
+const {nuevo} = require('./luz'), {LAT, sacude, createCanvas, W, H, cl, ss, layer, lg, rg, D} = require('./nucleo'); const {ESC, LUZ} = require('./escenas'); 
 const tmp = createCanvas(W, H), ct = tmp.getContext('2d'), ac = createCanvas(W, H), ca = ac.getContext('2d'), sm = createCanvas(W / 8, H / 8), cs = sm.getContext('2d'), sm2 = createCanvas(W / 8, H / 8), c2 = sm2.getContext('2d');
 const FPS = +(process.env.FPS || 60), DUR = 47.6;
 const grano = i => layer('grano' + i, 540, 960, c => {const d = c.createImageData(540, 960); for (let k = 0; k < d.data.length; k += 4) {const v = 128 + (Math.random() + Math.random() - 1) * 120; d.data[k] = d.data[k + 1] = d.data[k + 2] = v; d.data[k + 3] = 255;} c.putImageData(d, 0, 0);});
@@ -19,10 +19,10 @@ const etalonar = (c, tono) => {const im = c.getImageData(0, 0, W, H), d = im.dat
 const PUL = require('./pulsos.json'), late = t => {let i = -1; while (i + 1 < PUL.length && PUL[i + 1][0] <= t + .004) i++; if (i < 0) return [0, 1]; const [t0, w] = PUL[i]; return [Math.pow(w, 1.5) * Math.exp(-(t - t0) * 7.5), i % 2 ? 1 : -1];};
 /** nivel: 1 = calidad final; <1 = menos muestras para pruebas. */
 const cuadro = (f, nivel = 1) => {
-  const T = (f + .5) / FPS, e = ESC.find(s => T >= s.a && T < s.b) || ESC[ESC.length - 1], N = Math.max(1, Math.round(e.N * .7 * nivel)), sh = .5 / FPS;
+  const T = (f + .5) / FPS, e = ESC.find(s => T >= s.a && T < s.b) || ESC[ESC.length - 1], N = Math.max(1, Math.round(e.N * .7 * nivel)), sh = .5 / Math.max(60, FPS);
   for (let i = 0; i < N; i++) {
     const t = Math.min(e.b - 1e-4, Math.max(e.a, T + ((i + .5) / N - .5) * sh)); ct.save(); ct.globalAlpha = 1; ct.globalCompositeOperation = 'source-over'; ct.fillStyle = '#000'; ct.fillRect(0, 0, W, H);
-    LUZ.aire = LUZ.suelo = null; Object.assign(LUZ, e.luces(t)); const [w, s] = late(t); if (w > .004) {ct.translate(502, 930 + 9 * w); ct.scale(1 + .06 * w, 1 + .06 * w); ct.rotate(.007 * s * w); ct.translate(-502, -930);} if (e.sac) sacude(ct, t, e.sac); e.f(ct, t); ct.restore(); ca.globalAlpha = 1 / (i + 1); ca.drawImage(tmp, 0, 0);
+    LUZ.aire = LUZ.suelo = null; Object.assign(LUZ, e.luces(t)); nuevo(); const [w, s] = late(t); LAT.w = w; if (w > .004) {ct.translate(502, 930 + 9 * w); ct.scale(1 + .06 * w, 1 + .06 * w); ct.rotate(.007 * s * w); ct.translate(-502, -930);} if (e.sac) sacude(ct, t, e.sac); e.f(ct, t); ct.restore(); ca.globalAlpha = 1 / (i + 1); ca.drawImage(tmp, 0, 0);
   }
   ca.globalAlpha = 1; const L = e.luces(Math.min(e.b - 1e-4, Math.max(e.a, T))); ambiente(ca, L, T);
   // resplandor: sólo las luces altas

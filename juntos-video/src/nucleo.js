@@ -116,16 +116,21 @@ const limb = (c, pts, w, col, sil) => {if (!sil) line(c, pts, w + 9, INK); line(
  * L = vestuario (hs, br, tk, pk, ms: escala de cabeza, brazos, tronco, piernas y manos; barba: 0..1; canas: 0..1; largo: pelo largo).
  * o = {t, behind, mid, pre (sobre el tronco), melena (antes de la cabeza), front (sobre la cabeza), over, detras: 1 = el brazo cercano bajo la cabeza}.
  */
+/** Lo que la música golpea en este instante (lo pone cuadro.js). */
+const LAT = {w: 0};
+/** Oclusión: antes de pintar una pieza, oscurece con suavidad lo que ya hay justo debajo y alrededor de ella. */
+const oclu = (c, pts, w, k = 1, dx = -2, dy = 5) => {c.save(); c.globalCompositeOperation = 'source-atop'; const P = pts.map(p => [p[0] + dx, p[1] + dy]); for (let i = 0; i < 11; i++) line(c, P, w + 36 - i * 2.8, `rgba(24,12,50,${(.018 + .0024 * i) * k})`); c.restore();};
 const fig = (c, J, L, o = {}) => {
+  {const b = 1.5 * Math.sin((o.t || 0) * 2.8 + J.hip[1]), u = p => [p[0], p[1] + b]; J = {...J, sh: u(J.sh), s0: u(J.s0), hd: [J.hd[0], J.hd[1] + b * 1.3]};} // respira
   const S = L.skin || '#fdfdff', far = h => shade(h, -.3), top = L.top, sl = L.sleeve || S, C = module.exports.C, kb = L.br || 1, kt = L.tk || 1, kp = L.pk || 1, q0 = {gira: .1, m: 1, s: L.ms || 1};
   J.mN = C.enMano(J.aN[0], J.aN[1], o.mN, {...q0, col: S}); J.mF = C.enMano(J.aF[0], J.aF[1], o.mF, {...q0, col: '#c9cad6'});
-  const leg = (q, f) => {limb(c, [J.hip, q[0], mix2(q[0], q[1], .84)], 23 * kp, f ? far(L.legs) : L.legs); C.zapato(c, q[1], q[2], f ? shade(L.shoe || '#ffffff', -.26) : L.shoe || '#ffffff', 0, L.sole || '#d9473a');};
-  const arm = (q, f) => C.brazo(c, J.s0, q[0], f ? J.mF : J.mN, f ? far(sl) : sl, kb), hx = J.hd[0], hy = J.hd[1], z = L.hs || 1, hr = 34 * z;
+  const leg = (q, f) => {oclu(c, [J.hip, q[0], q[1]], 23 * kp, f ? .5 : .85); limb(c, [J.hip, q[0], mix2(q[0], q[1], .84)], 23 * kp, f ? far(L.legs) : L.legs); C.zapato(c, q[1], q[2], f ? shade(L.shoe || '#ffffff', -.26) : L.shoe || '#ffffff', 0, L.sole || '#d9473a');};
+  const arm = (q, f) => (f || oclu(c, [J.s0, ...q], 20 * kb, 1.15), C.brazo)(c, J.s0, q[0], f ? J.mF : J.mN, f ? far(sl) : sl, kb), hx = J.hd[0], hy = J.hd[1], z = L.hs || 1, hr = 34 * z;
   if (o.behind) o.behind(c, J);
   arm(J.aF, true); leg(J.lF, true); if (o.mid) o.mid(c, J);
-  const tr = [[J.sh[0], J.sh[1] + 4], J.hip]; line(c, tr, 34 * kt + 9, INK); line(c, tr, 34 * kt, shade(top, -.12)); line(c, tr.map(p => [p[0] + 2.5, p[1]]), 24 * kt, top);
+  const tr = [[J.sh[0], J.sh[1] + 4], J.hip]; oclu(c, tr, 34 * kt, 1.1); line(c, tr, 34 * kt + 9, INK); line(c, tr, 34 * kt, shade(top, -.12)); line(c, tr.map(p => [p[0] + 2.5, p[1]]), 24 * kt, top);
   leg(J.lN, false); if (o.pre) o.pre(c, J); if (o.detras) arm(J.aN, false); if (o.melena) o.melena(c, J);
-  circ(c, hx, hy, hr, S, 5); c.save(); c.beginPath(); c.arc(hx, hy, hr - 2.2, 0, TAU); c.clip(); c.translate(hx, hy); c.rotate(J.ha); c.scale(z, z);
+  oclu(c, [[hx, hy], [hx, hy + .1]], 2 * hr, 1.3, -3, 13); circ(c, hx, hy, hr, S, 5); c.save(); c.beginPath(); c.arc(hx, hy, hr - 2.2, 0, TAU); c.clip(); c.translate(hx, hy); c.rotate(J.ha); c.scale(z, z);
   c.fillStyle = 'rgba(70,72,120,.13)'; c.beginPath(); c.arc(-9, 5, 40, 0, TAU); c.arc(7, -5, 36, 0, TAU, true); c.fill();
   const E = L.canas || 0, hebras = (Q, col, w) => {c.lineCap = 'round'; c.strokeStyle = col; c.lineWidth = w; for (const q of Q) {c.beginPath(); c.moveTo(q[0], q[1]); c.quadraticCurveTo(q[2], q[3], q[4], q[5]); c.stroke();}};
   if (L.barba) {c.fillStyle = shade(L.hair, -.1); c.globalAlpha = cl(L.barba * 1.6); c.beginPath(); c.moveTo(-30, 12); c.quadraticCurveTo(-14, 21, 4, 22); c.quadraticCurveTo(20, 22, 40, 16); c.lineTo(40, 44); c.lineTo(-40, 44); c.closePath(); c.fill(); c.globalAlpha = 1;}
@@ -150,5 +155,5 @@ const alaespalda = (c, J, t, k = 0) => {
   limb(c, [[-28, 30], [0, 22], [16, 26]], 12, '#f5b02e'); circ(c, 19, 27, 7, '#fff', 3.5);
   c.restore();
 };
-module.exports = {sacude, SECO, nada, mezcla, createCanvas, W, H, TAU, INK, B, D, beat, cl, lerp, ss, out, inn, back, mod, hash, kick, rad, dir, add, mix2, layer, tile, lg, rg, glow, rr, box, poly, line, circ, ell, txt, shade, ik, ang, norm, solve, mixJ, run, hipH, VEL, fase, mechon, tubo, coleta, limb, fig, gorro, alaespalda, RED, REDD, HAIR, HAIRL, TOR, NK};
+module.exports = {oclu, LAT, sacude, SECO, nada, mezcla, createCanvas, W, H, TAU, INK, B, D, beat, cl, lerp, ss, out, inn, back, mod, hash, kick, rad, dir, add, mix2, layer, tile, lg, rg, glow, rr, box, poly, line, circ, ell, txt, shade, ik, ang, norm, solve, mixJ, run, hipH, VEL, fase, mechon, tubo, coleta, limb, fig, gorro, alaespalda, RED, REDD, HAIR, HAIRL, TOR, NK};
 module.exports.C = require('./cuerpo')(module.exports);

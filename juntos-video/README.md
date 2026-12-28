@@ -15,6 +15,10 @@ El bote se llama MARINA, como la mamá, que muere al principio.
 - En la tormenta (`temporal`) el bote flota sobre la misma ola que después lo tapa por delante.
 - La imagen late con la canción: `tools/pulsos.py` mide cada pulso y deja `src/pulsos.json`; `cuadro.js` empuja la cámara con esa fuerza.
 - `src/nucleo.js`, `cuerpo.js`, `luz.js`, `escena.js`, `gente.js`, `frente.js`, `cuadro.js`: motor de `papa-video`.
+- Luz (`luz.js`): `iluminar` da volumen, filo de luz y tres sombras a cada figura: la proyectada (nítida en los pies, difusa a lo lejos), la de contacto
+  con el suelo y la que un cuerpo echa sobre el de detrás. `oclu` (`nucleo.js`) oscurece dentro de la figura lo que queda bajo la cabeza, los brazos y el pelo.
+- Luces que cambian: `LUCES[escena]` puede ser una función de `t` (rayos, lámpara que se mece, farolas que pasan). `reb` = rebote del suelo.
+- Detalles vivos: `inercia` (pelo), respiración en `fig`, `pisada`, `gotas`, `motas` y `K.reflejo` (el bote en el agua).
 
 ```
 npm install
