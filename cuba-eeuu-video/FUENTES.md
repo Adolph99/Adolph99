@@ -21,6 +21,8 @@ El ataque fue el 28-12-2026: las cifras pueden cambiar. Revisar antes de publica
 | Cientos siguen presos | HRW, 10-07-2026, resumen |
 | Violación del derecho internacional | António Guterres |
 
-**De conocimiento general, sin contrastar en esta sesión:** peso y planeo de la GBU-39, la frase «la orden de combate está dada» (11-07-2021), expropiaciones, embargo, crisis de los misiles, deshielo con Obama.
+**Comprobado en resumen de búsqueda:** peso de la GBU-39 (113 a 130 kg según la fuente) y planeo (unos 110 km); la frase «la orden de combate está dada» (11-07-2021).
+
+**De conocimiento general, sin contrastar en esta sesión:** expropiaciones, embargo, crisis de los misiles, deshielo con Obama.
 
 **Fuera del guion a propósito:** el estado judicial del policía de La Güinera (la Fiscalía habló primero de legítima defensa y después consta una acusación por homicidio; no encontré el desenlace).
