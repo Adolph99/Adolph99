@@ -23,8 +23,9 @@ def boom(f=46, d=1.6): t = np.arange(int(d * SR)) / SR; return norma(np.sin(2 * 
 def jadeo(d=.2): n = int(d * SR); return norma(ban(rg.normal(size=n), 700, 3200) * np.sin(np.pi * np.arange(n) / n) ** 1.4)
 def main(sal):
     # música: la batalla sube justo en el choque; piano desde la calma
-    b = lee('batalla'); hit = P(9, .80); x = b[int((SUBE - hit) * SR):]; x = env(x[:int(P(14, .9) * SR)], [(0, 0), (1.2, .9), (hit - .5, 1.), (hit - .12, .15), (hit, 1.15), (P(13, 1.2), 1.1), (P(14, .85), 0)]); pon(x, 0, -1.)
-    p = lee('piano_cuerdas_cc0'); L = FIN - P(14, .7); pon(env(p[:int((L + .9) * SR)], [(0, 0), (.4, 1), (L - 1.6, 1.), (L + .5, 0)]), P(14, .7), 6.5)
+    mus = 0. if 'SIN_MUSICA' in os.environ else 1.      # SIN_MUSICA=1: solo efectos, para poner la canción desde la app
+    b = lee('batalla') * mus; hit = P(9, .80); x = b[int((SUBE - hit) * SR):]; x = env(x[:int(P(14, .9) * SR)], [(0, 0), (1.2, .9), (hit - .5, 1.), (hit - .12, .15), (hit, 1.15), (P(13, 1.2), 1.1), (P(14, .85), 0)]); pon(x, 0, -1.)
+    p = lee('piano_cuerdas_cc0') * mus; L = FIN - P(14, .7); pon(env(p[:int((L + .9) * SR)], [(0, 0), (.4, 1), (L - 1.6, 1.), (L + .5, 0)]), P(14, .7), 6.5)
     v = lee('viento'); vv = np.concatenate([v, v]); vv = vv[:int(FIN * SR)]; pon(env(vv, [(0, 1), (P(2), 1), (P(2, .1), .5), (P(3), .55), (P(3, .1), 1.2), (P(5), 1), (P(8), .8), (P(14), .9), (P(15), .6), (P(16), .22), (FIN - .8, .18), (FIN, 0)]), 0, -7)
     pon(aullido(385), .15, -11, -.4); pon(aullido(450, 2.1, 1), P(5, 1.35), -14, .5); pon(aullido(350, 2.4, 2), P(6, .1), -13, .2)
     bo = lee('bombo')
