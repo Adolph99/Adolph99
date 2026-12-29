@@ -17,6 +17,10 @@ sh tools_ligera.sh            # versión ligera 540×960 en out/guardian_ligera.
 
 `penumbra` en `src/post.py` oscurece cielo, bosque y nieve vacía y deja la luz en los personajes. Es acabado: se cambia sin volver a renderizar (`python src/post.py cache/lig2/NN`).
 
+## Música
+
+`CANCION=archivo [CAE=segundo] python src/sonido.py out/mezcla.wav` pone una canción y cuadra su golpe con el choque (22,3 s); `SIN_MUSICA=1` deja solo efectos.
+
 ## Marcha y músculos
 
 - `src/musculo.py`: 21 músculos por lado (22 en el perro) como claves de forma. Cada uno se contrae según lo que se acorta entre sus dos anclajes y la carga de la pata, con rebote de la carne y respiración (`p['aire'] = 0` en los muertos).
