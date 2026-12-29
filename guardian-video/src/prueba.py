@@ -15,7 +15,7 @@ def cielo(c, e=1): w = bpy.data.worlds.new('w'); bpy.context.scene.world = w; b 
 def foto(f): bpy.context.scene.render.filepath = os.path.abspath(f); t = time.time(); bpy.ops.render.render(write_still=True); print('foto', f, round(time.time() - t, 1), flush=True)
 if __name__ == '__main__':
     q = sys.argv[1]; limpia(); motor(); t = time.time(); os.makedirs('out/p', exist_ok=True); pe = None
-    if q == 'perro': an = Animal('perro', PERRO, 'kangal', n=90000, collar=True)
+    if q == 'perro': an = Animal('perro', PERRO, 'kangal', n=90000, collar=True, brilla=.5)
     elif q == 'negro': an = Animal('negro', LOBO, 'negro', n=90000, ojo=(.8, .75, .55))
     elif q == 'gris': an = Animal('gris', LOBO, 'gris', n=70000, ojo=(.8, .5, .1))
     else: from persona import *; pe = Persona(q, q == 'papa', **(dict(abrigo=(.05, .07, .05), bufanda=(.1, .1, .12)) if q == 'papa' else {}))

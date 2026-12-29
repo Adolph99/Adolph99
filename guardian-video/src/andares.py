@@ -2,7 +2,7 @@
 import sys, os; sys.path.insert(0, os.path.dirname(__file__))
 from prueba import *
 q, modo, dest, an_, mu, sel = sys.argv[1:7]; vista = sys.argv[7] if len(sys.argv) > 7 else 'lado'; limpia(); motor(int(mu)); os.makedirs(dest, exist_ok=True)
-a = {'perro': lambda: Animal('perro', PERRO, 'kangal', n=90000, collar=True), 'negro': lambda: Animal('negro', LOBO, 'negro', n=90000, ojo=(.85, .75, .45)), 'gris': lambda: Animal('gris', LOBO, 'gris', n=80000, ojo=(.85, .55, .12))}[q]()
+a = {'perro': lambda: Animal('perro', PERRO, 'kangal', n=90000, collar=True, brilla=.5), 'negro': lambda: Animal('negro', LOBO, 'negro', n=90000, ojo=(.85, .75, .45)), 'gris': lambda: Animal('gris', LOBO, 'gris', n=80000, ojo=(.85, .55, .12))}[q]()
 if vista == 'sinpelo':
     for o in bpy.data.objects:
         if o.type == 'CURVES': o.hide_render = True

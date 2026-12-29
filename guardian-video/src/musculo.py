@@ -6,7 +6,7 @@ from geo import *
 from scipy.spatial import cKDTree
 def lista(P, a):
     """nombre: (origen, inserción, radio, relieve, contracción, (hueso, punto), (hueso, punto), pata, carga, balanceo de la pata en el aire)"""
-    zc, z0 = P['pec'][1], P['pel'][1]; q = {h: a[h + 'L'] for h in ('brazo', 'ante', 'mano', 'muslo', 'pierna', 'meta')}; B, C, M, H, R, T = (q[h] for h in ('brazo', 'ante', 'mano', 'muslo', 'pierna', 'meta')); y = B[1]; yh = H[1]; m = {}
+    zc, z0 = P['pec'][1], P['pel'][1]; q = {h: a[h + 'L'] for h in ('brazo', 'ante', 'mano', 'muslo', 'pierna', 'meta')}; B, C, M, H, R, T = (q[h] for h in ('brazo', 'ante', 'mano', 'muslo', 'pierna', 'meta')); y = B[1]; yh = H[1]; m = {}; X = 0 if P['lobo'] else P['cu2'][0] - .38; Z_ = 0 if P['lobo'] else P['cu2'][1] - .83
     ad = lambda n, o, i, r, re, co, A, Z, pata, ca=0., vu=0.: m.__setitem__(n, (V(*o), V(*i), r, re, co, (A[0], V(*A[1])), (Z[0], V(*Z[1])), pata, ca, vu))
     esc = lambda x, z: ('escap', (x, y * .8, z)); olec = ('ante', (C[0] - .045, y, C[2] + .015))
     ad('supra', (.155, y * .7, zc + .075), (B[0] + .015, y, B[2] + .0), .032, .010, .009, esc(.15, zc + .07), ('brazo', (B[0] + .02, y, B[2] - .02)), 'mano', .8, .1)
@@ -15,20 +15,20 @@ def lista(P, a):
     ad('tricepsl', (B[0] - .045, y, B[2] - .035), (C[0] + .01, y, C[2] + .01), .030, .010, .012, ('brazo', (B[0] - .02, y, B[2] - .02)), olec, 'mano', .75)
     ad('dorsal', (-.24, y * .8, zc + .035), (.0, y, zc - .04), .062, .007, .010, ('pecho', (-.20, y * .6, zc + .06)), ('brazo', (B[0] - .06, y, B[2] - .09)), 'mano', .3)
     ad('pectoral', (.285, .035, zc - .13), (.185, y * .75, C[2] + .075), .044, .012, .014, ('pecho', (.27, .0, zc - .14)), ('brazo', (B[0] - .05, y, B[2] - .07)), 'mano', .55)
-    ad('braquio', (.36, .10, zc + .115), (B[0] + .03, y * .95, B[2] + .035), .038, .009, .012, ('cuello2', (.40, .07, zc + .14)), ('brazo', (B[0] - .03, y, B[2] - .05)), 'mano', 0, .7)
+    ad('braquio', (.36 + X, .10, zc + .115 + Z_), (B[0] + .03, y * .95, B[2] + .035), .038, .009, .012, ('cuello2', (.40 + X, .07, zc + .14 + Z_)), ('brazo', (B[0] - .03, y, B[2] - .05)), 'mano', 0, .7)
     ad('extensor', (C[0] + .03, y, C[2] - .01), (M[0] + .005, y, M[2] + .085), .023, .006, .007, ('brazo', (C[0] + .03, y, C[2] + .03)), ('mano', (M[0] + .03, y, M[2] - .03)), 'mano', .1, .8)
     ad('flexor', (C[0] - .02, y, C[2] - .025), (M[0] - .02, y, M[2] + .09), .021, .006, .007, ('brazo', (C[0] - .03, y, C[2] + .01)), ('mano', (M[0] - .03, y, M[2] - .01)), 'mano', .7)
     for i in range(3): ad(f'serrato{i}', (.005 - .055 * i, y, zc - .10 - .012 * i), (.045 - .055 * i, y, zc - .175 - .004 * i), .020, .006, .004, ('pecho', (0, y, zc)), esc(.05, zc), 'mano', .5)
-    ad('gluteo', (-.335, yh * .75, z0 + .065), (-.455, yh, z0 - .035), .046, .011, .015, ('pelvis', (-.33, yh * .7, z0 + .08)), ('muslo', (H[0] - .05, yh, H[2] + .01)), 'meta', .8)
-    ad('biceps', (-.505, yh, z0 - .055), (-.40, yh, R[2] + .025), .046, .013, .018, ('pelvis', (-.54, yh * .7, z0 - .04)), ('pierna', (R[0] + .01, yh, R[2] - .06)), 'meta', .75)
-    ad('semiten', (-.55, yh * .75, z0 - .075), (-.455, yh * .9, R[2] - .05), .030, .010, .011, ('pelvis', (-.56, yh * .6, z0 - .05)), ('pierna', (R[0] - .06, yh, R[2] - .09)), 'meta', .6, .3)
-    ad('vasto', (-.365, yh, z0 - .09), (-.335, yh, R[2] + .005), .050, .010, .009, ('pelvis', (-.37, yh, z0 - .05)), ('pierna', (R[0] + .045, yh, R[2] - .01)), 'meta', .8)
-    ad('tensor', (-.285, yh * .85, z0 + .03), (-.295, yh, R[2] + .10), .032, .008, .011, ('pelvis', (-.27, yh * .8, z0 + .04)), ('muslo', (R[0] + .02, yh, R[2] + .06)), 'meta', 0, .9)
+    ad('gluteo', (-.335, yh * .75, z0 + .065), (-.455, yh, z0 - .035), .050, .001, .004, ('pelvis', (-.33, yh * .7, z0 + .08)), ('muslo', (H[0] - .05, yh, H[2] + .01)), 'meta', .8)
+    ad('biceps', (-.505, yh, z0 - .055), (-.40, yh, R[2] + .025), .046, .002, .005, ('pelvis', (-.54, yh * .7, z0 - .04)), ('pierna', (R[0] + .01, yh, R[2] - .06)), 'meta', .75)
+    ad('semiten', (-.55, yh * .75, z0 - .075), (-.455, yh * .9, R[2] - .05), .030, .001, .004, ('pelvis', (-.56, yh * .6, z0 - .05)), ('pierna', (R[0] - .06, yh, R[2] - .09)), 'meta', .6, .3)
+    ad('vasto', (-.365, yh, z0 - .09), (-.335, yh, R[2] + .005), .050, .005, .007, ('pelvis', (-.37, yh, z0 - .05)), ('pierna', (R[0] + .045, yh, R[2] - .01)), 'meta', .8)
+    ad('tensor', (-.285, yh * .85, z0 + .03), (-.295, yh, R[2] + .10), .032, .001, .005, ('pelvis', (-.27, yh * .8, z0 + .04)), ('muslo', (R[0] + .02, yh, R[2] + .06)), 'meta', 0, .9)
     ad('gastroc', (R[0] - .06, yh, R[2] - .015), (T[0] + .055, yh, T[2] + .085), .030, .010, .013, ('muslo', (R[0] - .03, yh, R[2] + .02)), ('meta', (T[0] - .035, yh, T[2] + .02)), 'meta', .8)
     ad('tibial', (R[0] - .005, yh, R[2] - .055), (T[0] + .075, yh, T[2] + .065), .020, .006, .007, ('pierna', (R[0], yh, R[2] - .02)), ('meta', (T[0] + .03, yh, T[2] - .04)), 'meta', .1, .8)
-    ad('longisimo', (-.30, .055, z0 + .11), (.0, .055, zc + .12), .034, .008, .010, ('pelvis', (-.36, .06, z0 + .12)), ('pecho', (.06, .06, zc + .12)), 'meta', .35)
-    ad('esplenio', (.33, .075, zc + .19), (.13, .06, zc + .115), .040, .006, .007, ('cuello2', (.42, .05, zc + .22)), ('pecho', (.10, .05, zc + .10)), 'mano', .4)
-    if not P['lobo']: ad('esterno', (.315, .03, zc - .075), (.455, .075, zc + .185), .028, .008, .008, ('pecho', (.29, .02, zc - .10)), ('cabeza', (.46, .07, zc + .21)), 'mano', .2, .2)   # del pecho a detrás de la oreja: marca la garganta
+    ad('longisimo', (-.47, .050, z0 + .07), (.0, .055, zc + .12), .034, .008, .010, ('pelvis', (-.36, .06, z0 + .12)), ('pecho', (.06, .06, zc + .12)), 'meta', .35)
+    ad('esplenio', (.33 + X, .075, zc + .19 + Z_), (.13, .06, zc + .115), .040, .006, .007, ('cuello2', (.42 + X, .05, zc + .22 + Z_)), ('pecho', (.10, .05, zc + .10)), 'mano', .4)
+    if not P['lobo']: ad('esterno', (.315, .03, zc - .075), (.455 + X * 1.3, .075, zc + .185 + Z_ * 1.3), .028, .008, .008, ('pecho', (.29, .02, zc - .10)), ('cabeza', (.46 + X * 1.3, .07, zc + .21 + Z_ * 1.3)), 'mano', .2, .2)   # del pecho a detrás de la oreja: marca la garganta
     return m
 class Musculos:
     def __init__(s, an, v, n, t, fuerza=1.):
@@ -68,7 +68,7 @@ class Musculos:
         s.hist = (s.hist + [al])[-3:]; dt = 1 / 24; ac = np.clip((s.hist[-1] - 2 * s.hist[-2] + s.hist[-3]) / dt ** 2, -22, 22) if len(s.hist) == 3 and seg else V(0, 0); n = 8; h = dt / n
         for k in s.q:
             ob, w0, z = (a[k], 2 * np.pi * 6.0, .42) if k in a else (0., 2 * np.pi * 3.6, .22)
-            em = 0. if k in a else -(ac[1] if k == 'anca' else ac[0]) * dict(panza=44, papada=55, anca=38, hombro=32)[k]
+            em = 0. if k in a else -(ac[1] if k == 'anca' else ac[0]) * dict(panza=44, papada=55, anca=12, hombro=32)[k]
             for _ in range(n): s.vel[k] += (w0 * w0 * (ob - s.q[k]) - 2 * z * w0 * s.vel[k] + em) * h; s.q[k] += s.vel[k] * h
             b = s.k[k]; b.value = float(np.clip(s.q[k], -1, 2)); b.keyframe_insert('value', frame=f)
         b = s.k['aire']; b.value = float(p.get('aire', 1.) * (.45 + .55 * np.sin(2 * np.pi * f / 24 / 1.05))); b.keyframe_insert('value', frame=f); s.f = f

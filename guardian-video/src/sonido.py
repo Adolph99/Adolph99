@@ -31,7 +31,7 @@ def main(sal):
     for t in (.04, 1.36, 2.02): pon(boom(42), t, -8)
     for i in range(8): pon(crujido(), .12 + i * .475, -17)
     pon(lee('tela')[:int(1.3 * SR)], P(2, 1.5), -14); pon(ladrido(330), P(2, 2.35), -10); pon(ladrido(300), P(2, 2.68), -9)
-    for q, T_ in ((3, .46), (4, .46 / .62)):
+    for q, T_ in ((3, .54), (4, .52 / .62)):
         d = D[q - 1]; t = 0
         while t < d - .1:
             for k, o in enumerate((0, .09, .47, .60)): pon(crujido(), P(q, t + o * T_), -11 - 2 * (k % 2)); pon(boom(70, .25), P(q, t + o * T_), -19)
