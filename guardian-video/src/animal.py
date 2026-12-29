@@ -1,10 +1,12 @@
 """Perro guardián y lobos: modelo, pelo, huesos, posturas y andares."""
 import sys, os; sys.path.insert(0, os.path.dirname(__file__))
 from geo import *
+from musculo import Musculos
+from scipy.interpolate import PchipInterpolator
 PERRO = dict(lobo=0, altura=1., pel=(-.42, .67), lom=(-.20, .685), pec=(.06, .67), cu1=(.28, .73), cu2=(.38, .83), cab=(.47, .915), ancho=1.12, grueso=1.16,
-             largo=dict(cuerpo=.030, cuello=.050, cara=.006, pata=.012, cola=.055, vientre=.032))
+             largo=dict(cuerpo=.019, cuello=.040, cara=.006, pata=.010, cola=.055, vientre=.026))
 LOBO = dict(lobo=1, altura=1., pel=(-.42, .70), lom=(-.20, .715), pec=(.06, .71), cu1=(.27, .74), cu2=(.38, .80), cab=(.47, .855), ancho=.82, grueso=.80,
-            largo=dict(cuerpo=.060, cuello=.095, cara=.012, pata=.018, cola=.085, vientre=.05))
+            largo=dict(cuerpo=.034, cuello=.085, cara=.012, pata=.013, cola=.085, vientre=.042))
 def espejo(q): return q * np.array([1, -1, 1], 'f4')
 class Animal:
     def __init__(s, nombre, P, color='kangal', n=60000, res=.008, resc=.0045, radio=.0009, nieve=0., collar=False, ojo=(.17, .068, .02), brilla=0., sem=1):
@@ -15,7 +17,7 @@ class Animal:
             m = lambda x, y, z: (x, sg * y, z)
             H += [('oreja' + l, 'cabeza', tuple(O + V(.03, sg * .075, .075)), tuple(O + (V(.05, sg * .13, 0) if not lb else V(.0, sg * .08, .19)))), ('parp' + l, 'cabeza', tuple(O + eo * V(1, sg, 1)), tuple(O + eo * V(1, sg, 1) + V(.03, 0, 0)))]
             zb = P['pec'][1]; yf, yh = .125 * w, .115 * w
-            H += [('brazo' + l, 'pecho', m(.21, yf, zb - .11), m(.10, yf, zb - .25)), ('ante' + l, 'brazo' + l, m(.10, yf, zb - .25), m(.135, yf, .17)), ('mano' + l, 'ante' + l, m(.135, yf, .17), m(.155, yf, .045)), ('dedo' + l, 'mano' + l, m(.155, yf, .045), m(.23, yf, .03)),
+            H += [('escap' + l, 'pecho', m(.105, yf * .55, zb + .075), m(.21, yf, zb - .11)), ('brazo' + l, 'escap' + l, m(.21, yf, zb - .11), m(.10, yf, zb - .25)), ('ante' + l, 'brazo' + l, m(.10, yf, zb - .25), m(.135, yf, .17)), ('mano' + l, 'ante' + l, m(.135, yf, .17), m(.155, yf, .045)), ('dedo' + l, 'mano' + l, m(.155, yf, .045), m(.23, yf, .03)),
                   ('muslo' + l, 'pelvis', m(-.42, yh, P['pel'][1] - .06), m(-.33, yh, .43)), ('pierna' + l, 'muslo' + l, m(-.33, yh, .43), m(-.52, yh, .23)), ('meta' + l, 'pierna' + l, m(-.52, yh, .23), m(-.475, yh, .045)), ('pie' + l, 'meta' + l, m(-.475, yh, .045), m(-.40, yh, .03))]
         z0 = P['pel'][1]; C = [(-.555, 0, z0 + .03), (-.66, 0, z0 - .03), (-.75, 0, z0 - .13), (-.80, 0, z0 - .25), (-.82, 0, z0 - .37)]
         for i in range(4): H.append((f'cola{i + 1}', 'pelvis' if i == 0 else f'cola{i}', C[i], C[i + 1]))
@@ -25,6 +27,7 @@ class Animal:
         ad('pecho', E((.09, 0, zc - .07), (.25, .155 * w, .205 * (1 if not lb else .92)))); ad('pecho', E((.25, 0, zc - .08), (.12, .115 * w, .15))); ad('lomo', E((-.14, 0, zc - .045), (.23, .135 * w, .16 if not lb else .135))); ad('pelvis', E((-.40, 0, z0 - .03), (.165, .125 * w, .145)))
         ad('cuello1', K(a['pecho'] + V(.14, 0, .0), a['cuello2'], .14 * g, .125 * g)); ad('cuello2', K(a['cuello2'], O + V(.02, 0, -.01), .122 * g, .098 * g))
         for l, sg in (('L', 1), ('R', -1)):
+            ad('escap' + l, E((a['escap' + l] + b['escap' + l]) / 2 + V(-.012, sg * .012, 0), (.062, .042, .135), ry(-30)))
             ad('brazo' + l, E(a['brazo' + l] + V(-.03, -sg * .02, .02), (.10, .06, .16), ry(20))); ad('brazo' + l, K(a['brazo' + l], b['brazo' + l], .068 * g, .055 * g)); ad('ante' + l, K(a['ante' + l], b['ante' + l], .052 * g, .034)); ad('mano' + l, K(a['mano' + l], b['mano' + l], .035, .036))
             ad('muslo' + l, K(a['muslo' + l] + V(0, -sg * .02, 0), b['muslo' + l], .11 * g, .062 * g)); ad('pierna' + l, K(a['pierna' + l], b['pierna' + l], .058 * g, .03)); ad('meta' + l, K(a['meta' + l], b['meta' + l], .029, .033))
             for h in ('dedo', 'pie'):
@@ -63,31 +66,31 @@ class Animal:
             suelo = zcut + .002 - (0 if lb else .034 * ss(.006, .036, ay)); d = np.maximum(d, np.where((h[:, 0] > .12) & (ay < (.036 if not lb else 9)), suelo - h[:, 2], -9))
             d = smin(d, ore(q), .014); return smin(d, caps(h, (-.08, 0, -.07), (.03, 0, -.01), .098 * g, .085 * g), .04)
         s.fc = cabeza
-        v1, n1, t1 = malla(cuerpo, (-.95, -.32, -.03), (.62, .32, 1.08), res); W1 = pesos(v1, pz, r.n)
+        v1, n1, t1 = malla(cuerpo, (-.95, -.32, -.03), (.62, .32, 1.08), res * .9); v1 = suaviza(v1, t1, 4, False).astype('f4'); n1 = grad(cuerpo, v1, .006); W1 = suaviza(pesos(v1, pz, r.n, .03, 7), t1, 16); s.mus = Musculos(s, v1, n1, t1, 1. if not lb else 1.15); v1 = s.mus.v; col1 = lambda p, n: s.col_cuerpo(p, n) * s.mus.surco(p)
         v2, n2, t2 = malla(cabeza, O + V(-.2, -.19, -.2), O + V(.34, .19, .24), resc); h = v2 - O; W2 = np.zeros((len(v2), len(r.n)), 'f4'); ix = r.n.index
         mj = 0 * h[:, 0]; ej = np.c_[h[:, 0], np.abs(h[:, 1]), h[:, 2]].astype('f4'); eo_ = np.exp(-np.clip(ore(ej), 0, 1) / .006) * (ss(.07, .10, ej[:, 1]) if not lb else ss(.07, .10, h[:, 2]))
         kc = ss(-.02, -.10, h[:, 0]); 
         for l, sg in (('L', 1), ('R', -1)): W2[:, ix('oreja' + l)] = eo_ * (h[:, 1] * sg > 0) * (1 - mj)
         rs = np.clip(1 - W2.sum(1), 0, 1); W2[:, ix('cuello2')] = rs * kc; W2[:, ix('cabeza')] = rs * (1 - kc)
-        s.mats = dict(piel=material(nombre + '_piel', attr='col', rug=.7, spec=.2), pelo=mat_pelo(nombre + '_pelo', nieve=nieve))
+        s.mats = dict(cara=mat_pelo(nombre + '_cara', nieve=nieve, forma=.0 if not lb else .5), piel=material(nombre + '_piel', attr='col', rug=.7, spec=.2), pelo=mat_pelo(nombre + '_pelo', nieve=nieve))
         s.pelos = []; Lg = P['largo']; s.partes = []
         def largoC(p, n):
             x, z = p[:, 0], p[:, 2]; ay = np.abs(p[:, 1]); L = np.full(len(p), Lg['cuerpo']); L += (Lg['cuello'] - Lg['cuerpo']) * ss(.02, .28, x + (z - .6) * .3); L = np.where((n[:, 2] < -.3) & (z > .35), Lg['vientre'], L)
             pt = 1 - ss(.24, .50, z); L = L * (1 - pt) + Lg['pata'] * pt; L = np.where(z < .06, .009, L); return np.where(x < -.57, Lg['cola'], L)
         def dirC(p, n):
             D = np.tile(V(-1., 0, -.45), (len(p), 1)); D[:, 2] -= ss(.0, .3, p[:, 0]) * .9; pt = (1 - ss(.30, .48, p[:, 2]))[:, None]; D = D * (1 - pt) + V(-.25, 0, -1) * pt; D = np.where((p[:, 2] < .05)[:, None], V(1, 0, -.4), D); return np.where((p[:, 0] < -.57)[:, None], V(-.6, 0, -.9), D)
-        o1 = objeto(nombre + '_cuerpo', v1, t1, s.mats['piel'], col=s.col_cuerpo(v1, n1) * .6, uvtri=True); vestir(o1, r.o, r.n, W1)
+        o1 = objeto(nombre + '_cuerpo', v1, t1, s.mats['piel'], col=col1(v1, n1) * .6, uvtri=True); vestir(o1, r.o, r.n, W1); s.mus.claves(o1)
         visto = lambda p: np.where(cabeza(p.astype('f4')) < -.02, .02, 1.) * (1 + 1.2 * (p[:, 0] > .1))
-        s.pelos.append(pelo(nombre + '_p1', o1, v1, t1, n, s.mats['pelo'], largoC, dirC, s.col_cuerpo, radio, sem=sem, dens=visto, rizo=.16 if not lb else .22, mechon=.35 if not lb else .55, cae=.05))
+        s.pelos.append(pelo(nombre + '_p1', o1, v1, t1, n, s.mats['pelo'], largoC, dirC, col1, radio, sem=sem, dens=visto, rizo=.16 if not lb else .22, mechon=.35 if not lb else .55, cae=.05))
         def largoK(p, n):
             h = p - O; q = np.c_[h[:, 0], np.abs(h[:, 1]), h[:, 2]]; L = Lg['cara'] + (Lg['cuello'] * .85 - Lg['cara']) * ss(.055, -.05, h[:, 0] - (.03 if lb else 0) * (np.abs(h[:, 1]) > .05)); L = np.where(ore(q.astype('f4')) < .004, .007 if not lb else .012, L); return L * (1 - .5 * ss(.10, .19, h[:, 0]))
         def dirK(p, n): h = p - O; D = np.c_[-np.ones(len(p)), h[:, 1] * 3, -.25 + h[:, 2] * 3]; q = np.c_[h[:, 0], np.abs(h[:, 1]), h[:, 2]].astype('f4'); return np.where((ore(q) < .004)[:, None], V(-.2, 0, -1) if not lb else V(-.2, 0, 1), D)
         o2 = objeto(nombre + '_cabeza', v2, t2, s.mats['piel'], col=s.col_cara(v2, n2), uvtri=True); vestir(o2, r.o, r.n, W2)
         def dens(p): h = p - O; q = np.c_[h[:, 0], np.abs(h[:, 1]), h[:, 2]]; return 1 * (np.linalg.norm(q - eo, axis=1) > re * 1.25) * ~((h[:, 0] > .12) & (h[:, 2] < zcut + .006) & (h[:, 2] > zcut - .034) & (np.abs(h[:, 1]) < (.030 if not lb else 9))) * ~(np.linalg.norm(h - (V(.286, 0, .010) if not lb else V(.292, 0, -.008)), axis=1) < .02)
-        s.pelos.append(pelo(nombre + '_p2', o2, v2, t2, int(n * .75), s.mats['pelo'], largoK, dirK, s.col_cara, radio * .75, puntos=4, sem=sem + 1, dens=dens, rizo=.12, mechon=.2))
+        s.pelos.append(pelo(nombre + '_p2', o2, v2, t2, int(n * .75), s.mats['cara'], largoK, dirK, s.col_cara, radio * .75, puntos=4, sem=sem + 1, dens=dens, rizo=.12, mechon=.2))
         fm = lambda p: np.maximum(man(p - O.astype('f4')), p[:, 2] - (O[2] + zcut - .003)); v3, n3, t3 = malla(fm, O + V(-.02, -.1, -.16), O + V(.30, .1, -.02), .004); W3 = np.zeros((len(v3), len(r.n)), 'f4'); W3[:, ix('mandibula')] = 1
         def cm(p, n): return np.where((n[:, 2] > .6)[:, None], V(.10, .02, .02), s.col_cara(p + V(.02, 0, .0), -n))
-        o3 = objeto(nombre + '_mand', v3, t3, s.mats['piel'], col=cm(v3, n3), uvtri=True); vestir(o3, r.o, r.n, W3); s.pelos.append(pelo(nombre + '_p3', o3, v3, t3, n // 8, s.mats['pelo'], lambda p, n: np.where(n[:, 2] > .6, .0005, Lg['cara'] * .6), lambda p, n: np.tile(V(-1, 0, -.3), (len(p), 1)), cm, radio * .7, puntos=4, sem=9))
+        o3 = objeto(nombre + '_mand', v3, t3, s.mats['piel'], col=cm(v3, n3), uvtri=True); vestir(o3, r.o, r.n, W3); s.pelos.append(pelo(nombre + '_p3', o3, v3, t3, n // 8, s.mats['cara'], lambda p, n: np.where(n[:, 2] > .6, .0005, Lg['cara'] * .6), lambda p, n: np.tile(V(-1, 0, -.3), (len(p), 1)), cm, radio * .7, puntos=4, sem=9))
         # ---- ojos, párpados, nariz, dientes, lengua
         def rig(o, h): W = np.zeros((len(o.data.vertices), len(r.n)), 'f4'); W[:, ix(h)] = 1; vestir(o, r.o, r.n, W); s.partes.append(o); return o
         s.rig1 = rig; u, vv = np.meshgrid(np.linspace(0, np.pi, 33), np.linspace(0, 2 * np.pi, 48, endpoint=False), indexing='ij'); sp = np.stack([np.cos(u), np.sin(u) * np.cos(vv), np.sin(u) * np.sin(vv)], -1).reshape(-1, 3); q = [[i * 48 + j, i * 48 + (j + 1) % 48, (i + 1) * 48 + (j + 1) % 48, (i + 1) * 48 + j] for i in range(32) for j in range(48)]
@@ -108,7 +111,7 @@ class Animal:
         arr = [cono(O + V(xs, sg * ya, zcut + .004), -.019 if lb else -.011, .004, -.006) for sg in (1, -1)] + [cono(O + V(xs + .018, y, zcut + .003), -.009 if lb else -.005, .0035, 0) for y in np.linspace(-.015, .015, 5)] + [cono(O + V(xs - .03 - .016 * i, sg * (ya + .001 * i), zcut + .003), -.011, .006, 0) for sg in (1, -1) for i in range(4)]
         aba = [cono(O + V(xs + .012, sg * (ya - .005), zcut - .006), .021 if lb else .015, .005, -.004) for sg in (1, -1)] + [cono(O + V(xs + .02, y, zcut - .005), .008, .003, 0) for y in np.linspace(-.011, .011, 4)] + [cono(O + V(xs - .025 - .016 * i, sg * (ya - .003), zcut - .006), .010, .005, 0) for sg in (1, -1) for i in range(4)]
         rig(objeto(nombre + '_d1', *junta(arr), md), 'cabeza'); rig(objeto(nombre + '_d2', *junta(aba), md), 'mandibula')
-        ml = material(nombre + '_lengua', (.45, .10, .10), rug=.35, sss=.2); lc = O + V(xs - .055, 0, zcut - .005); v, _, t = malla(lambda p: elip(p, lc, (.075, .02 if lb else .027, .008)), lc - .1, lc + .1, .003); rig(objeto(nombre + '_lengua', v, t, ml), 'mandibula')
+        ml = material(nombre + '_lengua', (.45, .10, .10) if not lb else (.26, .075, .08), rug=.35, sss=.2); lc = O + V(xs - .055, 0, zcut - .005); v, _, t = malla(lambda p: elip(p, lc - V(.018 * lb, 0, .002 * lb), (.075 - .020 * lb, .02 if lb else .027, .008)), lc - .1, lc + .1, .003); rig(objeto(nombre + '_lengua', v, t, ml), 'mandibula')
         if collar: s._collar()
         s.L = {(h, l): np.linalg.norm(b[h + l] - a[h + l]) for h in ('brazo', 'ante', 'muslo', 'pierna') for l in 'LR'}
     def _collar(s):
@@ -143,8 +146,8 @@ class Animal:
         return np.where(boca[:, None], V(.05, .012, .012), c)
     # ---------- posturas. Todo en el marco del animal (x adelante); F lo lleva al mundo
     def reposo(s):
-        a = s.rig.a; P = s.P; r = dict(pos=V(P['pel'][0], 0, P['pel'][1]), giro=V(0, 0, 0), lomo=V(0, 0), pecho=V(0, 0), cuello=V(45 if not P['lobo'] else 28, 0), cabeza=V(0, 0, 0), boca=0., orejas=0., parp=0., cola=V(0, 0, 0, 0) if P['lobo'] else V(40, 25, 30, 35), colaY=0., pies={})
-        for l in 'LR': r['pies']['mano' + l] = (a['dedo' + l].copy(), 0., 0.); r['pies']['meta' + l] = (a['pie' + l].copy(), 0., 0.)
+        a = s.rig.a; P = s.P; r = dict(pos=V(P['pel'][0], 0, P['pel'][1]), giro=V(0, 0, 0), lomo=V(0, 0), pecho=V(0, 0), cuello=V(45 if not P['lobo'] else 28, 0), cabeza=V(0, 0, 0), boca=0., orejas=0., parp=0., cola=V(0, 0, 0, 0) if P['lobo'] else V(40, 25, 30, 35), colaY=0., pies={}, carga={}, vuelo={}, aire=1.)
+        for l in 'LR': r['pies']['mano' + l] = (a['dedo' + l].copy(), 0., 0.); r['pies']['meta' + l] = (a['pie' + l].copy(), 0., 0.); r['carga'].update({'mano' + l: .55, 'meta' + l: .55}); r['vuelo'].update({'mano' + l: 0., 'meta' + l: 0.})
         return r
     def matrices(s, p, F=None):
         a, b = s.rig.a, s.rig.b; M = {}; r = lambda g: rz(g[2]) @ ry(-g[0]) @ rx(g[1]); R = r(p['giro']); M['pelvis'] = M4(R, p['pos'], a['pelvis']); hij = lambda pa, h, R: M.__setitem__(h, M4(R, ap(M[pa], a[h]), a[h]))
@@ -153,29 +156,63 @@ class Animal:
         c = p['cabeza']; hij('cuello2', 'cabeza', rz(c[1]) @ ry(-c[0]) @ rx(c[2])); Rk = M['cabeza'][:3, :3]; hij('cabeza', 'mandibula', Rk @ ry(p['boca']))
         for l, sg in (('L', 1), ('R', -1)): hij('cabeza', 'oreja' + l, Rk @ (rz(sg * p['orejas'] * .7) @ ry(-p['orejas']) if s.P['lobo'] else rx(sg * p['orejas']))); hij('cabeza', 'parp' + l, Rk @ rz(sg * 22) @ ry(-85 + 118 * max(p['parp'], s.caido)) @ rz(-sg * 22))
         k = M['pelvis'][:3, :3]; pa = 'pelvis'
-        for i in range(4): k = k @ rz(p['colaY'] * (.6 + .3 * i)) @ ry(-p['cola'][i]); hij(pa, f'cola{i + 1}', k); pa = f'cola{i + 1}'
+        for i in range(4): k = k @ rz(np.ravel(p['colaY'])[min(i, np.size(p['colaY']) - 1)] * (.6 + .3 * i)) @ ry(-p['cola'][i]); hij(pa, f'cola{i + 1}', k); pa = f'cola{i + 1}'
         for l, sg in (('L', 1), ('R', -1)):
             for (h1, h2, h3, h4, pa, pol) in (('brazo', 'ante', 'mano', 'dedo', 'pecho', -1), ('muslo', 'pierna', 'meta', 'pie', 'pelvis', 1)):
                 B, pi, cu = p['pies'][h3 + l]; Rb = M[pa][:3, :3]; lat = Rb @ V(0, 1, 0); yaw = p.get('pyaw', {}).get(h3 + l, 0); Rf = p.get('Rpie', np.eye(3)) @ rz(yaw); S = ap(M[pa], a[h1 + l])
-                if pol < 0: al = (B - S) @ (Rb @ V(1, 0, 0)); S = S + Rb @ V(np.clip(al * .22, -.05, .09), 0, 0)
+                if pol < 0:   # el omóplato gira y sube con el peso; el hombro va detrás
+                    es = 'escap' + l; e0 = a[es]; pv = e0 + (a[h1 + l] - e0) * .36; q = Rb.T @ (B - S); th = np.clip(.50 * np.degrees(np.arctan2(q[0] + .055, max(-q[2], .12))), -15, 17); ca = p['carga'][h3 + l] - .5
+                    M[es] = M4(Rb @ ry(-th) @ rx(-sg * 3 * ca), ap(M[pa], pv + V(0, sg * .004 * ca, .026 * ca)), pv); S = ap(M[es], a[h1 + l])
                 Rm = Rf @ ry(pi); W = B + Rm @ (a[h3 + l] - b[h3 + l]); E, W = ik(S, W, s.L[(h1, l)], s.L[(h2, l)], Rb @ V(pol, p.get('abre', 0) * sg, 0)); M[h1 + l] = M4(gira(b[h1 + l] - a[h1 + l], V(0, 1, 0), E - S, lat), S, a[h1 + l]); M[h2 + l] = M4(gira(b[h2 + l] - a[h2 + l], V(0, 1, 0), W - E, lat), E, a[h2 + l]); M[h3 + l] = M4(Rm, W, a[h3 + l]); M[h4 + l] = M4(Rf @ ry(cu), ap(M[h3 + l], a[h4 + l]), a[h4 + l])
         if F is not None: M = {h: F @ m for h, m in M.items()}
         return M
-    def poner(s, p, F, f): M = s.matrices(p, F); s.rig.poner(M, f); s.M = M; return M
+    def poner(s, p, F, f): M = s.matrices(p, F); s.rig.poner(M, f); s.mus.poner(M, p, f); s.M = M; return M
 def marco(x, y, z, yaw): M = np.eye(4); M[:3, :3] = rz(yaw); M[:3, 3] = (x, y, z); return M
 def paso(fa, duty, zanc, alto, curl=55):
     """fase 0..1 de una pata: (dx, dz, giro del pie, dedos)"""
     fa = fa % 1
     if fa < duty: u = fa / duty; return zanc * duty * (.5 - u), 0., 38 * ss(.6, 1, u), 0.
     u = (fa - duty) / (1 - duty); return zanc * duty * (-.5 + ss(0, 1, u)), alto * np.sin(np.pi * u ** .8), 38 + (curl - 38) * ss(0, .35, u) - curl * ss(.45, 1, u), 60 * np.sin(np.pi * min(u * 1.3, 1))
+def ciclo(x, y):
+    """curva suave que se repite cada vuelta"""
+    x, y = np.array(x, 'f8'), np.array(y, 'f8'); return PchipInterpolator(np.r_[x[-3:] - 1, x, x[:3] + 1], np.r_[y[-3:], y, y[:3]])
+_C = {}
+def pata(fa, duty, zanc, alto, del_, doblez=1.):
+    """fase 0..1 (0 = pisa). Devuelve (dx, dz, giro del metacarpo, dedos, carga, vuelo). Apoya plana, rueda sobre los dedos,
+    se recoge deprisa, se estira y vuelve a pisar yendo ya hacia atrás a la velocidad del suelo"""
+    k = (duty, del_, doblez)
+    if k not in _C:
+        S_ = lambda u: u * duty; W = lambda u: duty + u * (1 - duty); q = doblez
+        x = [S_(.02), S_(.12), S_(.4), S_(.68), S_(.90), W(.0), W(.14), W(.30), W(.48), W(.68), W(.86), W(.96)]
+        gi = ([-15, -12, -5, 5, 22, 40, 74 * q, 98 * q, 80 * q, 30, -8, -16] if del_ else [-13, -11, -6, 3, 17, 34, 52 * q, 62 * q, 46 * q, 14, -9, -14])
+        cu = ([-3, 0, 0, 0, 5, 26, 72 * q, 104 * q, 92 * q, 38, -10, -13] if del_ else [-3, 0, 0, 0, 5, 28, 58 * q, 74 * q, 54 * q, 14, -12, -12])
+        dz = ([0, 0, 0, 0, .008, .030, .60, .97, .93, .46, .10, .02] if del_ else [0, 0, 0, 0, .009, .032, .55, .93, 1.0, .56, .13, .02])
+        _C[k] = [ciclo(x, y) for y in (gi, cu, dz)]
+    fa = fa % 1; gi, cu, dz = (float(c(fa)) for c in _C[k]); z = dz * (alto if fa > duty else 1.) + (0 if fa <= duty else .031 * (1 - alto) * max(0, 1 - (fa - duty) / (1 - duty) * 6)); R = zanc * duty
+    if fa < duty: u = fa / duty; ca = np.sin(np.pi * u) ** .55 * (1 + .30 * np.exp(-((u - .16) / .10) ** 2)); return R * (.5 - u), z, gi, cu, ca, 0.
+    u = (fa - duty) / (1 - duty); m = -zanc * (1 - duty) / R; h00, h10, h01, h11 = 2 * u ** 3 - 3 * u ** 2 + 1, u ** 3 - 2 * u ** 2 + u, -2 * u ** 3 + 3 * u ** 2, u ** 3 - u ** 2
+    return R * (-.5 * h00 + m * .8 * h10 + .5 * h01 + m * .8 * h11), z, gi, cu, 0., np.sin(np.pi * u)
+def patas(p, fa, lista, duty, zanc, alto, junta=.0, doblez=1.):
+    """pone las cuatro patas; junta = cuánto se acercan las huellas a la línea del centro"""
+    p['carga'], p['vuelo'] = {}, {}
+    for h, f, ad in lista:
+        d = h[1] == 'a'; sg = 1 if h[-1] == 'L' else -1; dx, dz, gi, cu, ca, vu = pata(fa + f, duty, zanc, alto * (1. if d else .82), d, doblez); B = p['pies'][h][0]
+        p['pies'][h] = (B + V(dx + ad, -sg * junta * (1 - .55 * vu), dz), gi, cu); p['carga'][h] = float(ca); p['vuelo'][h] = float(vu)
+    return p
 def andar(an, t, T=1.0, zanc=.80, alto=.10, baja=0.):
-    """paso de cuatro tiempos; devuelve la postura. Avanza zanc/T por segundo"""
-    p = an.reposo(); fa = t / T; w = 2 * np.pi * fa; p['pos'] = p['pos'] + V(0, .012 * np.sin(w), -.02 - baja + .010 * np.cos(2 * w)); p['giro'] = V(1.2 * np.sin(2 * w), 2.5 * np.sin(w), 3 * np.sin(w)); p['pecho'] = V(0, -5 * np.sin(w)); p['cuello'] = p['cuello'] + V(3 * np.sin(2 * w + .6), 0); p['cola'] = V(8, 0, -4, -6); p['colaY'] = 7 * np.sin(w)
-    for h, f in (('metaL', 0), ('manoL', .25), ('metaR', .5), ('manoR', .75)): dx, dz, gi, cu = paso(fa + f, .62, zanc, alto); B = p['pies'][h][0]; p['pies'][h] = (B + V(dx, 0, dz), gi, cu)
-    return p
+    """paso de cuatro tiempos en secuencia lateral, como perros y lobos: trasera izquierda, delantera izquierda, trasera
+    derecha, delantera derecha. Avanza zanc/T por segundo"""
+    p = an.reposo(); fa = t / T; w = 2 * np.pi * fa; D = .64; r = zanc / .75; fd = -.21; C = lambda f0, n=1: np.cos(n * (w - 2 * np.pi * f0))   # C = 1 en la fase f0
+    ma, md = D / 2, D / 2 - fd                                     # a mitad de su apoyo la pata está vertical y el cuerpo, en lo más alto
+    zp, zp2 = .013 * r * C(ma, 2), .015 * r * C(md, 2)             # caderas y cruz suben y bajan a destiempo
+    p['pos'] = p['pos'] + V(.008 * C(ma + .12, 2), .016 * C(ma), -.030 - .020 * max(r - .8, 0) - baja + zp)
+    p['giro'] = V(np.degrees(np.arctan2(zp2 - zp, .5)), 4.2 * C(ma + .03) * r, -5.0 * C(-.02) * r)    # la cadera cae del lado que va por el aire y adelanta esa pata
+    p['lomo'] = V(1.0 * C(ma - .1, 2), 5.5 * C(.05) * r); p['pecho'] = V(.8 * C(md - .1, 2), 4.5 * C(.16) * r)   # el lomo serpentea y la cruz gira al revés que la cadera
+    p['cuello'] = p['cuello'] + V(-3.2 * C(md + .07, 2) * r, -2.0 * C(.20)); p['cabeza'] = V(2.0 * C(md + .15, 2) * r, 1.2 * C(.26), 0)
+    p['rolc'] = -1.5 * C(md); p['orejas'] = p['orejas'] + 3 * C(md + .18, 2)
+    p['cola'] = p['cola'] * .35 + V(8, 0, -4, -6) + V(*[1.5 * C(ma + .1 + .06 * i, 2) for i in range(4)]); p['colaY'] = V(*[8 * C(.02 + .09 * i) for i in range(4)])
+    return patas(p, fa, (('metaL', 0, 0), ('manoL', fd, .012), ('metaR', .5, 0), ('manoR', .5 + fd, .012)), D, zanc, alto, .030, .88)
 def galope(an, t, T=.46, zanc=2.5, fuerza=1.):
-    p = an.reposo(); fa = t / T; w = 2 * np.pi * fa; c = np.cos(w - .9)  # c=1: recogido
-    p['pos'] = p['pos'] + V(.03 * c, 0, -.05 + .045 * np.sin(w + .5)); p['giro'] = V(-7 * np.sin(w - .35) * fuerza, 2 * np.sin(w), 0); p['lomo'] = V(-13 * c + 3, 0) * fuerza; p['pecho'] = V(-6 * c + 2, 0) * fuerza; p['cuello'] = V(30 + 7 * np.sin(w + .4), 0); p['cabeza'] = V(-3 + 4 * np.sin(w + .2), 0, 0); p['orejas'] = 25 + 18 * np.sin(w + 1.6); p['boca'] = 13 + 4 * np.sin(w); p['cola'] = V(42 + 10 * np.sin(w), 18 * np.sin(w - .7), 14 * np.sin(w - 1.3), 14 * np.sin(w - 1.9))
-    for h, f, d in (('metaL', .0, .30), ('metaR', -.09, .30), ('manoL', -.47, .27), ('manoR', -.60, .27)):
-        dx, dz, gi, cu = paso(fa + f, d, zanc * .8, .20 if h[1] == 'e' else .24, 75); B = p['pies'][h][0]; p['pies'][h] = (B + V(dx + (.10 if h[1] == 'e' else .06), 0, dz), gi, cu)
-    return p
+    p = an.reposo(); fa = t / T; w = 2 * np.pi * fa; c = np.cos(w - .25)  # c=1: recogido, con las traseras adelantadas
+    p['pos'] = p['pos'] + V(.03 * c, 0, -.062 - .034 * np.sin(w - .1)); p['giro'] = V((4.5 * np.sin(w - .45) + 10.5 * c - 2.6) * fuerza, 2.5 * np.sin(w), 0); p['lomo'] = V(-15 * c + 3, 2 * np.sin(w)) * fuerza; p['pecho'] = V(-8 * c + 2, 0) * fuerza; p['cuello'] = V(30 + 7 * np.sin(w + .4), 0); p['cabeza'] = V(-3 + 4 * np.sin(w + .2), 0, 0); p['orejas'] = 25 + 18 * np.sin(w + 1.6); p['boca'] = 13 + 4 * np.sin(w); p['cola'] = V(42 + 10 * np.sin(w), 18 * np.sin(w - .7), 14 * np.sin(w - 1.3), 14 * np.sin(w - 1.9))
+    return patas(p, fa, (('metaL', .0, .10), ('metaR', -.09, .10), ('manoL', -.47, .0), ('manoR', -.60, .0)), .285, zanc * .8, .25, .035, 1.05)

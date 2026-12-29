@@ -49,13 +49,16 @@ def puffs(im, Z, c, cams, i, col):
             if z[0] > .4: mancha(im, x[0], y[0], r, .13 * f * (1 - a / 1.45) ** 1.4 * min(1, a * 14 + .25), col, Z, z[0], .9)
         if a < .85:
             for k, (px, py, pz, f) in enumerate(m['polvo']):
-                rg = np.random.default_rng(j * 97 + k * 7 + 5); n = max(1, int(f * 5)) if rg.random() < f * 2 else 0; v = rg.normal(size=(n, 3)) * [.75, .75, .5] + [0, 0, 1.35]; p = np.array([px, py, pz]) + v * a - [[0, 0, 4.2 * a * a]]; 
+                rg = np.random.default_rng(j * 97 + k * 7 + 5); n = max(1, int(f * 5)) if rg.random() < f * 2 else 0; v = rg.normal(size=(n, 3)) * [.75, .75, .5] + [0, 0, 1.35]; g_ = f >= 4
+                if g_: n = 110; v = rg.normal(size=(n, 3)) * [1.5, .9, 1.1] + [0, 0, .7]     # golpe fuerte: rocío fino y nube
+                p = np.array([px, py, pz]) + v * (a if not g_ else .32 * (1 - np.exp(-a * 5))) - [[0, 0, (4.2 if not g_ else 2.2) * a * a]]
+
                 if n:
                     x, y, z = c.pro(p)
                     for q in range(n):
-                        if z[q] > .4 and p[q, 2] > -.05: mancha(im, x[q], y[q], rg.uniform(.005, .016) / z[q] * c.f + .4, .85 * (1 - a / .85) ** .5, np.array(col) * 1.25, Z, z[q], 1.6)
+                        if z[q] > .4 and p[q, 2] > -.05: mancha(im, x[q], y[q], (rg.uniform(.005, .016) if not g_ else rg.uniform(.002, .008)) / z[q] * c.f + .4, .85 * (1 - a / .85) ** (.5 if not g_ else 1.5), np.array(col) * 1.25, Z, z[q], 1.6)
                     x, y, z = c.pro([[px, py, pz + .12 + .1 * a]]); 
-                    if z[0] > .4: mancha(im, x[0], y[0], (.06 + .30 * a) / z[0] * c.f, .07 * min(f, 2) * (1 - a / .85), col, Z, z[0] - .15, 1.)
+                    if z[0] > .4: mancha(im, x[0], y[0], (.06 + (.30 if not g_ else .75) * a) / z[0] * c.f, .07 * min(f, 2) * (1 - a / .85), col, Z, z[0] - .15, 1.)
 def ojos(im, Z, c, m):
     G = np.zeros_like(im)
     for px, py, pz, k, r, g, b, nx, ny, nz in m['ojos']:

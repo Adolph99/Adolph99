@@ -10,7 +10,7 @@ for i in range(-1, N + 1):
     if i in todos: m = anim(max(i, 0) / FPS if i < N else N / FPS, i + 2)
     if 0 <= i < N and i in todos: mk.append(m)
 c = s.camera; s.render.engine = 'CYCLES'; s.cycles.samples = mu; s.cycles.use_denoising = True; s.cycles.denoiser = 'OPENIMAGEDENOISE'; s.cycles.max_bounces = 4; s.cycles.diffuse_bounces = 2; s.cycles.glossy_bounces = 2; s.cycles.transmission_bounces = 3; s.cycles.use_adaptive_sampling = True; s.cycles.adaptive_threshold = .03; s.cycles.caustics_reflective = s.cycles.caustics_refractive = False; s.cycles.sample_clamp_indirect = 3
-s.render.resolution_x, s.render.resolution_y = ancho, ancho * 16 // 9; s.render.use_persistent_data = False; LENTOS = '01 02 05 06 07 10 14 15 16 17 18'.split(); s.render.use_motion_blur = mu > 6 and q not in LENTOS; s.render.motion_blur_shutter = .45; s.view_layers[0].use_pass_z = True
+s.render.resolution_x, s.render.resolution_y = ancho, ancho * 16 // 9; s.render.use_persistent_data = False; LENTOS = '01 02 05 07 10 14 15 16 17 18'.split(); s.render.use_motion_blur = mu > 6 and q not in LENTOS; s.render.motion_blur_shutter = .45; s.view_layers[0].use_pass_z = True
 im = s.render.image_settings; 
 if hasattr(im, 'media_type'): im.media_type = 'MULTI_LAYER_IMAGE'
 im.file_format = 'OPEN_EXR_MULTILAYER'; im.color_depth = '16'; im.exr_codec = 'DWAA'

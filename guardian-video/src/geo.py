@@ -34,11 +34,18 @@ def malla(f, lo, hi, paso):
     a, b, c = v[t[:, 0]], v[t[:, 1]], v[t[:, 2]]
     if (np.einsum('ij,ij->i', np.cross(b - a, c - a), N[t[:, 0]]) < 0).mean() > .5: t = t[:, ::-1]
     return v, N.astype('f4'), t.astype('i4')
-def pesos(P, piezas, huesos, k=.02):
+def pesos(P, piezas, huesos, k=.02, nh=4):
     W = np.zeros((len(P), len(huesos)), 'f4')
     for h, f in piezas: j = huesos.index(h); W[:, j] = np.maximum(W[:, j], np.exp(-np.clip(f(P), -.02, 9) / k))
-    i = np.argsort(-W, 1)[:, :4]; w = np.take_along_axis(W, i, 1) ** 1.5 + 1e-9; w /= w.sum(1, keepdims=True)
+    i = np.argsort(-W, 1)[:, :nh]; w = np.take_along_axis(W, i, 1) ** 1.5 + 1e-9; w /= w.sum(1, keepdims=True)
     R = np.zeros_like(W); np.put_along_axis(R, i, w.astype('f4'), 1); return R
+def suaviza(W, t, n=8, normal=True):
+    """reparte los pesos por la malla para que la piel resbale sobre las articulaciones"""
+    from scipy.sparse import coo_matrix, diags
+    i = np.r_[t[:, 0], t[:, 1], t[:, 2], t[:, 1], t[:, 2], t[:, 0]]; j = np.r_[t[:, 1], t[:, 2], t[:, 0], t[:, 0], t[:, 1], t[:, 2]]; A = coo_matrix((np.ones(len(i), 'f4'), (i, j)), shape=(len(W),) * 2).tocsr(); A = diags(1 / np.maximum(np.asarray(A.sum(1)).ravel(), 1)) @ A
+    for _ in range(n): W = .5 * W + .5 * (A @ W)
+    if not normal: return W
+    i = np.argsort(-W, 1)[:, :9]; w = np.take_along_axis(W, i, 1); R = np.zeros_like(W); np.put_along_axis(R, i, (w / w.sum(1, keepdims=True)).astype('f4'), 1); return R
 def ruido(p, s=1., sem=0, oct=3):
     """ruido de valor suave en 3D"""
     p = np.asarray(p, 'f8') * s; r = np.zeros(p.shape[:-1]); a = 1.; tot = 0
@@ -67,17 +74,20 @@ def objeto(nombre, v, t, mat=None, col=None, uvtri=False, liso=True, attrs=None)
     return nuevo(nombre, m)
 def vestir(o, arm, huesos, W):
     for j, h in enumerate(huesos):
-        g = o.vertex_groups.new(name=h); w = W[:, j]; idx = np.nonzero(w > .004)[0]
+        g = o.vertex_groups.new(name=h); w = W[:, j]; idx = np.nonzero(w > .001)[0]
         # agrupa por peso redondeado para no llamar vértice a vértice
-        q = np.round(w[idx] * 100).astype(int)
+        q = np.round(w[idx] * 600).astype(int)
         for u in np.unique(q): 
-            if u: g.add(idx[q == u].tolist(), u / 100, 'REPLACE')
+            if u: g.add(idx[q == u].tolist(), u / 600, 'REPLACE')
     o.modifiers.new('arm', 'ARMATURE').object = arm; o.parent = arm
-def _nodos_deforma():
-    if 'sigue' in bpy.data.node_groups: return bpy.data.node_groups['sigue']
-    g = bpy.data.node_groups.new('sigue', 'GeometryNodeTree'); g.interface.new_socket('G', in_out='INPUT', socket_type='NodeSocketGeometry'); g.interface.new_socket('G', in_out='OUTPUT', socket_type='NodeSocketGeometry')
+def _nodos_deforma(sup):
+    g = bpy.data.node_groups.new('sigue_' + sup.name, 'GeometryNodeTree'); g.interface.new_socket('G', in_out='INPUT', socket_type='NodeSocketGeometry'); g.interface.new_socket('G', in_out='OUTPUT', socket_type='NodeSocketGeometry')
     a, d, b = g.nodes.new('NodeGroupInput'), g.nodes.new('GeometryNodeDeformCurvesOnSurface'), g.nodes.new('NodeGroupOutput')
-    g.links.new(a.outputs[0], d.inputs[0]); g.links.new(d.outputs[0], b.inputs[0]); return g
+    N = g.nodes.new; L = g.links.new; oi = N('GeometryNodeObjectInfo'); oi.inputs['Object'].default_value = sup; no = N('GeometryNodeInputNormal'); su = N('GeometryNodeSampleUVSurface'); su.data_type = 'FLOAT_VECTOR'
+    def at(k): x = N('GeometryNodeInputNamedAttribute'); x.data_type = 'FLOAT_VECTOR'; x.inputs['Name'].default_value = k; return x.outputs['Attribute']
+    nm = lambda k: [i for i in su.inputs if i.name == k and i.enabled][0]
+    L(oi.outputs['Geometry'], su.inputs[0]); L(no.outputs[0], nm('Value')); L(at('UVMap'), [i for i in su.inputs if 'UV Map' in i.name or i.name == 'Source UV Map'][0]); L(at('surface_uv_coordinate'), nm('Sample UV'))
+    st = N('GeometryNodeStoreNamedAttribute'); st.data_type = 'FLOAT_VECTOR'; st.domain = 'CURVE'; st.inputs['Name'].default_value = 'npiel'; L(a.outputs[0], d.inputs[0]); L(d.outputs[0], st.inputs['Geometry']); L([o for o in su.outputs if o.name == 'Value' and o.enabled][0], [i for i in st.inputs if i.name == 'Value' and i.enabled][0]); L(st.outputs[0], b.inputs[0]); return g
 def pelo(nombre, sup, v, t, n, mat, largo, dirf, colf, radio=.0007, puntos=5, sem=1, dens=None, rizo=.12, mechon=.25, nmech=None, cae=.0, sigue=True):
     """mechones peinados en reposo; largo(p,n), dirf(p,n) y colf(p,n) reciben arrays"""
     n = int(n * PELO); radio = radio * PELO ** -.42; rg = np.random.default_rng(sem); A = v[t]; ar = np.linalg.norm(np.cross(A[:, 1] - A[:, 0], A[:, 2] - A[:, 0]), axis=1)
@@ -104,7 +114,7 @@ def pelo(nombre, sup, v, t, n, mat, largo, dirf, colf, radio=.0007, puntos=5, se
         uv = base + (bc @ np.array([[.1, .1], [.9, .1], [.1, .9]])) / gg
         cu.attributes.new('surface_uv_coordinate', 'FLOAT2', 'CURVE').data.foreach_set('vector', uv.astype('f4').ravel())
         cu.surface = sup; cu.surface_uv_map = 'UVMap'; sup.add_rest_position_attribute = True
-        o.modifiers.new('sigue', 'NODES').node_group = _nodos_deforma(); o.parent = sup.parent
+        o.modifiers.new('sigue', 'NODES').node_group = _nodos_deforma(sup); o.parent = sup.parent
     return o
 class Rig:
     """huesos sueltos: cada uno recibe su matriz en el espacio del personaje"""
@@ -159,11 +169,14 @@ def material(nombre, color=(.8, .8, .8), rug=.6, attr=None, sss=0, emi=0, spec=.
     if bump:
         n = nt.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = bs; n.inputs['Detail'].default_value = 5; bb = nt.nodes.new('ShaderNodeBump'); bb.inputs['Strength'].default_value = bump; bb.inputs['Distance'].default_value = .01; L(n.outputs[0], bb.inputs['Height']); L(bb.outputs[0], b.inputs['Normal'])
     return m
-def mat_pelo(nombre, rug=.45, nieve=0., brillo=.35):
+def mat_pelo(nombre, rug=.45, nieve=0., brillo=.35, forma=.8):
     m = bpy.data.materials.new(nombre); nt = m.node_tree if m.node_tree else (setattr(m, 'use_nodes', True), m.node_tree)[1]; nt.nodes.remove(nt.nodes['Principled BSDF']); L = nt.links.new; out = nt.nodes['Material Output']
     a = nt.nodes.new('ShaderNodeAttribute'); a.attribute_name = 'col'; u = nt.nodes.new('ShaderNodeAttribute'); u.attribute_name = 'arriba'
     v = nt.nodes.new('ShaderNodeValue'); v.name = 'nieve'; v.outputs[0].default_value = nieve
     k = nt.nodes.new('ShaderNodeMapRange'); L(u.outputs['Fac'], k.inputs[0]); s1 = nt.nodes.new('ShaderNodeMath'); s1.operation = 'SUBTRACT'; s1.inputs[0].default_value = 1.6; vm = nt.nodes.new('ShaderNodeMath'); vm.operation = 'MULTIPLY'; vm.inputs[1].default_value = 1.6; L(v.outputs[0], vm.inputs[0]); L(vm.outputs[0], s1.inputs[1]); s2 = nt.nodes.new('ShaderNodeMath'); s2.operation = 'ADD'; s2.inputs[1].default_value = .3; L(s1.outputs[0], s2.inputs[0]); L(s1.outputs[0], k.inputs[1]); L(s2.outputs[0], k.inputs[2])
     x = nt.nodes.new('ShaderNodeMix'); x.data_type = 'RGBA'; L(k.outputs[0], x.inputs[0]); L(a.outputs['Color'], x.inputs[6]); x.inputs[7].default_value = (.8, .84, .9, 1)
     h = nt.nodes.new('ShaderNodeBsdfHairPrincipled'); h.parametrization = 'COLOR'; L(x.outputs[2], h.inputs['Color']); h.inputs['Roughness'].default_value = rug; h.inputs['Radial Roughness'].default_value = .5
-    d = nt.nodes.new('ShaderNodeBsdfDiffuse'); L(x.outputs[2], d.inputs[0]); mz = nt.nodes.new('ShaderNodeMixShader'); mz.inputs[0].default_value = 1 - brillo; L(h.outputs[0], mz.inputs[1]); L(d.outputs[0], mz.inputs[2]); L(mz.outputs[0], out.inputs[0]); return m
+    d = nt.nodes.new('ShaderNodeBsdfDiffuse'); L(x.outputs[2], d.inputs[0])
+    np_ = nt.nodes.new('ShaderNodeAttribute'); np_.attribute_name = 'npiel'; ge = nt.nodes.new('ShaderNodeNewGeometry'); le = nt.nodes.new('ShaderNodeVectorMath'); le.operation = 'LENGTH'; L(np_.outputs['Vector'], le.inputs[0]); mu = nt.nodes.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'; mu.use_clamp = True; mu.inputs[1].default_value = forma; L(le.outputs['Value'], mu.inputs[0])
+    mn = nt.nodes.new('ShaderNodeMix'); mn.data_type = 'VECTOR'; L(mu.outputs[0], mn.inputs[0]); L(ge.outputs['Normal'], mn.inputs[4]); L(np_.outputs['Vector'], mn.inputs[5]); nn = nt.nodes.new('ShaderNodeVectorMath'); nn.operation = 'NORMALIZE'; L(mn.outputs[1], nn.inputs[0]); L(nn.outputs[0], d.inputs['Normal'])
+    mz = nt.nodes.new('ShaderNodeMixShader'); mz.inputs[0].default_value = 1 - brillo; L(h.outputs[0], mz.inputs[1]); L(d.outputs[0], mz.inputs[2]); L(mz.outputs[0], out.inputs[0]); return m

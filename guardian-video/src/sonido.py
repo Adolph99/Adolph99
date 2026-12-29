@@ -34,12 +34,13 @@ def main(sal):
     for q, T_ in ((3, .46), (4, .46 / .62)):
         d = D[q - 1]; t = 0
         while t < d - .1:
-            for k, o in enumerate((0, .09, .40, .53)): pon(crujido(), P(q, t + o * T_), -11 - 2 * (k % 2)); pon(boom(70, .25), P(q, t + o * T_), -19)
+            for k, o in enumerate((0, .09, .47, .60)): pon(crujido(), P(q, t + o * T_), -11 - 2 * (k % 2)); pon(boom(70, .25), P(q, t + o * T_), -19)
             pon(jadeo(.17), P(q, t + .2 * T_), -19); t += T_
     la = lee('latido'); lt = norma(np.r_[boom(52, .16), np.zeros(int(.07 * SR)), boom(46, .22) * .75])
     for i in range(9): pon(lt, P(5, .2 + i * .66), -8)
     for i in range(4): pon(jadeo(.32), P(5, .1 + i * .8), -25)
-    for i in range(7): pon(crujido(), P(6, .2 + i * .50), -14)
+    for i in range(3):      # paso de cuatro tiempos: trasera, delantera, trasera, delantera
+        for k, o in enumerate((0, .21, .50, .71)): t = (i + o) * 1.05; t < 3.35 and pon(crujido(), P(6, t + .02), -13 - 2.5 * (k % 2 == 0))
     pon(grunido(2.6, 58), P(6, .7), -13); pon(grunido(2.3, 64, 1), P(7, .05), -12, -.3); pon(grunido(2.2, 74, 2), P(7, .2), -13, .5)
     pon(grunido(1.3, 88, 1, 1.6), P(8, .05), -9); pon(lee('aire_largo'), P(8, .25), -5)
     pon(lee('aire'), P(9, .15), -5); go = lee('golpe'); pon(go, hit - .01, -1); pon(boom(40, 2.2), hit, -1); pon(ladrido(230), hit + .02, -9); pon(crujido(1.), hit + .5, -8)
@@ -47,7 +48,8 @@ def main(sal):
     for q, a in ((11, (.05, .5, .85)), (12, (.0, .4)), (13, (.1, .6, 1.05))):
         for i, t in enumerate(a): pon(grunido(.42, 80 + 18 * i, i, 1.8), P(q, t), -11, (-.4, .3, 0)[i]); pon(boom(55, .7), P(q, t + .05), -6); pon(crujido(), P(q, t + .1), -8)
     pon(ladrido(260), P(12, .1), -9); pon(ladrido(285), P(13, .35), -10); pon(boom(38, 3.), P(13, 1.5), -4)
-    for i, t in enumerate((.25, .80, 1.55, 2.2)): pon(crujido(), P(14, t), -13)
+    for i in range(2):
+        for o, g in ((0, -15), (.21, -12), (.50, -15), (.71, -18)): t = (i + o) * 1.35; t < 2.35 and pon(crujido(), P(14, t + .02), g)     # la pata mala pisa más flojo
     for i in range(3): pon(jadeo(.45), P(14, .5 + i * 1.0), -24)
     pon(lee('tela')[int(2 * SR):int(3.4 * SR)], P(14, 2.3), -17)
     for t, g in ((.25, -7), (1.05, -8), (1.95, -9.5), (3.05, -12)): pon(lt, P(15, t), g)      # el corazón se apaga

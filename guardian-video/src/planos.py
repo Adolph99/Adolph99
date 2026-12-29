@@ -28,28 +28,32 @@ def polvo_patas(m, an, k, zmax=.10):
     for h in ('dedoL', 'dedoR', 'pieL', 'pieR'):
         q = ap(an.M[h], an.rig.a[h])
         if q[2] - S(q[0], q[1]) < zmax: m.pisa(q, k)
+def pesa(p, mano, meta, aire=None):
+    p['carga'] = {k + l: v for l in 'LR' for k, v in (('mano', mano), ('meta', meta))}
+    if aire is not None: p['aire'] = aire
+    return p
 def grunir(an, t, fase=0., boca=9, baja=.07):
-    p = an.reposo(); w = tiembla(t + fase, .003); p['pos'] = p['pos'] + V(-.04, 0, -baja) + w; p['giro'] = V(-5, 0, 0); p['pecho'] = V(-3, 2 * np.sin(t * 1.3 + fase)); p['cuello'] = V(8 + 2 * np.sin(t * 2 + fase), 4 * np.sin(t * 1.1 + fase)); p['cabeza'] = V(-4 + 1.5 * np.sin(t * 9 + fase), 5 * np.sin(t * 1.1 + fase), 0); p['boca'] = boca + 2.5 * np.sin(t * 16 + fase); p['orejas'] = 38.; p['cola'] = V(10, 5, 0, 0); p['parp'] = .5
+    p = pesa(an.reposo(), .85 + .12 * np.sin(t * 9 + fase), .85, 1.5); w = tiembla(t + fase, .003); p['pos'] = p['pos'] + V(-.04, 0, -baja) + w; p['giro'] = V(-5, 0, 0); p['pecho'] = V(-3, 2 * np.sin(t * 1.3 + fase)); p['cuello'] = V(8 + 2 * np.sin(t * 2 + fase), 4 * np.sin(t * 1.1 + fase)); p['cabeza'] = V(-4 + 1.5 * np.sin(t * 9 + fase), 5 * np.sin(t * 1.1 + fase), 0); p['boca'] = boca + 2.5 * np.sin(t * 16 + fase); p['orejas'] = 38.; p['cola'] = V(10, 5, 0, 0); p['parp'] = .5
     for h, d in (('manoL', .10), ('manoR', -.02), ('metaL', -.10), ('metaR', .04)): B, a, c = p['pies'][h]; p['pies'][h] = (B + V(d, .03 if h[-1] == 'L' else -.03, 0), a, c)
     return p
 def salto(an, u):
     """u 0..1: despegue, vuelo, caída"""
-    p = an.reposo(); e = np.sin(np.pi * u); p['giro'] = V(26 - 50 * u, 0, 0); p['lomo'] = V(6 - 10 * u, 0); p['pecho'] = V(8 - 6 * u, 0); p['cuello'] = V(18 - 25 * u, 0); p['cabeza'] = V(4 - 14 * u, 0, 0); p['boca'] = 34.; p['orejas'] = 40.; p['cola'] = V(35, 5, -10, -10); p['parp'] = .3; R = rz(0) @ ry(-p['giro'][0]); O = p['pos']
+    p = pesa(an.reposo(), .25 + .8 * float(ss(.75, 1, u)), 1.25 * float(1 - ss(.15, .5, u)) + .1); e = np.sin(np.pi * u); p['giro'] = V(26 - 50 * u, 0, 0); p['lomo'] = V(6 - 10 * u, 0); p['pecho'] = V(8 - 6 * u, 0); p['cuello'] = V(18 - 25 * u, 0); p['cabeza'] = V(4 - 14 * u, 0, 0); p['boca'] = 34.; p['orejas'] = 40.; p['cola'] = V(35, 5, -10, -10); p['parp'] = .3; R = rz(0) @ ry(-p['giro'][0]); O = p['pos']
     for l, g in (('L', 1), ('R', -1)):
         d = .06 * g; a = an.rig.a; p['pies']['mano' + l] = (O + R @ (a['dedo' + l] - O + V(.34 + d, 0, .30 - .12 * u)), 28 - 30 * u, 20.); p['pies']['meta' + l] = (O + R @ (a['pie' + l] - O + V(-.34 + d + .45 * u ** 2, 0, .06 + .12 * e)), 75 - 60 * u, 50 * (1 - u))
     return p
 def tumbado(an, sem=0, lado=1):
-    rg = np.random.default_rng(sem); p = an.reposo(); rol = 84 * lado; p['pos'] = V(-.42, 0, .13); p['giro'] = V(0, rol, 0); p['lomo'] = V(-8 + rg.uniform(-6, 6), 0); p['pecho'] = V(-6, 0); p['cuello'] = V(-2, 0); p['rolc'] = rol; p['cabeza'] = V(-4, rg.uniform(-14, 14), rol); p['parp'] = 1.; p['boca'] = 5.; p['orejas'] = 20.; R = rx(rol); p['Rpie'] = R; O = an.reposo()['pos']; p['cola'] = V(10, 5, 5, 0)
+    rg = np.random.default_rng(sem); p = pesa(an.reposo(), .2, .2, 0.); rol = 84 * lado; p['pos'] = V(-.42, 0, .13); p['giro'] = V(0, rol, 0); p['lomo'] = V(-8 + rg.uniform(-6, 6), 0); p['pecho'] = V(-6, 0); p['cuello'] = V(-2, 0); p['rolc'] = rol; p['cabeza'] = V(-4, rg.uniform(-14, 14), rol); p['parp'] = 1.; p['boca'] = 5.; p['orejas'] = 20.; R = rx(rol); p['Rpie'] = R; O = an.reposo()['pos']; p['cola'] = V(10, 5, 5, 0)
     for h, (B, _, _) in list(p['pies'].items()): p['pies'][h] = (p['pos'] + R @ (B - O + V(rg.uniform(-.12, .16), 0, rg.uniform(.04, .16))), rg.uniform(0, 30), 25.)
     return p
 def echado(an, t=0., alto=1.):
     """esfinge; alto = cabeza levantada"""
-    p = an.reposo(); r = .006 * np.sin(2 * np.pi * t / 2.2); p['pos'] = V(-.42, 0, .20); p['giro'] = V(3, 0, 0); p['lomo'] = V(3, 0); p['pecho'] = V(r * 200, 0); p['cuello'] = V(-18 + 66 * alto, 0); p['cabeza'] = V(-8 * (1 - alto), 0, 0); p['cola'] = V(5, 10, 12, 10); p['colaY'] = 22.; p['abre'] = .8
+    p = pesa(an.reposo(), .2, .2); r = .006 * np.sin(2 * np.pi * t / 2.2); p['pos'] = V(-.42, 0, .20); p['giro'] = V(3, 0, 0); p['lomo'] = V(3, 0); p['pecho'] = V(r * 200, 0); p['cuello'] = V(-18 + 66 * alto, 0); p['cabeza'] = V(-8 * (1 - alto), 0, 0); p['cola'] = V(5, 10, 12, 10); p['colaY'] = 22.; p['abre'] = .8
     for l, g in (('L', 1), ('R', -1)): p['pies']['mano' + l] = (V(.50 + .04 * g, .12 * g, .035), 82., 0.); p['pies']['meta' + l] = (V(-.12, .20 * g, .035), -72., 0.)
     return p
 def nido(an, t=0., vivo=1., cab=0.):
     """enroscado alrededor del niño, que queda en el lado -y"""
-    p = echado(an, t, 0); p['pos'] = V(-.46, .04, .19 + .004 * vivo * np.sin(2 * np.pi * t / 2.6)); p['giro'] = V(2, 8, 14); p['lomo'] = V(2, -16); p['pecho'] = V(1.2 * vivo * np.sin(2 * np.pi * t / 2.6), -24); p['cuello'] = V(-2 + 24 * cab, -52); p['rolc'] = 0; p['cabeza'] = V(-9 + 10 * cab, -92, 7); p['orejas'] = 0.; p['cola'] = V(-14, 4, 6, 4); p['colaY'] = 34.
+    p = pesa(echado(an, t, 0), .2, .2, vivo); p['pos'] = V(-.46, .04, .19 + .004 * vivo * np.sin(2 * np.pi * t / 2.6)); p['giro'] = V(2, 8, 14); p['lomo'] = V(2, -16); p['pecho'] = V(1.2 * vivo * np.sin(2 * np.pi * t / 2.6), -24); p['cuello'] = V(-2 + 24 * cab, -52); p['rolc'] = 0; p['cabeza'] = V(-9 + 10 * cab, -92, 7); p['orejas'] = 0.; p['cola'] = V(-14, 4, 6, 4); p['colaY'] = 34.
     p['pies']['manoL'] = (V(.50, -.02, .04), 82., 0.); p['pies']['manoR'] = (V(.36, -.20, .04), 82., 0.); p['pyaw'] = {'manoL': -40, 'manoR': -50}; p['pies']['metaR'] = (V(-.22, -.30, .035), -72., 0.); p['pies']['metaL'] = (V(-.25, .24, .035), -72., 0.); return p
 def dormido(pe, t=0., vivo=1.):
     p = sentado(pe, t, 0); p['pos'] = V(-.05, 0, .135); p['giro'] = V(16, 0, 0); p['vientre'] = V(-8, 4, 0); p['pecho'] = V(-6 + 1.2 * vivo * np.sin(2 * np.pi * t / 2.1), 6, 0); p['cabeza'] = V(-14, -14, 16); p['parp'] = 1.; p['ceja'] = -6.; return p
@@ -89,18 +93,19 @@ def p05():
         n.poner(p, F(0, 0, 0), f); mover(c, f, (2.75 - .27 * t, -.55 + .05 * t, .72), (.06, 0, .50 + .03 * t), 52, dia=2.2); return Marcas().alienta(n, sopla(t, .8, .8))
     return anim, dict(NOCHE, dens=.06)
 def p06():
-    noche((-7, -4, 5), 3.8, .62); luz('AREA', (4.5, 3, 2.2), (0, 0, .7), 85, (.75, .86, 1), 2.5); nieve(); bosque(12, 60, lambda x, y: abs(y) > 2.2 + .1 * abs(x) and x < 5); a = negro(110000); g = [gris(0), gris(1)]; c = camara()
+    noche((-7, -4, 5), 3.8, .62); luz('AREA', (4.5, 3, 2.2), (0, 0, .7), 85, (.75, .86, 1), 2.5); nieve(); bosque(12, 60, lambda x, y: (y > 2.6 + .1 * abs(x) or y < -4.6) and x < 5); a = negro(110000); g = [gris(0), gris(1)]; c = camara(); re_ = relleno(95, (.80, .89, 1), .9)
     def anim(t, f):
         x = -2.2 + .72 * t; p = andar(a, t, 1.05, .76); p['cuello'] = V(10, 0) + p['cuello'] * .1; p['cabeza'] = V(-6, 0, 2 * np.sin(t * 3)); p['parp'] = .42; a.poner(p, F(x, 0, 0), f); m = Marcas().mira(a, .9, (1., .92, .62)).alienta(a, sopla(t, 1.7, .8))
-        for q, dx, dy, k in ((g[0], -2.2, 1.15, .3), (g[1], -2.9, -1.2, .7)): r = andar(q, t + k, 1.0, .70); r['cuello'] = V(14, 0); r['cabeza'] = V(-4, 0, 0); q.poner(r, F(x + dx, dy, 0), f); m.mira(q, .75)
-        mover(c, f, (4.3, -.38, .78), (x + .3, -.02, .60), 76 - 2 * t, dia=2.8); return m
+        for q, dx, dy, k in ((g[0], -2.2, 1.15, .3), (g[1], -3.4, -.95, .7)): r = andar(q, t + k, 1.0, .70); r['cuello'] = V(14, 0); r['cabeza'] = V(-4, 0, 0); q.poner(r, F(x + dx, dy, 0), f); m.mira(q, .75)
+        k = float(ss(.9, 2.9, t)); h = np.radians(-80 + 72 * k); R = 2.45 + 1.25 * k; O = V(x + .20 + .06 * k, 0, 0); re_(f, O + V(-1.5 + .6 * k, -1.7, 2.1), O + V(0, 0, .5))
+        mover(c, f, O + V(R * np.cos(h), R * np.sin(h), .60 + .16 * k), O + V(0, -.02 * k, .50 + .07 * k), 43 + 23 * k, dia=2.8); return m
     return anim, dict(NOCHE, dens=.06, copos=.9, viento=(-1.0, .9, -1.1))
 def p07():
     noche((7, 4, 5), 3.4, .55); luz('AREA', (-3, -3, 3), (0, 0, .5), 50, (.7, .82, 1), 2); nieve(); bosque(14, 60, lambda x, y: abs(y) > 3.2 + .12 * abs(x) and x > -1); n = Persona('nino', nieve=.6, **FN); a = negro(60000); g = [gris(0), gris(1), gris(2)]; c = camara()
     def anim(t, f):
         p = sentado(n, t, 2.5); p['pos'] = p['pos'] + V(-.10 * ss(.4, 1.6, t), 0, 0); p['cabeza'] = V(4, 0, 14 * np.sin(t * 2.4) - 8); n.poner(p, F(0, .02, 6), f); m = Marcas().alienta(n, sopla(t, .7, .7))
         for q, x0, y, yw, v, k in ((a, 2.75, .02, 184, .30, 0), (g[0], 3.7, 1.15, 198, .22, .4), (g[1], 3.5, -.62, 168, .25, .8), (g[2], 5.2, .42, 178, .3, .2)):
-            r = mez(andar(q, t + k, 1.3, .5), grunir(q, t, k * 5), .72); r['pies'] = andar(q, t + k, 1.3, .6, baja=.05)['pies']; q.poner(r, F(x0 - v * t, y, yw), f); m.mira(q, .9)
+            A = andar(q, t + k, 1.3, v * 1.3, .07, .05); r = mez(A, grunir(q, t, k * 5), .6); r.update({z: A[z] for z in ('pies', 'carga', 'vuelo')}); q.poner(r, F(x0 - v * t, y, yw), f); m.mira(q, .9)
         mover(c, f, (-2.0 + .12 * t, -1.30, .84), (1.4, .20, .47), 35, dia=5.6, foco=3.2); return m
     return anim, dict(NOCHE, dens=.05)
 def p08():
@@ -130,7 +135,7 @@ def p10():
     return anim, dict(NOCHE, dens=.06, viento=(-1.8, .8, -1.))
 def alzado(an, t, k=0.):
     """de pie sobre las patas de atrás, forcejeando"""
-    p = an.reposo(); w = np.sin(t * 13 + k); p['pos'] = V(-.30, 0, .66 + .02 * w); p['giro'] = V(52 + 5 * w, 5 * w, 4 * np.sin(t * 9 + k)); p['lomo'] = V(6, 0); p['pecho'] = V(4, 0); p['cuello'] = V(42 + 10 * w, 9 * np.sin(t * 11 + k)); p['cabeza'] = V(-12 - 10 * w, 14 * np.sin(t * 11 + k), 14 * w); p['boca'] = 26 + 9 * np.sin(t * 19 + k); p['orejas'] = 40.; p['parp'] = .5; p['cola'] = V(-20, 5, 10, 10)
+    p = pesa(an.reposo(), .7, 1.2, 1.6); w = np.sin(t * 13 + k); p['pos'] = V(-.30, 0, .66 + .02 * w); p['giro'] = V(52 + 5 * w, 5 * w, 4 * np.sin(t * 9 + k)); p['lomo'] = V(6, 0); p['pecho'] = V(4, 0); p['cuello'] = V(42 + 10 * w, 9 * np.sin(t * 11 + k)); p['cabeza'] = V(-12 - 10 * w, 14 * np.sin(t * 11 + k), 14 * w); p['boca'] = 26 + 9 * np.sin(t * 19 + k); p['orejas'] = 40.; p['parp'] = .5; p['cola'] = V(-20, 5, 10, 10)
     for l, g in (('L', 1), ('R', -1)): p['pies']['mano' + l] = (V(.42 + .05 * g * w, .12 * g, .98 + .07 * np.sin(t * 15 + g + k)), 60., 40.); p['pies']['meta' + l] = (V(-.36 + .10 * g, .15 * g, .04), 8., 0.)
     return p
 def p11():
@@ -148,22 +153,22 @@ def p13():
     def anim(t, f):
         p = grunir(d, t, 0, 14, .05); y = 40 * t; p['cabeza'] = V(-3, 24 * np.sin(t * 5), 0); p['cuello'] = V(24, 14 * np.sin(t * 5)); d.poner(p, F(0, 0, -70 + y), f); q = sentado(n, t, 2); q['cabeza'] = V(-26, 0, 0); n.poner(q, F(-.55, .62, -60), f); m = Marcas().alienta(d, sopla(t, .6, .8)); polvo_patas(m, d, .8)
         for i, (a, an0, r) in enumerate(zip(L, (-158, -28, 62, 128), (1.45, 1.6, 1.55, 1.55))):
-            h = np.radians(an0 + 16 * t); u = np.clip((t - .55 - .1 * i) / .7, 0, 1) if i in (1, 3) else 0; rr = r - .75 * u; r_ = mez(andar(a, t * 1.4 + i, 1.0, .5, baja=.05), grunir(a, t, i * 2.), .5); r_ = mez(r_, salto(a, .2 + .5 * u), float(ss(0, .15, u))); a.poner(r_, F(rr * np.cos(h), rr * np.sin(h), an0 + 16 * t + 180 - 25 * (1 - u), .45 * np.sin(np.pi * u * .7)), f); m.mira(a, .8); polvo_patas(m, a, .5)
+            h = np.radians(an0 + 16 * t); u = np.clip((t - .55 - .1 * i) / .7, 0, 1) if i in (1, 3) else 0; rr = r - .75 * u; A = andar(a, t * 1.4 + i, 1.0, .30, .08, .05); r_ = mez(A, grunir(a, t, i * 2.), .5); r_.update({z: A[z] for z in ('pies', 'carga', 'vuelo')}); r_['cuello'] = r_['cuello'] + V(0, 32 * (1 - u)); r_['cabeza'] = r_['cabeza'] + V(0, 50 * (1 - u), 0); r_ = mez(r_, salto(a, .2 + .5 * u), float(ss(0, .15, u))); a.poner(r_, F(rr * np.cos(h), rr * np.sin(h), an0 + 16 * t + 180 - 55 * (1 - u), .45 * np.sin(np.pi * u * .7)), f); m.mira(a, .8); polvo_patas(m, a, .5)
         h = np.radians(-82 + 12 * t); mover(c, f, V(6.6 * np.cos(h), 6.6 * np.sin(h), 2.6) + tiembla(t * .6, .015), (0, .05, .34), 45, dia=8); return m
     return anim, dict(NOCHE, dens=.045, blanco=(1.45, 1.75), viento=(-3, .8, -.8))
 def p14():
     noche((-6, 5, 5), 3., .55); luz('AREA', (2, -4, 2.6), (.6, 0, .5), 70, (.75, .85, 1), 2.5); nieve(); bosque(26, 60, lambda x, y: y > 4.8 or (abs(x) > 5 and y > 0)); d = perro(100000, nieve=.28); n = Persona('nino', nieve=.65, **FN); n.boca('triste'); c = camara()
     def anim(t, f):
-        T = 1.35; v = .52; tt = min(t, 2.35); x = -1.32 + v * tt; st = float(ss(2.1, 2.6, t)); p = andar(d, tt, T, v * T, .06, .03); p['pos'] = p['pos'] + V(0, 0, -.035 * max(0, np.sin(2 * np.pi * tt / T + .8))); p['cuello'] = V(8 + 5 * np.sin(2 * np.pi * tt / T + .8), 0); p['cabeza'] = V(-20 + 5 * np.sin(2 * np.pi * tt / T), 0, 3); p['parp'] = .52; p['orejas'] = -4.; p['cola'] = V(-10, -5, 0, 0); p['colaY'] = 0.; q = d.reposo(); q['cuello'] = V(4, 0); q['cabeza'] = V(-8, 0, 6); q['parp'] = .62; q['cola'] = V(-10, -5, 0, 0); q['pos'] = q['pos'] - V(0, 0, .05); d.poner(mez(p, q, st), F(x, 0, 0), f)
+        T = 1.35; v = .52; tt = min(t, 2.35); x = -1.32 + v * tt; st = float(ss(2.1, 2.6, t)); p = andar(d, tt, T, v * T, .06, .03); co = np.cos(2 * np.pi * (tt / T - .61)); cb = max(0, np.cos(2 * np.pi * (tt / T - .11))); p['pos'] = p['pos'] + V(0, .012 * co, -.026 * cb); p['giro'] = p['giro'] + V(2.5 * co - 2 * cb, 0, 0); p['carga']['manoR'] *= .45; p['cuello'] = V(9 + 9 * co - 5 * cb, 0); p['cabeza'] = V(-20 + 4 * co, 0, 3); p['parp'] = .52; p['orejas'] = -4.; p['cola'] = V(-10, -5, 0, 0); p['colaY'] = 0.; q = d.reposo(); q['cuello'] = V(4, 0); q['cabeza'] = V(-8, 0, 6); q['parp'] = .62; q['cola'] = V(-10, -5, 0, 0); q['pos'] = q['pos'] - V(0, 0, .05); d.poner(mez(p, q, st), F(x, 0, 0), f)
         k = float(ss(2.2, 2.9, t)); s = sentado(n, t, 1.5 * (1 - k)); s['cabeza'] = V(4 + 6 * k, 0, 0); s['ceja'] = 14.; h = np.linalg.inv(F(1.02, .02, 180)) @ d.M['cabeza']; ho = ap(h, d.O + V(.10, 0, -.02))
         for l, g in (('L', 1), ('R', -1)): H, po = s['manos'][l]; s['manos'][l] = (mez(H, ho + V(-.02, .13 * g, .0), k), po)
-        n.poner(s, F(1.02, .02, 180), f); mover(c, f, (.30 - .05 * t, -5.5 + .22 * t, .80), (.0 + .13 * t, 0, .42), 47, dia=3.2); return Marcas().alienta(d, sopla(t, 1.5, .8)).alienta(n, sopla(t + .4, 1.1, .5))
+        n.poner(s, F(1.02, .02, 180), f); mover(c, f, (.36 - .05 * t, -6.5 + .16 * t, .84), (.18 + .04 * t, 0, .46), 47, dia=3.2); return Marcas().alienta(d, sopla(t, 1.5, .8)).alienta(n, sopla(t + .4, 1.1, .5))
     return anim, dict(NOCHE, dens=.045, copos=.8, viento=(-.9, .4, -.9))
 CAM_N = lambda k: ((.55 - .1 * k, -3.05 + .5 * k, .95 - .06 * k), (.06, -.18, .34))
 def p15():
-    noche((-3, 6, 4.5), 3.2, .6); luz('AREA', (2, -4, 3), (0, 0, .3), 80, (.75, .85, 1), 2.5); nieve((), [(0, .1, .9, .05)]); bosque(28, 60, lambda x, y: y > 4.8 or (abs(x) > 5 and y > 0)); d = perro(100000, nieve=.3); n = Persona('nino', nieve=.55, **FN); n.boca('sonrisa'); c = camara(); nv = d.mats['pelo'].node_tree.nodes['nieve'].outputs[0]
+    noche((-3, 6, 4.5), 3.2, .6); luz('AREA', (2, -4, 3), (0, 0, .3), 80, (.75, .85, 1), 2.5); nieve((), [(0, .1, .9, .05)]); bosque(28, 60, lambda x, y: y > 4.8 or (abs(x) > 5 and y > 0)); d = perro(100000, nieve=.3); n = Persona('nino', nieve=.55, **FN); n.boca('sonrisa'); c = camara(); nvs = [d.mats[k].node_tree.nodes['nieve'].outputs[0] for k in ('pelo', 'cara')]
     def anim(t, f):
-        k = float(ss(.5, 1.5, t)); v = float(1 - ss(2.0, 3.6, t)); p = nido(d, t, .4 + .6 * v, (1 - k)); p['parp'] = float(.35 + .65 * ss(1.8, 3.0, t)); d.poner(p, F(0, 0, 0), f); q = dormido(n, t); q['parp'] = float(.45 + .55 * ss(.6, 1.4, t)); n.poner(q, F(.04, -.36, -90), f); nv.default_value = .30 + .10 * t; nv.keyframe_insert('default_value', frame=f); l, m = CAM_N(t / 4.2); mover(c, f, l, m, 47, dia=2.8); return Marcas().alienta(d, sopla(t, 1.4, .8) * (t < 2.8)).alienta(n, sopla(t + .5, 1.7, .5))
+        k = float(ss(.5, 1.5, t)); v = float(1 - ss(2.0, 3.6, t)); p = nido(d, t, .4 + .6 * v, (1 - k)); p['aire'] = v; p['parp'] = float(.35 + .65 * ss(1.8, 3.0, t)); d.poner(p, F(0, 0, 0), f); q = dormido(n, t); q['parp'] = float(.45 + .55 * ss(.6, 1.4, t)); n.poner(q, F(.04, -.36, -90), f); [(setattr(nv, 'default_value', .30 + .10 * t), nv.keyframe_insert('default_value', frame=f)) for nv in nvs]; l, m = CAM_N(t / 4.2); mover(c, f, l, m, 47, dia=2.8); return Marcas().alienta(d, sopla(t, 1.4, .8) * (t < 2.8)).alienta(n, sopla(t + .5, 1.7, .5))
     return anim, dict(NOCHE, dens=.04, copos=.9, viento=(-.5, .2, -.8), blanco=(3.75, 4.35))
 LOBOS = [('negro', -1.75, -.95, 25, 1), ('gris0', 1.9, .9, 130, 2), ('gris1', -2.0, 1.5, 200, 3), ('gris2', 2.1, -1.25, 80, 4)]
 def caidos(ox=0, n=36000):
