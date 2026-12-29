@@ -25,4 +25,5 @@ Comprobadas el 29-12-2026. «Leída» = abierta en la página oficial (o en Euro
 ## Qué es real y qué es ilustrativo
 - Real: el mapa, el relieve y el fondo del mar. El corte sigue el círculo máximo que pasa por Hawái, la dorsal del Pacífico, la fosa del Perú y los Andes. Tamaños del núcleo y del manto, a escala.
 - Exagerado: alturas y océano (hasta 24 veces), grosor de las placas, zonas de magma y anchura de la columna de Hawái.
+- Ilustrativo: los granos del plano de «roca sólida». El manto superior es sobre todo [peridotita](https://en.wikipedia.org/wiki/Peridotite), con olivino (verde) y piroxenos, y [algo de granate](https://resolver.caltech.edu/CaltechAUTHORS:20160308-082332796) (comprobado por extractos de búsqueda). En la realidad miden milímetros o centímetros: aquí están enormes para que se vean. El hueco que deja el manto al «vaciarse» es una comparación visual.
 - Ilustrativo: colores del interior, forma de las corrientes, y el camino del fondo marino hasta Hawái. No se afirma que el de la fosa del Perú sea el que sale en Hawái.

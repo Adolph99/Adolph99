@@ -20,7 +20,7 @@ class Motor:
     def __init__(s, W, H, ss=1.0):
         s.g = moderngl.create_context(standalone=True, backend='egl'); s.sal = (W, H); s.W, s.H = int(round(W * ss)), int(round(H * ss)); g = s.g
         s.quad = g.buffer(np.array([-1, -1, 3, -1, -1, 3], 'f4').tobytes()); s.progs = {}; s.tex = {}
-        s.hdr = s.fb(s.W, s.H); s.media = s.fb(s.W // 2, s.H // 2); s.acum = s.fb(s.W, s.H)
+        s.hdr = s.fb(s.W, s.H); s.zt = g.texture((s.W, s.H), 1, dtype='f4'); s.zt.repeat_x = s.zt.repeat_y = False; s.hdrz = g.framebuffer([s.hdr.color_attachments[0], s.zt]); s.pre = {}; s.media = s.fb(s.W // 2, s.H // 2); s.acum = s.fb(s.W, s.H)
         s.niv = [(s.fb(max(2, s.W >> k), max(2, s.H >> k)), s.fb(max(2, s.W >> k), max(2, s.H >> k))) for k in range(1, 8)]
         s.fin = g.framebuffer([g.texture((W, H), 3)]); s.cint = g.program(
             vertex_shader='#version 330\nin vec4 q;in vec3 w;in vec4 c;in vec2 l;out vec3 wp;out vec4 co;out vec2 lo;void main(){gl_Position=q;wp=w;co=c;lo=l;}',
@@ -37,7 +37,7 @@ class Motor:
     def fb(s, w, h):
         t = s.g.texture((w, h), 4, dtype='f2'); t.filter = (moderngl.LINEAR, moderngl.LINEAR); t.repeat_x = t.repeat_y = False; return s.g.framebuffer([t])
     def prog(s, fs):
-        p = s.g.program(vertex_shader=VS, fragment_shader='#version 330\nin vec2 uv;out vec4 sal;\n' + GL + fs); return p, s.g.vertex_array(p, [(s.quad, '2f', 'p')])
+        p = s.g.program(vertex_shader=VS, fragment_shader='#version 330\nin vec2 uv;layout(location=0) out vec4 sal;layout(location=1) out vec4 pro;\n' + GL + fs); return p, s.g.vertex_array(p, [(s.quad, '2f', 'p')])
     def escena(s, n):
         if n not in s.progs: s.progs[n] = s.prog(open(os.path.join(AQUI, n + '.glsl')).read())
         return s.progs[n]
@@ -61,7 +61,7 @@ class Motor:
     def limpia(s, c=(0, 0, 0)): s.hdr.use(); s.g.viewport = (0, 0, s.W, s.H); s.hdr.clear(*c, 1)
     def fondo(s, n, cam, suma=False, medio=False, **u):
         """Dibuja una escena a pantalla completa; medio=True la calcula a media resolución y la suma (humos y brillos)."""
-        p, va = s.escena(n); f = s.media if medio else s.hdr; f.use(); g = s.g; vp = s.vista if not medio else tuple(v // 2 for v in s.vista); g.viewport = vp
+        p, va = s.escena(n); f = s.media if medio else s.hdrz; f.use(); g = s.g; vp = s.vista if not medio else tuple(v // 2 for v in s.vista); g.viewport = vp
         if medio: g.disable(moderngl.BLEND)
         elif suma: g.enable(moderngl.BLEND); g.blend_func = (moderngl.ONE, moderngl.SRC_ALPHA)
         else: g.disable(moderngl.BLEND)
@@ -70,6 +70,11 @@ class Motor:
             s.hdr.use(); g.viewport = (0, 0, s.W, s.H); g.enable(moderngl.BLEND); g.blend_func = (moderngl.ONE, moderngl.ONE); g.scissor = s.vista; q, va = s.copia; f.color_attachments[0].use(0); q['a'].value = 0; q['k'].value = 1.; va.render(moderngl.TRIANGLES); g.scissor = None
         g.disable(moderngl.BLEND)
     vista = None
+    def previa(s, n, cam, w, h, **u):
+        """Calcula un mapa (alturas, luz propia…) en una textura aparte con niveles, para relieve, sombras y luz indirecta baratos."""
+        if n not in s.pre:
+            t = s.g.texture((w, h), 4, dtype='f4'); t.filter = (moderngl.LINEAR_MIPMAP_LINEAR, moderngl.LINEAR); t.repeat_x = t.repeat_y = False; s.pre[n] = s.g.framebuffer([t])
+        f = s.pre[n]; f.use(); s.g.viewport = (0, 0, w, h); s.g.disable(moderngl.BLEND); p, va = s.escena(n); s.pon(p, **s.camu(cam, f), **u); va.render(moderngl.TRIANGLES); f.color_attachments[0].build_mipmaps(); return f.color_attachments[0]
     def cintas(s, cam, P, col, ancho, bolas=(), pers=0.0):
         """P (n,m,3) puntos; col (n,m,3) o (n,1,3) luz lineal; ancho en px a 1080 (pers>0: ancho en unidades del mundo). Se suman a la luz que ya hay."""
         P = np.asarray(P, 'f4'); n, m, _ = P.shape
@@ -103,7 +108,11 @@ class Motor:
         paso = (rp / (vw / 2) * z * cam.t)[:, None, None]; q = np.linspace(-1, 1, 7)[None, :, None]; L = P[:, None] + cam.r.astype('f4') * q * paso
         co = np.broadcast_to(np.asarray(col, 'f4').reshape(-1, 1, 3), (n, 7, 3)) * np.exp(-q * q * 3.6) * k[:, None, None]; co[:, [0, -1]] = 0; s.cintas(cam, L, co, (rp / (vw / 1080.))[:, None], bolas)
     # --- revelado
-    def suma(s, k):
+    def suma(s, k, foco=None):
+        """foco=(distancia nítida, apertura en px a 1080): desenfoque por profundidad en luz lineal, con discos de verdad."""
+        if foco and foco[1] > .3:
+            s.acum.use(); s.g.viewport = (0, 0, s.W, s.H); s.g.enable(moderngl.BLEND); s.g.blend_func = (moderngl.ONE, moderngl.ONE); p, va = s.escena('foco')
+            s.pon(p, a=s.hdr.color_attachments[0], z=s.zt, zf=foco[0], ap=foco[1] * s.W / 1080., mx=15. * s.W / 1080., k=k, res=(s.W, s.H)); va.render(moderngl.TRIANGLES); s.g.disable(moderngl.BLEND); return
         s.acum.use(); s.g.viewport = (0, 0, s.W, s.H); s.g.enable(moderngl.BLEND); s.g.blend_func = (moderngl.ONE, moderngl.ONE); p, va = s.copia; s.hdr.color_attachments[0].use(0); p['a'].value = 0; p['k'].value = k; va.render(moderngl.TRIANGLES); s.g.disable(moderngl.BLEND)
     def revela(s, rotulo=None, **o):
         g = s.g; src = s.acum.color_attachments[0]; p, va = s.bajar; g.disable(moderngl.BLEND); a = src
@@ -113,6 +122,6 @@ class Motor:
             for u, v, d in ((x, y, (1 / x.width, 0)), (y, x, (0, 1 / x.height))): v.use(); g.viewport = (0, 0, x.width, x.height); u.color_attachments[0].use(0); q['a'].value = 0; q['d'].value = d; vb.render(moderngl.TRIANGLES)
         p, va = s.rev; s.fin.use(); g.viewport = (0, 0, *s.sal)
         if rotulo is None: rotulo = np.zeros((s.sal[1], s.sal[0], 4), 'u1')
-        s.rot.write(np.ascontiguousarray(rotulo[::-1]).tobytes()); D = dict(expo=1., gan=.16, vin=.45, ca=.0009, sat=1.04, con=.22, semi=0., grano=.020, negro=0., dest=(.5, .5), kdest=0., kana=0.); D.update(o)
+        s.rot.write(np.ascontiguousarray(rotulo[::-1]).tobytes()); D = dict(expo=1., gan=.16, vin=.45, ca=.0009, sat=1.04, con=.22, semi=0., grano=.020, negro=0., dest=(.5, .5), kdest=0., kana=0., tono=1.); D.update(o)
         s.pon(p, a=src, tx=s.rot, res=s.sal, **{'b%d' % i: n[0].color_attachments[0] for i, n in enumerate(s.niv)}, **D); va.render(moderngl.TRIANGLES)
         return np.frombuffer(s.fin.read(components=3, alignment=1), 'u1').reshape(s.sal[1], s.sal[0], 3)[::-1]

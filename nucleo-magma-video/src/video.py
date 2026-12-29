@@ -36,7 +36,7 @@ def cuadro(m, t, sub=1, fps=30):
         ts = min(t + j / sub * .5 / fps, FIN - 1e-3)
         for w, f in ((k, lambda: X.lago(m, ts, int(t > 30))), (1 - k, lambda: X.globo(m, ts))):
             if w < .002: continue
-            m.limpia(); o = f(); m.suma(w / sub)
+            m.limpia(); o = f(); m.suma(w / sub, m.foco)
             if j == 0:
                 for c, v in o.items(): O[c] = O.get(c, 0) + v * w
     if k < .5: cam = m._cam

@@ -66,17 +66,46 @@ def lago(m, t, fase):
     """fase 0: principio; 1: final (llega desde el humo y acaba como empieza)"""
     if fase == 0: s, me = t, 1.02 * r(A['metal'], A['metal'] + 1.5, t); u = r(A['sube'] - .1, T1 + .2, t); hu = u * 1.15
     else: s, me = t - FIN, 0.; u = 1 - r(T2 + .1, T2 + 1.5, t); hu = u * 1.15
-    z = s * .10; h = .62 + 1.9 * u ** 1.5; cam = Camara((.12 * np.sin(s * .25), h, 0 - z), (0, .10 + h * .22, -4.2 - z), fov=52, cen=(.5, .50)); m.fondo('lava', cam, ta=s + 40., metal=me, humo=hu, cae=0.); chispas(m, cam, s, (1 - me * .8) * (1 - min(u * 1.6, 1)), z)
-    return dict(expo=1.05 + .25 * me * 0, gan=.17, vin=.6, sat=1.04)
-_R = np.random.default_rng(8); NC = 420; CH = dict(f=_R.random(NC), v=np.c_[_R.normal(0, .34, NC), _R.uniform(1.0, 2.5, NC), _R.normal(0, .28, NC)], o=_R.integers(0, 3, NC), r=_R.uniform(.6, 1.6, NC), p=_R.uniform(1.5, 2.6, NC)); FU = np.array([[-1.0, 0, -5.2], [1.35, 0, -6.6], [.15, 0, -8.6]])
+    z = s * .10; h = .62 + 1.9 * u ** 1.5; cam = Camara((.12 * np.sin(s * .25), h, 0 - z), (0, .10 + h * .22, -4.2 - z), fov=52, cen=(.5, .50)); k = (1 - me * .8) * (1 - min(u * 1.6, 1)); co = m.previa('costra', cam, m.W, int(m.H * 1.4), ta=s + 40.) ; pu = (.72 + .28 * np.sin(s * 1.7 + np.arange(3) * 2)) * k
+    m.fondo('lava', cam, cos_=co, ta=s + 40., metal=me, humo=hu, cae=0., fue=(FU - np.array([0, 0, z])).T, fuk=pu); chispas(m, cam, s, k, z); zf = 1.9 + 1.6 * u; pavesas(m, cam, s, k, zf); m.foco = (zf, 4.0 * (1 - .5 * me))
+    return dict(expo=1.10, gan=.18, vin=.6, sat=1.04)
+_R = np.random.default_rng(8); NC = 900; CH = dict(f=_R.random(NC), v=np.c_[_R.normal(0, .34, NC), _R.uniform(1.0, 2.5, NC), _R.normal(0, .28, NC)], o=_R.integers(0, 3, NC), r=_R.uniform(.6, 1.6, NC), p=_R.uniform(1.5, 2.6, NC)); FU = np.array([[-1.0, 0, -5.2], [1.35, 0, -6.6], [.15, 0, -8.6]])
 def chispas(m, cam, s, k, z):
     """Fuentes de lava: gotas balísticas con estela corta."""
     p = (s / CH['p'] + CH['f']) % 1; T = p * CH['p'] * .62; q = np.stack([np.maximum(T - d, 0) for d in np.linspace(0, .055, 5)], 1); pu = .72 + .28 * np.sin(s * 1.7 + CH['o'] * 2)
     X = FU[CH['o']][:, None] + np.array([0, 0, -z]) + CH['v'][:, None] * q[..., None] * pu[:, None, None]; X[..., 1] -= 1.55 * q ** 2 * 1.6; v = (X[:, 0, 1] > 0) * k * np.clip(1.25 - T * .75, .1, 1); X[..., 1] = np.maximum(X[..., 1], 0)
     m.cintas(cam, X, v[:, None, None] * np.array([4.6, 1.1, .10]) * np.linspace(1, .15, 5)[None, :, None], CH['r'][:, None] * .020, pers=1.)
+_Q = np.random.default_rng(21); NP = 130; PV = dict(x=_Q.uniform(-1, 1, NP), d=_Q.uniform(.45, 5.5, NP) , f=_Q.random(NP), p=_Q.uniform(4.5, 9., NP), a=_Q.random((NP, 3)) * 6.28, r=_Q.uniform(.5, 1.3, NP))
+def pavesas(m, cam, s, k, zf):
+    """Pavesas que suben con el aire caliente: las cercanas salen desenfocadas, en discos."""
+    if k < .01: return
+    p = (s / PV['p'] + PV['f']) % 1; w = np.sin(s * .9 + PV['a'][:, 0]) * .10 + np.sin(s * 2.1 + PV['a'][:, 1]) * .04; h = p * 1.9 * (.45 + PV['d'] * .28)
+    X = np.stack([cam.pos[0] + PV['x'] * PV['d'] * .62 + w, h, cam.pos[2] - PV['d']], 1); vi = np.minimum(p / .12, 1) * np.clip((1 - p) / .35, 0, 1) * (.55 + .45 * np.sin(s * (5 + 4 * PV['f']) + PV['a'][:, 2]))
+    bokeh(m, cam, X, (vi * k)[:, None] * np.array([7., 1.9, .22]), PV['r'] * 1.7 / np.sqrt(PV['d']), zf, 5.)
+def bokeh(m, cam, X, col, rad, zf, ap, bolas=()):
+    """Puntos con su propio desenfoque: la misma luz repartida en un disco mayor."""
+    z = np.maximum((X - cam.pos) @ cam.f, 1e-3); q = np.minimum(np.maximum(abs(z - zf) / z - .10, 0) * ap, 15.); R = np.sqrt(rad ** 2 + q ** 2); m.puntos(cam, X, col * ((rad / R) ** 1.5)[:, None], R, bolas)
+NM = 320; _M = np.random.default_rng(33); MO = dict(f=_M.random(NM), p=_M.uniform(4., 8., NM), an=_M.uniform(.05, .95, NM), z=_M.normal(0, .42, NM), a=_M.random((NM, 2)) * 6.28, r=_M.uniform(.6, 1.6, NM))
+RIM = 520; RB = dict(s=_M.random(RIM) * 6.28, l=_M.integers(0, 2, RIM), v=_M.normal(0, 1, (RIM, 3)), r=_M.uniform(.5, 1.7, RIM), d=_M.random(RIM))
+NG = 150; GO = dict(f=_M.random(NG), p=_M.uniform(1.3, 2.2, NG), v=_M.normal(0, .30, (NG, 2)), u=_M.uniform(.5, 1.15, NG), r=_M.uniform(.6, 1.4, NG))
+def particulas(m, cam, t, o):
+    """Motas al rojo que suben del núcleo por el hueco, polvo de roca al abrirse la Tierra y gotas de lava en los volcanes."""
+    a = A; th = o['th']; zf, ap = m.foco; Y = -NN
+    if th > .5:
+        k = r(a['abre'] + 1., a['abre'] + 2.4, t) * (1 - .75 * r(a['manto'], a['prim'], t) * (1 - r(a['fondo'], a['salir'], t))); p = (t / MO['p'] + MO['f']) % 1; f = MO['an'] * th + .05 * np.sin(t * .5 + MO['a'][:, 0]); q = RN * .96 + p * .52; la = MO['z'] + .06 * np.sin(t * .4 + MO['a'][:, 1])
+        X = ((np.cos(f)[:, None] * MM + np.sin(f)[:, None] * Y) * np.cos(la)[:, None] + np.sin(la)[:, None] * AX) * q[:, None]; vi = np.minimum(p / .1, 1) * (1 - p) ** 1.2 * (.6 + .4 * np.sin(t * 3 + MO['a'][:, 0] * 5)); bokeh(m, cam, X, (vi * k)[:, None] * np.array([8., 2.1, .24]), MO['r'] * 2.0 * min(1.6, 2.2 / cam.dist), zf, max(ap, 3.), [(0, 0, 0, RN * .352)])
+    k = r(a['abre'], a['abre'] + .25, t) * (1 - r(a['abre'] + 1.6, a['abre'] + 3.4, t))
+    if k > .01:
+        d = t - a['abre']; f = np.where(RB['l'] == 0, 0, th); s_ = RB['s'] / 2 - np.pi / 2; b = (np.cos(f)[:, None] * MM + np.sin(f)[:, None] * Y) * np.cos(s_)[:, None] + np.sin(s_)[:, None] * AX; q = 1 - .05 * RB['d'] ** 2
+        X = b * q[:, None] + (b * .05 + RB['v'] * .028) * (1 - np.exp(-d * (1.1 + RB['d'])))[:, None]; bokeh(m, cam, X, k * (.35 + .65 * RB['d'])[:, None] * np.array([.85, .70, .55]) * .8, RB['r'] * 1.5, zf, 3.)
+    for g, on, es in ((0., r(a['haw'] + .4, a['haw'] + 1.4, t) * (1 - r(a['fondo'], a['fondo'] + 1., t)) + r(a['otro'] + .8, a['rhaw'], t), .030), (89.4, r(a['hunde'] - .3, a['hunde'] + .4, t) * (1 - r(a['haw'], a['haw'] + .8, t)), .034)):
+        if on < .01: continue
+        b, e1 = E(g), E(g + 90); T = ((t / GO['p'] + GO['f']) % 1) * GO['p']; L = np.maximum(T[:, None] - np.linspace(0, .10, 5)[None], 0); H = 1 + 4.2 * o['k'] / 6371 if g else 1.0018
+        X = b * H + es * ((GO['u'][:, None] * L * 1.25 - .80 * L ** 2)[..., None] * b + (GO['v'][:, :1] * L)[..., None] * e1 - (abs(GO['v'][:, 1:]) * L * .5)[..., None] * NN); vi = ((X[:, 0] @ b) > H - es * .02) * np.clip(1.3 - T * .8, 0, 1)
+        m.cintas(cam, X, (vi * on)[:, None, None] * np.array([5., 1.35, .14]) * np.linspace(1, .1, 5)[None, :, None], GO['r'][:, None] * es * .022, pers=1.)
 CIELO = np.eye(3)
 def globo(m, t):
-    cam = camara(t); o = estado(t); m.fondo('cielo', cam, via='via', kv=.32, ke=.8, tinte=(.004, .006, .010), M=CIELO); m.fondo('tierra', cam, suma=True, col='tierra', alt='altura', nub='nubes', mm=MM, nn=NN, ax=AX, sol=sol(t), desnuda=0., **o); volcanes(m, cam, t); viaje(m, cam, t); m._cam = cam
+    cam = camara(t); o = estado(t); m.fondo('cielo', cam, via='via', kv=.32, ke=.8, tinte=(.004, .006, .010), M=CIELO); m.fondo('tierra', cam, suma=True, col='tierra', alt='altura', nub='nubes', mm=MM, nn=NN, ax=AX, sol=sol(t), desnuda=0., **o); volcanes(m, cam, t); viaje(m, cam, t); m._cam = cam; m.foco = (cam.dist, 17. * min(1., .5 / cam.dist) * (1 - r(.9, 2.2, cam.dist))); particulas(m, cam, t, o)
     return dict(expo=1.12, gan=.13, vin=.42, sat=1.05)
 def proy(cam, p):
     d = np.asarray(p, float) - cam.pos; z = d @ cam.f; x = d @ cam.r / (z * cam.t) + cam.des[0]; y = d @ cam.u / (z * cam.t * 16 / 9) + cam.des[1]; return (x + 1) * 540, (1 - y) * 960, z
