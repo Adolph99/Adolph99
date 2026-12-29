@@ -16,7 +16,7 @@ class Animal:
         for l, sg in (('L', 1), ('R', -1)):
             m = lambda x, y, z: (x, sg * y, z)
             H += [('oreja' + l, 'cabeza', tuple(O + V(.03, sg * .075, .075)), tuple(O + (V(.05, sg * .13, 0) if not lb else V(.0, sg * .08, .19)))), ('parp' + l, 'cabeza', tuple(O + eo * V(1, sg, 1)), tuple(O + eo * V(1, sg, 1) + V(.03, 0, 0)))]
-            zb = P['pec'][1]; yf, yh = .125 * w, .115 * w; zr, zt = .405 + .7 * (P['pel'][1] - .67), .207 + .3 * (P['pel'][1] - .67)   # rodilla y corvejón: fémur y tibia casi iguales, rodilla a unos 130°
+            zb = P['pec'][1]; yf, yh = .125 * w, .122 * w; zr, zt = .405 + .7 * (P['pel'][1] - .67), .207 + .3 * (P['pel'][1] - .67)   # rodilla y corvejón: fémur y tibia casi iguales, rodilla a unos 130°
             H += [('escap' + l, 'pecho', m(.105, yf * .55, zb + .075), m(.21, yf, zb - .11)), ('brazo' + l, 'escap' + l, m(.21, yf, zb - .11), m(.10, yf, zb - .25)), ('ante' + l, 'brazo' + l, m(.10, yf, zb - .25), m(.135, yf, .17)), ('mano' + l, 'ante' + l, m(.135, yf, .17), m(.155, yf, .045)), ('dedo' + l, 'mano' + l, m(.155, yf, .045), m(.23, yf, .03)),
                   ('muslo' + l, 'pelvis', m(-.43, yh, P['pel'][1] - .035), m(-.378, yh, zr)), ('pierna' + l, 'muslo' + l, m(-.378, yh, zr), m(-.502, yh, zt)), ('meta' + l, 'pierna' + l, m(-.502, yh, zt), m(-.475, yh, .045)), ('pie' + l, 'meta' + l, m(-.475, yh, .045), m(-.40, yh, .03))]
         z0 = P['pel'][1]; C = [(-.510, 0, z0 + .004), (-.635, 0, z0 - .045), (-.75, 0, z0 - .13), (-.80, 0, z0 - .25), (-.82, 0, z0 - .37)]
@@ -24,7 +24,7 @@ class Animal:
         s.rig = Rig(nombre, H); r = s.rig; a, b = r.a, r.b
         pz = []; ad = lambda h, f: pz.append((h, f)); E = lambda c, rr, R=None: (lambda p: elip(p, c, rr, R)); K = lambda p0, p1, r0, r1: (lambda p: caps(p, p0, p1, r0, r1))
         zc = P['pec'][1]
-        ad('pecho', E((.09, 0, zc - .07), (.25, .155 * w, .205 * (1 if not lb else .92)))); ad('pecho', E((.25, 0, zc - .08), (.12, .115 * w, .15))); ad('lomo', E((-.14, 0, zc - .045), (.23, .135 * w, .16 if not lb else .135))); ad('pelvis', E((-.375, 0, z0 - .042), (.150, .104 * w, .118), ry(-10)))   # la grupa cae hacia la cola; ad('lomo', E((-.285, 0, z0 - .025), (.15, .112 * w, .134)))
+        ad('pecho', E((.09, 0, zc - .07), (.25, .150 * w, .205 * (1 if not lb else .92)))); ad('pecho', E((.25, 0, zc - .08), (.12, .115 * w, .15))); ad('lomo', E((-.14, 0, zc - .045), (.24, .147 * w, .165 if not lb else .135))); ad('pelvis', E((-.375, 0, z0 - .042), (.168, .140 * w, .130), ry(-10)))   # la grupa cae hacia la cola; ad('lomo', E((-.285, 0, z0 - .025), (.19, .149 * w, .148)))
         if lb: ad('cuello1', K(a['pecho'] + V(.14, 0, .0), a['cuello2'], .14 * g, .125 * g)); ad('cuello2', K(a['cuello2'], O + V(.02, 0, -.01), .122 * g, .098 * g))
         else:   # cuello más hondo que ancho y que se estrecha hacia la nuca: columna, cresta y garganta
             Kn = lambda p0, p1, r0, r1, k=.84: (lambda p: caps(p / np.array([1, k, 1], 'f4'), p0, p1, r0, r1) * k); c2 = a['cuello2']; nu = O + V(-.005, 0, .0)
@@ -35,8 +35,8 @@ class Animal:
             ad('escap' + l, E((a['escap' + l] + b['escap' + l]) / 2 + V(-.012, sg * .012, 0), (.062, .042, .135), ry(-30)))
             ad('brazo' + l, E(a['brazo' + l] + V(-.03, -sg * .02, .02), (.10, .06, .16), ry(20))); ad('brazo' + l, K(a['brazo' + l], b['brazo' + l], .068 * g, .055 * g)); ad('ante' + l, K(a['ante' + l], b['ante' + l], .052 * g, .034)); ad('mano' + l, K(a['mano' + l], b['mano' + l], .035, .036))
             pl = lambda p0, p1, r0, r1, k: (lambda p, c=V(0, sg * yh, 0).astype('f4'), e=np.array([1, 1 / k, 1], 'f4'): caps((p - c) * e + c, p0, p1, r0, r1) * k)   # muslo ancho de perfil y plano por fuera
-            hd = lambda q, dy, k: V(q[0], sg * (yh - dy / k), q[2]); ad('muslo' + l, pl(hd(a['muslo' + l] + V(.012, 0, -.01), .034, .62), hd(b['muslo' + l], 0, .62), .088 * g, .050 * g, .62)); ad('muslo' + l, pl(hd(V(-.470, 0, z0 - .085), .036, .62), hd(b['muslo' + l] + V(-.050, 0, -.03), .004, .62), .042 * g, .034 * g, .62)); ad('muslo' + l, K(a['muslo' + l] * .35 + b['muslo' + l] * .65 + V(0, -sg * .012, 0), b['muslo' + l], .050 * g, .046 * g)); ad('pelvis', pl(hd(V(-.235, 0, z0 - .11), .045, .5), hd(b['muslo' + l] + V(.012, 0, .075), .018, .5), .050 * g, .034 * g, .5));   # pliegue del ijar
-            ad('pierna' + l, K(a['pierna' + l], b['pierna' + l], .047 * g, .027)); ad('meta' + l, K(a['meta' + l], b['meta' + l], .027, .031)); T_ = a['meta' + l]; ad('meta' + l, K(T_ + V(-.024, 0, .016), T_ + V(-.008, 0, -.07), .017, .017)); ad('pierna' + l, K(a['pierna' + l] + V(-.062, 0, -.07), T_ + V(-.022, 0, .022), .022, .011))   # talón y tendón de Aquiles
+            hd = lambda q, dy, k: V(q[0], sg * (yh - dy / k), q[2]); ad('muslo' + l, pl(hd(a['muslo' + l] + V(.010, 0, -.015), .031, .72), hd(b['muslo' + l], 0, .72), .098 * g, .058 * g, .72)); ad('muslo' + l, pl(hd(V(-.468, 0, z0 - .095), .046, .72), hd(b['muslo' + l] + V(-.050, 0, -.03), .008, .72), .046 * g, .040 * g, .72)); ad('muslo' + l, K(a['muslo' + l] * .35 + b['muslo' + l] * .65 + V(0, -sg * .012, 0), b['muslo' + l], .058 * g, .052 * g)); ad('pelvis', pl(hd(V(-.235, 0, z0 - .11), .022, .5), hd(b['muslo' + l] + V(.012, 0, .075), .018, .5), .050 * g, .034 * g, .5));   # pliegue del ijar
+            ad('pierna' + l, K(a['pierna' + l], b['pierna' + l], .054 * g, .030)); ad('meta' + l, K(a['meta' + l], b['meta' + l], .027, .031)); T_ = a['meta' + l]; ad('meta' + l, K(T_ + V(-.024, 0, .016), T_ + V(-.008, 0, -.07), .017, .017)); ad('pierna' + l, K(a['pierna' + l] + V(-.062, 0, -.07), T_ + V(-.022, 0, .022), .022, .011))   # talón y tendón de Aquiles
             for h in ('dedo', 'pie'):
                 c = a[h + l]
                 for k, y in enumerate((-.031, -.011, .011, .031)): ad(h + l, K(c + V(0, y * .8, 0), c + V(.048 if k in (1, 2) else .034, y, -.014), .025, .019))
@@ -56,9 +56,9 @@ class Animal:
         # ---- cabeza
         s.zc = zcut = -.052 if not lb else -.046
         if not lb:
-            craneo = [E((.055, 0, .02), (.115, .098, .092)), E((.10, .055, -.02), (.085, .05, .065)), E((.10, -.055, -.02), (.085, .05, .065)), E((.122, .042, .070), (.044, .036, .017), rx(24)), E((.122, -.042, .070), (.044, .036, .017), rx(-24))]   # cejas bajas hacia el hocico
-            hoc = lambda p: smin(caja(p, (.205, 0, -.018), (.080, .055, .043), .040), np.minimum(elip(p, (.208, .041, -.050), (.062, .024, .034), rz(-6) @ ry(14)), elip(p, (.208, -.041, -.050), (.062, .024, .034), rz(6) @ ry(14))), .022)
-            man = lambda p: smin(caja(p, (.166, 0, -.068), (.094, .032, .032), .014), elip(p, (.08, 0, -.07), (.07, .055, .04)), .03)
+            craneo = [E((.055, 0, .015), (.115, .098, .086)), lambda p: caja(p, (.040, 0, .012), (.088, .099, .078), .034), E((.088, .066, -.034), (.078, .048, .062)), E((.088, -.066, -.034), (.078, .048, .062)), E((.122, .042, .070), (.044, .036, .017), rx(24)), E((.122, -.042, .070), (.044, .036, .017), rx(-24))]   # cejas bajas hacia el hocico
+            hoc = lambda p: smin(caja(p, (.203, 0, -.016), (.080, .064, .048), .031), np.minimum(elip(p, (.206, .046, -.050), (.064, .025, .036), rz(-6) @ ry(14)), elip(p, (.206, -.046, -.050), (.064, .025, .036), rz(6) @ ry(14))), .022)
+            man = lambda p: smin(caja(p, (.166, 0, -.070), (.094, .041, .036), .014), elip(p, (.08, 0, -.07), (.07, .055, .04)), .03)
             ore = lambda p: smin(elip(p, (.03, .108, .062), (.05, .03, .022), rx(-35)), elip(p, (.045, .128, .008), (.042, .013, .060), rz(-18) @ ry(14)), .018); base = lambda p: elip(p, (.038, .092, .036), (.036, .030, .036))   # base de la oreja: cierra el hueco con el cráneo
         else:
             craneo = [E((.05, 0, .015), (.11, .078, .075)), E((.075, .045, -.015), (.075, .045, .06)), E((.075, -.045, -.015), (.075, .045, .06)), E((.115, .036, .052), (.045, .024, .018)), E((.115, -.036, .052), (.045, .024, .018))]
@@ -71,7 +71,7 @@ class Animal:
             ay = np.abs(h[:, 1]); q = np.c_[h[:, 0], ay, h[:, 2]]
             d = smin(d, hoc(h), .035); d = smax(d, -(np.linalg.norm(q - eo.astype('f4'), axis=1) - re * 1.05), .008)
             suelo = zcut + .002 - (0 if lb else .034 * ss(.006, .036, ay)); d = np.maximum(d, np.where((h[:, 0] > .12) & (ay < (.036 if not lb else 9)), suelo - h[:, 2], -9))
-            d = smin(d, ore(q), .014); d = d if lb else smin(d, base(q), .016) - .0022 * np.sin((h[:, 0] * .9 + h[:, 2] * .45 - ay * .3) * 285) * ss(.145, .165, h[:, 0]) * ss(.245, .215, h[:, 0]) * ss(-.02, .0, h[:, 2]) * ss(.062, .045, ay); return smin(d, caps(h, (-.08, 0, -.07), (.03, 0, -.01), .098 * g, .085 * g) if lb else caps(h / np.array([1, .88, 1], 'f4'), (-.05, 0, -.035), (.03, 0, -.01), .082, .092) * .88, .04)
+            d = smin(d, ore(q), .014); d = d if lb else smin(d, base(q), .016) - .0022 * np.sin((h[:, 0] * .9 + h[:, 2] * .45 - ay * .3) * 285) * ss(.145, .165, h[:, 0]) * ss(.245, .215, h[:, 0]) * ss(-.02, .0, h[:, 2]) * ss(.068, .052, ay); return smin(d, caps(h, (-.08, 0, -.07), (.03, 0, -.01), .098 * g, .085 * g) if lb else caps(h / np.array([1, .88, 1], 'f4'), (-.05, 0, -.035), (.03, 0, -.01), .082, .092) * .88, .04)
         s.fc = cabeza; s.fb = cuerpo
         v1, n1, t1 = malla(cuerpo, (-.95, -.32, -.03), (.62, .32, 1.08), res * .9); v1 = suaviza(v1, t1, 4, False).astype('f4'); n1 = grad(cuerpo, v1, .006); W1 = suaviza(pesos(v1, pz, r.n, .03, 7), t1, 16); s.mus = Musculos(s, v1, n1, t1, 1. if not lb else 1.15); v1 = s.mus.v; col1 = lambda p, n: s.col_cuerpo(p, n) * s.mus.surco(p)
         v2, n2, t2 = malla(cabeza, O + V(-.2, -.19, -.2), O + V(.34, .19, .24), resc); h = v2 - O; W2 = np.zeros((len(v2), len(r.n)), 'f4'); ix = r.n.index
