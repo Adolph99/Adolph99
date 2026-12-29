@@ -7,7 +7,7 @@ src/baja.sh && (cd src && python3 hornea.py)          # texturas -> cache/ (no v
 python3 src/video.py plan                             # instantes y subtítulos
 MARCO=1 tools/ver.sh out/h 360 5 24 57 80             # hojas de cuadros; avisa de textos fuera de la zona segura
 python3 tools/mezcla.py && tools/render.sh publicar/nucleo_magma_ligera.mp4 540 30 1.25 1 20    # ligera (unos 6 min)
-tools/render.sh publicar/nucleo_magma.mp4 1080 60 1.25 2 17                                     # final
+SEGUIR=1 TRAMOS=32 tools/render.sh out/final.mp4 1080 60 1.25 1 17   # final (unas 2 h con 4 núcleos)
 ```
 - Voz: sin ella los tiempos se estiman por sílabas. Con ella, `public/voz.wav`, `python3 tools/palabras.py carpeta_del_modelo` (modelo `sherpa-onnx-nemo-fast-conformer-ctc-es-1424`) escribe `datos/palabras.json` y todo se recoloca.
 - `src/tierra.glsl`: globo con relieve, cuña y paredes (núcleo, manto, placas, magma). `src/lava.glsl`: lago de lava y hierro líquido. `src/escenas.py`: cámara e instantes. `src/video.py`: rótulos y render. El motor viene de `escudo-video`.
