@@ -1,0 +1,5 @@
+material/*
+!material/fuentes/
+build/
+__pycache__/
+*.mp4
