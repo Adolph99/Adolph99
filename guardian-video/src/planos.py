@@ -32,7 +32,7 @@ def pesa(p, mano, meta, aire=None):
     p['carga'] = {k + l: v for l in 'LR' for k, v in (('mano', mano), ('meta', meta))}
     if aire is not None: p['aire'] = aire
     return p
-def grunir(an, t, fase=0., boca=9, baja=.07):
+def grunir(an, t, fase=0., boca=9, baja=.045):
     p = pesa(an.reposo(), .85 + .12 * np.sin(t * 9 + fase), .85, 1.5); w = tiembla(t + fase, .003); p['pos'] = p['pos'] + V(-.04, 0, -baja) + w; p['giro'] = V(-5, 0, 0); p['pecho'] = V(-3, 2 * np.sin(t * 1.3 + fase)); p['cuello'] = V(8 + 2 * np.sin(t * 2 + fase), 4 * np.sin(t * 1.1 + fase)); p['cabeza'] = V(-4 + 1.5 * np.sin(t * 9 + fase), 5 * np.sin(t * 1.1 + fase), 0); p['boca'] = boca + 2.5 * np.sin(t * 16 + fase); p['orejas'] = 38.; p['cola'] = V(10, 5, 0, 0); p['parp'] = .5
     for h, d in (('manoL', .10), ('manoR', -.02), ('metaL', -.10), ('metaR', .04)): B, a, c = p['pies'][h]; p['pies'][h] = (B + V(d, .03 if h[-1] == 'L' else -.03, 0), a, c)
     return p
@@ -159,7 +159,7 @@ def p13():
 def p14():
     noche((-6, 5, 5), 3., .55); luz('AREA', (2, -4, 2.6), (.6, 0, .5), 70, (.75, .85, 1), 2.5); nieve(); bosque(26, 60, lambda x, y: y > 4.8 or (abs(x) > 5 and y > 0)); d = perro(100000, nieve=.28); n = Persona('nino', nieve=.65, **FN); n.boca('triste'); c = camara()
     def anim(t, f):
-        T = 1.35; v = .52; tt = min(t, 2.35); x = -1.32 + v * tt; st = float(ss(2.1, 2.6, t)); p = andar(d, tt, T, v * T, .06, .03); co = np.cos(2 * np.pi * (tt / T - .61)); cb = max(0, np.cos(2 * np.pi * (tt / T - .11))); p['pos'] = p['pos'] + V(0, .012 * co, -.026 * cb); p['giro'] = p['giro'] + V(2.5 * co - 2 * cb, 0, 0); p['carga']['manoR'] *= .45; p['cuello'] = V(9 + 9 * co - 5 * cb, 0); p['cabeza'] = V(-20 + 4 * co, 0, 3); p['parp'] = .52; p['orejas'] = -4.; p['cola'] = V(-10, -5, 0, 0); p['colaY'] = 0.; q = d.reposo(); q['cuello'] = V(4, 0); q['cabeza'] = V(-8, 0, 6); q['parp'] = .62; q['cola'] = V(-10, -5, 0, 0); q['pos'] = q['pos'] - V(0, 0, .05); d.poner(mez(p, q, st), F(x, 0, 0), f)
+        T = 1.35; v = .52; tt = min(t, 2.35); x = -1.32 + v * tt; st = float(ss(2.1, 2.6, t)); p = andar(d, tt, T, v * T, .06, .012); co = np.cos(2 * np.pi * (tt / T - .61)); cb = max(0, np.cos(2 * np.pi * (tt / T - .11))); p['pos'] = p['pos'] + V(0, .012 * co, -.026 * cb); p['giro'] = p['giro'] + V(2.5 * co - 2 * cb, 0, 0); p['carga']['manoR'] *= .45; p['cuello'] = V(9 + 9 * co - 5 * cb, 0); p['cabeza'] = V(-20 + 4 * co, 0, 3); p['parp'] = .52; p['orejas'] = -4.; p['cola'] = V(-10, -5, 0, 0); p['colaY'] = 0.; q = d.reposo(); q['cuello'] = V(4, 0); q['cabeza'] = V(-8, 0, 6); q['parp'] = .62; q['cola'] = V(-10, -5, 0, 0); q['pos'] = q['pos'] - V(0, 0, .05); d.poner(mez(p, q, st), F(x, 0, 0), f)
         k = float(ss(2.2, 2.9, t)); s = sentado(n, t, 1.5 * (1 - k)); s['cabeza'] = V(4 + 6 * k, 0, 0); s['ceja'] = 14.; h = np.linalg.inv(F(1.02, .02, 180)) @ d.M['cabeza']; ho = ap(h, d.O + V(.10, 0, -.02))
         for l, g in (('L', 1), ('R', -1)): H, po = s['manos'][l]; s['manos'][l] = (mez(H, ho + V(-.02, .13 * g, .0), k), po)
         n.poner(s, F(1.02, .02, 180), f); mover(c, f, (.36 - .05 * t, -6.5 + .16 * t, .84), (.18 + .04 * t, 0, .46), 47, dia=3.2); return Marcas().alienta(d, sopla(t, 1.5, .8)).alienta(n, sopla(t + .4, 1.1, .5))
