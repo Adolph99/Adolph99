@@ -5,6 +5,8 @@ Respuesta a los comentarios del reel DhfriEwNEFj («El mar no es plano», @ge0ma
 | Dato del guion | Fuente | Cómo se comprobó |
 |---|---|---|
 | Torres del puente Verrazzano-Narrows: 1 5/8 de pulgada (4,1 cm) más separadas arriba | [MTA](https://www.mta.info/bridges-and-tunnels/about/verrazzano-narrows-bridge) | Resultado de búsqueda (la web no abre desde aquí) y cálculo propio: 211 m × 1298 m / 6371 km = 4,3 cm |
+| Pecera de 1 m: el agua se curva menos que un virus de la gripe | Tamaño del virus: 80-120 nm, [NCBI Bookshelf](https://www.ncbi.nlm.nih.gov/books/NBK8611/) (resultado de búsqueda) | Cálculo propio: L² / (8 × 6371 km) = 20 nanómetros. No cuenta el borde pegado al vidrio (menisco), que es otra cosa |
+| Pecera de 100 km: casi 200 m en el centro | — | Cálculo propio con la misma fórmula: 196 m sobre la recta que une los dos bordes del agua |
 | La gravedad es perpendicular al geoide en todas partes; es la forma del agua en reposo | [Geoid, Wikipedia](https://en.wikipedia.org/wiki/Geoid); definición en [NOAA/NGS](https://geodesy.noaa.gov/INFO/facts/geoid.shtml) | Resultado de búsqueda |
 | 106 m por debajo al sur de la India | [Scientific American](https://www.scientificamerican.com/article/giant-gravity-hole-in-the-ocean-may-be-the-ghost-of-an-ancient-sea/), [IISc](https://iisc.ac.in/unraveling-the-mystery-behind-the-earths-lowest-geoid-anomaly-in-the-indian-ocean/) | Resultado de búsqueda; el geoide EGM96 del proyecto da −106,75 m en 4,75° N, 78,75° E |
 | 2 o 3 cm por kilómetro | Geoide EGM96 | Cálculo propio: media de 2,5 cm/km del centro a 2000-3000 km. En tramos sueltos llega a 14 cm/km |
