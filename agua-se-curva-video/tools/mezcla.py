@@ -3,7 +3,7 @@ Uso: python3 tools/mezcla.py [--sin-musica|--musica-b]"""
 import subprocess, json, os, re, sys, unicodedata, numpy as np
 SR, P = 48000, "public/"
 T = json.load(open("src/tiempos.json")); E = T["escenas"]; ids = list(E); fin = E[ids[-1]][-1][2]
-DUR = np.ceil((fin + (.45 if "S13" in E else 1.7)) * 30) / 30; N = int(SR * DUR); HAY = T["voz"] and os.path.exists(P + "voz.wav")
+DUR = np.ceil((fin + 1.3) * 30) / 30; N = int(SR * DUR); HAY = T["voz"] and os.path.exists(P + "voz.wav")
 norm = lambda w: re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFD", w.lower()))
 def cue(s, w, n=0, f=False): m = [x for x in E[s] if norm(x[0]) == norm(w)][n]; return m[2 if f else 1]
 ini = lambda s: 0 if s == ids[0] else max(E[ids[ids.index(s) - 1]][-1][2] + .04, E[s][0][1] - .16)
@@ -15,33 +15,34 @@ def smooth(x, ms): k = int(SR * ms / 1000); c = np.cumsum(np.concatenate([np.zer
 def pico(x): w = SR // 10; e = np.convolve((x ** 2).mean(1), np.ones(w) / w, "same" if len(x) > w else "full"); return np.sqrt(e.max()) + 1e-9
 fit = lambda x: np.vstack([x, np.zeros((max(0, N - len(x)), 2))])[:N]
 voz = fit(load("voz.wav", "highpass=f=70,acompressor=threshold=-24dB:ratio=2.4:attack=10:release=160:makeup=2.5")) if HAY else np.zeros((N, 2))
-# Música: el momento en que entra el bajo (GOLPE, segundos dentro del tema) cae justo en «Pues NO», cuando aparece la forma real de la Tierra.
+# Música: la entrada del bajo (GOLPE, segundos dentro del tema) cae justo cuando la pecera pasa a medir 100 km.
+# El tema es más corto que el vídeo: al acabarse vuelve atrás con un fundido de 2 s, buscando el punto que mejor encaja en ritmo y armonía.
 MUS, GOLPE = ("musica_b.ogg", 27.47) if "--musica-b" in sys.argv else ("musica.ogg", 34.42)
-m = load(MUS, "equalizer=f=2200:t=q:w=0.9:g=-3.5"); q = int((GOLPE - cue("S04", "no")) * SR); m = fit(m[q:] if q >= 0 else np.vstack([np.zeros((-q, 2)), m])); m = m / np.sqrt((m ** 2).mean()) * db(-20); t = np.arange(N) / SR
+def alargar(m, falta, xf=2.0):
+    if falta <= 0: return m
+    X = int(xf * SR); h = 1200; fin_ = len(m) - int(1.5 * SR); a = fin_ - X; mono = m.mean(1); W = np.hanning(4096)
+    esp = lambda i: np.log1p(40 * np.abs(np.fft.rfft(mono[i:i + 4096] * W))[4:500])
+    ref = np.array([esp(a + k * h) for k in range(0, X // h)]); S = np.array([esp(i) for i in range(0, a, h)]); n = len(ref); lim = (a - int((falta + 3) * SR)) // h
+    d = [((S[i:i + n] - ref) ** 2).mean() for i in range(int(12 * SR) // h, lim)]; i = (int(np.argmin(d)) + int(12 * SR) // h) * h; k = np.linspace(0, np.pi / 2, X)[:, None]
+    print(f"música: a los {a / SR:.1f} s del tema vuelve a {i / SR:.1f} s (parecido: mejor que el {100 * np.mean(np.array(d) >= min(d)):.0f} % · {min(d) / np.median(d):.2f} de la mediana)")
+    return np.vstack([m[:a], m[a:a + X] * np.cos(k) + m[i:i + X] * np.sin(k), m[i + X:]])
+m = load(MUS, "equalizer=f=2200:t=q:w=0.9:g=-3.5"); q = int((GOLPE - cue("S04", "kilómetros", f=True)) * SR); m = alargar(m, DUR - (len(m) - q) / SR + 2); m = fit(m[q:] if q >= 0 else np.vstack([np.zeros((-q, 2)), m])); m = m / np.sqrt((m ** 2).mean()) * db(-20); t = np.arange(N) / SR
 if "--sin-musica" in sys.argv: m *= 0
 m *= (np.clip(t / .25, 0, 1) * np.clip((DUR - t) / .8, 0, 1))[:, None]
 F = []
 def fx(t, f, g, **o): F.append((t, f, g, o))
 # Sin olas, chapoteos ni soplidos de aire (ralentizados suenan a ola): lo pidió Geomat.
-if "S00" in E: fx(cue("S00", "metros"), "golpe", -21, v=.5)
-# S03: la depresión sobre el mapa
-fx(cue("S03", "gigante"), "explosion_lejos", -21, v=.6, dur=2.2, fin=1.2); fx(cue("S03", "india"), "campanita", -30); fx(cue("S03", "hundida"), "golpe", -20, v=.5)
-# S04: el Himalaya y las alturas de verdad
-fx(cue("S04", "nivel"), "paper_01", -28, v=1.4, dur=.4, fin=.15); fx(cue("S04", "no"), "golpe", -21, v=.8)
-fx(cue("S04", "no") + 1.6, "rumor", -22, dur=3.4, ini=.6, fin=1.6); fx(cue("S04", "no") + 2.9, "explosion_lejos", -20, v=.5, dur=2.4, fin=1.4)
-# S05–S06: Panamá y las columnas de agua
-fx(cue("S05", "panamá"), "golpe", -25, v=.8); fx(cue("S05", "veinte"), "campanita", -26)
-for i in range(9): fx(cue("S06", "menos") - .2 + i * .07, "campanita", -38, v=1.5 + (i * 37 % 7) * .12, dur=.3, fin=.2, pan=(i % 5 - 2) / 3)
-fx(cue("S06", "pesa"), "golpe", -23, v=.6); fx(cue("S06", "espacio"), "magia", -30, dur=1.5, fin=.8)
-# S07–S08: escala, gravedad y masa
-fx(cue("S07", "cien") + .2, "golpe", -17, v=.45); fx(cue("S07", "gravedad") - .1, "explosion_lejos", -18, v=.5, dur=2.4, fin=1.4)
-fx(cue("S08", "más") - .1, "rumor", -24, dur=2.6, ini=.3, fin=1); fx(cue("S08", "falta"), "golpe", -18, v=.45)
-# S09–S10: el Tetis
-fx(cue("S09", "2023"), "golpe", -24, v=.7); fx(cue("S09", "océano"), "rumor", -29, dur=3.2, ini=.3, fin=.6); fx(cue("S09", "existe", f=True) + .95, "golpe", -20, v=.5); fx(cue("S09", "tetis"), "magia", -27, dur=1.6, fin=.9)
-fx(ini("S10"), "rumor", -23, dur=ini("S11") - ini("S10"), ini=.5, fin=.6); fx(cue("S10", "hundió"), "explosion_lejos", -21, v=.5, dur=2, fin=1.2)
-# S11–S13
-fx(cue("S11", "rellena") + .1, "campanita", -27, v=1.3)
-fx(cue("S12", "bajada"), "campanita", -29); fx(cue("S12", "gravedad"), "explosion_lejos", -23, v=.55, dur=2, fin=1.2)
+fx(cue("S00", "arriba"), "golpe", -23, v=.55); fx(cue("S01", "cuatro"), "campanita", -30)
+fx(cue("S02", "plano"), "golpe", -22, v=.6)
+fx(cue("S03", "gripa") - .3, "campanita", -31, v=1.3)
+fx(cue("S04", "kilómetros"), "explosion_lejos", -21, v=.5, dur=2.4, fin=1.4); fx(cue("S04", "doscientos"), "golpe", -21, v=.55)
+fx(cue("S05", "abren") - .1, "golpe", -20, v=.45)
+fx(cue("S06", "más") - .1, "rumor", -25, dur=2.4, ini=.3, fin=1); fx(cue("S06", "falta"), "golpe", -20, v=.45)
+fx(cue("S07", "ciento"), "explosion_lejos", -20, v=.5, dur=2.4, fin=1.4); fx(cue("S07", "dos"), "campanita", -30); fx(cue("S07", "cabello"), "campanita", -31, v=1.3)
+fx(cue("S08", "nivel"), "golpe", -21, v=.5)
+fx(cue("S08b", "metro"), "campanita", -30); fx(cue("S08b", "mide"), "golpe", -21, v=.5)
+fx(cue("S09", "bultos"), "golpe", -21, v=.5); fx(cue("S09", "dibujó"), "magia", -30, dur=2.2, fin=1.2)
+fx(cue("S10", "nivel", 1), "golpe", -19, v=.42)
 sfx = np.zeros((N + SR * 6, 2)); cache = {}
 for t0, f, g, o in F:
     if f not in cache: cache[f] = load(f"sfx/{f}.ogg").mean(1)
@@ -52,7 +53,7 @@ for t0, f, g, o in F:
     x = x.copy(); k = min(len(x), int(o.get("fin", .05) * SR)); x[-k:] *= np.linspace(1, 0, k); k = min(len(x), int(o.get("ini", .004) * SR)); x[:k] *= np.linspace(0, 1, k)
     x *= db(g) / pico(x[:, None]); a = (o.get("pan", 0) + 1) * np.pi / 4; i = int(max(0, t0) * SR); x = x[:len(sfx) - i]; sfx[i:i + len(x)] += x[:, None] * np.array([np.cos(a), np.sin(a)]) * np.sqrt(2)
 sfx = sfx[:N]; sfx *= np.clip((DUR - t) / .25, 0, 1)[:, None]
-if HAY: env = smooth(np.abs(voz).max(1), 250); env = np.clip(env / db(-26), 0, 1); env = np.roll(smooth(env, 300), -int(.12 * SR))[:, None]; m *= db(-9) * (1 - .62 * env); sfx *= 1 - .45 * env
+if HAY: env = smooth(np.abs(voz).max(1), 250); env = np.clip(env / db(-26), 0, 1); env = np.roll(smooth(env, 300), -int(.12 * SR))[:, None]; m *= db(-11) * (1 - .62 * env); sfx *= 1 - .45 * env
 ff = lambda af, *o, inp: subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-af", af, *o], input=inp, capture_output=True, check=True).stderr.decode()
 raw = (voz + m + sfx).astype(np.float32).tobytes(); s = ff("loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-", inp=raw); j = json.loads(s[s.rindex("{"):s.rindex("}") + 1])
 obj = -14 if HAY else -20

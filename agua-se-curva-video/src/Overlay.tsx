@@ -30,7 +30,7 @@ const Lupa: React.FC<{a: number; b: number; cual: 'virus' | 'pelo'; muestra: num
     </g></svg>;
 };
 export const Overlay: React.FC = () => {const c = cue; return <>
-  <Lupa a={c('S03', 'curva') - 0.15} b={c('S04', 'imagina') + 0.25} cual="virus" muestra={c('S03', 'virus')} /><Lupa a={c('S07', 'más') - 0.45} b={span('S08')[0] + 0.45} cual="pelo" muestra={c('S07', 'cabello')} />
+  <Lupa a={c('S03', 'curva') + 0.3} b={c('S04', 'imagina') + 0.25} cual="virus" muestra={c('S03', 'virus')} /><Lupa a={c('S07', 'más') - 0.45} b={span('S08')[0] + 0.45} cual="pelo" muestra={c('S07', 'cabello')} />
   <Subs />
-  <Nota a={c('S00', 'arriba')} b={c('S01', 'explica')} text="esquema, no a escala" /><Nota a={c('S04', 'kilómetros') - 0.2} b={span('S05')[0] + 0.3} text="curva exagerada" /><Nota a={c('S05', 'torres')} b={c('S05', 'planeta')} text="esquema, no a escala" /><Nota a={c('S06', 'masa')} b={c('S07', 'hoyo') + 0.2} text="alturas exageradas" /><Nota a={c('S07', 'dos') + 0.2} b={c('S07', 'si')} text="alturas exageradas" /><Nota a={c('S08', 'ninguno') - 0.6} b={span('S09')[0]} text="alturas exageradas" /><Nota a={c('S09', 'encima') + 0.5} b={c('S09', 'con')} text="alturas exageradas" />
+  <Nota a={c('S00', 'arriba')} b={c('S01', 'explica')} text="esquema, no a escala" /><Nota a={c('S04', 'kilómetros') - 0.2} b={span('S05')[0] + 0.3} text="curva exagerada" /><Nota a={c('S05', 'torres')} b={c('S05', 'planeta')} text="esquema, no a escala" /><Nota a={c('S06', 'masa')} b={c('S07', 'hoyo') + 0.2} text="alturas exageradas" /><Nota a={c('S07', 'dos') + 0.2} b={c('S07', 'si')} text="alturas exageradas" /><Nota a={c('S08', 'ninguno') - 0.6} b={span('S08b')[0] + 0.2} text="alturas exageradas" /><Nota a={c('S08b', 'cruza')} b={c('S08b', 'pero')} text="esquema, no a escala" /><Nota a={c('S09', 'encima') + 0.5} b={c('S09', 'con', 2)} text="alturas exageradas" />
 </>;};
