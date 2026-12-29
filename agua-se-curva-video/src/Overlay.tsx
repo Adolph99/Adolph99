@@ -10,6 +10,8 @@ const Subs: React.FC = () => {
 };
 /** Nota pequeña y honesta donde el dibujo es un esquema o está exagerado. */
 const Nota: React.FC<{a: number; b: number; text: string}> = ({a, b, text}) => {const t = useT(); if (t < a || t > b) return null; return <div style={{position: 'absolute', left: 86, width: 832, top: 1176, textAlign: 'center', ...letra, fontSize: 36, letterSpacing: '0.02em', color: '#dfe9f0', opacity: 0.8 * clamp(ramp(t, a, a + 0.35) - ramp(t, b - 0.3, b)), textShadow: sombra}}>{text}</div>;};
+/** Oscurece con suavidad lo que pasa por detrás del subtítulo (las líneas de la plomada). */
+const Velo: React.FC<{a: number; b: number}> = ({a, b}) => {const t = useT(); if (t < a || t > b) return null; return <div style={{position: 'absolute', left: 0, width: 1004, top: 1120, height: 290, opacity: clamp(ramp(t, a, a + 0.5) - ramp(t, b - 0.5, b)), background: 'radial-gradient(closest-side, rgba(3,10,24,.86) 0%, rgba(3,10,24,.80) 45%, rgba(3,10,24,.38) 75%, rgba(3,10,24,0) 100%)'}} />;};
 /** Virus de la gripe: esfera de 100 nm con sus espículas. */
 const Virus: React.FC<{x: number; y: number; r: number}> = ({x, y, r}) => <g transform={`translate(${x} ${y})`}>
   {Array.from({length: 26}, (_, i) => {const a = (i / 26) * 360; return <g key={i} transform={`rotate(${a})`}><line x1={0} y1={-r * 0.86} x2={0} y2={-r * 1.0} stroke="#c9573f" strokeWidth={r * 0.05} /><ellipse cx={0} cy={-r * 1.03} rx={r * 0.065} ry={r * 0.05} fill={i % 4 ? '#e8785a' : '#f0b45a'} /></g>;})}
@@ -31,6 +33,7 @@ const Lupa: React.FC<{a: number; b: number; cual: 'virus' | 'pelo'; muestra: num
 };
 export const Overlay: React.FC = () => {const c = cue; return <>
   <Lupa a={c('S03', 'curva') + 0.3} b={c('S04', 'imagina') + 0.25} cual="virus" muestra={c('S03', 'virus')} /><Lupa a={c('S07', 'más') - 0.45} b={span('S08')[0] + 0.45} cual="pelo" muestra={c('S07', 'cabello')} />
+  <Velo a={c('S05', 'partes') - 0.5} b={span('S06')[0] + 0.5} />
   <Subs />
   <Nota a={c('S00', 'arriba')} b={c('S01', 'explica')} text="esquema, no a escala" /><Nota a={c('S04', 'kilómetros') - 0.2} b={span('S05')[0] + 0.3} text="curva exagerada" /><Nota a={c('S05', 'torres')} b={c('S05', 'planeta')} text="esquema, no a escala" /><Nota a={c('S06', 'masa')} b={c('S07', 'hoyo') + 0.2} text="alturas exageradas" /><Nota a={c('S07', 'dos') + 0.2} b={c('S07', 'si')} text="alturas exageradas" /><Nota a={c('S08', 'ninguno') - 0.6} b={span('S08b')[0] + 0.2} text="alturas exageradas" /><Nota a={c('S08b', 'cruza')} b={c('S08b', 'pero')} text="esquema, no a escala" /><Nota a={c('S09', 'encima') + 0.5} b={c('S09', 'con', 2)} text="alturas exageradas" />
 </>;};
