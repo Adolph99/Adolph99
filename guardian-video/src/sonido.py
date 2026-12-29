@@ -21,6 +21,9 @@ def ladrido(f0=300, s=0):
 def crujido(f=1.): d = .20; n = int(d * SR); x = rg.normal(size=n) * (rg.random(n) < .25); return norma(ban(x, 500, 5200) * np.exp(-np.arange(n) / SR * 22) + .8 * baj(rg.normal(size=n), 260) * np.exp(-np.arange(n) / SR * 30) * 2) * f
 def boom(f=46, d=1.6): t = np.arange(int(d * SR)) / SR; return norma(np.sin(2 * np.pi * (f * t + 26 * (1 - np.exp(-t * 14)) / 14)) * np.exp(-t * 3.2))
 def jadeo(d=.2): n = int(d * SR); return norma(ban(rg.normal(size=n), 700, 3200) * np.sin(np.pi * np.arange(n) / n) ** 1.4)
+def tono(x, st):
+    if not st: return x
+    k = 2 ** (st / 12); t = np.arange(0, len(x) - 1, k); return np.c_[np.interp(t, np.arange(len(x)), x[:, 0]), np.interp(t, np.arange(len(x)), x[:, 1])]      # más grave y más lento
 def golpe(b):
     """segundo en que rompe la canción: mayor salto de graves sostenidos"""
     e = baj(b.mean(1), 150) ** 2; h = SR // 20; e = e[:len(e) // h * h].reshape(-1, h).mean(1); c = np.r_[0, np.cumsum(e)]; n = 80; k = np.arange(n, len(e) - n); s = np.log10((c[k + n] - c[k]) / n + 1e-6) - np.log10((c[k] - c[k - n]) / n + 1e-6)
@@ -32,10 +35,12 @@ def main(sal):
     if can and mus:
         b = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', can, '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout, 'f4').reshape(-1, 2).astype('f8'); b = b / (np.percentile(np.abs(b), 99.5) + 1e-9) * .55
         cae = float(os.environ['CAE']) if 'CAE' in os.environ else golpe(b); print('golpe de la canción en', round(cae, 2)); sil = max(0, int((hit - cae) * SR)); x = np.concatenate([np.zeros((sil, 2)), b[max(0, int((cae - hit) * SR)):]]); fin = int(P(14, 2.6) * SR); x = np.concatenate([x, np.zeros((max(0, fin - len(x)), 2))])[:fin]
-        pon(env(x, [(0, .0), (.8, .34), (P(6), .42), (hit - 1.0, .62), (hit - .55, .10), (hit - .02, .06), (hit, 1.15), (P(13, 1.2), 1.1), (P(14, .6), .55), (P(14, 2.5), 0)]), 0)
+        T = np.arange(len(x)) / SR; k = np.interp(T, [P(14, -.3), P(14, .7)], [0, 1])[:, None]; x = x * (1 - k) + baj(x, 420) * k      # al volver el perro la canción se ahoga
+        pon(env(x, [(0, .0), (.8, .5), (P(6), .6), (hit - 1.0, .85), (hit - .5, .12), (hit - .02, .06), (hit, 1.55), (P(13, 1.2), 1.5), (P(14, .5), .8), (P(14, 1.4), .3), (P(14, 2.5), 0)]), 0)
     else:
         b = lee('batalla') * mus; x = b[int((SUBE - hit) * SR):]; x = env(x[:int(P(14, .9) * SR)], [(0, 0), (1.2, .9), (hit - .5, 1.), (hit - .12, .15), (hit, 1.15), (P(13, 1.2), 1.1), (P(14, .85), 0)]); pon(x, 0, -1.)
-    p = lee('piano_cuerdas_cc0') * mus; L = FIN - P(14, .7); pon(env(p[:int((L + .9) * SR)], [(0, 0), (.4, 1), (L - 1.6, 1.), (L + .5, 0)]), P(14, .7), 6.5)
+    p = lee('piano_cuerdas_cc0') * mus; p = tono(p, float(os.environ.get('TONO', 0))); L = FIN - P(14, .7); pon(env(p[:int((L + .9) * SR)], [(0, 0), (.4, 1), (L - 1.6, 1.), (L + .5, 0)]), P(14, .7), 6.5)
+    sola = mix.copy()
     v = lee('viento'); vv = np.concatenate([v, v]); vv = vv[:int(FIN * SR)]; pon(env(vv, [(0, 1), (P(2), 1), (P(2, .1), .5), (P(3), .55), (P(3, .1), 1.2), (P(5), 1), (P(8), .8), (P(14), .9), (P(15), .6), (P(16), .22), (FIN - .8, .18), (FIN, 0)]), 0, -7)
     pon(aullido(385), .15, -11, -.4); pon(aullido(450, 2.1, 1), P(5, 1.35), -14, .5); pon(aullido(350, 2.4, 2), P(6, .1), -13, .2)
     bo = lee('bombo')
@@ -67,6 +72,7 @@ def main(sal):
     pj = lee('pajaros'); pon(env(pj[:int((FIN - P(16)) * SR)], [(0, 0), (1.5, 1), (FIN - P(16) - 1.5, 1), (FIN - P(16), 0)]), P(16), -19)
     for i in range(4): pon(crujido(), P(16, .15 + i * .5), -11)
     pon(jadeo(.5), P(17, 1.0), -24); pon(jadeo(.4), P(17, 2.4), -23); pon(lee('tela')[int(4 * SR):int(5.2 * SR)], P(17, 2.4), -17)
+    if can and mus: ef = mix - sola; mix[:] = sola + env(ef, [(0, .85), (P(9, 1.5), .85), (P(10, .2), .5), (P(13, 1.3), .5), (P(14), .9), (FIN, 1)])      # en la pelea manda la canción
     y = mix[:int(FIN * SR)]; y = np.tanh(y * 1.1) ; import wave
     w = wave.open(sal, 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(y / max(1, np.abs(y).max()), -1, 1) * 32000).astype('<i2').tobytes()); w.close(); print('duración', FIN)
 SUBE = 62.5

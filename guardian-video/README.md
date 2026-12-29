@@ -21,6 +21,8 @@ sh tools_ligera.sh            # versión ligera 540×960 en out/guardian_ligera.
 
 `CANCION=archivo [CAE=segundo] python src/sonido.py out/mezcla.wav` pone una canción y cuadra su golpe con el choque (22,3 s); `SIN_MUSICA=1` deja solo efectos.
 
+La que eligió el usuario es «Memory Reboot (Slowed)» de VØJ y Narvent; el archivo no se guarda en el repositorio. Se montó con `CANCION=archivo CAE=173.09 TONO=-1.7` (`TONO` baja el piano del final al tono de la canción).
+
 ## Marcha y músculos
 
 - `src/musculo.py`: 21 músculos por lado (22 en el perro) como claves de forma. Cada uno se contrae según lo que se acorta entre sus dos anclajes y la carga de la pata, con rebote de la carne y respiración (`p['aire'] = 0` en los muertos).
