@@ -4,7 +4,7 @@ from geo import *
 from musculo import Musculos
 from scipy.interpolate import PchipInterpolator
 PERRO = dict(lobo=0, altura=1., pel=(-.42, .67), lom=(-.20, .685), pec=(.06, .67), cu1=(.28, .73), cu2=(.38, .83), cab=(.47, .915), ancho=1.12, grueso=1.16,
-             largo=dict(cuerpo=.019, cuello=.040, cara=.006, pata=.010, cola=.055, vientre=.026))
+             largo=dict(cuerpo=.019, cuello=.024, cara=.006, pata=.010, cola=.055, vientre=.026))
 LOBO = dict(lobo=1, altura=1., pel=(-.42, .70), lom=(-.20, .715), pec=(.06, .71), cu1=(.27, .74), cu2=(.38, .80), cab=(.47, .855), ancho=.82, grueso=.80,
             largo=dict(cuerpo=.034, cuello=.085, cara=.012, pata=.013, cola=.085, vientre=.042))
 def espejo(q): return q * np.array([1, -1, 1], 'f4')
@@ -25,7 +25,12 @@ class Animal:
         pz = []; ad = lambda h, f: pz.append((h, f)); E = lambda c, rr, R=None: (lambda p: elip(p, c, rr, R)); K = lambda p0, p1, r0, r1: (lambda p: caps(p, p0, p1, r0, r1))
         zc = P['pec'][1]
         ad('pecho', E((.09, 0, zc - .07), (.25, .155 * w, .205 * (1 if not lb else .92)))); ad('pecho', E((.25, 0, zc - .08), (.12, .115 * w, .15))); ad('lomo', E((-.14, 0, zc - .045), (.23, .135 * w, .16 if not lb else .135))); ad('pelvis', E((-.40, 0, z0 - .03), (.165, .125 * w, .145))); ad('lomo', E((-.285, 0, z0 - .025), (.15, .112 * w, .138)))
-        ad('cuello1', K(a['pecho'] + V(.14, 0, .0), a['cuello2'], .14 * g, .125 * g)); ad('cuello2', K(a['cuello2'], O + V(.02, 0, -.01), .122 * g, .098 * g))
+        if lb: ad('cuello1', K(a['pecho'] + V(.14, 0, .0), a['cuello2'], .14 * g, .125 * g)); ad('cuello2', K(a['cuello2'], O + V(.02, 0, -.01), .122 * g, .098 * g))
+        else:   # cuello más hondo que ancho y que se estrecha hacia la nuca: columna, cresta y garganta
+            Kn = lambda p0, p1, r0, r1, k=.84: (lambda p: caps(p / np.array([1, k, 1], 'f4'), p0, p1, r0, r1) * k); c2 = a['cuello2']; nu = O + V(-.005, 0, .0)
+            ad('cuello1', Kn(V(.17, 0, .665), c2 + V(.0, 0, -.004), .150, .098)); ad('cuello2', Kn(c2 + V(.0, 0, -.004), nu, .098, .084))
+            ad('cuello1', Kn(V(.12, 0, .745), c2 + V(-.045, 0, .042), .072, .058, .8)); ad('cuello2', Kn(c2 + V(-.045, 0, .042), O + V(-.03, 0, .035), .058, .052, .8))
+            ad('cuello1', Kn(V(.285, 0, .625), c2 + V(.04, 0, -.055), .085, .058, .95)); ad('cuello2', Kn(c2 + V(.04, 0, -.055), O + V(.02, 0, -.055), .058, .050, .95))
         for l, sg in (('L', 1), ('R', -1)):
             ad('escap' + l, E((a['escap' + l] + b['escap' + l]) / 2 + V(-.012, sg * .012, 0), (.062, .042, .135), ry(-30)))
             ad('brazo' + l, E(a['brazo' + l] + V(-.03, -sg * .02, .02), (.10, .06, .16), ry(20))); ad('brazo' + l, K(a['brazo' + l], b['brazo' + l], .068 * g, .055 * g)); ad('ante' + l, K(a['ante' + l], b['ante' + l], .052 * g, .034)); ad('mano' + l, K(a['mano' + l], b['mano' + l], .035, .036))
@@ -52,7 +57,7 @@ class Animal:
             craneo = [E((.055, 0, .02), (.115, .098, .092)), E((.10, .055, -.02), (.085, .05, .065)), E((.10, -.055, -.02), (.085, .05, .065)), E((.115, .040, .070), (.045, .030, .020)), E((.115, -.040, .070), (.045, .030, .020))]
             hoc = lambda p: smin(caja(p, (.205, 0, -.018), (.080, .055, .043), .040), np.minimum(elip(p, (.208, .041, -.050), (.062, .024, .034), rz(-6) @ ry(14)), elip(p, (.208, -.041, -.050), (.062, .024, .034), rz(6) @ ry(14))), .022)
             man = lambda p: smin(caja(p, (.166, 0, -.068), (.094, .032, .032), .014), elip(p, (.08, 0, -.07), (.07, .055, .04)), .03)
-            ore = lambda p: smin(elip(p, (.03, .108, .062), (.05, .03, .022), rx(-35)), elip(p, (.045, .128, .008), (.042, .013, .060), rz(-18) @ ry(14)), .018)
+            ore = lambda p: smin(elip(p, (.03, .108, .062), (.05, .03, .022), rx(-35)), elip(p, (.045, .128, .008), (.042, .013, .060), rz(-18) @ ry(14)), .018); base = lambda p: elip(p, (.038, .092, .036), (.036, .030, .036))   # base de la oreja: cierra el hueco con el cráneo
         else:
             craneo = [E((.05, 0, .015), (.11, .078, .075)), E((.075, .045, -.015), (.075, .045, .06)), E((.075, -.045, -.015), (.075, .045, .06)), E((.115, .036, .052), (.045, .024, .018)), E((.115, -.036, .052), (.045, .024, .018))]
             hoc = lambda p: smin(caps(p, (.12, 0, -.005), (.275, 0, -.022), .046, .028), caja(p, (.20, 0, -.028), (.08, .034, .020), .017), .02)
@@ -64,8 +69,8 @@ class Animal:
             ay = np.abs(h[:, 1]); q = np.c_[h[:, 0], ay, h[:, 2]]
             d = smin(d, hoc(h), .035); d = smax(d, -(np.linalg.norm(q - eo.astype('f4'), axis=1) - re * 1.05), .008)
             suelo = zcut + .002 - (0 if lb else .034 * ss(.006, .036, ay)); d = np.maximum(d, np.where((h[:, 0] > .12) & (ay < (.036 if not lb else 9)), suelo - h[:, 2], -9))
-            d = smin(d, ore(q), .014); return smin(d, caps(h, (-.08, 0, -.07), (.03, 0, -.01), .098 * g, .085 * g), .04)
-        s.fc = cabeza
+            d = smin(d, ore(q), .014); d = d if lb else smin(d, base(q), .016); return smin(d, caps(h, (-.08, 0, -.07), (.03, 0, -.01), .098 * g, .085 * g) if lb else caps(h / np.array([1, .88, 1], 'f4'), (-.05, 0, -.035), (.03, 0, -.01), .082, .092) * .88, .04)
+        s.fc = cabeza; s.fb = cuerpo
         v1, n1, t1 = malla(cuerpo, (-.95, -.32, -.03), (.62, .32, 1.08), res * .9); v1 = suaviza(v1, t1, 4, False).astype('f4'); n1 = grad(cuerpo, v1, .006); W1 = suaviza(pesos(v1, pz, r.n, .03, 7), t1, 16); s.mus = Musculos(s, v1, n1, t1, 1. if not lb else 1.15); v1 = s.mus.v; col1 = lambda p, n: s.col_cuerpo(p, n) * s.mus.surco(p)
         v2, n2, t2 = malla(cabeza, O + V(-.2, -.19, -.2), O + V(.34, .19, .24), resc); h = v2 - O; W2 = np.zeros((len(v2), len(r.n)), 'f4'); ix = r.n.index
         mj = 0 * h[:, 0]; ej = np.c_[h[:, 0], np.abs(h[:, 1]), h[:, 2]].astype('f4'); eo_ = np.exp(-np.clip(ore(ej), 0, 1) / .006) * (ss(.07, .10, ej[:, 1]) if not lb else ss(.07, .10, h[:, 2]))
@@ -115,12 +120,14 @@ class Animal:
         if collar: s._collar()
         s.L = {(h, l): np.linalg.norm(b[h + l] - a[h + l]) for h in ('brazo', 'ante', 'muslo', 'pierna') for l in 'LR'}
     def _collar(s):
-        a, b = s.rig.a['cuello2'], s.rig.b['cuello2']; d = (b - a) / np.linalg.norm(b - a); c = a + (b - a) * .28; y = V(0, 1, 0); z = np.cross(d, y); an = np.linspace(0, 2 * np.pi, 64, endpoint=False); mt = material('collar', (.10, .055, .03), rug=.55, bump=.4, bs=90); acero = material('acero', (.62, .62, .64), rug=.28); acero.node_tree.nodes['Principled BSDF'].inputs['Metallic'].default_value = 1
-        aro = lambda q, r: c + d * q + r * (np.cos(an)[:, None] * y + np.sin(an)[:, None] * z); perf = [(-.019, .15), (-.019, .176), (.019, .172), (.019, .148)]; v = np.concatenate([aro(*p) for p in perf]); f = [[i * 64 + j, i * 64 + (j + 1) % 64, ((i + 1) % 4) * 64 + (j + 1) % 64, ((i + 1) % 4) * 64 + j] for i in range(4) for j in range(64)]; s.rig1(objeto('collar', v, f, mt, liso=False), 'cuello2')
+        a, b = s.rig.a['cuello2'], s.rig.b['cuello2']; d = (b - a) / np.linalg.norm(b - a); c = a + (b - a) * .10; y = V(0, 1, 0); z = np.cross(d, y); an = np.linspace(0, 2 * np.pi, 64, endpoint=False); mt = material('collar', (.10, .055, .03), rug=.55, bump=.4, bs=90); acero = material('acero', (.62, .62, .64), rug=.28); acero.node_tree.nodes['Principled BSDF'].inputs['Metallic'].default_value = 1
+        ra = np.linspace(.04, .20, 161); eje = np.cos(an)[:, None] * y + np.sin(an)[:, None] * z; q_ = (c + eje[:, None] * ra[None, :, None]).reshape(-1, 3).astype('f4')
+        den = np.minimum(s.fb(q_), s.fc(q_)).reshape(64, -1) < 0; R0 = ra[np.array([np.nonzero(k)[0].max() if k.any() else 60 for k in den])]; ft = np.fft.rfft(R0); ft[4:] = 0; R0 = np.fft.irfft(ft, 64); s.rcol = R0; print('collar', R0.min().round(3), R0.max().round(3))   # se ajusta al contorno del cuello
+        aro = lambda q, r: c + d * q + (R0 + r)[:, None] * eje; perf = [(-.019, .005), (-.019, .021), (.019, .018), (.019, .003)]; v = np.concatenate([aro(*p) for p in perf]); f = [[i * 64 + j, i * 64 + (j + 1) % 64, ((i + 1) % 4) * 64 + (j + 1) % 64, ((i + 1) % 4) * 64 + j] for i in range(4) for j in range(64)]; s.rig1(objeto('collar', v, f, mt, liso=False), 'cuello2')
         vs, fs = [], []; k = 0
         for i in range(15):
             for q in (0,):
-                g = 2 * np.pi * (i + .5) / 15; e = np.cos(g) * y + np.sin(g) * z; e = e + d * (.18 if i % 2 else -.12); e /= np.linalg.norm(e); p0 = c + d * q + e * .168; u = np.cross(e, d); u /= np.linalg.norm(u); w = np.cross(e, u); A = np.linspace(0, 2 * np.pi, 10, endpoint=False)
+                g = 2 * np.pi * (i + .5) / 15; e = np.cos(g) * y + np.sin(g) * z; e = e + d * (.18 if i % 2 else -.12); e /= np.linalg.norm(e); p0 = c + d * q + e * (np.interp(g, np.r_[an, 2 * np.pi], np.r_[R0, R0[0]]) + .015); u = np.cross(e, d); u /= np.linalg.norm(u); w = np.cross(e, u); A = np.linspace(0, 2 * np.pi, 10, endpoint=False)
                 for L, r in ((0, .0075), (.006, .0075), (.007, .0042), (.062, .0034), (.084, .0004)): vs.append(p0 + e * L + r * (np.cos(A)[:, None] * u + np.sin(A)[:, None] * w))
                 for m in range(4): fs += [[k + m * 10 + j, k + m * 10 + (j + 1) % 10, k + (m + 1) * 10 + (j + 1) % 10, k + (m + 1) * 10 + j] for j in range(10)]
                 k += 50

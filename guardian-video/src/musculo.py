@@ -28,6 +28,7 @@ def lista(P, a):
     ad('tibial', (R[0] - .005, yh, R[2] - .055), (T[0] + .075, yh, T[2] + .065), .020, .006, .007, ('pierna', (R[0], yh, R[2] - .02)), ('meta', (T[0] + .03, yh, T[2] - .04)), 'meta', .1, .8)
     ad('longisimo', (-.30, .055, z0 + .11), (.0, .055, zc + .12), .034, .008, .010, ('pelvis', (-.36, .06, z0 + .12)), ('pecho', (.06, .06, zc + .12)), 'meta', .35)
     ad('esplenio', (.33, .075, zc + .19), (.13, .06, zc + .115), .040, .006, .007, ('cuello2', (.42, .05, zc + .22)), ('pecho', (.10, .05, zc + .10)), 'mano', .4)
+    if not P['lobo']: ad('esterno', (.315, .03, zc - .075), (.455, .075, zc + .185), .028, .008, .008, ('pecho', (.29, .02, zc - .10)), ('cabeza', (.46, .07, zc + .21)), 'mano', .2, .2)   # del pecho a detrás de la oreja: marca la garganta
     return m
 class Musculos:
     def __init__(s, an, v, n, t, fuerza=1.):

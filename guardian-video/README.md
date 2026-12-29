@@ -15,6 +15,6 @@ sh tools_ligera.sh            # versión ligera 540×960 en out/guardian_ligera.
 
 ## Marcha y músculos
 
-- `src/musculo.py`: 21 músculos por lado como claves de forma. Cada uno se contrae según lo que se acorta entre sus dos anclajes y la carga de la pata, con rebote de la carne y respiración (`p['aire'] = 0` en los muertos).
+- `src/musculo.py`: 21 músculos por lado (22 en el perro) como claves de forma. Cada uno se contrae según lo que se acorta entre sus dos anclajes y la carga de la pata, con rebote de la carne y respiración (`p['aire'] = 0` en los muertos).
 - `src/animal.py`: `pata`, `patas`, `andar` (secuencia lateral, omóplato móvil) y `galope`.
 - `python src/andares.py perro|negro|gris andar|galope carpeta ancho muestras a:b:paso lado|tres|frente|sinpelo`: prueba en cinta; imprime si alguna pata no llega al suelo.
