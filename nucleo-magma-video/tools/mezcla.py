@@ -1,0 +1,17 @@
+"""Música (CC0) + lava y golpes graves sintetizados + la voz si existe (public/voz.wav) -> out/mezcla.wav, -14 LUFS. Sin efectos en los acercamientos."""
+import os, sys, subprocess, numpy as np; R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', ''); sys.path.insert(0, R + 'src')
+from scipy.signal import butter, sosfilt
+from escenas import A, T1, T2, FIN, vacio
+SR = 48000; N = int(FIN * SR); T = np.arange(N) / SR; g = np.random.default_rng(5)
+L = lambda f, ss=0: np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(ss), '-i', R + 'public/' + f, '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-'], capture_output=True, check=True).stdout, np.float32).reshape(-1, 2).astype(float)
+fil = lambda x, a, b: sosfilt(butter(2, (a, b), 'band', fs=SR, output='sos'), x, axis=0); rms = lambda x: np.sqrt((x ** 2).mean()); env = lambda p: np.interp(T, *zip(*p))[:, None]
+voz = os.path.exists(R + 'public/voz.wav'); m = L('musica.mp3', 20)[:N]; m = m / rms(m) * (.030 if voz else .10); m *= env([(0, .25), (T1, 1), (A['roca'], .8), (A['cuenta'], 1), (A['giro'] - .2, 1), (A['giro'] + .3, .55), (T2, .8), (FIN - 1.6, .7), (FIN, .15)])
+lav = env([(0, 1), (T1 - .6, 1), (T1 + .5, 0), (T2 - .2, 0), (T2 + 1.2, 1), (FIN, 1)]); ru = fil(g.standard_normal((N, 2)), 28, 110); ru *= 1 + .5 * np.sin(T * 1.7)[:, None] * np.sin(T * .6 + 1)[:, None]; ru = ru * .3 + ru.mean(1, keepdims=True) * .7; m += ru / rms(ru) * .055 * lav
+cr = np.zeros((N, 2)); k = g.random(int(FIN * 26)) * FIN
+for x in k: i = int(x * SR); n = g.integers(60, 700); w = g.standard_normal(n) * np.exp(-np.linspace(0, 7, n)) * g.random() ** 3; p = g.random(); cr[i:i + n] += (w[:, None] * [p, 1 - p])[:N - i]
+m += fil(cr, 500, 5200) * .10 * lav
+def golpe(x, f0, d, v):
+    i = int(x * SR); t = np.arange(int(d * SR)) / SR; w = v * np.sin(2 * np.pi * (f0 * t + 16 * (1 - np.exp(-t * 20)) / 20)) * np.exp(-t * 4.5 / d * 1.4) * np.minimum(1, t / .008); m[i:i + len(w)] += w[:max(0, N - i), None]
+for x, f0, d, v in ((A['metal'] + .35, 40, 1.4, .24), (A['abre'] + .05, 36, 2.0, .34), (A['derr'], 44, 1.0, .20), (A['hunde'], 38, 1.3, .22), (A['treinta'], 36, 1.8, .30), (A['rastros'], 40, 1.6, .28)): golpe(x, f0, d, v * (.6 if voz else 1))
+if voz: v = L('voz.wav')[:N]; m[:len(v)] += v * .12 / np.sqrt((v[abs(v).max(1) > .02] ** 2).mean())
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f64le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af', 'loudnorm=I=-14:TP=-1.2:LRA=11', '-ar', str(SR), R + 'out/mezcla.wav'], input=m.tobytes(), check=True)

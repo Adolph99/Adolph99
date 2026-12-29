@@ -1,0 +1,6 @@
+- Mapa: Blue Marble Next Generation, NASA GIBS (dominio público)
+- Alturas y fondo del mar: Terrain Tiles (Mapzen/Tilezen, AWS Open Data; SRTM, GMTED2010, ETOPO1 y otras)
+- Nubes: paquete npm three-globe. Estrellas: mapa Tycho (NASA) del paquete spacekit.js
+- Música: «The Hope», CC0, https://opengameart.org/content/the-hope
+- Lava y golpes graves: sintetizados en `tools/mezcla.py`. Lava, interior de la Tierra y volcanes: calculados
+- Tipografía: Barlow Condensed (OFL)
