@@ -77,15 +77,23 @@ def texto(im, s, k, W, H):
     L = Image.new('L', (W, H)); O = Image.new('L', (W, H)); d = ImageDraw.Draw(L); o = ImageDraw.Draw(O); cx = W * .465; y = H * .622
     for l in s.split('\n'): o.text((cx, y), l, font=f, fill=255, anchor='mm', stroke_width=max(2, W // 180)); d.text((cx, y), l, font=f, fill=255, anchor='mm'); y += W * .088
     so = np.asarray(O, 'f4') / 255; so = np.clip(cv2.GaussianBlur(so, (0, 0), W / 90) * 1.5 + so * .55, 0, 1)[..., None] * k * .75; a = (np.asarray(L, 'f4') / 255)[..., None] * k; im = im * (1 - so); return im * (1 - a) + np.array([1., .975, .93]) * a
+def penumbra(im, Z, no, me):
+    """noche cerrada: la luz se queda en los personajes; cielo, bosque y nieve vacía caen a sombra"""
+    H, W = Z.shape; X, Y = np.meshgrid(np.linspace(0, 1, W, dtype='f4'), np.linspace(0, 1, H, dtype='f4')); cy = .43 if no else .50
+    d = np.sqrt(((X - .48) / .60) ** 2 + ((Y - cy) / np.where(Y > cy, .27, .33)) ** 2); k = np.clip(1.25 - d * .85, 0, 1); k = k * k * (3 - 2 * k)
+    a, b = me.get('luz', (.17, .74) if no else (.20, .64)); a = np.where(Y > cy, a * (1 - .62 * np.clip((Y - cy - .12) / .30, 0, 1)), a); E = a + (b - a) * k; l = im.mean(-1, keepdims=True); p = .30 if no else .42
+    im = im * np.minimum((l / p + 1e-4) ** .28, 1.25)          # hunde las sombras y deja vivas las luces
+    frio = np.clip(1.6 - im[..., :1] / (im[..., 2:] + 1e-4), 0, 1); im = im / (1 + np.maximum(l - .38, 0) * 1.5 * frio)          # la nieve no deslumbra; ventanas y fuego sí
+    return im * E[..., None], k
 def cuadro(carp, i, J=None):
     J = J or json.load(open(f'{carp}/meta.json')); me = J['meta']; im, Z = trae(carp, i, J['N']); H, W = Z.shape; c = Cam(J['cam'][i], W, H); c0 = Cam(J['cam'][i - 1], W, H) if i and J['cam'][i - 1] else None; t = i / FPS; no = me['tono'] == 'noche'; Zf = cv2.medianBlur(np.minimum(Z, 60).astype('f4'), 5)
-    Y = np.linspace(0, 1, H)[:, None]; fg = 1 - np.exp(-me['dens'] * np.maximum(Zf - 2.2, 0)); nb = np.array(me['niebla'], 'f4')[None, None] * (.45 + .95 * np.clip(Y * 1.9, 0, 1))[..., None] if no else np.array(me['niebla'], 'f4')[None, None] * (1.12 - .25 * Y)[..., None]; fg = np.where(Zf > 59, 1 - np.exp(-me['dens'] * 34), fg); im = im * (1 - fg[..., None]) + nb * fg[..., None]; Zd = cv2.erode(Z, np.ones((2, 2)))
-    cv = (.34, .42, .58) if no else (.95, .86, .80); puffs(im, Z, c, J['cam'], i, cv); im = copos(im, Zd, c, c0, t + 40, me, 7, (.62, .72, .90) if no else (1., .95, .9)); im = ojos(im, Z, c, J['cam'][i])
+    Y = np.linspace(0, 1, H)[:, None]; fg = 1 - np.exp(-me['dens'] * np.maximum(Zf - 2.2, 0)); nb = np.array(me['niebla'], 'f4')[None, None] * (.45 + .95 * np.clip(Y * 1.9, 0, 1))[..., None] if no else np.array(me['niebla'], 'f4')[None, None] * (1.12 - .25 * Y)[..., None]; fg = np.where(Zf > 59, 1 - np.exp(-me['dens'] * 34), fg); im = im * (1 - fg[..., None]) + nb * fg[..., None]; im, foco = penumbra(im, Zf, no, me); Zd = cv2.erode(Z, np.ones((2, 2)))
+    cv = (.17, .22, .32) if no else (.50, .46, .45); puffs(im, Z, c, J['cam'], i, cv); im = copos(im, Zd, c, c0, t + 40, me, 7, (.34, .42, .56) if no else (.56, .54, .53)); im = ojos(im, Z, c, J['cam'][i])
     im *= 1.18 if no else 1.02; b = np.maximum(im - .75, 0); b = np.minimum(b, 3); g = sum(cv2.GaussianBlur(b, (0, 0), W * s) * k for s, k in ((.008, .30), (.03, .22), (.09, .16))); im = im + g
-    im = aces(im * .80) ** (1 / 2.2); l = im.mean(-1, keepdims=True); im = l + (im - l) * (.94 if no else 1.12); im = im * (np.array([.985, 1.0, 1.035]) if no else np.array([1.03, 1.0, .965])); X = np.linspace(-1, 1, W)[None]; im = im * (1 - .30 * np.clip(X ** 2 * .55 + (2 * Y - 1) ** 2 * .75 - .25, 0, 1))[..., None]
-    if 'golpe' in me: d = t - me['golpe']; im = im + (.38 * np.exp(-d * 9) if d >= 0 else 0)
+    im = aces(im * .80) ** (1 / 2.2); l = im.mean(-1, keepdims=True); im = l + (im - l) * (.90 if no else .92); im = im * (np.array([.985, 1.0, 1.035]) if no else np.array([1.0, 1.0, 1.0])); X = np.linspace(-1, 1, W)[None]; im = im * (1 - .30 * np.clip(X ** 2 * .55 + (2 * Y - 1) ** 2 * .75 - .25, 0, 1))[..., None]
+    if 'golpe' in me: d = t - me['golpe']; im = im + (.24 * np.exp(-d * 9) if d >= 0 else 0)
     if 'blanco' in me:
-        a, b_ = me['blanco']; k = np.clip((t - a) / (b_ - a), 0, 1) if a >= 0 else np.clip(1 - (t - a) / 1.7, 0, 1) if a < 0 else 0; im = im * (1 - k) + np.array([.95, .955, .97]) * k
+        a, b_ = me['blanco']; k = np.clip((t - a) / (b_ - a), 0, 1) if a >= 0 else np.clip(1 - (t - a) / 1.7, 0, 1) if a < 0 else 0; im = im * (1 - k) + np.array([.50, .53, .58]) * k   # ventisca gris, no blanco limpio
     if 'negro' in me: a, b_ = me['negro']; im = im * (1 - np.clip((t - a) / (b_ - a - .08), 0, 1))
     for a, b_, s in me.get('texto', []): im = texto(im, s, float(np.clip(min((t - a) / .35, (b_ - t) / .3), 0, 1)), W, H)
     rg = np.random.default_rng(i); im = im + rg.normal(size=(H, W, 1)) * .010; return (np.clip(im, 0, 1) * 255 + .5).astype('u1')

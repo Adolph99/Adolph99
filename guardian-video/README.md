@@ -13,6 +13,10 @@ sh tools_ligera.sh            # versión ligera 540×960 en out/guardian_ligera.
 ./tools_pre.sh hoja.jpg 05:20,65 10:40     # cuadros sueltos de prueba
 ```
 
+## Ambiente
+
+`penumbra` en `src/post.py` oscurece cielo, bosque y nieve vacía y deja la luz en los personajes. Es acabado: se cambia sin volver a renderizar (`python src/post.py cache/lig2/NN`).
+
 ## Marcha y músculos
 
 - `src/musculo.py`: 21 músculos por lado (22 en el perro) como claves de forma. Cada uno se contrae según lo que se acorta entre sus dos anclajes y la carga de la pata, con rebote de la carne y respiración (`p['aire'] = 0` en los muertos).
