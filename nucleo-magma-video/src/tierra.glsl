@@ -4,7 +4,7 @@ uniform sampler2D col,alt,nub;uniform vec3 mm,nn,ax,sol;uniform float av,th,k,ta
 const float RN=.546,RI=.192,LT=.046,SR=.977,ST=1.471,SI=-1.075;
 const float CO=.972;
 // lo que cada material cuenta de sí mismo: inclinación de la cara, vidrio, aspereza, metal, luz emitida que recibe
-vec3 gTil=vec3(0.),gLuz=vec3(0.),gCol=vec3(0.);vec2 gC=vec2(0.);float gVid=0.,gRug=.72,gMet=0.,gHot=0.;
+vec3 gTil=vec3(0.),gLuz=vec3(0.),gCol=vec3(0.);vec2 gC=vec2(0.);float gVid=0.,gRug=.72,gMet=0.,gHot=0.,gJun=1.;
 float lim(){return mix(1.02,RN,vac);}
 vec3 aM(vec3 p){return vec3(dot(p,mm),-dot(p,nn),dot(p,ax));}
 bool hueco(vec3 q){if(th<=0.)return false;float f=atan(q.y,q.x);return f>0.&&f<th;}
@@ -56,7 +56,7 @@ void pared(float s,float r0,float hag,float w,float px,out vec3 al,out vec3 em,o
   float fC=smoothstep(.55,.12,px*es);float cr=mix(.34,1.,roca)*fC*smoothstep(.12,.5,g);float tp=fract(hh.x*7.31);float oli=smoothstep(.30,.31,tp);
   vec3 mc=tp>.30?mix(vec3(.050,.085,.016),vec3(.27,.30,.085),hh.y*hh.y*.75+.25*n2_):tp>.09?mix(vec3(.060,.052,.036),vec3(.20,.155,.095),hh.y):tp>.018?mix(vec3(.050,.048,.034),vec3(.030,.095,.036),step(.060,tp)*step(tp,.085)):vec3(.12,.014,.016);
   float jun=smoothstep(.0,.045+px*es*1.6,cx);float gri2=smoothstep(.0,.12,cx)*smoothstep(.030,.0,abs(n3(vec3(cc*2.6+hh.xy*9.,4.))-.5))*smoothstep(.35,.7,hh.z);
-  vec3 cal_=mix(ro*(.72+.50*hh.y),mc*(.75+.5*n2_),smoothstep(.15,1.,roca));ro=mix(ro,cal_,cr);ro*=mix(1.,.25+.75*jun,cr)*(1.-.45*gri2*cr);
+  vec3 cal_=mix(ro*(.72+.50*hh.y),mc*(.75+.5*n2_),smoothstep(.15,1.,roca));ro=mix(ro,cal_,cr);gJun=mix(1.,smoothstep(px*es*.9,px*es*2.6+.03,cx),cr*roca);ro*=mix(1.,.25+.75*jun,cr)*(1.-.45*gri2*cr);
   gTil=(hh.zxy-.5)*cr*mix(.35,1.,roca);gVid=cr*(tp>.30?1.:tp<.09?.8:.25)*mix(.15,1.,roca);gRug=mix(.72,mix(.14,.46,hh.z),cr);gC=cc;gCol=mc;gHot=pow(cal,1.6);ba=mix(ba,ba*.45+smoothstep(0.,.18,cx)*.26-gri2*.08,cr);}
  al=ro*mix(.80,.50,smoothstep(.1,.9,g))*mix(1.,1.5,roca);
  em=vec3(.80,.070,.005)*pow(cal,2.2)*.50*mix(1.,.30,roca)*(1.+.9*gri);em+=vec3(1.5,.33,.03)*pow(max(pl,0.),2.)*(.15+1.3*n1*n1*1.6)*(.18+.82*plu)*smoothstep(1.,.96,r+.02);
@@ -70,11 +70,11 @@ void pared(float s,float r0,float hag,float w,float px,out vec3 al,out vec3 em,o
  vec3 pc=mix(vec3(.115,.105,.105),vec3(.17,.15,.135),rg)*(.80+.35*ban);pc=mix(pc,mix(vec3(.30,.215,.150),vec3(.20,.145,.11),rg),cont);
  float cor=smoothstep(.0085,.0070,y)*(1.-cont);pc=mix(pc,vec3(.040,.045,.052)*(1.+.9*ban),cor);
  float jov=exp(-dr*dr/.0045)*(1.-w);
- al=mix(al,pc,lit);em=mix(em,vec3(1.1,.20,.02)*jov*.8*(.4+rg),lit);ba=mix(ba,rg*1.3+ban*.05+.42,lit);gVid*=1.-lit;gTil*=1.-lit;gRug=mix(gRug,.55,lit);
+ al=mix(al,pc,lit);em=mix(em,vec3(1.1,.20,.02)*jov*.8*(.4+rg),lit);ba=mix(ba,rg*1.3+ban*.05+.42,lit);gJun=mix(gJun,1.,lit);gVid*=1.-lit;gTil*=1.-lit;gRug=mix(gRug,.55,lit);
  // losas que se hunden: la misma placa, doblada hacia abajo
  for(int i=0;i<2;i++){vec2 Q=i==0?L1:L2;float dl=Q.x+.019;float fin=smoothstep(.60,.42,Q.y);float an2=.021*(.55+.45*fin);float m=smoothstep(an2+.003,an2-.003,abs(dl))*smoothstep(.62,.50,Q.y+.10*(n1-.5))*smoothstep(-.002,.004,y);
   float lv=Q.y-av;float b2=smoothstep(.35,.65,n3(vec3(lv*60.,2.,3.)));float r2=fbm(vec3(lv*54.,dl*54.,5.),4);vec3 lc=mix(vec3(.105,.100,.105),vec3(.175,.155,.14),r2)*(.75+.45*b2);float cb=smoothstep(an2-.0085,an2-.0070,dl);lc=mix(lc,vec3(.040,.046,.054)*(1.+.9*b2),cb);
-  float hot=smoothstep(.05,.45,Q.y);al=mix(al,lc*1.25,m);em=mix(em,vec3(.42,.045,.004)*hot*(.4+.7*r2)+marca*vec3(.018,.060,.115)*(1.-hot*.8)*(.25+.9*b2),m);ba=mix(ba,r2*1.2+b2*.05+.50,m);gVid*=1.-m;gTil*=1.-m;gRug=mix(gRug,.50,m);
+  float hot=smoothstep(.05,.45,Q.y);al=mix(al,lc*1.25,m);em=mix(em,vec3(.42,.045,.004)*hot*(.4+.7*r2)+marca*vec3(.018,.060,.115)*(1.-hot*.8)*(.25+.9*b2),m);ba=mix(ba,r2*1.2+b2*.05+.50,m);gJun=mix(gJun,1.,m);gVid*=1.-m;gTil*=1.-m;gRug=mix(gRug,.50,m);
   // agua que suelta la losa y funde la roca de encima (magma de los Andes)
   if(i==0&&w<.5){float up=smoothstep(.0,.012,dl-an2)*smoothstep(.085,.02,dl-an2)*smoothstep(.035,.055,y)*smoothstep(.125,.085,y);float gt=smoothstep(.52,.72,fbm(vec3(s*150.,r*95.-T*1.3,7.),3));em+=vec3(2.,.42,.035)*up*(.15+gt)*fus*.8;
    float ch=exp(-pow((s-1.560-.004*sin(y*160.))/.0032,2.))*smoothstep(.095,.07,y);em+=vec3(3.,.85,.09)*ch*fus*(.35+.65*smoothstep(.35,.7,n3(vec3(y*120.+T*2.2,1.,3.))));}}
@@ -91,7 +91,7 @@ void pared(float s,float r0,float hag,float w,float px,out vec3 al,out vec3 em,o
 }
 vec3 luzpared(vec3 P,vec3 N,vec3 rd,vec3 q,float hag,float w,float t){float r=length(q);float s=w<.5?atan(dot(P,ax),dot(P,mm))+.34907:atan(q.z,q.y)+3.;float px=t*pixel();vec3 al,em,a2,e2;float b,br,bx,by,z;pared(s,r,hag,w,px,al,em,b,br);
  // relieve de la roca partida: pendiente por diferencias en pantalla
- vec3 gx=dFdx(P),gy=dFdy(P);float bX=dFdx(b),bY=dFdy(b);vec3 R1=cross(gy,N),R2=cross(N,gx);float dt=dot(gx,R1);vec3 G=sign(dt)*(bX*R1+bY*R2)/max(abs(dt),1e-12);G=G/(1.+length(G)*.012);G*=smoothstep(px*1.2,px*3.5,abs(r-RN))*smoothstep(.04,.30,-dot(rd,N));vec3 n=normalize(N-G*.0062*mix(1.,1.35,roca)*(w>.5&&r<RN?.45:1.));
+ vec3 gx=dFdx(P),gy=dFdy(P);float bX=dFdx(b),bY=dFdy(b);vec3 R1=cross(gy,N),R2=cross(N,gx);float dt=dot(gx,R1);vec3 G=sign(dt)*(bX*R1+bY*R2)/max(abs(dt),1e-12);G=G/(1.+length(G)*.012);float gj=gJun;G*=gj*smoothstep(px*1.2,px*3.5,abs(r-RN))*smoothstep(.04,.30,-dot(rd,N));vec3 n=normalize(N-G*.0062*mix(1.,1.35,roca)*(w>.5&&r<RN?.45:1.));
  // biseles: el canto exterior y el labio del manto sobre el núcleo se redondean
  vec3 Ph=normalize(P);float bi=smoothstep(.988,.9995,r)*step(RN,r),bl=smoothstep(RN+.016,RN+.0005,r)*step(RN,r);n=normalize(n+Ph*bi*1.3-Ph*bl*1.5+gTil*1.15);
  vec3 v=-rd;float rug=gRug,met=gMet,vid=gVid,hot=gHot;vec3 til=gTil,cg=gCol,lz=gLuz;vec2 gc=gC;
@@ -102,11 +102,11 @@ vec3 luzpared(vec3 P,vec3 N,vec3 rd,vec3 q,float hag,float w,float t){float r=le
  vec3 nuc=vec3(1.45,.30,.034)*pow(RN/max(r,RN),7.)*(.35+.65*max(dot(n,-Ph),0.))*step(RN,r);
  vec3 rl=vec3(.8,.92,1.15)*.24;
  vec3 c=dif*(vec3(2.15,1.92,1.66)*nd*ao+rl*(.35+.65*nv)*ao*amb+(nuc*.55+lz*(1.+.8*max(dot(n,-Ph),0.)))*ao);
- c+=(F0+.02)*min(ggx(n,v,sol,rug),met>.5?1.2:5.)*vec3(5.2,4.7,4.0)*so*ao+ent(reflect(rd,n),P,rug)*F*ao*mix(.55,1.,met);
+ c+=(F0+.02)*min(ggx(n,v,sol,rug),met>.5?1.2:mix(5.,2.2,roca))*vec3(5.2,4.7,4.0)*so*ao*gj+ent(reflect(rd,n),P,rug)*F*ao*mix(.3,1.,gj)*mix(.55,1.,met);
  // vidrio: el olivino deja pasar la luz; se ve, refractada, la cara de otro grano que hay detrás
  if(vid>.02){vec3 R=refract(rd,normalize(N+til*.8),1./1.65);vec3 e1=mm*.93969-ax*.34202,e2=mm*.34202+ax*.93969;vec2 pa=vec2(dot(R,e1),dot(R,e2))/max(-dot(R,N),.3);float i2;float c2=cel(gc*1.35+pa*1.1+7.,i2);vec3 h2=h33(vec3(floor(i2*997.),5.,2.));vec3 n3_=normalize(N+(h2-.5)*1.3);
   float at=pow(max(dot(n3_,sol),0.),3.)*so+.35*pow(max(dot(n3_,normalize(e1*.5+N)),0.),8.);vec3 tr=pow(max(cg,vec3(.01)),vec3(.62))*(vec3(1.55,1.45,1.15)*at*(.35+.9*h2.x)+vec3(1.3,.26,.03)*hot*(.25+h2.y)+lz*.6)*(.35+.65*smoothstep(0.,.12,c2));
-  float br=smoothstep(.93,1.,h2.z)*pow(at,2.)*2.2;c=mix(c,c*.42+tr*1.25*(1.-F)*ao+br*vec3(1.,.95,.6)*so,vid*.85);}
+  float br=smoothstep(.93,1.,h2.z)*pow(at,2.)*1.2*gj;c=mix(c,c*.42+tr*1.25*(1.-F)*ao+br*vec3(1.,.95,.6)*so,vid*.85);}
  return c+em;}
 // agua cortada: transmisión hasta el fondo real, absorción y brillo del cielo desde arriba
 vec3 agua(vec3 P,vec3 rd,float y,float t){vec3 N=-nn;float F=.02+.98*pow(1.-clamp(dot(-rd,N),0.,1.),5.);vec3 d=refract(rd,N,.75);float x=0.,l=0.,fo=0.;vec3 p=P;float e=lod(t,8192.);for(int i=1;i<14;i++){x=.0007*float(i*i);p=P+d*x;l=length(p);if(l>1.){fo=2.;break;}if(l<1.+A(p/l,e)*k/6371.){fo=1.;break;}}
