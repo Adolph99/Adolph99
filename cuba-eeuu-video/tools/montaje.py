@@ -295,7 +295,7 @@ def pruebas(t, d, C): return V(C, 'trump.webm', 15.6, 'Donald Trump · Vídeo: C
 
 
 @plano(107.15)
-def noasunto(t, d, C): return V(C, 'trump.webm', .15, 'Donald Trump · Vídeo: Casa Blanca', t, recorte='2100:1181:1150:120')
+def noasunto(t, d, C): return V(C, 'trump.webm', 17.0, 'Donald Trump · Vídeo: Casa Blanca', t, recorte='2200:1238:820:120')
 
 
 TAN = np.float32([(-24, 10), (-26, 2), (-14, -1), (-12, -10), (6, -10), (8, -7), (32, -9), (32, -6), (8, -3), (10, -1), (24, 2), (22, 10)])
