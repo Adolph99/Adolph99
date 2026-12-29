@@ -9,7 +9,7 @@ def E(g): g = np.radians(g); return np.cos(g) * HAW + np.sin(g) * W90
 MM, AX = E(20), E(110); N = np.array([0, 1., 0]); DOR, FOSA = 56., 84.3; RN = .546
 def sol(t):
     """La luz acompaña a la cámara para que la zona de la que se habla sea de día."""
-    a = A; g = -8 + 50 * suave(A['volc'] - 1.6, A['volc'] + .6, t) * (1 - suave(A['abre'] - 1.2, A['abre'] + .8, t)) + 48 * suave(a['prim'] - 2.5, a['prim'], t) + 26 * suave(a['enfria'], a['hunde'], t) - 80 * suave(a['haw'] - .9, a['haw'] + 1.9, t) + 28 * suave(a['fondo'], a['fondo'] + 1.5, t) - 24 * suave(a['giro'], a['rhaw'], t); return uni(E(g) * .66 - NN * .56)
+    a = A; g = -8 + 50 * suave(A['volc'] - 1.5, A['volc'] + .1, t) * (1 - suave(A['abre'] - 1.2, A['abre'] + .8, t)) + 48 * suave(a['prim'] - 2.5, a['prim'], t) + 26 * suave(a['enfria'], a['hunde'], t) - 80 * suave(a['haw'] - .9, a['haw'] + 1.9, t) + 28 * suave(a['fondo'], a['fondo'] + 1.5, t) - 24 * suave(a['giro'], a['rhaw'], t); return uni(E(g) * .66 - NN * .56)
 # --- instantes
 A = dict(metal=cue('gancho', 'metal') - .35, sube=cue('gancho', fin=True) + .05, volc=cue('pregunta', 'volcanes'), abre=cue('nucleo') - .55, km=cue('nucleo', 'dos'), hierro=cue('nucleo', 'hierro'), liq=cue('nucleo', 'líquido'), solido=cue('nucleo', 'sólido'), manto=cue('manto'), prim=cue('manto', 'primeros'), mar=cue('manto', 'mar'), roca=cue('manto', 'roca'), fluye=cue('manto', 'fluye'),
          fus=cue('fusion'), pierde=cue('fusion', 'pierde'), derr=cue('fusion', 'derrite'), ciclo=cue('ciclo'), enfria=cue('ciclo', 'enfría'), viaja=cue('ciclo', 'viaja'), hunde=cue('ciclo', 'hunde'), vuelve=cue('ciclo', 'vuelve', 1), haw=cue('hawai'), huella=cue('hawai', 'huella'), fondo=cue('hawai', 'fondo'), hundio=cue('hawai', 'hundió'), salir=cue('hawai', 'salir'),
@@ -18,7 +18,7 @@ T1 = A['sube'] + .95          # del lago al globo, dentro del humo
 T2 = A['asi'] - .25           # y de vuelta al lago
 # --- cámara: instante, punto mirado, dirección hacia la cámara, distancia, arriba
 def D(s, el, lad=0.): return uni(-NN * np.cos(np.radians(el)) + E(s) * np.sin(np.radians(el)) + E(s + 90) * lad)
-K = [(T1 - .3, E(0), uni(E(0) - NN * .25), .30, N), (T1 + 1.6, E(6) * .5, uni(E(12) - NN * .30), 3.0, N), (A['volc'] + 1.0, E(30) * .02, uni(E(66) + NN * .16), 3.75, N), (A['volc'] + 3.0, E(30) * .02, uni(E(52) + NN * .02), 3.85, N), (A['abre'] + .1, E(20) * .02, uni(E(26) - NN * .40), 4.1, N),
+K = [(T1 - .3, E(0), uni(E(0) - NN * .25), .30, N), (T1 + .95, E(16) * .4, uni(E(34) - NN * .15), 3.0, N), (A['volc'] + .75, E(30) * .02, uni(E(66) + NN * .16), 3.75, N), (A['volc'] + 3.0, E(30) * .02, uni(E(52) + NN * .02), 3.85, N), (A['abre'] + .1, E(20) * .02, uni(E(26) - NN * .40), 4.1, N),
      (A['km'] + 1.1, MM * .16, uni(MM * .55 - NN), 3.4, uni(N + MM * .35)), (A['hierro'] - .2, MM * .20, uni(MM * .50 - NN), 2.7, uni(N + MM * .6)), (A['liq'] + .4, MM * .20, uni(MM * .50 - NN), 1.75, uni(N + MM * .8)), (A['solido'] + 1.3, MM * .10, uni(MM * .62 - NN * .9), 1.15, uni(N + MM * .8)),
      (A['manto'] + .4, MM * .22, uni(MM * .52 - NN), 1.45, uni(N + MM)), (A['prim'] - .3, E(DOR) * .965, D(DOR, 32), .95, E(DOR)), (A['prim'] + 1.6, E(DOR) * .965, D(DOR, 32), .80, E(DOR)),
      (A['mar'] + .5, E(44) * .90, D(44, 12), .55, E(44)), (A['roca'] + .9, E(38) * .86, D(38, 8, .25), .26, E(38)), (A['fluye'] + .5, E(38) * .87, D(38, 8, .15), .34, E(38)),

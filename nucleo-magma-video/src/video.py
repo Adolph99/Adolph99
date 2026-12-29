@@ -15,7 +15,7 @@ def etiquetas(cam, t):
     a = A; f = lambda i, o, d=.35: r(i, i + d, t) * (1 - r(o - .3, o, t)); E = X.E; L = []
     L += [('2.900 km', E(20) * .79, 0, 0, 58, B, f(a['km'], a['hierro'] - .2))]
     L += [('dorsal del Pacífico', E(56) * 1.0, 0, -44, 42, GR, f(a['prim'] + .2, a['mar'] - .4) + f(a['pierde'] + .6, a['ciclo'] + .8)), ('200 km', E(56) * .850, 0, 0, 50, B, f(a['prim'] + .5, a['mar'] - .4))]
-    L += [('Andes', E(91) * 1.02, 0, -46, 42, GR, f(a['hunde'] - .2, a['haw'] - .1)), ('Hawái', E(0) * 1.0, 0, -52, 46, B, f(a['haw'] + .6, a['fondo'] + .2) + f(a['rhaw'] - .6, a['rastros'] + .9)), ('fondo marino', E(76) * 1.0, 0, -50, 42, AZ, f(a['fondo'] + .1, a['cuenta'])), ('Hawái', E(0) * 1.0, 0, -48, 42, GR, f(a['hundio'], a['cuenta']))]
+    L += [('Andes', E(91) * 1.02, 0, -46, 42, GR, f(a['hunde'] - .2, a['haw'] - .1)), ('Hawái', E(0) * 1.0, 0, -52, 46, B, f(a['haw'] + .6, a['fondo'] + .2) + f(a['rhaw'] - .6, a['rastros'] + .9)), ('fondo marino', E(76) * 1.0, 0, -84, 42, AZ, f(a['fondo'] + .1, a['cuenta'])), ('Hawái', E(0) * 1.0, 0, -48, 42, GR, f(a['hundio'], a['cuenta']))]
     return [(s, *X.proy(cam, p)[:2], dx, dy, z, c, o) for s, p, dx, dy, z, c, o in L if o > .01]
 def rotulos(W, H, t, cam=None):
     h = Hoja(W, H)
