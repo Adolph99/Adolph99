@@ -36,5 +36,14 @@ def portada():
     return im
 
 
+def vertical():
+    """9:16; todo cabe también en el recorte central 3:4 que usan los perfiles."""
+    global W, H; W, H = 1080, 1920; im = Image.new('RGB', (W, H)); I = recorte('img/danos.png', W, 1000, .57, .6, 1.0, .85); D = recorte('img/2021a.png', W, 1000, .42, .6, 1.0, .85); im.paste(I, (0, 0)); m = Image.new('L', (W * 2, 2000), 0)
+    ImageDraw.Draw(m).polygon([(0, 150), (2160, 0), (2160, 2000), (0, 2000)], fill=255); im.paste(D, (0, 920), m.resize((W, 1000), Image.LANCZOS)); degradado(im, lambda x, y: .4); ImageDraw.Draw(im).line([(-10, 996), (W + 10, 920)], fill=BLA, width=14)
+    for s, y, w, c in (('32 BOMBAS', 520, 800, BLA), ('0 MUERTOS', 800, 860, AMA), ('1 PROTESTA', 1190, 800, BLA), ('1 MUERTO', 1450, 860, ROJ)): texto(im, s, 540, y, w, c, 'ms')
+    q = ImageDraw.Draw(im); q.rounded_rectangle([370, 268, 710, 388], 18, fill=ROJ); q.text((540, 328), 'CUBA', BLA, fu(106), 'mm'); return im
+
+
 os.makedirs(R + 'portada', exist_ok=True)
 portada().save(R + 'portada/portada.jpg', quality=93)
+vertical().save(R + 'portada/portada-vertical.jpg', quality=93)

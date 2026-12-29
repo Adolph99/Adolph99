@@ -4,7 +4,7 @@ import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 M = R + '/material/'
-W, H, FPS = 1920, 1080, 30
+(W, H), FPS = ((1080, 1920) if os.environ.get('VERTICAL') else (1920, 1080)), 30
 AMA, ROJ, BLA, NEG, AZU = (246, 196, 50), (226, 62, 48), (255, 255, 255), (12, 14, 18), (86, 156, 230)
 cv2.setNumThreads(1)
 

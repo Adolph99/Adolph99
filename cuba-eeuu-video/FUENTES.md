@@ -68,3 +68,5 @@ Mapas de vuelos: el avión BLKCAT6 sale en Flightradar24 como P-8A de la Marina 
 ## Montar
 
 `python3 tools/subs.py`, `python3 tools/audio.py 2.5`, `python3 tools/montaje.py render 1080` y `tools/exporta.sh ligera` o `final` (antes, `montaje.py unir` crea la lista de planos). El material pesado (`material/`) no está en el repositorio.
+
+Versión vertical: `python3 tools/vertical.py render` y `python3 tools/vertical.py unir salida.mp4 ligera` (o `final`). Usa las mismas imágenes, con el mapa base de la NASA más alto y los titulares capturados en su versión de móvil.
