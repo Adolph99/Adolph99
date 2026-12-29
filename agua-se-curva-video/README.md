@@ -1,7 +1,7 @@
 # El agua sí busca su nivel
 Respuesta a los comentarios del reel DhfriEwNEFj (@ge0mad_). Vertical 1080×1920, un solo globo en una sola toma. Motor de `mar-no-es-plano-video`.
 
-Estado: escenas montadas y revisadas en fotogramas sueltos con una voz provisional (Piper). Falta la voz del usuario, adaptar `tools/mezcla.py` (aún es la del reel anterior) y el render.
+Estado: escenas montadas y revisadas en fotogramas sueltos con una voz provisional (Piper). Falta montar la escena S08b (barco, olas y «sí se mide»), añadida al guion después. Falta la voz del usuario, adaptar `tools/mezcla.py` (aún es la del reel anterior) y el render.
 
 Al llegar la voz:
 1. `python3 tools/reconocer.py CARPETA_PARAKEET voz.wav rec.json` (necesita `sherpa-onnx==1.12.28`)

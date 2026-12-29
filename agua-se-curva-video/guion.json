@@ -37,8 +37,12 @@
    "texto": "¿Y por qué no se rellena? Porque el agua solo corre si la gravedad la empuja hacia un lado. Y ahí no la empuja hacia ninguno. Ya está a nivel."
   },
   {
+   "id": "S08b",
+   "texto": "Entonces, si nadie siente esa bajada al pasar por ahí, ¿cómo sabemos que es verdad? Primero: un barco que la cruza baja menos de un metro… en una hora. Cualquier ola lo mueve más, y en segundos. Por eso no se siente. Pero sí se mide."
+  },
+  {
    "id": "S09",
-   "texto": "¿La prueba? Los satélites miden la altura del mar. Y encima de las montañas submarinas encuentran bultos de agua. Con esos bultos se dibujó gran parte del mapa del fondo del océano."
+   "texto": "Los satélites miden la altura del mar con radar, con un error de pocos centímetros. Y encima de las montañas submarinas encuentran bultos de agua. Con esos bultos se dibujó gran parte del mapa del fondo del océano."
   },
   {
    "id": "S10",

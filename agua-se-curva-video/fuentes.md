@@ -11,6 +11,8 @@ Respuesta a los comentarios del reel DhfriEwNEFj («El mar no es plano», @ge0ma
 | 106 m por debajo al sur de la India | [Scientific American](https://www.scientificamerican.com/article/giant-gravity-hole-in-the-ocean-may-be-the-ghost-of-an-ancient-sea/), [IISc](https://iisc.ac.in/unraveling-the-mystery-behind-the-earths-lowest-geoid-anomaly-in-the-indian-ocean/) | Resultado de búsqueda; el geoide EGM96 del proyecto da −106,75 m en 4,75° N, 78,75° E |
 | 2 o 3 cm por kilómetro | Geoide EGM96 | Cálculo propio: media de 2,5 cm/km del centro a 2000-3000 km. En tramos sueltos llega a 14 cm/km |
 | Más fina que un cabello en una pelota de 1 m | — | Cálculo propio: 106 m / 12 742 km = 0,008 mm; un cabello mide unos 0,07 mm |
+| Un barco baja menos de un metro por hora | Velocidad normal de un portacontenedores: unos 33 km/h ([Wikipedia](https://en.wikipedia.org/wiki/Slow_steaming), resultado de búsqueda) | Cálculo propio: 33 a 37 km/h × 2,5 cm/km = 0,8 a 0,9 m por hora de media |
+| Los satélites miden el mar con radar y pocos centímetros de error | [NASA Earth Observatory](https://science.nasa.gov/earth/earth-observatory/new-ocean-data-flowing-in-148461/): 3,5 cm en Sentinel-6 | Resultado de búsqueda |
 | Bultos de agua sobre las montañas submarinas y mapa del fondo | [NASA Earth Observatory](https://science.nasa.gov/earth/earth-observatory/seafloor-features-are-revealed-by-the-gravity-field-87189) | Página leída |
 
 ## Cuidado
