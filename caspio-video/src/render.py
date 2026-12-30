@@ -5,10 +5,13 @@ from escenas import *; from caida import temblor
 def motor(): e = Engine(ESC); e.extra = capas.zonas(); return e
 def mira(t): v = CAM.at(t); x, y = temblor(t); return View(v.x + x * v.w, v.y + y * v.w, v.w, v.p, v.b) if x or y else v
 def toma(t): return max(0, min(len(CORTES) - 2, sum(t >= c for c in CORTES) - 1))
+_LZ = os.path.join(HERE, "luz.json"); LUZ = json.load(open(_LZ)) if os.path.exists(_LZ) else None      # lo escribe tools/revisa.py
 def cuadro(E, t, u=[None]):
     i = toma(t)
     if u[0] != i: E.load(CAM, CORTES[i], CORTES[i + 1]); u[0] = i
-    v = mira(t); f = Frame(E, v); pinta(f, t); return E.frame(v, f, t, mira(t + .55 / 30))
+    v = mira(t); f = Frame(E, v); pinta(f, t)
+    if LUZ: f.dim, f.desat = (float(np.interp(t * 30, range(len(q)), q)) for q in LUZ)
+    return E.frame(v, f, t, mira(t + .55 / 30))
 if __name__ == "__main__":
     m, a = sys.argv[1], sys.argv[2:]; E = motor()
     if m == "hoja":

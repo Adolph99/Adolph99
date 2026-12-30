@@ -11,6 +11,7 @@ v_ = lambda t, a, b, e=.6, s=.6: float(liso(a, a + e, t) * (1 - liso(b - s, b, t
 L = lambda a, b, t: float(liso(a, b, t)); li = lambda a, b, k: a + (b - a) * k
 mez = lambda a, b, k: tuple(li(p, q, k) for p, q in zip(a, b))
 ORO, AZUL, VERD, ROJ = (1., .66, .14), (.10, .50, 1.05), (.16, .78, .42), (.92, .18, .12)
+VIO = (.62, .24, 1.)      # ni mar (azul) ni lago (verde)
 BL, OR, CEL, SAL, VER = (.97, .96, .93), (1., .80, .40), (.60, .84, 1.), (1., .56, .46), (.62, .95, .70)
 CINCO = [("RUS", (.80, .20, .16)), ("KAZ", (.95, .62, .10)), ("TKM", (.16, .62, .36)), ("IRN", (.52, .30, .78)), ("AZE", (.10, .52, .86))]
 g = type("T", (), dict(paises=A("países"), preg=A("pregunta:"), mar0=A("mar…"), lago0=A("lago?"), resp=A("respuesta"), petro=A("petróleo"), uno0=A("cada uno."), casp=A("Caspio."), mil=A("mil kilómetros"), largo=A("largo y"), tan=A("tan grande"), ale=A("Alemania."), peor=A("En sus peores"), tor=A("tormentas,"), ocho=A("ocho metros."), hondo=A("hondo cabe"), cabe=A("cabe"), edif=A("edificio"), alto=A("alto del mundo…"), sob=A("sobran"), dosc=A("doscientos"), adem=A("Además,"), sal=A("salada."), tiene=A("Lo tiene"), menos=A("Menos"), salida=A("salida al"), oce=A("océano."), mira=A("Mira"), negro=A("Negro."), enc=A("encerrado."), pero=A("Pero su"), bos=A("Bósforo,"), med=A("Mediterráneo…"), atl=A("Atlántico"), gib=A("Gibraltar."), cas2=A("El Caspio no."), no=A("no. Le"), ent=A("entran"), rios=A("ríos…"), ning=A("ninguno."), eso=A("Por eso,"), lago1=A("lago: el"), masg=A("grande del mundo."), ento=A("Entonces,"), sal2=A("sal?"), ya=A("ya no existe."), hace=A("Hace unos"), doce=A("doce"), cub=A("cubría"), alpes=A("Alpes"), asia=A("Asia"), mont=A("montañas"), cerr=A("cerraron"), oce2=A("océano.", 2), fue=A("Fue"), conoce=A("conoce:"), para=A("Paratetis."), con=A("Con el"), partio=A("partió"), pedaz=A("pedazos."), neg2=A("Negro.", 2), otro=A("Otro,"), cas3=A("Caspio.", 3), cree=A("Y se cree"), sal3=A("sal sigue"), en18=A("En 2018,"), cinco=A("cinco países", 2), firm=A("firmaron."), mar3=A("mar o", 2), lago3=A("lago?", 4), nin2=A("Ninguno", 2), reg=A("reglas"), el=A("para él.") + .32, mien=A("Y mientras"), enco=A("encogía."), haba=A("Ha bajado"), metros=A("metros desde"), nov=A("noventa."), tu=A("¿Tú"), mar4=A("mar… o", 3), lago4=A("lago?", 5)))
@@ -153,7 +154,7 @@ def pinta(f, t):
         n = int(round(1000 * L(g.mil - .3, g.largo, t) / 10) * 10); duo([("+ " if n >= 1000 else "", OR), (f"{n // 1000}.{n % 1000:03d} KM" if n >= 1000 else f"{n} KM", OR)], CLO, 48.35, 120, a * L(g.mil - .1, g.mil + .15, t))
         T0 = CAIDAS[0][0]; k = L(g.ale - .30, g.ale + .10, t) * (1 - L(g.tor - .25, g.tor + .25, t)); w_ = L(g.ale + .20, T0 - .22, t)      # Alemania se levanta, viaja a escala real y cae encima
         if k > 0: G["ALE"] = dict(k=.95 * k, lift=max(2e-4, .040 * pop(t, g.ale - .15, .45) * baja(t, T0)), col=(1.7, 1.12, .22), ecol=(1., .88, .55), edge=k, wpx=3.2, on=k, off=min(1., max(.0001, w_)))
-        q = v_(t, g.ale - .5, T0 + .7, .4, .5); lago(.45 * q, AZUL, edge=q, w=4.); pill("ALEMANIA", 13.0, 57.0, 80, g.ale - .28, g.ale + .30, OR, d=.18)
+        q = v_(t, g.ale - .5, T0 + .7, .4, .5); lago(.45 * q, AZUL, edge=q, w=4.)
     # ---------- 3 · tormenta ----------
     if g.peor + .3 < t < g.edif:
         z = v_(t, g.tor - .15, g.hondo + .1, .7, .7); f.olas = 1.25 * z; f.dim = li(f.dim, .60, z); f.desat = li(f.desat, .35, z); ce = np.array([50.9, 42.0]); gi = .10 * (t - g.tor); P = []
@@ -208,14 +209,14 @@ def pinta(f, t):
         for n, q in enumerate(ORI[:6]): raya(f"ori{n}", q, k, 0, max(.001, L(g.mont - .1, g.oce2, t)), 5. if n < 2 else 3.2, col)
         alto_("HACE 12 MILLONES DE AÑOS", g.doce - .1, g.mont, OR, y=440, px=76); luz(12.0, 47.0, v_(t, g.alpes - .15, g.asia + .2, .3, .4), 260, (.9, .96, 1.)); pill("ALPES", 16.6, 49.0, 58, g.alpes - .1, g.mont + .2); pill("ASIA CENTRAL", 53.6, 51.6, 58, g.asia - .1, g.mont + .2)
         alto_("PARATETIS", g.para - .1, g.con + .35, CEL, y=450, px=150); duo([("2,8 MILLONES DE KM²", BL)], 502, 560, 56, vis(t, g.para + .3, g.con + .35, .35), geo_=False); duo([("COSTA APROXIMADA", (.86, .89, .93))], 502, li(520, 628, L(g.mont, g.para - .3, t)), 38, .9 * vis(t, g.cub + .1, g.con + .3, .4) * (1 - v_(t, g.mont - .05, g.para, .15, .3)), geo_=False)
-        o = v_(t, g.pedaz + .45, g.cree + .1, .4, .5); pon("NEG", .55 * o, 0, AZUL, edge=L(g.neg2 - .6, g.neg2 - .1, t) * o, ecol=CEL, w=4.); q = v_(t, g.otro - .1, g.cree + .7, .35, .6); lago(.75 * q, ORO, edge=q, w=4.5); pill("MAR NEGRO", 34.6, 47.9, 62, g.neg2 - .35, g.cree, CEL); pill("CASPIO", CLO, 48.9, 62, g.cas3 - .25, g.cree, OR)
+        o = v_(t, g.pedaz + .45, g.cree + .1, .4, .5); pon("NEG", .55 * o, 0, AZUL, edge=L(g.neg2 - .6, g.neg2 - .1, t) * o, ecol=CEL, w=4.); q = v_(t, g.otro - .1, g.cree + .7, .35, .6); lago(.62 * q, AZUL, edge=q, w=4.5); pill("MAR NEGRO", 34.6, 48.6, 62, g.neg2 - .35, g.cree, CEL); pill("CASPIO", CLO, 49.3, 62, g.cas3 - .25, g.cree, CEL)
     if g.cree < t < g.cinco: k = L(g.cree + .4, g.sal3 + .1, t) * (1 - L(g.en18 - .1, g.en18 + .5, t)); sal(k); costa(.8 * k, BL, 3.2)
     # ---------- 12 · 2018 ----------
     if g.en18 < t < g.mien + .7:
         z = 1 - L(g.lago3 - .1, g.nin2, t); ac = L(g.firm - .15, g.firm + .35, t); f.dim = .72
         for n, (c, col) in enumerate(CINCO): b = g.en18 + .25 + .16 * n; o = L(b, b + .5, t) * z; pon([c], .68 * o, 0, mez(col, ORO, ac), edge=.95 * o, w=2.6)
         alto_("2018", g.en18 + .1, g.firm + .35, OR, y=440, px=170)
-        m = v_(t, g.mar3 - .15, g.lago3 + .1, .25, .25); q = v_(t, g.lago3 - .15, g.nin2 + .1, .25, .25); o = L(g.nin2, g.nin2 + .3, t) * (1 - L(g.mien, g.mien + .6, t)); s = m + q + o + 1e-6; lago(.66 * (m + q) + .72 * o, tuple((AZUL[i] * m + VERD[i] * q + ORO[i] * o) / s for i in range(3)), edge=min(1., m + q + o), w=5.); aro(CLO, CLA, g.nin2 + .05, 900, OR, 1.)
+        m = v_(t, g.mar3 - .15, g.lago3 + .1, .25, .25); q = v_(t, g.lago3 - .15, g.nin2 + .1, .25, .25); o = L(g.nin2, g.nin2 + .3, t) * (1 - L(g.mien, g.mien + .6, t)); s = m + q + o + 1e-6; lago(.66 * (m + q) + .72 * o, tuple((AZUL[i] * m + VERD[i] * q + VIO[i] * o) / s for i in range(3)), edge=min(1., m + q + o), w=5.); aro(CLO, CLA, g.nin2 + .05, 900, (.80, .62, 1.), 1.)
     # ---------- 13 · se encoge ----------
     if g.mien < t < g.mar4 - .2:
         z = 1 - L(g.tu, g.mar4 - .6, t); f.seca = L(g.enco - .35, g.metros + .3, t) * z; k = L(g.mien + .5, g.enco - .3, t) * z; f.dim = .88; f.desat = .05; costa(.95 * k, (1., .45, .32), 4.)
