@@ -88,9 +88,6 @@ def viejo(C, ss, t, c):
     k = ('n62', ss); q = C.get(k) or C.setdefault(k, Clip('crisis62.webm', ss, recorte='376:282:12:9', caja=(W, 900))); return cred(panel(cv2.LUT(q.cuadro(), CURVA.astype(np.uint8)), 900, 330), c)
 
 
-def hay(n): return os.path.exists(f'{M}vid/{n}.webm')
-
-
 def pan(n, **k): return panel(img('img/' + n), **k)
 
 
@@ -227,7 +224,8 @@ def submarino(t, d, C):
 
 @plano(ini(12) - .18)
 def ataque(t, d, C):
-    f = clip(C, 'destruido.webm', DES_[0], t, 'La Habana tras el ataque · ' + DES_[1], None, 900) if hay('destruido') else cred(pan('danos.jpg', z=1.02 + .01 * t), 'Instalación dañada por el ataque · teleSUR English'); return gran(f, '28 DIC 2026', 1085, 120, t, 2.95)
+    n, z = ('danos.jpg', t) if t < 2.45 else ('agujeros.jpg', t - 2.45)
+    f = cred(pan(n, z=1.02 + .008 * z), 'Instalaciones dañadas por el ataque · teleSUR English'); return gran(f, '28 DIC 2026', 1085, 120, t, 2.95)
 
 
 @plano(ini(13) - .08)
@@ -235,11 +233,11 @@ def drones(t, d, C): return gran(cred(pan('drmar.jpg', z=1.02 + .02 * t, cx=.36)
 
 
 @plano(ini(14) - .08)
-def trump(t, d, C): return cred(pan('dron1.jpg', z=1.04 + .01 * t, cx=.6), 'Foto difundida por el gobierno de EE. UU.') if not hay('trump') else cred(clip(C, 'trump.webm', TRU[0], t, None, None, 900), 'Vídeo: Casa Blanca, 28 dic. 2026')
+def trump(t, d, C): return cred(pan('trump.jpg', z=1.02 + .01 * t, cx=.52), 'Donald Trump, 28 dic. 2026 · Casa Blanca')
 
 
 @plano(ini(15) - .08)
-def niega(t, d, C): return cred(pan('danos.jpg', z=1.3 + .01 * t), 'Instalación dañada por el ataque · teleSUR English') if not hay(NIE[0][:-5]) else clip(C, NIE[0], NIE[1], t, NIE[2], None, 900)
+def niega(t, d, C): return cred(pan('diaz.jpg', z=1.02 + .01 * t, cx=.57), 'Miguel Díaz-Canel, presidente de Cuba · Cubavisión Internacional')
 
 
 @plano(ini(16) - .08)
@@ -284,7 +282,7 @@ def final(t, d, C):
     f = oscurece(degrada(render3d('tanque', 3.05 + t)), .72); cred(f, 'Recreación 3D aproximada'); return gran(f, '¿Frenaría una\ninvasión?', 492, 96, t, .35)
 
 
-TRU = (30, ); DES_ = (3, 'teleSUR English'); NIE = ('destruido.webm', 10, 'Cuba'); SOL = ('Milicianos cubanos, 1964 · Rodrigo Moya', 'Fuerzas Armadas Revolucionarias, 2014 · Bogdan (CC0)'); MUS = ('museo2.jpg', 'Museo militar, La Habana · Christopher Holt (CC BY 2.0)')
+MUS = ('museo2.jpg', 'Museo militar, La Habana · Christopher Holt (CC BY 2.0)')
 if os.path.exists(R + '/datos/cortes.json'): globals().update(json.load(open(R + '/datos/cortes.json')))
 T0 = [p[0] for p in P] + [FIN]
 

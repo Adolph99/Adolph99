@@ -37,5 +37,6 @@ Los tres modelos 3D (tanque con misiles, fragata y submarino) son recreaciones p
 | Díaz-Canel, 28-12-2026 | Cubavisión Internacional | figura en Commons como dominio público |
 | Museo militar de La Habana, 2013 | Christopher Holt, Wikimedia Commons | CC BY 2.0 |
 
-Los vídeos de teleSUR y Cubavisión pueden recibir una reclamación en redes aunque Commons los marque como libres.
+De teleSUR, la Casa Blanca y Cubavisión se usan fotogramas fijos: Commons limitó la descarga de los vídeos completos.
+Las imágenes de teleSUR y Cubavisión pueden recibir una reclamación en redes aunque Commons los marque como libres.
 Música y efectos: sintetizados para este vídeo. Voz: grabación aportada por el autor.
