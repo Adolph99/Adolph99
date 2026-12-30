@@ -18,10 +18,10 @@ def _mask(g, b, W, H):
     return m.astype(np.float32) / 255
 def fondo():
     """(profundidad en km bajo el nivel del Caspio, máscara del lago) en rejilla mercator"""
-    p = f"{geo.CACHE}/fondo2.npy"
+    p = f"{geo.CACHE}/fondo3.npy"
     if os.path.exists(p): return np.load(p)
     W, H = 1400, 2160; a = _rej(alturas(46, 36, 56, 48, 1200, 1440), FBOX, W, H); m = _mask(geo.countries()["_CAS"][1], FBOX, W, H); d = np.clip(-28.5 - a, 0, None) / 1000
-    b = (m > .5).astype(np.uint8); dist = cv2.distanceTransform(b, cv2.DIST_L2, 5); d = cv2.GaussianBlur(d, (0, 0), 3.5) * np.clip(dist / 7, 0, 1); d = np.where(b, np.maximum(d, .0004 * np.clip(dist / 3, 0, 1)), 0)
+    b = (m > .5).astype(np.uint8); dist = cv2.distanceTransform(b, cv2.DIST_L2, 5); d = cv2.GaussianBlur(d, (0, 0), 7.) * np.clip(dist / 7, 0, 1); d = np.where(b, np.maximum(d, .0004 * np.clip(dist / 3, 0, 1)), 0)
     r = np.stack([d, cv2.GaussianBlur(m, (0, 0), 1.2)], -1).astype(np.float32); np.save(p, r); return r
 def hondo():
     """lon, lat del punto más profundo y profundidad en km"""
@@ -51,35 +51,40 @@ def orilla():
         n = 9; z = np.r_[q[-n:], q, q[:n]]; z = np.stack([np.convolve(z[:, i], np.ones(2 * n + 1) / (2 * n + 1), "valid") for i in (0, 1)], 1)[::2]; z = np.r_[z, z[:1]]; r.append(np.c_[geo.inv(x0 + (z[:, 0] + .5) / (2 * W) * (x1 - x0), y0 + (z[:, 1] + .5) / (2 * H) * (y1 - y0))])
     return sorted(r, key=len, reverse=True)
 def zonas():
-    p = f"{geo.CACHE}/zonas_caspio3.pkl"
+    p = f"{geo.CACHE}/zonas_caspio12.pkl"
     if os.path.exists(p): return pickle.load(open(p, "rb"))
     C = geo.countries(); z = {}
-    caja = shapely.box(*_caja((26.5, 40.6, 42.2, 47.6))); tierra = shapely.union_all([shapely.make_valid(shapely.clip_by_rect(shapely.make_valid(q), *caja.bounds)) for c, g in C.items() if c != "_CAS" for q in [g[0]] if q.intersects(caja)] + [shapely.box(*_caja((26., 40., 32., 41.215)))])
+    caja = shapely.box(*_caja((26.5, 40.6, 42.2, 47.6))); tierra = shapely.union_all([shapely.make_valid(shapely.clip_by_rect(shapely.make_valid(q), *caja.bounds)) for c, g in C.items() if c != "_CAS" for q in [g[0]] if q.intersects(caja)] + [shapely.box(*_caja((28.92, 40.9, 29.3, 41.222)))])
     a = caja.difference(tierra); a = max(getattr(a, "geoms", [a]), key=lambda q: q.area); z["NEG"] = geo.niveles(a, 43)
     k = math.cos(math.radians(51.1)) / math.cos(math.radians(CEN[1])); c1 = np.array([float(geo.mx(10.4)), float(geo.my(51.1))]); c2 = np.array([float(geo.mx(CEN[0])), float(geo.my(CEN[1]))]); z["ALE"] = tuple(shapely.transform(q, lambda a: c2 + (a - c1) * k) for q in C["DEU"]); z["_ale"] = (tuple(c1), tuple(c2), 1 / k)
     cas = C["_CAS"][0]; cb = cas.buffer(6e-4); R = []
     L = []
     for n in ("ne_10m_rivers_lake_centerlines", "ne_10m_rivers_europe", "ne_10m_rivers_asia"):
-        try: L += [q for f in geo.ne(n) if f["geometry"] for q in getattr(shape(f["geometry"]), "geoms", [shape(f["geometry"])])]
+        try: L += [(q, (f["properties"].get("name") or "")) for f in geo.ne(n) if f["geometry"] for q in getattr(shape(f["geometry"]), "geoms", [shape(f["geometry"])])]
         except Exception as e: print(n, e)
-    L = [shapely.transform(q, lambda a: M(a)) for q in L if q.length > .2 and q.bounds[2] > 30 and q.bounds[0] < 62 and q.bounds[3] > 34 and q.bounds[1] < 61]
+    L = [(shapely.transform(q, lambda a: M(a)), nm) for q, nm in L if q.length > .2 and q.bounds[2] > 30 and q.bounds[0] < 62 and q.bounds[3] > 34 and q.bounds[1] < 61]
     red, nivel = cb, 0; dentro = []      # se recorre la red río arriba desde el Caspio: solo quedan los que llegan a él
-    while nivel < 6:
-        ne_ = [q for q in L if q.distance(red) < 6e-5 and not any(q is x for x, _ in dentro)]
+    while nivel < 22:
+        ne_ = [(q, nm) for q, nm in L if q.distance(red) < 6e-5 and not any(q is x for x, _ in dentro)]
         if not ne_: break
-        for q in ne_:
+        for q, nm in ne_:
             c = np.array(q.coords); pt = [shapely.Point(c[0]), shapely.Point(c[-1])]
             if pt[0].distance(red) < pt[1].distance(red): c = c[::-1]
             dentro.append((q, nivel)); o = shapely.LineString(c).difference(cas); o = max(getattr(o, "geoms", [o]), key=lambda y: y.length)
-            if o.length > 4e-4: c = np.array(o.coords); R.append((nivel, np.c_[geo.inv(c[:, 0], c[:, 1])]))
+            if o.length > 4e-4 and (nivel < 4 or nm in ("Volga", "Kama", "Oka", "Vyatka", "Belaya", "Ural", "Kura")): c = np.array(o.coords); R.append((nivel, nm, np.c_[geo.inv(c[:, 0], c[:, 1])]))
         red = shapely.union_all([q for q, n in dentro if n == nivel]); nivel += 1
     z["_rios"] = R; lg = []
     for f in geo.ne("ne_10m_lakes"):
         g = shape(f["geometry"]); A = g.area * 111.3 ** 2 * math.cos(math.radians(g.centroid.y))
         if A > 2500 and f["properties"].get("featurecla") != "Reservoir": lg.append((g.centroid.x, g.centroid.y, A, f["properties"]["name"]))
+    LG = {"Lake Superior": ("SUPERIOR", 62.0, 49.0), "Lake Victoria": ("VICTORIA", 59.0, 41.4), "Lake Huron": ("HURÓN", 64.6, 41.4), "Lake Michigan": ("MICHIGAN", 61.8, 36.6)}; z["_cmp"] = []      # los cuatro siguientes, a la misma escala que el Caspio
+    for f in geo.ne("ne_10m_lakes"):
+        q = f["properties"]["name"]
+        if q in LG:
+            n, lo, la = LG.pop(q); g = shapely.make_valid(shapely.transform(shape(f["geometry"]), M)); c = np.array([(g.bounds[0] + g.bounds[2]) / 2, (g.bounds[1] + g.bounds[3]) / 2]); l0 = float(geo.inv(0, c[1])[1]); k = math.cos(math.radians(l0)) / math.cos(math.radians(CEN[1])); d = np.array([float(geo.mx(lo)), float(geo.my(la))]); g = shapely.transform(g, lambda a: d + (a - c) * k); z["L_" + n] = geo.niveles(g, la); z["_cmp"].append((n, lo, float(geo.inv(0, g.bounds[3])[1])))
     z["_lagos"] = lg; pickle.dump(z, open(p, "wb")); return z
 if __name__ == "__main__":
-    z = zonas(); print("ríos", len(z["_rios"]), [sum(n == i for n, _ in z["_rios"]) for i in range(6)]); print("lagos", sorted([(round(a), n) for *_, a, n in z["_lagos"]])[-8:]); print("fondo", hondo(), "seca", seca()); o = orilla(); print("orillas", [len(q) for q in o][:12])
+    z = zonas(); print(sorted({(nm, n, len(q)) for n, nm, q in z["_rios"] if nm})); print("ríos", len(z["_rios"]), [sum(n == i for n, *_ in z["_rios"]) for i in range(6)]); print("lagos", sorted([(round(a), n) for *_, a, n in z["_lagos"]])[-8:]); print("fondo", hondo(), "seca", seca()); o = orilla(); print("orillas", [len(q) for q in o][:12])
     a = lambda g, la: sum(q.area for q in getattr(g, "geoms", [g])) * (40075 * math.cos(math.radians(la))) ** 2
     print("Alemania sobre el Caspio", round(a(z["ALE"][0], CEN[1])), "km²; mar Negro", round(a(z["NEG"][0], 43.5)))
     F = paratetis()[..., 0]; H, W = F.shape; x0, y0, x1, y1 = _caja(PBOX); la = geo.inv(0, y0 + (np.arange(H) + .5) / H * (y1 - y0))[1]; print("Paratetis", round(float(((F > .1).sum(1) * (40075 * (x1 - x0) / W * np.cos(np.radians(la))) ** 2).sum())), "km²"); im = (np.dstack([F * 255] * 3)).astype(np.uint8); im[F > .1] = im[F > .1] // 2 + np.uint8([110, 60, 10]); cv2.imwrite(os.environ.get("SAL", "/tmp/p.png"), im[::2, ::2])

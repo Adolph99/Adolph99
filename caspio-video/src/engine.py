@@ -85,7 +85,7 @@ in vec2 p; in float z; out vec4 o; uniform sampler2D hB; uniform float kz,h0; un
 uniform sampler2D tcap,tmar,tcrece; uniform float amer; uniform vec4 mer[3]; uniform vec4 merc[3]; uniform vec4 lado; uniform vec3 cO,cE; uniform vec4 crece; uniform float crec[12]; uniform float tpx,solido;
 vec2 mundo(vec2 q){return vec2(gq.x+q.x*gq.z,gq.y-q.y*gq.z);}
 """+CASPIO+"""
-uniform float vacia,olas,seca,thr,seg;
+uniform float vacia,olas,seca,thr,seg,aleon; uniform sampler2D tale; uniform vec4 alea;
 float hh(vec2 v){return fract(sin(dot(v,vec2(127.1,311.7)))*43758.5453);} float ru(vec2 v){vec2 i=floor(v),f=fract(v);f=f*f*(3.-2.*f);return mix(mix(hh(i),hh(i+vec2(1,0)),f.x),mix(hh(i+vec2(0,1)),hh(i+vec2(1,1)),f.x),f.y);}
 float borra(vec2 q){float h=texture(tcap,mundo(q)).r; if(amer<=0.||h<=0.) return 0.; vec2 m=mundo(q)*26.; float n=ru(m)*.55+ru(m*2.7+5.)*.3+ru(m*6.1+9.)*.15; return h*smoothstep(n-.16,n+.16,amer*1.34-.17);}
 float avance(vec2 q){vec2 u=(mundo(q)-crece.xy)*crece.zw; return textureLod(tcrece,u,0.).r;}
@@ -109,13 +109,20 @@ void main(){
 #endif
 
  vec2 a=p*vec2(uA.z,-uA.w)+uA.xy,b=p*vec2(uB.z,-uB.w)+uB.xy,c=p*vec2(uC.z,-uC.w)+uC.xy; float ib=ins(b); vec4 t=vec4(0.); if(ib<1.) t=texture(cC,c); t=mix(t,texture(cB,b),ib); t=mix(t,texture(cA,a),ins(a)*wA);
+#if GP>=0
+ if(aleon>.5) t=texture(tale,p*alea.zw+alea.xy);      // el país que viaja lleva su propio terreno
+#endif
  float any=0.; vec2 fo=fon(p); if(vacia>.001&&fo.r>.0004) discard;
  vec2 pa=par(p); vec4 t0=t; if(pa.x>0.){vec2 m=mundo(p)*900.; float n=ru(m*vec2(1.,1.3))*.6+ru(m*2.7+9.)*.4; vec3 w=mix(vec3(.118,.318,.415),vec3(.050,.170,.262),smoothstep(0.,.95,pa.y))*(1.02+.10*(n-.5)); t=mix(t,vec4(w,.5),pa.x);}
  if(seca>0.&&fo.g>.0){float d=fo.r/thr; float n=ru((mundo(p)-vec2(.64,.36))*9000.)*.16-.08; float q=smoothstep(seca+.05,seca-.05,d+n*seca)*smoothstep(.35,.65,fo.g); vec3 ar=mix(vec3(.70,.62,.49),vec3(.52,.45,.35),clamp(d,0.,1.))*(.93+.14*ru((mundo(p)-vec2(.64,.36))*22000.)); t=mix(t,vec4(ar,.5),q);}
- vec3 k=t.rgb; {vec3 g=textureLod(cC,c,3.2).rgb; if(ib>=1.) g=mix(textureLod(cB,b,4.2).rgb,textureLod(cA,a,5.2).rgb,ins(a)*wA); float ar=smoothstep(.36,.62,k.r)*smoothstep(1.08,1.25,k.r/max(k.b,.01)); k=max(k+(k-g)*(.35+.30*ar),0.); k=mix(k,vec3(dot(k,vec3(.3,.55,.15))),.14*ar)*(1.-.17*ar);} float s=t.a*2.; float sh=1.; vec3 ad=vec3(0.); vec3 tn=vec3(1.); float tk=0.,bajo=0.,lz=0.;
+ vec3 k=t.rgb; {vec3 g=textureLod(cC,c,3.2).rgb; if(ib>=1.) g=mix(textureLod(cB,b,4.2).rgb,textureLod(cA,a,5.2).rgb,ins(a)*wA); float ar=smoothstep(.36,.62,k.r)*smoothstep(1.08,1.25,k.r/max(k.b,.01)); g=mix(g,t.rgb,max(pa.x,seca*fo.g));
+#if GP>=0
+ if(aleon>.5) g=textureLod(tale,p*alea.zw+alea.xy,3.).rgb;
+#endif
+ k=max(k+(k-g)*(.35+.30*ar),0.); k=mix(k,vec3(dot(k,vec3(.3,.55,.15))),.14*ar)*(1.-.17*ar);} float s=t.a*2.; float sh=1.; vec3 ad=vec3(0.); vec3 tn=vec3(1.); float tk=0.,bajo=0.,lz=0.;
 //GRUPOS
  {float som=0.,zr=(texture(hB,b).r-h0)*kz; vec2 D=normalize(vec2(-.72,.69)); for(int j=1;j<8;j++){float e=.0016*pow(float(j),1.55); vec2 pp=p+D*e,uu=pp*vec2(uB.z,-uB.w)+uB.xy; som=max(som,smoothstep(0.,.35,((texture(hB,uu).r-h0)*kz-zr-e*.62)/e));} sh*=1.-.58*(1.-pa.x)*som*smoothstep(62.,57.,abs(degrees(atan(sinh(3.14159265*(1.-2.*(gq.y-p.y*gq.z)))))));}
- float l=dot(k,vec3(.3,.55,.15)); float off=1.-any; k=mix(k,vec3(l),desat*off); k*=mix(1.,dim,off); k=mix(k,k*(.60+tn*.40)*1.02,min(1.,tk*1.15)); {float lk=dot(k,vec3(.3,.55,.15)); k=mix(k,tn*(.12+1.02*pow(lk,.68)),min(1.,tk*1.7)*solido);} vec3 alb=k*mix(1.,s,.35); float lu=s*sh; k*=lu*mix(vec3(.84,.97,1.18),vec3(1.06,1.01,.92),smoothstep(.30,1.15,lu));   // sombra fría, luz cálida
+ float l=dot(k,vec3(.3,.55,.15)); float off=1.-any; {float aw=(1.-aleon)*max(smoothstep(.0,.06,t.b-1.1*t.r),fo.g)*smoothstep(.1,.5,tn.r-tn.b)*min(1.,tk*1.5); k=mix(k,vec3(.26+l*1.2),aw); l=mix(l,.26+l*1.2,aw);} k=mix(k,vec3(l),desat*off); k*=mix(1.,dim,off); k=mix(k,k*(.60+tn*.40)*1.02,min(1.,tk*1.15)); {float lk=dot(k,vec3(.3,.55,.15)); k=mix(k,tn*(.12+1.02*pow(lk,.68)),min(1.,tk*1.7)*solido);} vec3 alb=k*mix(1.,s,.35); float lu=s*sh; k*=lu*mix(vec3(.84,.97,1.18),vec3(1.06,1.01,.92),smoothstep(.30,1.15,lu));   // sombra fría, luz cálida
 
 #if GP>=0
  k*=1.+.08*min(1.,lifts[GP]*50.);
@@ -138,7 +145,10 @@ void main(){
  k=mix(vec3(.022,.048,.082),k,smoothstep(84.,76.,la)*smoothstep(-63.,-54.,la));
 
 #if OLAS
- {float en=smoothstep(.45,.9,fo.g); if(en>0.){vec2 m=(mundo(p)-vec2(.64,.36))*2600.; float c=.82,sn=.57; m=vec2(c*m.x-sn*m.y,sn*m.x+c*m.y); vec2 q=vec2(m.x*.55+ru(m*.35)*1.4,m.y*1.9+ru(m*.30+4.)*2.6); float a=ru(q+vec2(seg*.35,-seg*2.1)),b=ru(q*2.1+vec2(-seg*.3,-seg*3.0)+7.),d=ru(m*.22+vec2(seg*.12,0.)); float cr=pow(1.-abs(2.*a-1.),7.)*.8+pow(1.-abs(2.*b-1.),9.)*.55; float rel=(a-.5)*.9+(b-.5)*.5; k=k*(1.+.75*rel*olas*en); k+=vec3(.34,.42,.47)*cr*smoothstep(.25,.75,d)*olas*en;}}
+ {float en=smoothstep(.45,.9,fo.g); if(en>0.){vec2 m=(mundo(p)-vec2(.64,.36))*3000.; float al=.32*(ru(m*.05+3.)-.5)+.62, c=cos(al),sn=sin(al); m=vec2(c*m.x-sn*m.y,sn*m.x+c*m.y);
+  float w1=ru(m*vec2(.16,.30)+vec2(0.,-seg*.25)),w2=ru(m*vec2(.45,.8)+vec2(3.,-seg*.6)); float f1=m.y*1.15+w1*7.+w2*1.6-seg*2.6, f2=m.y*2.7+m.x*.35+w1*9.+w2*3.-seg*4.4; float a=.5+.5*sin(f1),b=.5+.5*sin(f2);
+  float parche=smoothstep(.42,.72,ru(m*vec2(.35,.6)+vec2(-seg*.15,-seg*.5))*.65+ru(m*vec2(1.1,1.9)+vec2(0.,-seg*1.1))*.35); float esp=ru(m*vec2(3.2,6.5)+vec2(0.,-seg*2.)); float cr=pow(a,9.)*parche*(.35+.9*esp)+pow(b,12.)*parche*.35*esp;
+  k*=1.+(.55*(pow(a,2.)-.38)+.28*(b-.5))*olas*en; k+=vec3(.42,.50,.55)*cr*olas*en;}}
 #endif
 #if AMER
  float bo=0.; if(bo>0.){vec2 m=mundo(p)*tpx; m=1.-abs(1.-mod(m,2.)); vec4 q=texture(tmar,m); k=mix(k,q.rgb*q.a*2.*vec3(.92,.98,1.04),bo);}
@@ -154,7 +164,7 @@ void main(){
 TER_G = """{
 
 #if GP>=0 && I_!=GP
-{float o_=mval(I_,u,0.); 
+{float o_=mval(I_,u,0.)*(1.-aleon); 
 #if CREC_
  {vec2 fr=frente(crec[I_],p); float q=smoothstep(-.002,.002,fr.x-fr.y); o_*=crec[I_]<0.?1.-q:q;}
 #endif
@@ -203,15 +213,15 @@ SPR_V = COMMON + """uniform vec2 anc,siz,pivot; uniform float lift,rot; uniform 
 void main(){vec2 c=vec2(gl_VertexID&1,(gl_VertexID>>1)&1); u=vec2(c.x,1.-c.y); vec2 d=(c-pivot)*siz; float cs=cos(rot),sn=sin(rot); d=vec2(d.x*cs-d.y*sn,d.x*sn+d.y*cs);
  if(mode==0){vec2 p=anc+right*d.x+vec2(-right.y,right.x)*d.y; gl_Position=vp*vec4(p,alt(anc)+lift,1.);} else if(mode==1){vec4 P=vp*vec4(anc,alt(anc)+lift,1.); gl_Position=vec4(P.xy/P.w+d/(res*.5),0.,1.);} else gl_Position=vec4(anc/(res*.5)-1.+d/(res*.5),0.,1.);}"""
 SPR_F = "#version 330\nin vec2 u; out vec4 o; uniform sampler2D tx; uniform vec4 col; uniform vec2 wipe; void main(){vec4 t=texture(tx,u,-.4); o=vec4(t.rgb*col.rgb,t.a*col.a*smoothstep(wipe.x+.04,wipe.x-.0001,u.x));}"
-PROF_G = 1.9      # grados de mapa que mide en pantalla el punto más hondo: escala vertical exagerada (la torre usa la misma)
+PROF_G = 1.5      # grados de mapa que mide en pantalla el punto más hondo: escala vertical exagerada (la torre usa la misma)
 FOSO_V = COMMON + CASPIO + """in vec2 q; uniform float kf,vac; uniform int modo; out vec2 p; out vec3 P; void main(){vec2 m=fbox.xy+q/fbox.zw; p=vec2(m.x-gqm.x,gqm.y-m.y)/gqm.z; float d=texture(tfon,q).r; float z=modo==0?alt(p)-d*kf*vac:-h0*kz+.0006; P=vec3(p,z); gl_Position=vp*vec4(P,1.);}"""
 FOSO_F = "#version 330\n" + CASPIO + """in vec2 p; in vec3 P; out vec4 o; uniform float kf,vac,dim,wA,seg; uniform int modo; uniform sampler2D cA,cB,cC; uniform vec4 uA,uB,uC;
 float ins(vec2 u){vec2 d=min(u,1.-u); return smoothstep(0.,.03,min(d.x,d.y));} float hh(vec2 v){return fract(sin(dot(v,vec2(127.1,311.7)))*43758.5453);} float ru(vec2 v){vec2 i=floor(v),f=fract(v);f=f*f*(3.-2.*f);return mix(mix(hh(i),hh(i+vec2(1,0)),f.x),mix(hh(i+vec2(0,1)),hh(i+vec2(1,1)),f.x),f.y);}
 void main(){float d=fon(p).r; if(d<=.0004) discard; vec2 m=mun(p)-vec2(.64,.36);
- if(modo==1){float n=ru(m*vec2(2600.,3400.)+vec2(seg*.5,seg*.3))*.6+ru(m*7000.-seg*.6)*.4; o=vec4(vec3(.10,.36,.54)*(.88+.30*n),(.30+.10*n)*smoothstep(0.,.35,vac)); return;}
+ if(modo==1){float n=ru(m*vec2(900.,1300.)+vec2(seg*.3,seg*.2))*.7+ru(m*2300.-seg*.35)*.3; o=vec4(vec3(.10,.36,.54)*(.88+.30*n),(.21+.05*n)*smoothstep(0.,.35,vac)); return;}
  vec2 a=p*vec2(uA.z,-uA.w)+uA.xy,b=p*vec2(uB.z,-uB.w)+uB.xy,c=p*vec2(uC.z,-uC.w)+uC.xy; vec4 t=mix(texture(cC,c),texture(cB,b),ins(b)); t=mix(t,texture(cA,a),ins(a)*wA); vec3 mar=t.rgb*dim*min(t.a*2.,1.4)*mix(vec3(.84,.97,1.18),vec3(1.06,1.01,.92),.7);
- float e=.0035; vec2 g=vec2(fon(p+vec2(e,0.)).r-fon(p-vec2(e,0.)).r,fon(p+vec2(0.,e)).r-fon(p-vec2(0.,e)).r)*kf*vac/(2.*e); vec3 n=normalize(vec3(g*.8,1.)); float l=clamp(dot(n,normalize(vec3(-.55,.50,.70))),0.,1.)/.70; float x=d/1.025;
- vec3 f=mix(vec3(.62,.54,.41),vec3(.45,.38,.29),smoothstep(0.,.30,x)); f=mix(f,vec3(.27,.25,.24),smoothstep(.25,.75,x)); f=mix(f,vec3(.16,.18,.22),smoothstep(.75,1.,x)); f*=.93+.14*ru(m*9000.); f*=.30+.80*l; o=vec4(mix(mar,f,smoothstep(0.,.5,vac)),1.);}"""
+ float e=.0026; vec2 g=vec2(fon(p+vec2(e,0.)).r-fon(p-vec2(e,0.)).r,fon(p+vec2(0.,e)).r-fon(p-vec2(0.,e)).r)*kf*vac/(2.*e); vec3 n=normalize(vec3(g*.8,1.)); float l=clamp(dot(n,normalize(vec3(-.60,.52,.61))),0.,1.)/.61; float x=d/1.025;
+ vec3 f=mix(vec3(.62,.54,.41),vec3(.45,.38,.29),smoothstep(0.,.30,x)); f=mix(f,vec3(.27,.25,.24),smoothstep(.25,.75,x)); f=mix(f,vec3(.16,.18,.22),smoothstep(.75,1.,x)); f*=.88+.12*ru(m*3000.)+.12*ru(m*11000.); f*=.20+.88*l; o=vec4(mix(mar,f,smoothstep(0.,.5,vac)),1.);}"""
 TORRE_V = "#version 330\nin vec3 q,n; uniform mat4 vp; uniform vec3 base; uniform float kf; out vec3 N,Q; void main(){Q=q; N=n; gl_Position=vp*vec4(base+q*kf,1.);}"
 TORRE_F = "#version 330\nin vec3 N,Q; out vec4 o; uniform float crece; void main(){if(Q.z>crece*830.) discard; vec3 n=normalize(N); float l=.42+.62*max(dot(n,normalize(vec3(-.55,-.35,.62))),0.)+.16*max(dot(n,normalize(vec3(.8,-.5,.1))),0.); float f=abs(fract(Q.z/26.)-.5); vec3 k=mix(vec3(.80,.86,.93),vec3(.42,.52,.64),smoothstep(.20,.32,f)*(1.-abs(n.z))); o=vec4(k*l*1.25+vec3(1.,.75,.35)*.9*smoothstep(crece*830.-22.,crece*830.,Q.z)*step(crece,.995),1.);}"
 MASK_V = "#version 330\nin vec2 q; uniform vec3 org; uniform vec4 mk; void main(){vec2 p=(q+org.xy)*org.z*vec2(1.,-1.); gl_Position=vec4((p*mk.zw+mk.xy)*2.-1.,0.,1.);}"
@@ -335,7 +345,7 @@ class Engine:
             q = u(l); H_ = l["hb"]; X = clamp(q[0]) * (H_.shape[1] - 1); Y = clamp(q[1]) * (H_.shape[0] - 1); return float(cv2.remap(H_, np.float32([[X]]), np.float32([[Y]]), cv2.INTER_LINEAR)[0, 0])
         cm = dict(h0=h0(B) * (1 - wa) + h0(A) * wa, uA=u(A), uB=u(B), uC=u(far), wA=wa, kz=v.kz, vp=v.vp); org = (s.org[0] - v.x, s.org[1] - v.y, 1 / v.w)
         for p in (s.pw, s.pl, s.ps): s.set(p, hA=3, hB=4, hC=5, **cm)
-        s.previo(); cas = dict(tpar=12, tfon=13, pbox=s.pb, fbox=s.fb_, gqm=(v.x, v.y, v.w, 0.), nivel=fr.nivel); cm.update(cas); ub = dict(hA=3, hB=4, hC=5, tcap=15, tmar=15, tcrece=15, vacia=fr.vacia, olas=fr.olas, seca=fr.seca, thr=s.thr, seg=t % 600, **cm)
+        s.previo(); cas = dict(tpar=12, tfon=13, pbox=s.pb, fbox=s.fb_, gqm=(v.x, v.y, v.w, 0.), nivel=fr.nivel); cm.update(cas); ub = dict(hA=3, hB=4, hC=5, tcap=15, tmar=15, tcrece=15, vacia=fr.vacia, olas=fr.olas, seca=fr.seca, thr=s.thr, seg=t % 600, aleon=0., tale=14, **cm)
         fb = v.foot(1.14); box = v.merc(1.14); mk = (-fb[0] / (fb[2] - fb[0]), -fb[1] / (fb[3] - fb[1]), 1 / (fb[2] - fb[0]), 1 / (fb[3] - fb[1])); simple = geo.nivel(v.w * 360); hit = lambda b: b[0] < box[2] and b[2] > box[0] and b[1] < box[3] and b[3] > box[1]
         gs = [g for g in fr.groups if g["k"] > .002 or g["lift"] > 1e-4]; assert len(gs) <= 12, (t, len(gs))
         s.mm.use(); s.mm.clear(0, 0, 0, 0); c.disable(moderngl.DEPTH_TEST | moderngl.CULL_FACE); c.enable(moderngl.BLEND); c.blend_func = moderngl.ONE, moderngl.ONE; s.set(s.pm, org=org, mk=mk)
@@ -364,7 +374,7 @@ class Engine:
                 a = s.tris(n, simple)
                 if hit(a[2]) or g.get("off"): a[1].render()
             pt, vt = s.terreno(i, *base); s.set(pt, **{**ub, "lift": g["lift"], "sesgo": .00035}); r0, r1, sc = s.zona(v, [s.geom(n, simple).bounds for n in g["who"]], g["lift"])
-            if g.get("off"): r0, r1, sc = 0, s.gy, (0, 0, *s.res)
+            if g.get("off"): r0, r1, sc = 0, s.gy, (0, 0, *s.res); o_ = mueve(g); c1, c2, k0 = s.extra["_ale"]; T, tb = s.suelo_ale(); T.use(14); A = [c1[i] + (s.org[i] - o_[i] - c2[i]) * k0 for i in (0, 1)]; s.set(pt, aleon=1., alea=((A[0] - tb[0]) / tb[2], (A[1] - tb[1]) / tb[3], k0 / o_[2] / tb[2], -k0 / o_[2] / tb[3]))
             if r1 > r0 and sc: s.fm.scissor = sc; vt.render(vertices=(r1 - r0) * s.gx * 6, first=r0 * s.gx * 6); s.fm.scissor = None
         if fr.vacia > .001: s.foso(v, fr, ub, t)
         c.enable(moderngl.BLEND); s.fm.depth_mask = False; k = s.res[0] / W; al = pad([min(1., g["lift"] * 160) for g in gs], 0.); s.set(s.pl, org=org, res=s.res, m0=6, m1=7, m2=9, mk=mk, al0=tuple(al[:4]), al1=tuple(al[4:8]), al2=tuple(al[8:]))
@@ -451,6 +461,11 @@ class Engine:
             import capas; T = lambda a: s.c.texture((a.shape[1], a.shape[0]), 2, np.ascontiguousarray(a.astype("f2")).tobytes(), dtype="f2", alignment=1); s.tx_ = [T(capas.paratetis()), T(capas.fondo())]; q = lambda b: (lambda x0, y0, x1, y1: (x0, y0, 1 / (x1 - x0), 1 / (y1 - y0)))(*capas._caja(b)); s.pb, s.fb_, s.thr = q(capas.PBOX), q(capas.FBOX), capas.seca()[0]
             for t in s.tx_: t.build_mipmaps(); t.filter = (moderngl.LINEAR_MIPMAP_LINEAR, moderngl.LINEAR); t.repeat_x = t.repeat_y = False
         for i, q in enumerate(s.tx_): q.use(12 + i)
+    def suelo_ale(s):
+        """satélite de Alemania (nivel 7) para cuando viaja fuera de su sitio"""
+        if not hasattr(s, "tal"):
+            n = 256 << 7; a = [int(float(q) * n) for q in (geo.mx(5.2), geo.my(55.6), geo.mx(15.6), geo.my(46.8))]; c = geo._fino(7, *a)[0]; s.tal = s.c.texture((c.shape[1], c.shape[0]), 4, c.tobytes()); s.tal.build_mipmaps(); s.tal.filter = (moderngl.LINEAR_MIPMAP_LINEAR, moderngl.LINEAR); s.tal.anisotropy = 8.; s.tab = (a[0] / n, a[1] / n, (a[2] - a[0]) / n, (a[3] - a[1]) / n)
+        return s.tal, s.tab
     def foso(s, v, fr, ub, t):
         """el fondo del Caspio baja sobre una malla fija al terreno (no a la cámara), con la torre dentro y la superficie del agua encima"""
         import capas; c = s.c

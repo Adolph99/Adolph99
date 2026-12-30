@@ -1,6 +1,6 @@
 """Recorre el vídeo sin dibujarlo y avisa si dos rótulos se pisan, si alguno sale de la zona segura (x 86-918, y 346-1344) o entra en la franja de subtítulos."""
 import sys; sys.path.insert(0, "src"); import numpy as np
-import escenas as S; from render import mira
+import escenas as S; DET = len(sys.argv) > 1; from render import mira
 class E:
     extra = S.Z; paises = S.geo.countries()
     def geom(s, n, q): return (s.paises[n] if n in s.paises else s.extra[n])[q]
@@ -13,7 +13,7 @@ for t in np.arange(0, S.DUR, .1):
     f = S.Frame(e, mira(float(t))); S.pinta(f, float(t)); mx = max(mx, len(f.groups)); C = [c for c in S.CAJAS if c[5] > .35]
     if len(f.groups) > 12: av.setdefault(("GRUPOS", len(f.groups)), []).append(t)
     for i, a in enumerate(C):
-        if a[1] < 86 or a[3] > 918 or a[2] < 346 or a[4] > 1175: av.setdefault(("FUERA", a[0]), []).append(t)
+        if a[1] < 86 or a[3] > 918 or a[2] < 346 or a[4] > 1175: av.setdefault(("FUERA", a[0], *[round(q) for q in a[1:5]]) if DET else ("FUERA", a[0]), []).append(t)
         for b in C[i + 1:]:
             if a[1] < b[3] and b[1] < a[3] and a[2] < b[4] and b[2] < a[4]: av.setdefault(("PISA", a[0], b[0]), []).append(t)
 ant = None      # saltos bruscos: ningún país cambia de golpe entre dos fotogramas

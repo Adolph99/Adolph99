@@ -103,7 +103,7 @@ def _bloque(z, k, x0, y0, x1, y1):
     f = mosaic("ng", zs, X0, Y0, X1, Y1).astype(np.float32); h = mosaic("te", zs, X0, Y0, X1, Y1); G = lambda a, r: cv2.GaussianBlur(a, (0, 0), r)
     mar = G(cv2.dilate(np.clip((30 - np.abs(f - np.array([2, 5, 20], np.float32)).sum(2)) / 12, 0, 1), np.ones((3, 3))), .6)
     la_ = np.degrees(np.arctan(np.sinh(np.pi * (1 - 2 * (np.arange(Y0, Y1) + .5) / N))))[:, None]; mar = np.maximum(mar, G(((la_ > 62) & (h < -12) & (f.max(2) - f.min(2) < 60) & (cv2.erode((f.min(2) > 150).astype(np.uint8), np.ones((41, 41))) == 0)).astype(np.float32), .8))
-    lom = ((np.arange(X0, X1) + .5) / N * 360 - 180)[None]; osc = ((lom > 32) & (lom < 62) & (la_ > 10) & (la_ < 31)) | ((lom > 92) & (lom < 126) & (la_ > -12) & (la_ < 27))     # aguas oscuras de golfos y estrechos: la máscara de mar profundo de la NASA viene a bloques
+    lom = ((np.arange(X0, X1) + .5) / N * 360 - 180)[None]; osc = ((lom > 32) & (lom < 62) & (la_ > 10) & (la_ < 31)) | ((lom > 92) & (lom < 126) & (la_ > -12) & (la_ < 27)) | ((lom > 22) & (lom < 42.5) & (la_ > 38) & (la_ < 47.6))     # aguas oscuras de golfos y estrechos: la máscara de mar profundo de la NASA viene a bloques
     if osc.any(): mar = np.maximum(mar, G((np.clip((62 - G(f, 1.2).max(2)) / 26, 0, 1) * (h < 1) * osc).astype(np.float32), .8))
     lat = np.degrees(np.arctan(np.sinh(np.pi * (1 - 2 * (np.arange(Y0, Y1) + .5) / N))))[:, None]; px = (40075016 / N * np.cos(np.radians(np.clip(lat, -82, 82)))).astype(np.float32); E = 1.75 * (40075016 / N / 300) ** .60
     def luz(a, e):

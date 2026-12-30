@@ -18,4 +18,10 @@
 | Ha bajado unos dos metros desde los noventa | Unos dos metros y 24.000 km² desde mediados de los noventa | Leída: unu.edu/inweh/article/caspian-sea-has-lost-area-nearly-size-sicily-human-activities-are-major-reason-why |
 
 El reel original (GeoGlobeTales, DemaFwSscs1) compara las olas con un edificio de tres pisos; aquí se dejan en ocho metros.
-Para dibujar Paratetis: figura 1 de Palcu et al. (Scientific Reports, 2021).
+
+Cómo se dibujó:
+- Paratetis: la figura de Palcu et al. no se pudo descargar. La costa es una reconstrucción propia sobre el relieve actual (GEBCO, cota de unos 215 m) dentro de los límites que describe el artículo; sale de 2,85 millones de km², frente a los más de 2,8 publicados. En pantalla pone «COSTA APROXIMADA».
+- Fondo del Caspio y torre: relieve de GEBCO 2024; la escala vertical está exagerada respecto al mapa, pero es la misma para el fondo y para la torre (828 de 1.025 m).
+- Alemania y los lagos Superior, Victoria, Hurón y Michigan: tamaño real corregido por la proyección. Áreas de Natural Earth.
+- Costa que se seca: los 24.000 km² menos profundos según GEBCO, no una imagen de satélite de la retirada.
+- Pozos de petróleo y gas: campos reales del Caspio con posición aproximada. Las olas y las nubes son una representación, no están a escala.
