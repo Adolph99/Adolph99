@@ -1,0 +1,271 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: S,Barlow Condensed SemiBold,94,&H00FFFFFF,&H00FFFFFF,&H00140E0A,&H70000000,0,0,0,0,100,100,0.8,0,1,2.4,2,5,20,20,40,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.48,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Cinco países pelearon
+Dialogue: 0,0:00:00.48,0:00:00.80,S,,0,0,0,,{\pos(502,1246)}Cinco países pelearon
+Dialogue: 0,0:00:00.80,0:00:01.44,S,,0,0,0,,{\pos(502,1246)}Cinco países pelearon
+Dialogue: 0,0:00:01.44,0:00:01.52,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}más de veinte años
+Dialogue: 0,0:00:01.52,0:00:01.68,S,,0,0,0,,{\pos(502,1246)}más de veinte años
+Dialogue: 0,0:00:01.68,0:00:02.00,S,,0,0,0,,{\pos(502,1246)}más de veinte años
+Dialogue: 0,0:00:02.00,0:00:02.24,S,,0,0,0,,{\pos(502,1246)}más de veinte años
+Dialogue: 0,0:00:02.24,0:00:02.40,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}por una sola pregunta:
+Dialogue: 0,0:00:02.40,0:00:02.64,S,,0,0,0,,{\pos(502,1246)}por una sola pregunta:
+Dialogue: 0,0:00:02.64,0:00:02.88,S,,0,0,0,,{\pos(502,1246)}por una sola pregunta:
+Dialogue: 0,0:00:02.88,0:00:03.41,S,,0,0,0,,{\pos(502,1246)}por una sola pregunta:
+Dialogue: 0,0:00:03.41,0:00:03.76,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}¿esto es un mar…
+Dialogue: 0,0:00:03.76,0:00:03.92,S,,0,0,0,,{\pos(502,1246)}¿esto es un mar…
+Dialogue: 0,0:00:03.92,0:00:04.24,S,,0,0,0,,{\pos(502,1246)}¿esto es un mar…
+Dialogue: 0,0:00:04.24,0:00:04.53,S,,0,0,0,,{\pos(502,1246)}¿esto es un mar…
+Dialogue: 0,0:00:04.53,0:00:04.72,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}o un lago?
+Dialogue: 0,0:00:04.72,0:00:04.80,S,,0,0,0,,{\pos(502,1246)}o un lago?
+Dialogue: 0,0:00:04.80,0:00:05.34,S,,0,0,0,,{\pos(502,1246)}o un lago?
+Dialogue: 0,0:00:05.34,0:00:05.60,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Porque de la respuesta
+Dialogue: 0,0:00:05.60,0:00:05.76,S,,0,0,0,,{\pos(502,1246)}Porque de la respuesta
+Dialogue: 0,0:00:05.76,0:00:05.84,S,,0,0,0,,{\pos(502,1246)}Porque de la respuesta
+Dialogue: 0,0:00:05.84,0:00:06.32,S,,0,0,0,,{\pos(502,1246)}Porque de la respuesta
+Dialogue: 0,0:00:06.32,0:00:06.88,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}dependía cuánto {\1c&H66CCFF&}petróleo{\1c&HFFFFFF&}
+Dialogue: 0,0:00:06.88,0:00:07.20,S,,0,0,0,,{\pos(502,1246)}dependía cuánto {\1c&H66CCFF&}petróleo{\1c&HFFFFFF&}
+Dialogue: 0,0:00:07.20,0:00:07.68,S,,0,0,0,,{\pos(502,1246)}dependía cuánto {\1c&H66CCFF&}petróleo{\1c&HFFFFFF&}
+Dialogue: 0,0:00:07.68,0:00:07.76,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}le tocaba a cada uno.
+Dialogue: 0,0:00:07.76,0:00:08.16,S,,0,0,0,,{\pos(502,1246)}le tocaba a cada uno.
+Dialogue: 0,0:00:08.16,0:00:08.32,S,,0,0,0,,{\pos(502,1246)}le tocaba a cada uno.
+Dialogue: 0,0:00:08.32,0:00:08.56,S,,0,0,0,,{\pos(502,1246)}le tocaba a cada uno.
+Dialogue: 0,0:00:08.56,0:00:09.10,S,,0,0,0,,{\pos(502,1246)}le tocaba a cada uno.
+Dialogue: 0,0:00:09.10,0:00:09.20,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Se llama mar {\1c&HFFD699&}Caspio.{\1c&HFFFFFF&}
+Dialogue: 0,0:00:09.20,0:00:09.68,S,,0,0,0,,{\pos(502,1246)}Se llama mar {\1c&HFFD699&}Caspio.{\1c&HFFFFFF&}
+Dialogue: 0,0:00:09.68,0:00:09.92,S,,0,0,0,,{\pos(502,1246)}Se llama mar {\1c&HFFD699&}Caspio.{\1c&HFFFFFF&}
+Dialogue: 0,0:00:09.92,0:00:10.64,S,,0,0,0,,{\pos(502,1246)}Se llama mar {\1c&HFFD699&}Caspio.{\1c&HFFFFFF&}
+Dialogue: 0,0:00:10.64,0:00:11.04,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Mide más de
+Dialogue: 0,0:00:11.04,0:00:11.12,S,,0,0,0,,{\pos(502,1246)}Mide más de
+Dialogue: 0,0:00:11.12,0:00:11.20,S,,0,0,0,,{\pos(502,1246)}Mide más de
+Dialogue: 0,0:00:11.20,0:00:11.52,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}mil kilómetros de largo
+Dialogue: 0,0:00:11.52,0:00:12.00,S,,0,0,0,,{\pos(502,1246)}mil kilómetros de largo
+Dialogue: 0,0:00:12.00,0:00:12.16,S,,0,0,0,,{\pos(502,1246)}mil kilómetros de largo
+Dialogue: 0,0:00:12.16,0:00:12.48,S,,0,0,0,,{\pos(502,1246)}mil kilómetros de largo
+Dialogue: 0,0:00:12.48,0:00:12.64,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}y es tan grande
+Dialogue: 0,0:00:12.64,0:00:12.80,S,,0,0,0,,{\pos(502,1246)}y es tan grande
+Dialogue: 0,0:00:12.80,0:00:12.96,S,,0,0,0,,{\pos(502,1246)}y es tan grande
+Dialogue: 0,0:00:12.96,0:00:13.20,S,,0,0,0,,{\pos(502,1246)}y es tan grande
+Dialogue: 0,0:00:13.20,0:00:13.44,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}como {\1c&H66CCFF&}Alemania.{\1c&HFFFFFF&}
+Dialogue: 0,0:00:13.44,0:00:14.30,S,,0,0,0,,{\pos(502,1246)}como {\1c&H66CCFF&}Alemania.{\1c&HFFFFFF&}
+Dialogue: 0,0:00:14.30,0:00:14.56,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}En sus peores tormentas,
+Dialogue: 0,0:00:14.56,0:00:14.72,S,,0,0,0,,{\pos(502,1246)}En sus peores tormentas,
+Dialogue: 0,0:00:14.72,0:00:15.20,S,,0,0,0,,{\pos(502,1246)}En sus peores tormentas,
+Dialogue: 0,0:00:15.20,0:00:15.76,S,,0,0,0,,{\pos(502,1246)}En sus peores tormentas,
+Dialogue: 0,0:00:15.76,0:00:16.00,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}las olas pueden llegar
+Dialogue: 0,0:00:16.00,0:00:16.40,S,,0,0,0,,{\pos(502,1246)}las olas pueden llegar
+Dialogue: 0,0:00:16.40,0:00:16.64,S,,0,0,0,,{\pos(502,1246)}las olas pueden llegar
+Dialogue: 0,0:00:16.64,0:00:16.88,S,,0,0,0,,{\pos(502,1246)}las olas pueden llegar
+Dialogue: 0,0:00:16.88,0:00:17.04,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}a ocho metros.
+Dialogue: 0,0:00:17.04,0:00:17.44,S,,0,0,0,,{\pos(502,1246)}a ocho metros.
+Dialogue: 0,0:00:17.44,0:00:17.84,S,,0,0,0,,{\pos(502,1246)}a ocho metros.
+Dialogue: 0,0:00:17.84,0:00:18.00,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Y en lo más hondo
+Dialogue: 0,0:00:18.00,0:00:18.16,S,,0,0,0,,{\pos(502,1246)}Y en lo más hondo
+Dialogue: 0,0:00:18.16,0:00:18.32,S,,0,0,0,,{\pos(502,1246)}Y en lo más hondo
+Dialogue: 0,0:00:18.32,0:00:18.56,S,,0,0,0,,{\pos(502,1246)}Y en lo más hondo
+Dialogue: 0,0:00:18.56,0:00:18.88,S,,0,0,0,,{\pos(502,1246)}Y en lo más hondo
+Dialogue: 0,0:00:18.88,0:00:19.20,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}cabe el edificio
+Dialogue: 0,0:00:19.20,0:00:19.28,S,,0,0,0,,{\pos(502,1246)}cabe el edificio
+Dialogue: 0,0:00:19.28,0:00:19.76,S,,0,0,0,,{\pos(502,1246)}cabe el edificio
+Dialogue: 0,0:00:19.76,0:00:19.92,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}más alto del mundo…
+Dialogue: 0,0:00:19.92,0:00:20.16,S,,0,0,0,,{\pos(502,1246)}más alto del mundo…
+Dialogue: 0,0:00:20.16,0:00:20.32,S,,0,0,0,,{\pos(502,1246)}más alto del mundo…
+Dialogue: 0,0:00:20.32,0:00:20.56,S,,0,0,0,,{\pos(502,1246)}más alto del mundo…
+Dialogue: 0,0:00:20.56,0:00:20.72,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}y sobran casi
+Dialogue: 0,0:00:20.72,0:00:21.12,S,,0,0,0,,{\pos(502,1246)}y sobran casi
+Dialogue: 0,0:00:21.12,0:00:21.44,S,,0,0,0,,{\pos(502,1246)}y sobran casi
+Dialogue: 0,0:00:21.44,0:00:22.08,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}doscientos metros.
+Dialogue: 0,0:00:22.08,0:00:22.92,S,,0,0,0,,{\pos(502,1246)}doscientos metros.
+Dialogue: 0,0:00:22.92,0:00:23.36,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Además, el agua es salada.
+Dialogue: 0,0:00:23.36,0:00:23.52,S,,0,0,0,,{\pos(502,1246)}Además, el agua es salada.
+Dialogue: 0,0:00:23.52,0:00:23.84,S,,0,0,0,,{\pos(502,1246)}Además, el agua es salada.
+Dialogue: 0,0:00:23.84,0:00:24.00,S,,0,0,0,,{\pos(502,1246)}Además, el agua es salada.
+Dialogue: 0,0:00:24.00,0:00:24.61,S,,0,0,0,,{\pos(502,1246)}Además, el agua es salada.
+Dialogue: 0,0:00:24.61,0:00:24.88,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Lo tiene todo
+Dialogue: 0,0:00:24.88,0:00:25.20,S,,0,0,0,,{\pos(502,1246)}Lo tiene todo
+Dialogue: 0,0:00:25.20,0:00:25.36,S,,0,0,0,,{\pos(502,1246)}Lo tiene todo
+Dialogue: 0,0:00:25.36,0:00:25.60,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}para ser un mar.
+Dialogue: 0,0:00:25.60,0:00:25.76,S,,0,0,0,,{\pos(502,1246)}para ser un mar.
+Dialogue: 0,0:00:25.76,0:00:26.00,S,,0,0,0,,{\pos(502,1246)}para ser un mar.
+Dialogue: 0,0:00:26.00,0:00:26.43,S,,0,0,0,,{\pos(502,1246)}para ser un mar.
+Dialogue: 0,0:00:26.43,0:00:26.96,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Menos una cosa:
+Dialogue: 0,0:00:26.96,0:00:27.12,S,,0,0,0,,{\pos(502,1246)}Menos una cosa:
+Dialogue: 0,0:00:27.12,0:00:27.61,S,,0,0,0,,{\pos(502,1246)}Menos una cosa:
+Dialogue: 0,0:00:27.61,0:00:27.84,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}una salida al océano.
+Dialogue: 0,0:00:27.84,0:00:28.24,S,,0,0,0,,{\pos(502,1246)}una salida al océano.
+Dialogue: 0,0:00:28.24,0:00:28.48,S,,0,0,0,,{\pos(502,1246)}una salida al océano.
+Dialogue: 0,0:00:28.48,0:00:29.44,S,,0,0,0,,{\pos(502,1246)}una salida al océano.
+Dialogue: 0,0:00:29.44,0:00:29.68,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Mira el mar Negro.
+Dialogue: 0,0:00:29.68,0:00:29.84,S,,0,0,0,,{\pos(502,1246)}Mira el mar Negro.
+Dialogue: 0,0:00:29.84,0:00:30.00,S,,0,0,0,,{\pos(502,1246)}Mira el mar Negro.
+Dialogue: 0,0:00:30.00,0:00:30.43,S,,0,0,0,,{\pos(502,1246)}Mira el mar Negro.
+Dialogue: 0,0:00:30.43,0:00:30.72,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}También parece encerrado.
+Dialogue: 0,0:00:30.72,0:00:31.04,S,,0,0,0,,{\pos(502,1246)}También parece encerrado.
+Dialogue: 0,0:00:31.04,0:00:31.76,S,,0,0,0,,{\pos(502,1246)}También parece encerrado.
+Dialogue: 0,0:00:31.76,0:00:31.92,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Pero su agua sale
+Dialogue: 0,0:00:31.92,0:00:32.08,S,,0,0,0,,{\pos(502,1246)}Pero su agua sale
+Dialogue: 0,0:00:32.08,0:00:32.40,S,,0,0,0,,{\pos(502,1246)}Pero su agua sale
+Dialogue: 0,0:00:32.40,0:00:32.72,S,,0,0,0,,{\pos(502,1246)}Pero su agua sale
+Dialogue: 0,0:00:32.72,0:00:32.80,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}por el Bósforo,
+Dialogue: 0,0:00:32.80,0:00:32.96,S,,0,0,0,,{\pos(502,1246)}por el Bósforo,
+Dialogue: 0,0:00:32.96,0:00:33.65,S,,0,0,0,,{\pos(502,1246)}por el Bósforo,
+Dialogue: 0,0:00:33.65,0:00:34.00,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}cruza el Mediterráneo…
+Dialogue: 0,0:00:34.00,0:00:34.08,S,,0,0,0,,{\pos(502,1246)}cruza el Mediterráneo…
+Dialogue: 0,0:00:34.08,0:00:34.72,S,,0,0,0,,{\pos(502,1246)}cruza el Mediterráneo…
+Dialogue: 0,0:00:34.72,0:00:34.80,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}y llega al Atlántico
+Dialogue: 0,0:00:34.80,0:00:35.12,S,,0,0,0,,{\pos(502,1246)}y llega al Atlántico
+Dialogue: 0,0:00:35.12,0:00:35.28,S,,0,0,0,,{\pos(502,1246)}y llega al Atlántico
+Dialogue: 0,0:00:35.28,0:00:35.68,S,,0,0,0,,{\pos(502,1246)}y llega al Atlántico
+Dialogue: 0,0:00:35.68,0:00:35.84,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}por Gibraltar.
+Dialogue: 0,0:00:35.84,0:00:36.82,S,,0,0,0,,{\pos(502,1246)}por Gibraltar.
+Dialogue: 0,0:00:36.82,0:00:36.96,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}El {\1c&HFFD699&}Caspio{\1c&HFFFFFF&} no.
+Dialogue: 0,0:00:36.96,0:00:37.52,S,,0,0,0,,{\pos(502,1246)}El {\1c&HFFD699&}Caspio{\1c&HFFFFFF&} no.
+Dialogue: 0,0:00:37.52,0:00:37.91,S,,0,0,0,,{\pos(502,1246)}El {\1c&HFFD699&}Caspio{\1c&HFFFFFF&} no.
+Dialogue: 0,0:00:37.91,0:00:38.08,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Le entran
+Dialogue: 0,0:00:38.08,0:00:38.48,S,,0,0,0,,{\pos(502,1246)}Le entran
+Dialogue: 0,0:00:38.48,0:00:38.56,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}más de cien ríos…
+Dialogue: 0,0:00:38.56,0:00:38.72,S,,0,0,0,,{\pos(502,1246)}más de cien ríos…
+Dialogue: 0,0:00:38.72,0:00:39.04,S,,0,0,0,,{\pos(502,1246)}más de cien ríos…
+Dialogue: 0,0:00:39.04,0:00:39.59,S,,0,0,0,,{\pos(502,1246)}más de cien ríos…
+Dialogue: 0,0:00:39.59,0:00:39.68,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}y no sale ninguno.
+Dialogue: 0,0:00:39.68,0:00:39.84,S,,0,0,0,,{\pos(502,1246)}y no sale ninguno.
+Dialogue: 0,0:00:39.84,0:00:40.16,S,,0,0,0,,{\pos(502,1246)}y no sale ninguno.
+Dialogue: 0,0:00:40.16,0:00:40.95,S,,0,0,0,,{\pos(502,1246)}y no sale ninguno.
+Dialogue: 0,0:00:40.95,0:00:41.28,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Por eso,
+Dialogue: 0,0:00:41.28,0:00:41.52,S,,0,0,0,,{\pos(502,1246)}Por eso,
+Dialogue: 0,0:00:41.52,0:00:41.84,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}muchos científicos
+Dialogue: 0,0:00:41.84,0:00:42.40,S,,0,0,0,,{\pos(502,1246)}muchos científicos
+Dialogue: 0,0:00:42.40,0:00:42.56,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}lo llaman lago:
+Dialogue: 0,0:00:42.56,0:00:42.96,S,,0,0,0,,{\pos(502,1246)}lo llaman lago:
+Dialogue: 0,0:00:42.96,0:00:43.57,S,,0,0,0,,{\pos(502,1246)}lo llaman lago:
+Dialogue: 0,0:00:43.57,0:00:43.92,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}el más grande del mundo.
+Dialogue: 0,0:00:43.92,0:00:44.16,S,,0,0,0,,{\pos(502,1246)}el más grande del mundo.
+Dialogue: 0,0:00:44.16,0:00:44.48,S,,0,0,0,,{\pos(502,1246)}el más grande del mundo.
+Dialogue: 0,0:00:44.48,0:00:44.80,S,,0,0,0,,{\pos(502,1246)}el más grande del mundo.
+Dialogue: 0,0:00:44.80,0:00:45.60,S,,0,0,0,,{\pos(502,1246)}el más grande del mundo.
+Dialogue: 0,0:00:45.60,0:00:46.08,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Entonces,
+Dialogue: 0,0:00:46.08,0:00:46.40,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}¿de dónde salió la sal?
+Dialogue: 0,0:00:46.40,0:00:46.72,S,,0,0,0,,{\pos(502,1246)}¿de dónde salió la sal?
+Dialogue: 0,0:00:46.72,0:00:47.04,S,,0,0,0,,{\pos(502,1246)}¿de dónde salió la sal?
+Dialogue: 0,0:00:47.04,0:00:47.36,S,,0,0,0,,{\pos(502,1246)}¿de dónde salió la sal?
+Dialogue: 0,0:00:47.36,0:00:47.92,S,,0,0,0,,{\pos(502,1246)}¿de dónde salió la sal?
+Dialogue: 0,0:00:47.92,0:00:48.16,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}De un mar
+Dialogue: 0,0:00:48.16,0:00:48.48,S,,0,0,0,,{\pos(502,1246)}De un mar
+Dialogue: 0,0:00:48.48,0:00:48.72,S,,0,0,0,,{\pos(502,1246)}De un mar
+Dialogue: 0,0:00:48.72,0:00:48.88,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}que ya no existe.
+Dialogue: 0,0:00:48.88,0:00:49.04,S,,0,0,0,,{\pos(502,1246)}que ya no existe.
+Dialogue: 0,0:00:49.04,0:00:49.28,S,,0,0,0,,{\pos(502,1246)}que ya no existe.
+Dialogue: 0,0:00:49.28,0:00:50.11,S,,0,0,0,,{\pos(502,1246)}que ya no existe.
+Dialogue: 0,0:00:50.11,0:00:50.32,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Hace unos doce millones de años,
+Dialogue: 0,0:00:50.32,0:00:50.56,S,,0,0,0,,{\pos(502,1246)}Hace unos doce millones de años,
+Dialogue: 0,0:00:50.56,0:00:50.88,S,,0,0,0,,{\pos(502,1246)}Hace unos doce millones de años,
+Dialogue: 0,0:00:50.88,0:00:51.20,S,,0,0,0,,{\pos(502,1246)}Hace unos doce millones de años,
+Dialogue: 0,0:00:51.20,0:00:51.28,S,,0,0,0,,{\pos(502,1246)}Hace unos doce millones de años,
+Dialogue: 0,0:00:51.28,0:00:51.68,S,,0,0,0,,{\pos(502,1246)}Hace unos doce millones de años,
+Dialogue: 0,0:00:51.68,0:00:51.84,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}el agua cubría
+Dialogue: 0,0:00:51.84,0:00:52.08,S,,0,0,0,,{\pos(502,1246)}el agua cubría
+Dialogue: 0,0:00:52.08,0:00:52.56,S,,0,0,0,,{\pos(502,1246)}el agua cubría
+Dialogue: 0,0:00:52.56,0:00:52.80,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}desde los Alpes
+Dialogue: 0,0:00:52.80,0:00:52.96,S,,0,0,0,,{\pos(502,1246)}desde los Alpes
+Dialogue: 0,0:00:52.96,0:00:53.44,S,,0,0,0,,{\pos(502,1246)}desde los Alpes
+Dialogue: 0,0:00:53.44,0:00:53.68,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}hasta Asia Central.
+Dialogue: 0,0:00:53.68,0:00:54.08,S,,0,0,0,,{\pos(502,1246)}hasta Asia Central.
+Dialogue: 0,0:00:54.08,0:00:54.80,S,,0,0,0,,{\pos(502,1246)}hasta Asia Central.
+Dialogue: 0,0:00:54.80,0:00:54.88,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Las montañas crecieron
+Dialogue: 0,0:00:54.88,0:00:55.36,S,,0,0,0,,{\pos(502,1246)}Las montañas crecieron
+Dialogue: 0,0:00:55.36,0:00:55.84,S,,0,0,0,,{\pos(502,1246)}Las montañas crecieron
+Dialogue: 0,0:00:55.84,0:00:55.92,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}y le cerraron la salida
+Dialogue: 0,0:00:55.92,0:00:56.08,S,,0,0,0,,{\pos(502,1246)}y le cerraron la salida
+Dialogue: 0,0:00:56.08,0:00:56.56,S,,0,0,0,,{\pos(502,1246)}y le cerraron la salida
+Dialogue: 0,0:00:56.56,0:00:56.64,S,,0,0,0,,{\pos(502,1246)}y le cerraron la salida
+Dialogue: 0,0:00:56.64,0:00:56.96,S,,0,0,0,,{\pos(502,1246)}y le cerraron la salida
+Dialogue: 0,0:00:56.96,0:00:57.12,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}al océano.
+Dialogue: 0,0:00:57.12,0:00:57.81,S,,0,0,0,,{\pos(502,1246)}al océano.
+Dialogue: 0,0:00:57.81,0:00:57.92,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Fue el lago más grande
+Dialogue: 0,0:00:57.92,0:00:58.08,S,,0,0,0,,{\pos(502,1246)}Fue el lago más grande
+Dialogue: 0,0:00:58.08,0:00:58.48,S,,0,0,0,,{\pos(502,1246)}Fue el lago más grande
+Dialogue: 0,0:00:58.48,0:00:58.72,S,,0,0,0,,{\pos(502,1246)}Fue el lago más grande
+Dialogue: 0,0:00:58.72,0:00:58.96,S,,0,0,0,,{\pos(502,1246)}Fue el lago más grande
+Dialogue: 0,0:00:58.96,0:00:59.12,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}que se conoce:
+Dialogue: 0,0:00:59.12,0:00:59.28,S,,0,0,0,,{\pos(502,1246)}que se conoce:
+Dialogue: 0,0:00:59.28,0:00:59.84,S,,0,0,0,,{\pos(502,1246)}que se conoce:
+Dialogue: 0,0:00:59.84,0:01:00.00,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}el {\1c&HFFD699&}Paratetis.{\1c&HFFFFFF&}
+Dialogue: 0,0:01:00.00,0:01:00.98,S,,0,0,0,,{\pos(502,1246)\fad(0,90)}el {\1c&HFFD699&}Paratetis.{\1c&HFFFFFF&}
+Dialogue: 0,0:01:01.59,0:01:01.68,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Con el tiempo se partió
+Dialogue: 0,0:01:01.68,0:01:01.92,S,,0,0,0,,{\pos(502,1246)}Con el tiempo se partió
+Dialogue: 0,0:01:01.92,0:01:02.24,S,,0,0,0,,{\pos(502,1246)}Con el tiempo se partió
+Dialogue: 0,0:01:02.24,0:01:02.40,S,,0,0,0,,{\pos(502,1246)}Con el tiempo se partió
+Dialogue: 0,0:01:02.40,0:01:02.80,S,,0,0,0,,{\pos(502,1246)}Con el tiempo se partió
+Dialogue: 0,0:01:02.80,0:01:02.88,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}en pedazos.
+Dialogue: 0,0:01:02.88,0:01:03.59,S,,0,0,0,,{\pos(502,1246)}en pedazos.
+Dialogue: 0,0:01:03.59,0:01:03.76,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Uno es el mar Negro.
+Dialogue: 0,0:01:03.76,0:01:03.92,S,,0,0,0,,{\pos(502,1246)}Uno es el mar Negro.
+Dialogue: 0,0:01:03.92,0:01:04.08,S,,0,0,0,,{\pos(502,1246)}Uno es el mar Negro.
+Dialogue: 0,0:01:04.08,0:01:04.24,S,,0,0,0,,{\pos(502,1246)}Uno es el mar Negro.
+Dialogue: 0,0:01:04.24,0:01:04.77,S,,0,0,0,,{\pos(502,1246)}Uno es el mar Negro.
+Dialogue: 0,0:01:04.77,0:01:05.04,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Otro, el {\1c&HFFD699&}Caspio.{\1c&HFFFFFF&}
+Dialogue: 0,0:01:05.04,0:01:05.20,S,,0,0,0,,{\pos(502,1246)}Otro, el {\1c&HFFD699&}Caspio.{\1c&HFFFFFF&}
+Dialogue: 0,0:01:05.20,0:01:05.85,S,,0,0,0,,{\pos(502,1246)}Otro, el {\1c&HFFD699&}Caspio.{\1c&HFFFFFF&}
+Dialogue: 0,0:01:05.85,0:01:05.92,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Y se cree que parte
+Dialogue: 0,0:01:05.92,0:01:06.00,S,,0,0,0,,{\pos(502,1246)}Y se cree que parte
+Dialogue: 0,0:01:06.00,0:01:06.24,S,,0,0,0,,{\pos(502,1246)}Y se cree que parte
+Dialogue: 0,0:01:06.24,0:01:06.40,S,,0,0,0,,{\pos(502,1246)}Y se cree que parte
+Dialogue: 0,0:01:06.40,0:01:06.56,S,,0,0,0,,{\pos(502,1246)}Y se cree que parte
+Dialogue: 0,0:01:06.56,0:01:06.64,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}de aquella sal sigue aquí.
+Dialogue: 0,0:01:06.64,0:01:07.12,S,,0,0,0,,{\pos(502,1246)}de aquella sal sigue aquí.
+Dialogue: 0,0:01:07.12,0:01:07.44,S,,0,0,0,,{\pos(502,1246)}de aquella sal sigue aquí.
+Dialogue: 0,0:01:07.44,0:01:07.84,S,,0,0,0,,{\pos(502,1246)}de aquella sal sigue aquí.
+Dialogue: 0,0:01:07.84,0:01:08.61,S,,0,0,0,,{\pos(502,1246)}de aquella sal sigue aquí.
+Dialogue: 0,0:01:08.61,0:01:08.67,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}En {\1c&H66CCFF&}2018,{\1c&HFFFFFF&} los cinco países
+Dialogue: 0,0:01:08.67,0:01:09.60,S,,0,0,0,,{\pos(502,1246)}En {\1c&H66CCFF&}2018,{\1c&HFFFFFF&} los cinco países
+Dialogue: 0,0:01:09.60,0:01:09.76,S,,0,0,0,,{\pos(502,1246)}En {\1c&H66CCFF&}2018,{\1c&HFFFFFF&} los cinco países
+Dialogue: 0,0:01:09.76,0:01:10.08,S,,0,0,0,,{\pos(502,1246)}En {\1c&H66CCFF&}2018,{\1c&HFFFFFF&} los cinco países
+Dialogue: 0,0:01:10.08,0:01:10.48,S,,0,0,0,,{\pos(502,1246)}En {\1c&H66CCFF&}2018,{\1c&HFFFFFF&} los cinco países
+Dialogue: 0,0:01:10.48,0:01:10.72,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}por fin firmaron.
+Dialogue: 0,0:01:10.72,0:01:10.96,S,,0,0,0,,{\pos(502,1246)}por fin firmaron.
+Dialogue: 0,0:01:10.96,0:01:11.75,S,,0,0,0,,{\pos(502,1246)}por fin firmaron.
+Dialogue: 0,0:01:11.75,0:01:12.24,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}¿Mar o lago?
+Dialogue: 0,0:01:12.24,0:01:12.48,S,,0,0,0,,{\pos(502,1246)}¿Mar o lago?
+Dialogue: 0,0:01:12.48,0:01:13.12,S,,0,0,0,,{\pos(502,1246)}¿Mar o lago?
+Dialogue: 0,0:01:13.12,0:01:13.60,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Ninguno de los dos:
+Dialogue: 0,0:01:13.60,0:01:13.68,S,,0,0,0,,{\pos(502,1246)}Ninguno de los dos:
+Dialogue: 0,0:01:13.68,0:01:13.84,S,,0,0,0,,{\pos(502,1246)}Ninguno de los dos:
+Dialogue: 0,0:01:13.84,0:01:14.31,S,,0,0,0,,{\pos(502,1246)}Ninguno de los dos:
+Dialogue: 0,0:01:14.31,0:01:14.96,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}acordaron unas reglas
+Dialogue: 0,0:01:14.96,0:01:15.20,S,,0,0,0,,{\pos(502,1246)}acordaron unas reglas
+Dialogue: 0,0:01:15.20,0:01:15.76,S,,0,0,0,,{\pos(502,1246)}acordaron unas reglas
+Dialogue: 0,0:01:15.76,0:01:16.00,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}solo para él.
+Dialogue: 0,0:01:16.00,0:01:16.32,S,,0,0,0,,{\pos(502,1246)}solo para él.
+Dialogue: 0,0:01:16.32,0:01:16.83,S,,0,0,0,,{\pos(502,1246)}solo para él.
+Dialogue: 0,0:01:16.83,0:01:16.89,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Y mientras discutían,
+Dialogue: 0,0:01:16.89,0:01:17.20,S,,0,0,0,,{\pos(502,1246)}Y mientras discutían,
+Dialogue: 0,0:01:17.20,0:01:18.01,S,,0,0,0,,{\pos(502,1246)}Y mientras discutían,
+Dialogue: 0,0:01:18.01,0:01:18.07,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}el {\1c&HFFD699&}Caspio{\1c&HFFFFFF&} se encogía.
+Dialogue: 0,0:01:18.07,0:01:18.40,S,,0,0,0,,{\pos(502,1246)}el {\1c&HFFD699&}Caspio{\1c&HFFFFFF&} se encogía.
+Dialogue: 0,0:01:18.40,0:01:18.56,S,,0,0,0,,{\pos(502,1246)}el {\1c&HFFD699&}Caspio{\1c&HFFFFFF&} se encogía.
+Dialogue: 0,0:01:18.56,0:01:19.50,S,,0,0,0,,{\pos(502,1246)}el {\1c&HFFD699&}Caspio{\1c&HFFFFFF&} se encogía.
+Dialogue: 0,0:01:19.50,0:01:19.60,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Ha bajado unos dos metros
+Dialogue: 0,0:01:19.60,0:01:20.08,S,,0,0,0,,{\pos(502,1246)}Ha bajado unos dos metros
+Dialogue: 0,0:01:20.08,0:01:20.40,S,,0,0,0,,{\pos(502,1246)}Ha bajado unos dos metros
+Dialogue: 0,0:01:20.40,0:01:20.64,S,,0,0,0,,{\pos(502,1246)}Ha bajado unos dos metros
+Dialogue: 0,0:01:20.64,0:01:21.04,S,,0,0,0,,{\pos(502,1246)}Ha bajado unos dos metros
+Dialogue: 0,0:01:21.04,0:01:21.28,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}desde los noventa.
+Dialogue: 0,0:01:21.28,0:01:21.52,S,,0,0,0,,{\pos(502,1246)}desde los noventa.
+Dialogue: 0,0:01:21.52,0:01:22.32,S,,0,0,0,,{\pos(502,1246)}desde los noventa.
+Dialogue: 0,0:01:22.32,0:01:22.64,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}¿Tú cómo lo llamarías:
+Dialogue: 0,0:01:22.64,0:01:22.88,S,,0,0,0,,{\pos(502,1246)}¿Tú cómo lo llamarías:
+Dialogue: 0,0:01:22.88,0:01:23.04,S,,0,0,0,,{\pos(502,1246)}¿Tú cómo lo llamarías:
+Dialogue: 0,0:01:23.04,0:01:23.88,S,,0,0,0,,{\pos(502,1246)}¿Tú cómo lo llamarías:
+Dialogue: 0,0:01:23.88,0:01:24.61,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}mar…
+Dialogue: 0,0:01:24.61,0:01:24.72,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}o lago?
+Dialogue: 0,0:01:24.72,0:01:25.43,S,,0,0,0,,{\pos(502,1246)\fad(0,90)}o lago?

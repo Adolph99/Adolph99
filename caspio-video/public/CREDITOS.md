@@ -5,4 +5,4 @@
 - Fronteras y costas: © colaboradores de OpenStreetMap (ODbL), versión de 100 m de geo-maps. Ríos y lagos: Natural Earth 1:10m (dominio público).
 - Música: «The Hope», CC0, https://opengameart.org/content/the-hope
 - Golpe suave: el mismo sonido CC0 de `linea-brasil-video`.
-- Tipografías: Barlow Condensed (OFL). Voz: provisional (Piper es_MX), hasta recibir la del usuario.
+- Tipografías: Barlow Condensed (OFL). Voz: aportada por el usuario (30-12-2026).

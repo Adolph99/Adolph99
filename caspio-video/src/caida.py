@@ -3,8 +3,8 @@ import math, os, json, numpy as np, cv2
 from PIL import Image
 import geo
 _W = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "publicar", "palabras.json"))); _p = lambda w: next(t for q, t in _W if w in q.lower())
-CAIDAS = [(_p("muro") + .42, "DAR")]      # un solo país-muro que cae: si se repite, pierde la magia
-GOLPES = [_p("paró") + .30, _p("frenó") + .05]      # solo temblor, sin polvo
+CAIDAS = [(_p("alemania") + 1.12, "ALE")]      # Alemania cae sobre el Caspio: una sola vez en todo el vídeo
+GOLPES = [_p("ninguno.") + .12, _p("cerraron") + .30]      # solo temblor, sin polvo
 DUR = 1.5; TAR = .36
 def baja(t, t0):
     """1 mientras está arriba; cae acelerando y llega a 0 en t0"""

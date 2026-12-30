@@ -4,7 +4,7 @@ SUF = ""
 from PIL import ImageFont
 EM = 78; FU = ImageFont.truetype("public/fonts/barlow-condensed-latin-600-normal.ttf", EM); ancho = lambda s: FU.getlength(s) / 32.5      # la línea nunca pasa de 800 px: cabe en la zona segura
 W = json.load(open(f"publicar/palabras{SUF}.json")); FIN = json.load(open('publicar/dur.json')) - .5; MAX = 23; X, Y = 502, 1246      # posición fija, algo por debajo del centro
-FLOJAS = set("este a al con contra de del desde el en ese esa es está están la las lo los más muy ni no o para pero por que qué se si sin su tan te tu un una unos y ¿quién entonces, unas dos hay ¿y ¿has casi cada todos todo donde porque hasta hacia cerca otra san su sus treinta catorce más ese grandes agua así seis diez grandes son tiene va uno 195 193 34 1960 26 solo estados reino unión mar embajada llegó sigue".split())
+FLOJAS = set("este a al con contra de del desde el en ese esa es está la las lo los más muy ni no o para pero por que qué se si sin su sus tan te tu un una unos unas y casi cada cuánto le hay hasta otra otro, uno unos veinte cien doce ocho doscientos dos cinco 2018, menos ¿de ¿esto ¿tú cómo ¿mar mar solo aquella ya cruza llega pueden también tanto como".split())
 # ---------- trozos de una línea ----------
 F = []; f = []
 for i, (w, t) in enumerate(W):
@@ -23,7 +23,7 @@ def parte(f):
     r = []; b = n
     while b: a = best[b][1]; r.append(f[a:b]); b = a
     return r[::-1]
-MANO = ["ni el riesgo de la fiebre | aftosa."]      # frases partidas a mano
+MANO = ["De un mar | que ya no existe.", "Le entran | más de cien ríos…", "Hace unos doce millones de años, | el agua cubría | desde los Alpes | hasta Asia Central.", "Mide más de | mil kilómetros de largo | y es tan grande | como Alemania.", "Por eso, | muchos científicos | lo llaman lago:", "Entonces, | ¿de dónde salió la sal?", "También parece encerrado."]      # frases partidas a mano
 def parte_(f):
     st = " ".join(W[j][0] for j in f)
     for m in MANO:
@@ -37,9 +37,9 @@ A = ["[Script Info]", "ScriptType: v4.00+", "PlayResX: 1080", "PlayResY: 1920", 
      "Style: S,Barlow Condensed SemiBold,%d,&H00FFFFFF,&H00FFFFFF,&H00140E0A,&H70000000,0,0,0,0,100,100,0.8,0,1,2.4,2,5,20,20,40,1", "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
 R = []
 def tono(w, viva):
-    n = re.sub(r"\W", "", w).lower(); c = {"darién": "66CCFF", "aftosa": "8C9CFF", "yaviza": "66CCFF", "turbo": "66CCFF", "520000": "66CCFF", "773": "66CCFF", "106": "66CCFF"}.get(n); return w if c is None else "{\\1c&H" + c + "&}" + w + "{\\1c&HFFFFFF&}"
+    n = re.sub(r"\W", "", w).lower(); c = {"caspio": "FFD699", "paratetis": "FFD699", "petróleo": "66CCFF", "2018": "66CCFF", "alemania": "66CCFF"}.get(n); return w if c is None else "{\\1c&H" + c + "&}" + w + "{\\1c&HFFFFFF&}"
 for k, p in enumerate(T):
-    a = W[p[0]][1]; sig = W[T[k + 1][0]][1] if k + 1 < len(T) else FIN; dur = .28 + .055 * {"773.": 22}.get(W[p[-1]][0], len(W[p[-1]][0]))      # un número en cifras se dice más largo de lo que se escribe
+    a = W[p[0]][1]; sig = W[T[k + 1][0]][1] if k + 1 < len(T) else FIN; dur = .28 + .055 * {"2018,": 16}.get(W[p[-1]][0], len(W[p[-1]][0]))      # un número en cifras se dice más largo de lo que se escribe
     b = sig if sig - W[p[-1]][1] < dur + .45 else W[p[-1]][1] + dur + .15
     R.append((a, b, " ".join(W[j][0] for j in p))); y = Y
     for n, j in enumerate(p):
