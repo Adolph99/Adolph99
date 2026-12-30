@@ -35,36 +35,34 @@ def rotulo(f, s, x, y, px, py, a, col=AMA, p=42, lado='c'):
     return pon(f, s, x, y, p, a, lado, w=700, caja=(10, 12, 16, 225), pad=(16, 7))
 
 
-def partes(s, lim=30):
-    pal, L = s.split(), ['']
-    for q in pal:
-        z = (L[-1] + ' ' + q).strip()
-        if len(z) > lim and L[-1]: L.append(q)
-        else: L[-1] = z
-    if len(L) > 1 and len(L[-1]) < 11:  # reparte para no dejar una palabra suelta
-        n = len(L); obj = len(s) / n; L = ['']
-        for q in pal:
-            z = (L[-1] + ' ' + q).strip()
-            if L[-1] and len(L) < n and len(z) > obj + 4: L.append(q)
-            else: L[-1] = z
+NUM = [('mil novecientos sesenta y dos', '1962'), ('ciento sesenta', '160'), ('cuatrocientos', '400'), ('doscientos', '200'), ('veintiún', '21'), ('veintiocho', '28')]
+
+
+def palabras(o):
+    """Palabras de la frase con sus tiempos y las cifras en número."""
+    L = [list(w) for w in o[3]]
+    for a, b in NUM:
+        q = a.split(); n = len(q)
+        for i in range(len(L) - n + 1):
+            if [w[0].strip('.,') for w in L[i:i + n]] == q: c = L[i + n - 1][0]; L[i:i + n] = [[b + c[len(c.rstrip('.,')):], L[i][1], L[i + n - 1][2]]]; break
     return L
 
 
-NUM = [('mil novecientos sesenta y dos', '1962'), ('ciento sesenta', '160'), ('cuatrocientos', '400'), ('doscientos', '200'), ('veintiún metros', '21 metros'), ('veintiocho', '28')]
+JUNTAS = {('¿por', 'qué'), ('esta', 'fragata'), ('esta', 'isla'), ('Estados', 'Unidos'), ('La', 'Habana'), ('ocho', 'cazas,'), ('corto', 'alcance.'), ('160', 'ojivas'), ('un', 'arma.'), ('un', 'plan.'), ('barco', 'pesquero.'), ('más', 'fuerte'), ('más', 'viejos'), ('más', 'raro'), ('años', 'cincuenta.'), ('diseño', 'soviético,'), ('dos', 'misiles'), ('dos', 'torpedos,'), ('28', 'de')}
 SUB = []
-for a, b, s in FR:
-    peso = lambda q: len(q) + 6 * q.count(',')
-    L = partes(s); tot = sum(map(peso, L)); t = a
-    for l in L:
-        u = t + (b - a) * peso(l) / tot; SUB.append([t, u, l]); t = u
-def cifras(s):
-    for a, b in NUM: s = s.replace(a, b)
-    return s
-# la cifra larga puede quedar partida entre dos subtítulos: se arma sobre la frase completa
-SUB = []
-for a, b, s in FR:
-    c = cifras(s); L = partes(c); peso = lambda q: len(q) + 5 * q.count(',') + sum(14 for w in q.split() if w.strip('.,').isdigit()); tot = sum(map(peso, L)); t = a
-    for l in L: u = t + (b - a) * peso(l) / tot; SUB.append([t, u, l]); t = u
+for o in FR:
+    L = palabras(o); N = len(L); C_ = [0] + [1e9] * N; A_ = [0] * (N + 1); T_ = [w[0] for w in L]
+    for b in range(1, N + 1):
+        for a in range(b):
+            l = len(' '.join(T_[a:b]))
+            if l > 31 and b - a > 1: continue
+            c = C_[a] + 14 + (max(0, 15 - l) ** 2) * .5
+            if b < N: c += -12 if T_[b - 1][-1] in ',?' else (40 if len(T_[b - 1]) <= 3 else 0) + (200 if (T_[b - 1], T_[b]) in JUNTAS else 0)
+            if any(x[-1] == ',' for x in T_[a:b - 1]): c += 9
+            if c < C_[b]: C_[b], A_[b] = c, a
+    G, b = [], N
+    while b: G.insert(0, (A_[b], b)); b = A_[b]
+    for a, b in G: SUB.append([L[a][1], L[b - 1][2], ' '.join(T_[a:b])])
 
 
 def subt(f, T):
@@ -82,6 +80,14 @@ def panel(a, h=900, y=330, z=1., cx=.5, cy=.5, osc=.34):
     b = cv2.GaussianBlur(encuadra(a, 270, 480), (0, 0), 14); f = (cv2.resize(b, (W, H)) * osc).astype(np.uint8); pega(f, encuadra(a, W, h, z, cx, cy), 0, y); return f
 
 
+CURVA = np.clip((np.arange(256) / 255. - .10) / .86, 0, 1) ** 1.45 * 255
+
+
+def viejo(C, ss, t, c):
+    """Noticiero de 1962, con más contraste."""
+    k = ('n62', ss); q = C.get(k) or C.setdefault(k, Clip('crisis62.webm', ss, recorte='376:282:12:9', caja=(W, 900))); return cred(panel(cv2.LUT(q.cuadro(), CURVA.astype(np.uint8)), 900, 330), c)
+
+
 def pan(n, **k): return panel(img('img/' + n), **k)
 
 
@@ -91,7 +97,7 @@ def clip(C, f, ss, t, c, recorte=None, h=None, y=330, osc=.34, cy=.5):
     return cred(a, c) if c else a
 
 
-PRE = '' if os.environ.get('FINAL') else 'l_'
+N3 = dict(tanque=204, fragata=188, submarino=208); PRE = '' if os.environ.get('FINAL') else 'l_'
 
 
 @functools.lru_cache(4)
@@ -101,13 +107,13 @@ def _r3(n, k):
 
 def render3d(n, t):
     """Fotograma del render; los impares que falten se calculan con flujo óptico entre sus vecinos."""
-    k = min(202, max(0, int(round(t * 30)))); a = _r3(n, k)
+    k = min(N3[n], max(0, int(round(t * 30)))); a = _r3(n, k)
     if a is None:
         p, q = _r3(n, k - 1), _r3(n, k + 1)
         if p is not None and q is not None:
             g = [cv2.cvtColor(x, cv2.COLOR_BGR2GRAY) for x in (p, q)]; D = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM); u, v = D.calc(g[0], g[1], None), D.calc(g[1], g[0], None); h, w = g[0].shape; X, Y = np.meshgrid(np.arange(w, dtype=np.float32), np.arange(h, dtype=np.float32))
             m = lambda im, fl: cv2.remap(im, X - .5 * fl[..., 0], Y - .5 * fl[..., 1], cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE); a = cv2.addWeighted(m(p, u), .5, m(q, v), .5, 0)
-        else: a = next((_r3(n, z) for d in range(2, 204, 1) for z in (k - d, k + d) if 0 <= z < 204 and _r3(n, z) is not None), None)
+        else: a = next((_r3(n, z) for d in range(2, 210) for z in (k - d, k + d) if 0 <= z < 210 and _r3(n, z) is not None), None)
     return np.zeros((H, W, 3), np.uint8) if a is None else cv2.resize(a, (W, H), interpolation=cv2.INTER_CUBIC)
 
 
@@ -152,11 +158,11 @@ def isla(t, d, C):
     return gran(f, '1962', 520, 230, t, .25)
 
 
-@plano(ini(2) + 1.75)
-def malecon(t, d, C): return cred(clip(C, 'crisis62.webm', 62.6, t, None, '376:282:12:9', 900), 'La Habana, octubre de 1962 · Universal Newsreel')
+@plano(ini(2) + 1.3)
+def malecon(t, d, C): return viejo(C, 64.6, t, 'La Habana · Universal Newsreel, 25 oct. 1962')
 
 
-@plano(ini(2) + 3.55)
+@plano(ini(2) + 2.75)
 def ojivas(t, d, C):
     f = oscurece(pan('misil62.jpg', z=1.02 + .02 * t / d, cx=.5, cy=.42), .55); cred(f, 'Base de misiles en San Cristóbal, octubre de 1962 · JFK Library')
     f = gran(f, f'~{int(160 * ease(t / 1.1))}', 700, 270, t, 0, AMA); return tx(f, 'ojivas nucleares', 880, 84, ease((t - .3) / .3), w=800)
@@ -190,7 +196,7 @@ def aviones(t, d, C):
     return cred(f, 'Cuba Armed Forces Review · IISS, Military Balance 2026')
 
 
-@plano(ini(7) + 1.35)
+@plano(ini(7) + 1.45)
 def mig(t, d, C):
     f = cred(pan('sab.jpg', z=1.02 + .02 * t / d, cy=.45), 'Un MiG-21 cubano convertido en monumento · San Antonio de los Baños')
     return gran(f, '¿Pueden volar?', 1085, 110, t, .85, AMA)
@@ -205,24 +211,24 @@ def fragata(t, d, C):
     return f
 
 
-@plano(ini(9) - .15)
+@plano(ini(10) - .15)
 def submarino(t, d, C):
     f = degrada(render3d('submarino', t), k=.4); cred(f, 'Submarino Delfín · Recreación 3D aproximada', ease(t / .4)); a = ease((t - .2) / .3)
-    if t < 1.95: f = gran(f, '1 submarino', 560, 130, t, .3)
-    e = ease((t - 2.0) / .5)
+    if t < 2.2: f = gran(f, '1 submarino', 560, 130, t, .3)
+    e = ease((t - 2.3) / .5)
     if e > 0: L = 610 * e; linea(f, [(CX - L / 2, 660), (CX + L / 2, 660)], AMA, 5); linea(f, [(CX - L / 2, 640), (CX - L / 2, 680)], AMA, 5); linea(f, [(CX + L / 2, 640), (CX + L / 2, 680)], AMA, 5); tx(f, '~21 metros', 595, 84, e, w=800, col=AMA)
-    b = ease((t - 3.35) / .3)
+    b = ease((t - 3.85) / .3)
     if b > 0: rotulo(f, '2 torpedos', 640, 1130, 455, 965, b)
     return f
 
 
 @plano(ini(12) - .18)
 def ataque(t, d, C):
-    f = clip(C, 'destruido.webm', DES_[0], t, 'La Habana tras el ataque · ' + DES_[1], None, 900); return gran(f, '28 DIC 2026', 1085, 120, t, 2.4)
+    f = clip(C, 'destruido.webm', DES_[0], t, 'La Habana tras el ataque · ' + DES_[1], None, 900); return gran(f, '28 DIC 2026', 1085, 120, t, 2.95)
 
 
 @plano(ini(13) - .08)
-def drones(t, d, C): return gran(cred(pan('dron1.jpg', z=1.02 + .02 * t), 'Foto difundida por la Casa Blanca'), 'DRONES', 1085, 150, t, .05, AMA)
+def drones(t, d, C): return gran(cred(pan('drmar.jpg', z=1.02 + .02 * t, cx=.36), 'Foto difundida por el gobierno de EE. UU.'), 'DRONES', 1085, 150, t, .05, AMA)
 
 
 @plano(ini(14) - .08)
@@ -235,17 +241,16 @@ def niega(t, d, C): return clip(C, NIE[0], NIE[1], t, NIE[2], None, 900)
 
 @plano(ini(16) - .08)
 def crudos(t, d, C):
-    n, z = (('dron2.jpg', t) if t < 2.7 else ('drmar.jpg', t - 2.7)); f = cred(pan(n, z=1.02 + .008 * z), 'Foto difundida por la Casa Blanca')
-    return gran(f, 'Rudimentarios', 1085, 110, t, 2.4, BLA) if t < 3.55 else gran(f, 'Corto alcance', 1085, 110, t, 3.55, AMA)
+    n, z, c = (('dron2.jpg', t, .45) if t < 3.95 else ('dron1.jpg', t - 3.95, .3)); f = cred(pan(n, z=1.02 + .008 * z, cx=c), 'Foto difundida por el gobierno de EE. UU.')
+    return gran(f, 'Rudimentarios', 1085, 110, t, 2.95, BLA) if t < 4.0 else gran(f, 'Corto alcance', 1085, 110, t, 4.0, AMA)
 
 
 @plano(ini(17) - .15)
-def soldados(t, d, C): return cred(pan('soldados.jpg', z=1.02 + .02 * t / d), SOL[0])
+def soldados(t, d, C): return viejo(C, 95.8, t, 'Milicias cubanas · Universal Newsreel, 25 oct. 1962')
 
 
 @plano(ini(19) - .1)
-def plan(t, d, C):
-    f = oscurece(pan('soldados2.jpg', z=1.02 + .02 * t / d), .5); cred(f, SOL[1]); return gran(f, 'GUERRA DE TODO\nEL PUEBLO', 760, 130, t, .55)
+def plan(t, d, C): return gran(viejo(C, 103.2, t, 'Cuba · Universal Newsreel, 25 oct. 1962'), 'GUERRA DE TODO\nEL PUEBLO', 1070, 104, t, .55, AMA)
 
 
 @functools.lru_cache(1)
@@ -273,7 +278,7 @@ def museo(t, d, C): return cred(pan(MUS[0], z=1.02 + .02 * t / d), MUS[1])
 
 @plano(ini(23) - .1)
 def final(t, d, C):
-    f = oscurece(degrada(render3d('tanque', 5.0 + t * .5)), .72); cred(f, 'Recreación 3D aproximada'); return gran(f, '¿Frenaría una\ninvasión?', 560, 120, t, .35)
+    f = oscurece(degrada(render3d('tanque', 3.05 + t)), .72); cred(f, 'Recreación 3D aproximada'); return gran(f, '¿Frenaría una\ninvasión?', 492, 96, t, .35)
 
 
 TRU = (30, ); DES_ = (3, 'teleSUR English'); NIE = ('destruido.webm', 10, 'Cuba'); SOL = ('Milicianos cubanos, 1964 · Rodrigo Moya', 'Fuerzas Armadas Revolucionarias, 2014 · Bogdan (CC0)'); MUS = ('museo2.jpg', 'Museo militar, La Habana · Christopher Holt (CC BY 2.0)')
