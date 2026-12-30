@@ -1,5 +1,5 @@
 """Voz (si existe) + música + efectos → public/mezcla.wav (−14 LUFS). Los efectos se colocan por PALABRA, igual que las imágenes.
-Uso: python3 tools/mezcla.py [--sin-musica|--musica-b]"""
+Uso: python3 tools/mezcla.py [--sin-musica|--musica-a]"""
 import subprocess, json, os, re, sys, unicodedata, numpy as np
 SR, P = 48000, "public/"
 T = json.load(open("src/tiempos.json")); E = T["escenas"]; ids = list(E); fin = E[ids[-1]][-1][2]
@@ -15,18 +15,12 @@ def smooth(x, ms): k = int(SR * ms / 1000); c = np.cumsum(np.concatenate([np.zer
 def pico(x): w = SR // 10; e = np.convolve((x ** 2).mean(1), np.ones(w) / w, "same" if len(x) > w else "full"); return np.sqrt(e.max()) + 1e-9
 fit = lambda x: np.vstack([x, np.zeros((max(0, N - len(x)), 2))])[:N]
 voz = fit(load("voz.wav", "highpass=f=70,acompressor=threshold=-24dB:ratio=2.4:attack=10:release=160:makeup=2.5")) if HAY else np.zeros((N, 2))
-# Música: la entrada del bajo (GOLPE, segundos dentro del tema) cae justo cuando el disco se hunde.
-# El tema es más corto que el vídeo: al acabarse vuelve atrás con un fundido de 2 s, buscando el punto que mejor encaja en ritmo y armonía.
-MUS, GOLPE = ("musica_b.ogg", 27.47) if "--musica-b" in sys.argv else ("musica.ogg", 34.42)
-def alargar(m, falta, xf=2.0):
-    if falta <= 0: return m
-    X = int(xf * SR); h = 1200; fin_ = len(m) - int(1.5 * SR); a = fin_ - X; mono = m.mean(1); W = np.hanning(4096)
-    esp = lambda i: np.log1p(40 * np.abs(np.fft.rfft(mono[i:i + 4096] * W))[4:500])
-    ref = np.array([esp(a + k * h) for k in range(0, X // h)]); S = np.array([esp(i) for i in range(0, a, h)]); n = len(ref); lim = (a - int((falta + 3) * SR)) // h
-    d = [((S[i:i + n] - ref) ** 2).mean() for i in range(int(12 * SR) // h, lim)]; i = (int(np.argmin(d)) + int(12 * SR) // h) * h; k = np.linspace(0, np.pi / 2, X)[:, None]
-    print(f"música: a los {a / SR:.1f} s del tema vuelve a {i / SR:.1f} s (parecido: mejor que el {100 * np.mean(np.array(d) >= min(d)):.0f} % · {min(d) / np.median(d):.2f} de la mediana)")
-    return np.vstack([m[:a], m[a:a + X] * np.cos(k) + m[i:i + X] * np.sin(k), m[i + X:]])
-m = load(MUS, "equalizer=f=2200:t=q:w=0.9:g=-3.5"); q = int((GOLPE - (cue("S09", "mismo") + .3)) * SR); m = alargar(m, DUR - (len(m) - q) / SR + 2); m = fit(m[q:] if q >= 0 else np.vstack([np.zeros((-q, 2)), m])); m = m / np.sqrt((m ** 2).mean()) * db(-20); t = np.arange(N) / SR
+# Música: GOLPE = segundos dentro del tema en que entra el bajo; cae justo cuando el disco se hunde.
+MUS, GOLPE = ("musica.ogg", 34.42) if "--musica-a" in sys.argv else ("musica_b.ogg", 27.47)
+m = load(MUS, "equalizer=f=2200:t=q:w=0.9:g=-3.5"); X = int(.6 * SR)
+# Suena desde el principio; en la pausa del rebobinado («Pero ni siquiera…») salta con un fundido para que el golpe caiga en el hundimiento.
+J = int((cue("S08", "Pero") - .45) * SR); q = int((GOLPE - cue("S09", "mismo") - .3) * SR) + J; assert q >= 0 and q + N - J <= len(m) + SR; k = np.linspace(0, np.pi / 2, X)[:, None]
+m = fit(np.vstack([m[:J], m[J:J + X] * np.cos(k) + m[q:q + X] * np.sin(k), m[q + X:]])); m = m / np.sqrt((m ** 2).mean()) * db(-20); t = np.arange(N) / SR
 if "--sin-musica" in sys.argv: m *= 0
 m *= (np.clip(t / .25, 0, 1) * np.clip((DUR - t) / .8, 0, 1))[:, None]
 F = []
