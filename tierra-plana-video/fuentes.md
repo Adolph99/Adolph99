@@ -12,7 +12,7 @@ Supuestos de los cálculos (`tools/`): disco con la masa de la Tierra, 20 015 km
 | Sin aire desde México hasta la Patagonia | Cálculo propio, `tools/ciudades.py`: aire en reposo a 15 °C; en Ciudad de México quedaría menos de una diezmillonésima parte de la presión del centro |
 | Se hundiría en más o menos una hora | Cálculo propio simplificado, `tools/disco.py`: 55 minutos, sin contar la resistencia de la roca. El reel de referencia dice «about an hour» |
 | Más energía que un planeta de dinamita | Cálculo propio: 1,5 × 10³² J, unas 6 veces la energía de la misma masa en dinamita |
-| Mimas es redonda; cabría en el Perú | Unos 396 km de diámetro: [Universe Today](https://www.universetoday.com/articles/saturns-moon-mimas) (resultado de búsqueda) |
+| Mimas es redonda; cabría en el Perú | Unos 396 km de diámetro: [NASA, PIA17214](https://photojournal.jpl.nasa.gov/catalog/PIA17214) (radio medio 198,2 km) y [Universe Today](https://www.universetoday.com/articles/saturns-moon-mimas) (resultado de búsqueda) |
 
 ## Cuidado
 - El mar y el aire no tendrían tiempo de llegar al centro: el disco se hundiría antes. Por eso el guion dice «ni siquiera alcanzarías a verlo».
