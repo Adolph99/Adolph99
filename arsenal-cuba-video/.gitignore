@@ -1,0 +1,5 @@
+build/
+material/img/
+material/vid/
+material/render/
+__pycache__/
