@@ -218,7 +218,7 @@ def submarino(t, d, C):
     e = ease((t - 2.3) / .5)
     if e > 0: L = 610 * e; linea(f, [(CX - L / 2, 660), (CX + L / 2, 660)], AMA, 5); linea(f, [(CX - L / 2, 640), (CX - L / 2, 680)], AMA, 5); linea(f, [(CX + L / 2, 640), (CX + L / 2, 680)], AMA, 5); tx(f, '~21 metros', 595, 84, e, w=800, col=AMA)
     b = ease((t - 3.85) / .3)
-    if b > 0: rotulo(f, '2 torpedos', 640, 1130, 455, 965, b)
+    if b > 0: rotulo(f, '2 torpedos', 640, 1130, 470, 1002, b)
     return f
 
 
