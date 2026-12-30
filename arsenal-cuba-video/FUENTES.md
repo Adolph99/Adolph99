@@ -21,3 +21,21 @@ Casi todos los medios están bloqueados en esta sesión: de ellos solo se leyó 
 ## Imágenes
 
 Los tres modelos 3D (tanque con misiles, fragata y submarino) son recreaciones propias y aproximadas, rotuladas así en pantalla.
+
+| Plano | Autor y origen | Licencia |
+|---|---|---|
+| Misiles S-125 en La Habana | «Soviet Military Power», Departamento de Defensa de EE. UU., 1983 | dominio público |
+| Mapa de Cuba | NASA, Blue Marble (GIBS) | uso libre |
+| La Habana, milicias y cartel «Muerte al invasor» | Universal Newsreel, 25-10-1962, vía Wikimedia Commons | CC0 |
+| Base de misiles de San Cristóbal | JFK Presidential Library, octubre de 1962 | dominio público |
+| Desfile en La Habana, 2-1-2017 | Gilbert Dréan, Wikimedia Commons | CC BY-SA 4.0 |
+| T-55 rodando (no es un tanque cubano) | World of Tanks North America, Tankfest 2015, vídeo 360 reencuadrado | CC BY 3.0 |
+| MiG-21 en San Antonio de los Baños, 2014 | Alistair1978, Wikimedia Commons | CC BY-SA 4.0 |
+| Zona atacada, 28-12-2026 | teleSUR English | figura en Commons como dominio público |
+| Drones cubanos, 28-12-2026 | difundidas por Pete Hegseth, gobierno de EE. UU. | dominio público |
+| Trump, 28-12-2026 | The White House | dominio público |
+| Díaz-Canel, 28-12-2026 | Cubavisión Internacional | figura en Commons como dominio público |
+| Museo militar de La Habana, 2013 | Christopher Holt, Wikimedia Commons | CC BY 2.0 |
+
+Los vídeos de teleSUR y Cubavisión pueden recibir una reclamación en redes aunque Commons los marque como libres.
+Música y efectos: sintetizados para este vídeo. Voz: grabación aportada por el autor.

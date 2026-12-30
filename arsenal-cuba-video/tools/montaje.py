@@ -88,6 +88,9 @@ def viejo(C, ss, t, c):
     k = ('n62', ss); q = C.get(k) or C.setdefault(k, Clip('crisis62.webm', ss, recorte='376:282:12:9', caja=(W, 900))); return cred(panel(cv2.LUT(q.cuadro(), CURVA.astype(np.uint8)), 900, 330), c)
 
 
+def hay(n): return os.path.exists(f'{M}vid/{n}.webm')
+
+
 def pan(n, **k): return panel(img('img/' + n), **k)
 
 
@@ -174,7 +177,7 @@ def hoy(t, d, C): return gran(cred(pan('desfile17.jpg', z=1.02 + .02 * t / d), '
 
 @plano(ini(4) - .15)
 def tanques(t, d, C):
-    f = np.full((H, W, 3), (26, 22, 17), np.uint8); n = int(400 * ease((t - .1) / 1.6)); dx, dy = AN / 20, 27
+    f = np.full((H, W, 3), (26, 22, 17), np.uint8); n = int(400 * ease((t - .1) / 1.6)); dx, dy = AN / 20, 25
     rejilla(f, n, 20, X0 + dx / 2, 720, dx, dy, lambda x, y, i: poli(f, TANQ * .36 + (x - 1, y), (150, 166, 98)))
     f = gran(f, f'{n}', 480, 220, t, 0, BLA); tx(f, 'tanques', 630, 78, ease((t - .3) / .3), w=800, col=AMA); return cred(f, 'Cifra aproximada · IISS, Military Balance 2026', ease(t / .4))
 
@@ -198,7 +201,7 @@ def aviones(t, d, C):
 
 @plano(ini(7) + 1.45)
 def mig(t, d, C):
-    f = cred(pan('sab.jpg', z=1.02 + .02 * t / d, cy=.45), 'Un MiG-21 cubano convertido en monumento · San Antonio de los Baños')
+    f = cred(pan('sab.jpg', z=1.02 + .02 * t / d, cy=.45), 'MiG-21 convertido en monumento · Alistair1978 (CC BY-SA)')
     return gran(f, '¿Pueden volar?', 1085, 110, t, .85, AMA)
 
 
@@ -224,7 +227,7 @@ def submarino(t, d, C):
 
 @plano(ini(12) - .18)
 def ataque(t, d, C):
-    f = clip(C, 'destruido.webm', DES_[0], t, 'La Habana tras el ataque · ' + DES_[1], None, 900); return gran(f, '28 DIC 2026', 1085, 120, t, 2.95)
+    f = clip(C, 'destruido.webm', DES_[0], t, 'La Habana tras el ataque · ' + DES_[1], None, 900) if hay('destruido') else cred(pan('danos.jpg', z=1.02 + .01 * t), 'Instalación dañada por el ataque · teleSUR English'); return gran(f, '28 DIC 2026', 1085, 120, t, 2.95)
 
 
 @plano(ini(13) - .08)
@@ -232,11 +235,11 @@ def drones(t, d, C): return gran(cred(pan('drmar.jpg', z=1.02 + .02 * t, cx=.36)
 
 
 @plano(ini(14) - .08)
-def trump(t, d, C): return cred(clip(C, 'trump.webm', TRU[0], t, None, None, 900), 'Vídeo: Casa Blanca, 28 dic. 2026')
+def trump(t, d, C): return cred(pan('dron1.jpg', z=1.04 + .01 * t, cx=.6), 'Foto difundida por el gobierno de EE. UU.') if not hay('trump') else cred(clip(C, 'trump.webm', TRU[0], t, None, None, 900), 'Vídeo: Casa Blanca, 28 dic. 2026')
 
 
 @plano(ini(15) - .08)
-def niega(t, d, C): return clip(C, NIE[0], NIE[1], t, NIE[2], None, 900)
+def niega(t, d, C): return cred(pan('danos.jpg', z=1.3 + .01 * t), 'Instalación dañada por el ataque · teleSUR English') if not hay(NIE[0][:-5]) else clip(C, NIE[0], NIE[1], t, NIE[2], None, 900)
 
 
 @plano(ini(16) - .08)
