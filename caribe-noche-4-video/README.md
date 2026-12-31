@@ -1,6 +1,6 @@
 # El Caribe de noche · Parte 4
 
-Vídeo vertical 1080×1920, 2:20, para @geomad.mapas. Continúa `centroamerica-noche-3-video/`. Versión ligera entregada con la voz del autor; la final, cuando dé el visto bueno.
+Vídeo vertical 1080×1920, 2:20, para @geomad.mapas. Continúa `centroamerica-noche-3-video/`. La primera versión ligera (con Cuba al final) se entregó con la voz del autor. El guion ya tiene el orden nuevo, con Cuba al principio: falta la voz nueva y reordenar `src/escenas.py`, que sigue la voz anterior (`public/voz.wav`, `publicar/palabras.json`). Con la voz nueva, borrar antes `datos/montaje.json`.
 
 - `guion.md`, `guion_tts.txt`: guion, fuentes y texto de la voz.
 - `src/capas.py`, `geo.py`, `foto.py`, `motor.py`: el mapa de la parte 3, con la zona cambiada al Caribe. La cámara admite giro (sexta clave), para poner derecho el corazón de luz.
