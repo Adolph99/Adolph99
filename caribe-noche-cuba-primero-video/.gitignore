@@ -1,0 +1,5 @@
+out/
+cache/
+__pycache__/
+public/mezcla.wav
+public/voz_montada.wav

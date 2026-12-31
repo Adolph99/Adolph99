@@ -1,5 +1,12 @@
 # El Caribe de noche, empezando por Cuba
 
-Vídeo aparte, pedido por el autor después de `caribe-noche-4-video/`: abre con Cuba y el apagón, y luego responde la pregunta de la parte 3. Por ahora solo está el guion; falta la voz.
+Vídeo vertical 1080×1920, 2:10, para @geomad.mapas. Otra versión de `caribe-noche-4-video/`, pedida por el autor como vídeo aparte: abre con Cuba y el apagón, y luego responde la pregunta de la parte 3. Voz del autor en `public/voz.wav`.
 
-Para montarlo: copiar `src/`, `tools/`, `public/` y `datos/trazos.json` de `caribe-noche-4-video/`, poner la voz nueva y reordenar `src/escenas.py` según `guion_tts.txt`.
+- `src/` y `tools/`: los de `caribe-noche-4-video/`; cambia `src/escenas.py` (orden, cámara y rótulos). Fuentes de los datos en `guion.md`.
+- Con una voz nueva: borrar `datos/montaje.json`, pasar `tools/palabras.py MODELO`, `tools/monta_voz.py` y `tools/mezcla.py public/interruptor.wav`.
+
+```
+export CACHE=…      # la misma carpeta de descargas de la parte 4
+ESC=.5 FPS=30 CRF=25 tools/render_todo.sh out/ligera.mp4
+ESC=1 FPS=60 CRF=18 PRE=medium K=64 tools/render_todo.sh out/final.mp4
+```
