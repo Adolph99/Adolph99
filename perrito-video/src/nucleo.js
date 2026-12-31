@@ -109,7 +109,7 @@ const zapato = (c, f, a, col, sil, suela) => {const k = 1, h = [f[0] - Math.sin(
 /** Dibuja la figura. L = vestuario; o = {t, w(viento), front(c,J), mid(c,J)}. */
 const fig = (c, J, L, o = {}) => {
   if (SECO.on) {if (L.tails) SECO.hd = J.hd; return;} const {t = 0, w = () => 0, sil} = o, S = L.skin || '#fdfdff', far = h => shade(h, -.3), top = L.top, sl = L.sleeve || S;
-  const leg = (q, f) => {const lc = f ? far(L.legs) : L.legs; limb(c, [J.hip, q[0], mix2(q[0], q[1], .84)], 23, lc, sil); zapato(c, q[1], q[2], f ? '#b9bac6' : L.shoe || '#ffffff', sil, L.sole || '#d9473a');};
+  const leg = (q, f) => {const lc = f ? far(L.legs) : L.legs; limb(c, [J.hip, q[0], mix2(q[0], q[1], .84)], 23, lc, sil); zapato(c, q[1], q[2], f ? L.shoeF || '#b9bac6' : L.shoe || '#ffffff', sil, L.sole || '#d9473a');};
   const arm = (q, f) => {limb(c, [J.s0, q[0], q[1]], 20, f ? far(sl) : sl, sil); circ(c, q[1][0], q[1][1], 11.5, sil || (f ? '#c9cad6' : S), sil ? 0 : 4);};
   const hx = J.hd[0], hy = J.hd[1], hr = 34 * (L.hs || 1), at = (x, y) => {const s = Math.sin(J.ha), k = Math.cos(J.ha), z = L.hs || 1; return [hx + (x * k - y * s) * z, hy + (x * s + y * k) * z];};
   if (o.behind) o.behind(c, J);
