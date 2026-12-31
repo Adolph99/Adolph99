@@ -21,3 +21,6 @@ El apagón es un efecto sobre la imagen de 2016, no una foto del apagón.
 - Cuba: el octavo apagón nacional de 2026 fue el 18 de septiembre (CNN, France 24, OnCuba). No se encontró un noveno, pero tampoco se descarta: «al menos».
 - Cuba, 26-12-2026: 1 320 MW previstos para una demanda de 2 550 (Metro, parte de la UNE).
 - La luz en el mar de Campeche son plataformas petroleras que queman gas (NASA Earth Observatory); se responde en la parte 5.
+- Huracán María: trayectoria aproximada (Santa Cruz, Yabucoa, Arecibo). Centrales térmicas de Cuba: situadas en su municipio, no en el punto exacto; los puntos rojos ilustran «se averían», no averías concretas.
+- Point Lisas: la mayor central eléctrica de Trinidad (Ministerio de Energía de Trinidad y Tobago).
+- 11 km: medida propia entre Chacachacare y la península de Paria con las fronteras de OpenStreetMap, 10,4 km.

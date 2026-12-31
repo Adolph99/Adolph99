@@ -1,16 +1,19 @@
 # El Caribe de noche · Parte 4
 
-Para @geomad.mapas. En curso: guion escrito y prueba del apagón de Cuba; falta la voz para montar el vídeo completo.
+Vídeo vertical 1080×1920, 2:20, para @geomad.mapas. Continúa `centroamerica-noche-3-video/`. Versión ligera entregada con la voz del autor; la final, cuando dé el visto bueno.
 
 - `guion.md`, `guion_tts.txt`: guion, fuentes y texto de la voz.
-- `src/capas.py`, `geo.py`, `foto.py`, `motor.py`: el mapa de la parte 3, con la zona cambiada al Caribe.
-- `src/apagon.py`: parpadeo y apagón de un país. `src/prueba_cuba.py`: la prueba, con tiempos de voz estimados.
-- `tools/sonido_apagon.py`: zumbido con la misma curva que las luces, interruptor (earshot, `switch/industrial`) y silencio.
-- `tools/prueba.sh`: genera la prueba. Los montajes de la voz y del vídeo completo (`escenas.py`, `mezcla.py`, `render_todo.sh`) se copian de la parte 3 cuando llegue la voz.
+- `src/capas.py`, `geo.py`, `foto.py`, `motor.py`: el mapa de la parte 3, con la zona cambiada al Caribe. La cámara admite giro (sexta clave), para poner derecho el corazón de luz.
+- `src/escenas.py`: cámara y contenido; todos los tiempos salen de las palabras de la voz. `src/apagon.py`: pestañazo y apagón de un país.
+- `tools/palabras.py`: segundo de cada palabra. `tools/monta_voz.py`: abre el silencio del apagón (una sola vez, después de `palabras.py`). `tools/mezcla.py`: voz, música 18 dB por debajo y sonido del apagón.
+- `tools/luz_islas.py`: luz de cada isla. `src/prueba_cuba.py`, `tools/prueba.sh`: la primera prueba del apagón.
 
 ```
-pip install numpy opencv-python-headless==4.14.0.94 pillow shapely rasterio
+pip install numpy scipy opencv-python-headless==4.14.0.94 pillow shapely rasterio sherpa-onnx
 export CACHE=…                      # carpeta de descargas
 python3 src/capas.py base && python3 src/capas.py piramide
-tools/prueba.sh interruptor.wav out/prueba_cuba.mp4
+for k in frontera prico trinidad jamaica nasau; do python3 src/capas.py parche $k; done
+python3 tools/palabras.py MODELO && python3 tools/monta_voz.py && python3 tools/mezcla.py public/interruptor.wav      # MODELO: sherpa-onnx-nemo-fast-conformer-ctc-es-1424
+ESC=.5 FPS=30 CRF=25 tools/render_todo.sh out/ligera.mp4
+ESC=1 FPS=60 CRF=21 PRE=veryslow tools/render_todo.sh out/final.mp4
 ```

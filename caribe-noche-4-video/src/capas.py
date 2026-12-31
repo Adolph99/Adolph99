@@ -8,8 +8,8 @@ _get = geo.mosaic
 def pix(lon, lat, z): N = 256 << z; return float(geo.mx(lon)) * N, float(geo.my(lat)) * N
 def caja(lo0, la1, lo1, la0, z, m=512):
     x0, y0 = pix(lo0, la1, z); x1, y1 = pix(lo1, la0, z); return int(x0 // m * m), int(y0 // m * m), int(-(-x1 // m) * m), int(-(-y1 // m) * m)
-R8 = caja(-97.5, 33.5, -57.5, 3, 8)      # el Caribe: del golfo de México (Campeche) y Florida a Trinidad
-PARCHES = dict(escondida=(11, -70.1, -22.9, -68.1, -25.7), panama=(11, -80.25, 9.65, -79.1, 8.65), costarica=(11, -84.75, 10.45, -83.5, 9.55), ometepe=(10, -87.3, 13.5, -82.9, 8.8), guatemala=(11, -91.8, 15.2, -90.1, 14.2), peten=(10, -91.6, 19.4, -87.9, 14.7), belice=(11, -89.2, 17.75, -87.9, 16.9), sanpedro=(11, -88.35, 15.95, -87.6, 15.15), tegucigalpa=(11, -87.5, 14.35, -86.9, 13.8))
+R8 = caja(-101, 40, -56, -11, 8)      # del golfo de México y Florida al norte de Sudamérica, para los planos amplios
+PARCHES = dict(frontera=(10, -73.6, 20.8, -70.2, 17.0), prico=(10, -68.3, 20.1, -64.5, 16.3), trinidad=(10, -63.1, 12.6, -59.6, 8.4), jamaica=(10, -79.1, 19.9, -75.4, 16.2), nasau=(10, -79.0, 26.6, -75.6, 23.4))
 def bm(z, x0, y0, x1, y1):
     from concurrent.futures import ThreadPoolExecutor
     o = np.zeros((y1 - y0, x1 - x0, 3), np.uint8)
@@ -49,7 +49,7 @@ def cocibolca(c, z, x0, y0):
     if not m.any(): return c
     m = m.astype(np.float32) / 255; a = G(m, .7 if z < 9 else .9)[..., None]; q = np.clip((np.minimum(G(m, 9 * 2. ** (z - 8)), G(m, 26 * 2. ** (z - 8))) - .42) / .55, 0, 1)[..., None]; col = np.array([25, 68, 88], np.float32) * (1 - q) + np.array([12, 43, 66], np.float32) * q + np.random.default_rng(2).normal(0, .8, (*m.shape, 1)).astype(np.float32)
     return np.dstack([c[..., :3] * (1 - a) + col * a, c[..., 3:] * (1 - a) + 128 * a]).astype(np.uint8)
-TODOS = "MEX GTM BLZ SLV HND NIC CRI PAN COL CUB JAM HTI DOM VEN ECU PER BOL CHL ARG BRA USA BHS PRI TTO GUY CAN GRL SUR GUF".split()
+TODOS = "MEX GTM BLZ SLV HND NIC CRI PAN COL CUB JAM HTI DOM VEN ECU PER BOL CHL ARG BRA USA BHS PRI VIR TTO GUY CAN GRL SUR GUF".split()
 @functools.lru_cache(None)
 def _anillos(n): P = geo.countries(); return [np.array(r.coords)[:, :2] for q in TODOS if q in P for g in getattr(P[q][n], "geoms", [P[q][n]]) if g.geom_type == "Polygon" for r in (g.exterior, *g.interiors)]
 def tierra(z, x0, y0, w, h):

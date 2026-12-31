@@ -19,19 +19,19 @@ def vuelo(a, b, u, rho=1.15):
 class Cam:
     """keys: (t, lon, lat, ancho en grados, inclinación). Entre dos claves viaja; el promedio de ±VENT s quita tirones"""
     VENT = .55
-    def __init__(s, keys): s.k = [(k[0], (float(geo.mx(k[1])), float(geo.my(k[2])), k[3] / 360, math.radians(k[4] if len(k) > 4 else 0))) for k in keys]
+    def __init__(s, keys): s.k = [(k[0], (float(geo.mx(k[1])), float(geo.my(k[2])), k[3] / 360, math.radians(k[4] if len(k) > 4 else 0), math.radians(k[5] if len(k) > 5 else 0))) for k in keys]
     def crudo(s, t):
         k = s.k; i = max(0, min(len(k) - 2, sum(t >= q[0] for q in k) - 1)); (t0, a), (t1, b) = k[i], k[i + 1]; u = clamp((t - t0) / (t1 - t0)); lejos = math.hypot(a[0] - b[0], a[1] - b[1]) / min(a[2], b[2]) + abs(math.log(a[2] / b[2]))
         if lejos > .35: u = u * u * (3 - 2 * u)
-        x, y, w = vuelo(a, b, u); return x, y, w, a[3] + (b[3] - a[3]) * u
+        x, y, w = vuelo(a, b, u); return x, y, w, a[3] + (b[3] - a[3]) * u, a[4] + (b[4] - a[4]) * u
     def at(s, t):
         n = 12; g = [(math.cos(math.pi / 2 * j / (n + 1)) ** 2, s.crudo(t + s.VENT * j / n)) for j in range(-n, n + 1)]; S = sum(q for q, _ in g); I = sum(q / c[2] for q, c in g)
-        return Vista(sum(q * c[0] / c[2] for q, c in g) / I, sum(q * c[1] / c[2] for q, c in g) / I, math.exp(sum(q * math.log(c[2]) for q, c in g) / S), sum(q * c[3] for q, c in g) / S)
+        return Vista(sum(q * c[0] / c[2] for q, c in g) / I, sum(q * c[1] / c[2] for q, c in g) / I, math.exp(sum(q * math.log(c[2]) for q, c in g) / S), sum(q * c[3] for q, c in g) / S, sum(q * c[4] for q, c in g) / S)
 class Vista:
-    def __init__(s, x, y, w, p):
+    def __init__(s, x, y, w, p, giro=0.):
         s.x, s.y, s.w, s.p = x, y, w, p; d = 1.75; c, n = math.cos(p), math.sin(p)
         # (X,Y) en anchos de cuadro, Y hacia el sur -> píxel
-        A = np.array([[1 / w, 0, -x / w], [0, 1 / w, -y / w], [0, 0, 1]]); P = np.array([[d, 0, 0], [0, d * c, 0], [0, -n, d]]); K = np.array([[W, 0, W / 2], [0, W, H * ANCLA], [0, 0, 1.]]); s.M = K @ P @ A; s.Mi = np.linalg.inv(s.M); s.z = math.log2(W / (256 * w))
+        A = np.array([[1 / w, 0, -x / w], [0, 1 / w, -y / w], [0, 0, 1]]); P = np.array([[d, 0, 0], [0, d * c, 0], [0, -n, d]]); K = np.array([[W, 0, W / 2], [0, W, H * ANCLA], [0, 0, 1.]]); R = np.array([[math.cos(giro), -math.sin(giro), 0], [math.sin(giro), math.cos(giro), 0], [0, 0, 1]]); s.M = K @ P @ R @ A; s.Mi = np.linalg.inv(s.M); s.z = math.log2(W / (256 * w))
     def px(s, m): q = np.c_[m, np.ones(len(m))] @ s.M.T; return q[:, :2] / q[:, 2:]
     def ll(s, lon, lat): return s.px(np.c_[np.atleast_1d(geo.mx(lon)), np.atleast_1d(geo.my(lat))])
     def caja(s): q = np.array([[0, 0, 1], [W, 0, 1], [0, H, 1], [W, H, 1.]]) @ s.Mi.T; q = q[:, :2] / q[:, 2:]; return *q.min(0), *q.max(0)
@@ -68,7 +68,7 @@ def en_vista(k, v):
     z, lo0, la1, lo1, la0 = PARCHES[k]; a, b, c, d = v.caja(); return not (geo.mx(lo1) < a or geo.mx(lo0) > c or geo.my(la0) < b or geo.my(la1) > d)
 
 # ---------- fronteras ----------
-SUR = "MEX GTM BLZ SLV HND NIC CRI PAN COL CUB JAM HTI DOM VEN BHS PRI TTO USA".split()
+SUR = "MEX GTM BLZ SLV HND NIC CRI PAN COL CUB JAM HTI DOM VEN BHS PRI TTO USA GUY ECU PER BRA".split()
 @functools.lru_cache(None)
 def pais(c, n, suave=True):
     import shapely, pickle; p = f"{geo.CACHE}/ne/lim4_{c}_{n}_{int(suave)}.pkl"
