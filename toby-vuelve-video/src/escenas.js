@@ -85,13 +85,13 @@ const EG4 = (c, t) => { // cae rodando; la camioneta no se da cuenta
 };
 
 // ---------- el camino de vuelta ----------
-// estado de Toby: cada día más flaco, más churroso y con la bufanda más rota
-const CL = [[0, 0, 0, 0], [6, .06, .06, .1], [9.2, .12, .14, .2], [10.4, .5, .18, .28], [15, .6, .38, .42], [21, .72, .62, .6], [24, .78, .72, .7], [32, .82, .78, .78], [40, .92, .9, .9], [48, 1, 1, 1]];
-const estado = t => {const b = (t - D) / B; let i = 0; while (i < CL.length - 2 && b > CL[i + 1][0]) i++; const p = CL[i], q = CL[i + 1], k = cl((b - p[0]) / (q[0] - p[0])); return {mugre: lerp(p[1], q[1], k), flaco: lerp(p[2], q[2], k), raida: lerp(p[3], q[3], k)};};
+// estado de Toby: no adelgaza; cada día más sucio y con la bufanda más rota. [pulso, mugre, bufanda]
+const CL = [[0, 0, 0], [6, .08, .1], [9.2, .16, .2], [10.4, .5, .28], [15, .6, .42], [21, .72, .6], [24, .78, .7], [32, .84, .78], [40, .93, .9], [48, 1, 1]];
+const estado = t => {const b = (t - D) / B; let i = 0; while (i < CL.length - 2 && b > CL[i + 1][0]) i++; const p = CL[i], q = CL[i + 1], k = cl((b - p[0]) / (q[0] - p[0])); return {mugre: lerp(p[1], q[1], k), raida: lerp(p[2], q[2], k)};};
 const S0 = 2.05;
 const corre = (c, t, o = {}) => {
-  const T = estado(t), X = 650 - 85 * S0, k = o.k || 1; pisadas(c, t, X + 60, GY + 6, S0 * .8, o.polvo || '230,230,240', V, D); let J = galope(t, k); J.hd = [J.hd[0], J.hd[1] + 9 * T.flaco]; J.cola -= 22 * T.flaco; if (o.J) J = o.J(J);
-  actor(c, X, GY, S0, q => perro(q, J, T, {t, w: o.w || uno, heroe: true, triste: T.flaco * .8, ...o.o}), {reflejo: o.reflejo, proyecta: o.proyecta}); const h = mix2(J.s, J.hd, .93); if (o.olor) olor(c, t, X + S0 * (h[0] + 40), GY + S0 * (h[1] + 2), 1200, GY + S0 * (h[1] - 40), o.olor);
+  const T = estado(t), X = 650 - 85 * S0, k = o.k || 1; pisadas(c, t, X + 60, GY + 6, S0 * .8, o.polvo || '230,230,240', V, D); let J = galope(t, k); J.hd = [J.hd[0], J.hd[1] + 5 * T.raida]; J.cola -= 14 * T.raida; if (o.J) J = o.J(J);
+  actor(c, X, GY, S0, q => perro(q, J, T, {t, w: o.w || uno, heroe: true, triste: T.raida * .5, ...o.o}), {reflejo: o.reflejo, proyecta: o.proyecta}); const h = mix2(J.s, J.hd, .93); if (o.olor) olor(c, t, X + S0 * (h[0] + 40), GY + S0 * (h[1] + 2), 1200, GY + S0 * (h[1] - 40), o.olor);
 };
 const lado = (c, x, gy, S, f, o = {}) => actor(c, x, gy, S, f, {proyecta: .7, sombra: .4, ...o});
 const R = {}, dis = t => (t - D) * V + 900;
@@ -132,7 +132,7 @@ const frente = () => layer('frente', 1500, H, c => {
   c.fillStyle = lg(c, 0, 1236, 0, H, [[0, '#8a7a6a'], [.2, '#5c4a4c'], [.6, '#241a26'], [1, '#0b0810']]); c.fillRect(0, 1240, 1500, H); c.fillStyle = '#6f9a5a'; c.fillRect(0, 1232, 1500, 14); line(c, [[250, 1240], [250, 690]], 20, INK); line(c, [[250, 1240], [250, 690]], 11, '#6a5048'); lu.cartel(c, 250, 860, .95, -.03);
 });
 const FINAL = (c, t) => { // llega, y se tira
-  const a = t - 36.42, CAE = 40.5, lle = ss(-.4, 2.5, a), ve = ss(38.5, 38.75, t), pi = ss(39.3, 39.75, t), cor = ss(40.7, 41.15, t), ag = ss(40.78, 41.3, t), cae = cl((t - CAE + .34) / .34), ti = cae * cae, T = {mugre: 1, flaco: 1, raida: 1}, S = 1.85, x = lerp(-150, 262, lle), lam = ss(42.75, 42.95, t) * (1 - ss(43.9, 44.1, t)), fl = lam * (.5 - .5 * cos((t - 42.75) * TAU * 2.6)), ab = ss(41.9, 42.5, t);
+  const a = t - 36.42, CAE = 40.5, lle = ss(-.4, 2.5, a), ve = ss(38.5, 38.75, t), pi = ss(39.3, 39.75, t), cor = ss(40.7, 41.15, t), ag = ss(40.78, 41.3, t), cae = cl((t - CAE + .34) / .34), ti = cae * cae, T = {mugre: 1, raida: 1}, S = 1.85, x = lerp(-150, 262, lle), lam = ss(42.75, 42.95, t) * (1 - ss(43.9, 44.1, t)), fl = lam * (.5 - .5 * cos((t - 42.75) * TAU * 2.6)), ab = ss(41.9, 42.5, t);
   const z = lerp(1.4, 1.06, ss(.3, 2.4, a)) + .13 * ss(41.3, 44.5, t), sh = t > CAE ? 7 * exp(-(t - CAE) * 7) * sin((t - CAE) * 60) : 0; c.save(); cam(c, z, lerp(lerp(340, 540, ss(.3, 2.4, a)), 532, ss(41.3, 44, t)), lerp(1080, 1085, ss(41.3, 44, t)) + sh, 540, 975); c.fillStyle = '#0b0810'; c.fillRect(-300, 1800, 1800, 500); c.drawImage(frente(), -80, 0);
   // puerta
   c.save(); c.beginPath(); c.rect(824, 846, 150, 396); c.clip(); c.fillStyle = lg(c, 0, 846, 0, 1242, [[0, '#ffd890'], [1, '#ffefc4']]); c.fillRect(824, 846, 150, 400); if (ab > 0) {c.save(); c.translate(lerp(1000, 905, ab), 1244); c.scale(-1.24, 1.24); fig(c, solve(parado(t, {lean: 3, look: 12, aN: {h: [30, -205], s: -1}})), PAPA, {t}); c.restore();} c.restore(); const pw = lerp(150, 26, ab); box(c, 974 - pw, 846, pw, 396, 3, '#7a4632', 7); if (ab < .5) circ(c, 974 - pw + 18, 1060, 8, '#f0cf7a', 3); c.strokeStyle = '#3a2430'; c.lineWidth = 12; c.strokeRect(820, 842, 158, 402); circ(c, 899, 806, 15, '#fff2c8', 5); glow(c, 899, 806, 230, '255,214,140', .7); if (ab > 0) {c.save(); c.globalCompositeOperation = 'screen'; poly(c, [[824, 1244], [974, 1244], [760, 1500], [420, 1500]], lg(c, 0, 1244, 0, 1500, [[0, `rgba(255,214,140,${.45 * ab})`], [1, 'rgba(255,200,120,0)']])); c.restore();}
