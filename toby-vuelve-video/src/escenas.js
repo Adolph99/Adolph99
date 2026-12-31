@@ -40,13 +40,13 @@ const E1 = (c, t) => { // le trae el tenis a su niño: ese es el olor
 };
 const cabV = (c, x, y, r, L0, rot = 0) => {c.save(); line(c, [[x, y + r + 14], [x - 4, y + r + 60]], r * 1.5, L0.top); circ(c, x, y, r, '#fdfdff', 5); c.beginPath(); c.arc(x, y, r - 2, 0, TAU); c.clip(); c.translate(x, y); c.rotate(rot); c.fillStyle = L0.hair; c.beginPath(); c.moveTo(r, -r * .8); c.quadraticCurveTo(r * .3, -r * .4, -r * .3, -r * .3); c.quadraticCurveTo(-r * .5, r * .3, -r * .8, r * .8); c.lineTo(-r * 1.4, r); c.lineTo(-r * 1.4, -r * 1.4); c.lineTo(r, -r * 1.4); c.fill(); c.restore();};
 const ventana = (t, dorm) => (q, i) => {if (i) {cabV(q, 632, -272, 27, PAPA); return;} dorm ? cabV(q, 520, -262, 28, NINO, .42) : cabV(q, 505, -268, 28, NINO, 0);};
-const enBatea = (t, o = {}) => q => {q.save(); q.translate(88, PISO - (o.y || 0)); if (o.rot) q.rotate(o.rot); perro(q, resp(o.J || {...SENTADO, hd: [52, -142], ha: -.06, cola: 60}, t), {}, {t, w: o.w || (() => .85), lengua: !o.susto, menea: .5, ojo: o.susto ? 1 : parp(t), ...o.o}); q.restore();};
+const enBatea = (t, o = {}) => q => {q.save(); q.translate(88, PISO - (o.y || 0)); if (o.rot) q.rotate(o.rot); perro(q, resp(o.J || {...SENTADO, hd: [52, -142], ha: -.06, cola: 60}, t), {}, {t, w: o.w || (() => .85), menea: .5, ojo: o.susto ? 1 : parp(t), ...o.o}); q.restore();};
 const camion = (c, x, k, o, gy = GY + 10) => iluminar(c, {x: x + 450 * k, gy, S: 1.15 * k, caja: [x - 330 * k, gy - 640 * k, 1300 * k, 670 * k], proyecta: .7}, q => {q.translate(x, gy); q.scale(k, k); camioneta(q, o);});
 const humo = (c, x, y, t, v, k = 1) => {for (let i = 0; i < 9; i++) {const a = mod(t * 1.6 + i / 9, 1); circ(c, x - a * v, y - 46 * a - 10 * sin(i * 3), (7 + 26 * a) * k, `rgba(235,232,226,${.4 * (1 - a)})`);}};
 const E2 = (c, t) => { // se sube a la batea y el niño cierra la compuerta
   const a = t - 4.12, sal = cl((a - .42) / .42), sub = ss(0, 1, sal), ci = pow(cl((a - 1.05) / .3), 2), cl0 = a > 1.35 ? exp(-(a - 1.35) * 9) : 0; c.save(); cam(c, 1.1 + .05 * a, 545, 1040, 540, 985); c.drawImage(patio(), -420, 0);
   const x = 330, k = 1.36, J = sal <= 0 ? mezP(PIE, {...PIE, h: [-52, -62], s: [34, -70], hd: [80, -112]}, ss(.15, .4, a)) : sal < 1 ? {...PIE, s: [42, -94], h: [-44, -78], tn: [-74, -12], tf: [-62, -10], dn: [66, -44], df: [56, -40], hd: [88, -138]} : mezP(PIE, {...SENTADO, hd: [52, -142], cola: 60}, ss(.88, 1.15, a));
-  camion(c, x, k, {ab: 1 - ci + .05 * cl0 * sin(t * 60), j: 5 * exp(-max(0, a - .84) * 8) * (a > .84 ? 1 : 0), ventana: (q, i) => i && cabV(q, 632, -272, 27, PAPA), toby: q => {q.save(); q.translate(lerp(-190, 88, sub), lerp(0, PISO, sub) - 130 * sin(PI * sal)); perro(q, J, {}, {t, menea: .9, w: z => .5 * exp(-pow((z - 4.75) / .16, 2)), lengua: a > 1}); q.restore();}});
+  camion(c, x, k, {ab: 1 - ci + .05 * cl0 * sin(t * 60), j: 5 * exp(-max(0, a - .84) * 8) * (a > .84 ? 1 : 0), ventana: (q, i) => i && cabV(q, 632, -272, 27, PAPA), toby: q => {q.save(); q.translate(lerp(-190, 88, sub), lerp(0, PISO, sub) - 130 * sin(PI * sal)); perro(q, J, {}, {t, menea: .9, w: z => .5 * exp(-pow((z - 4.75) / .16, 2))}); q.restore();}});
   const cor = ss(.8, 1.05, a), emp = ss(1.05, 1.35, a), h = [lerp(40, 88, emp), lerp(-120, -160, emp)]; actor(c, lerp(120, 232, cor), GY + 10, 1.42, q => fig(q, solve(parado(t, {lean: lerp(4, 14, emp), aN: {h: mix2([30, -110], h, cor), s: -1}, aF: {h: mix2([22, -108], [h[0] - 4, h[1] + 14], cor), s: -1}, pN: [14 + 12 * emp + 18 * sin(cor * PI), -9], pF: [-18 - 10 * emp, -9]})), NINO, {t}));
   if (a > 1.35) golpe(c, x + 14 * k, GY - 200 * k, a - 1.35, 26, 84); c.restore();
 };
@@ -91,7 +91,7 @@ const estado = t => {const b = (t - D) / B; let i = 0; while (i < CL.length - 2 
 const S0 = 2.05;
 const corre = (c, t, o = {}) => {
   const T = estado(t), X = 650 - 85 * S0, k = o.k || 1; pisadas(c, t, X + 60, GY + 6, S0 * .8, o.polvo || '230,230,240', V, D); let J = galope(t, k); J.hd = [J.hd[0], J.hd[1] + 9 * T.flaco]; J.cola -= 22 * T.flaco; if (o.J) J = o.J(J);
-  actor(c, X, GY, S0, q => perro(q, J, T, {t, w: o.w || uno, heroe: true, lengua: true, triste: T.flaco * .8, ...o.o}), {reflejo: o.reflejo, proyecta: o.proyecta}); const h = mix2(J.s, J.hd, .93); if (o.olor) olor(c, t, X + S0 * (h[0] + 40), GY + S0 * (h[1] + 2), 1200, GY + S0 * (h[1] - 40), o.olor);
+  actor(c, X, GY, S0, q => perro(q, J, T, {t, w: o.w || uno, heroe: true, triste: T.flaco * .8, ...o.o}), {reflejo: o.reflejo, proyecta: o.proyecta}); const h = mix2(J.s, J.hd, .93); if (o.olor) olor(c, t, X + S0 * (h[0] + 40), GY + S0 * (h[1] + 2), 1200, GY + S0 * (h[1] - 40), o.olor);
 };
 const lado = (c, x, gy, S, f, o = {}) => actor(c, x, gy, S, f, {proyecta: .7, sombra: .4, ...o});
 const R = {}, dis = t => (t - D) * V + 900;
@@ -142,7 +142,7 @@ const FINAL = (c, t) => { // llega, y se tira
   actor(c, 750, GY, 1.62, q => caja(q, -56, 0, 104, 64, ''), {flip: 1}); if (pi > .3) {const u = cl((t - 39.42) / .5); c.save(); c.translate(lerp(640, 610, u), lerp(GY - 160, GY + 6, u * u)); c.rotate(lerp(.2, 1.5, u)); c.scale(1, lerp(1, .8, u)); lu.cartel(c, 0, 0, .42); c.restore();}
   const J = mezP(mezP(paseo(t, 1.55, .72 * (1 - ss(2.2, 2.5, a))), {...PIE, hd: [82, -128], ha: -.02}, ss(2.2, 2.6, a)), {...ECHADO, hd: [94 + 5 * lam, -44 - 36 * lam - 6 * fl], s: [38, -38 - 9 * lam], ha: .1 - .42 * lam - .1 * fl}, ti); if (t < 38.9) {J.hd = [J.hd[0], J.hd[1] + 14 + 4 * sin(a * 9.7)]; J.ha = .12;} J.cola = lerp(56, 92, ss(38.9, 39.3, t)) - 10 * ti; const he = mix2(J.s, J.hd, .93);
   const nin = () => actor(c, nx, GY, 1.62, q => fig(q, JN, NINO, {t, over: pi < .3 ? (k, j) => {k.save(); k.translate(j.aN[1][0] + 8, j.aN[1][1] - 22); k.scale(-1, 1); lu.cartel(k, 0, 0, .3, .1); k.restore(); circ(k, ...j.aN[1], 11.5, '#fdfdff', 4);} : null}), {flip: 1});
-  if (ag < .5) nin(); actor(c, x, GY, S, q => perro(q, resp(J, t, 1.3), T, {t, triste: t < 38.9 ? 1 : 0, menea: ss(38.95, 39.3, t) * (1 - ti) * .9 + ss(41.5, 42, t) * .8, ojo: (ti > .6 && t < 41.75) || t > 44.1 || fl > .6 ? 0 : parp(t, .8), lame: fl, w: z => .12 + .5 * exp(-pow((z - CAE - .05) / .15, 2))})); if (ag >= .5) nin();
+  if (ag < .5) nin(); actor(c, x, GY, S, q => perro(q, resp(J, t, 1.3), T, {t, triste: t < 38.9 ? 1 : 0, menea: ss(38.95, 39.3, t) * (1 - ti) * .9 + ss(41.5, 42, t) * .8, ojo: (ti > .6 && t < 41.75) || t > 44.1 || fl > .6 ? 0 : parp(t, .8), w: z => .12 + .5 * exp(-pow((z - CAE - .05) / .15, 2))})); if (ag >= .5) nin();
   polvo(c, x + 60, GY, t - CAE, 24, '236,206,180', .9); if (t < 41) olor(c, t, x + S * (he[0] + 38), GY + S * (he[1] + 2), nx - 30, GY - 230, .9 * (1 - ss(39.6, 40.4, t)), {a: 30}); c.restore(); globo(c, '¿Toby?', 610, 640, 668, 745, back(39.15, 39.4, t) * (1 - ss(40.3, 40.42, t)));
 };
 
