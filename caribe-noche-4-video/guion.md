@@ -2,11 +2,9 @@
 
 Continúa `centroamerica-noche-3-video/` (rama `claude/magical-franklin-up1u6j`), que terminó en La Española. Texto para la voz: `guion_tts.txt`.
 
-Recorrido: Cuba (apagón, gancho) → La Española (respuesta de la parte 3) → Puerto Rico → Trinidad → Jamaica → Bahamas → golfo de Campeche (avance de la parte 5, México).
+Recorrido: La Española → Puerto Rico → Trinidad → Jamaica → Bahamas → Cuba → golfo de Campeche (avance de la parte 5, México).
 
-**Orden pedido por el autor tras ver la primera versión ligera:** el vídeo abre con Cuba y el apagón; al terminar con Cuba se responde la pregunta del vídeo anterior.
-
-**Cuba:** aparece encendida; tras «Fíjate bien en sus luces…» las luces dan un «pestañazo» y se apagan, con unos 2,5 s de silencio que se añaden al montar. Vuelven por zonas en «hubo que encenderlo por partes».
+**Cuba (pedido del autor):** llega encendida; al hablar de ella, las luces dan un «pestañazo» y se apagan. Tras «Fíjate bien en sus luces…» la voz calla unos 2,5 s. Vuelven por zonas en «hubo que encenderlo por partes».
 
 El apagón es un efecto sobre la imagen de 2016, no una foto del apagón.
 
