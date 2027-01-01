@@ -12,3 +12,4 @@ Si se corta, al repetir la orden sigue por donde iba.
 
 - **Cambiar la voz** (la de ahora es provisional, Piper): poner `public/voz.wav`, y luego `tools/reconocer.py public/voz.wav rec.json`, `tools/sincronizar.py rec.json`, `python3 -c "import sys,json;sys.path.insert(0,'src');import tiempos;json.dump(tiempos.DUR,open('publicar/dur.json','w'))"`, y borrar `public/mezcla.wav` y `out/tramos_*`. Las escenas se recolocan solas.
 - `src/escenas.py`: cámara, colores y rótulos. `src/capas.py`: Aral de 1960, hielo, costas, México a escala, puente y playa. Motor: el de `caspio-video`, con el Aral actual (MODIS, 5-9-2026) en lugar del de 2004.
+- **Música**: la principal es «Ancient Mysteries». `publicar/musica-opcion-b.m4a` es la misma mezcla con «Sirens in Darkness» (cynicmusic, CC0, https://opengameart.org/content/sirens-in-darkness); para usarla: `MUSICA=/ruta/al.mp3 INI=19 python3 tools/mezcla.py`. `MUS` ajusta el nivel respecto a la voz.
