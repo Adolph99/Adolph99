@@ -20,9 +20,9 @@ float luz(vec3 n){vec3 L=normalize(vec3(-.42,.45,.79));return mix(1.,.16+1.08*ma
 TX="""vec4 tx(sampler2D t,vec3 d,float b){vec2 u=eq(d);vec2 a=dFdx(u),c=dFdy(u);if(abs(a.x)>.4)a.x=0.;if(abs(c.x)>.4)c.x=0.;return textureGrad(t,u,a*b,c*b);}
 """
 VS_M=COMUN+"in vec2 g;out vec3 d,vn;void main(){float X=g.x*mix(1.3,1.,smoothstep(0.,.06,k)),l=X+clon,y=tanh(g.y),c=1./cosh(g.y);d=vec3(c*sin(l),y,c*cos(l));vec3 u=vec3(c*sin(X),y,c*cos(X));gl_Position=proy(mapa(u,X,X,0.,vn));}"
-FS_M=COMUN+TX+"""in vec3 d,vn;out vec4 o;uniform sampler2D tT;uniform float osc,tis,tisl;
+FS_M=COMUN+TX+"""in vec3 d,vn;out vec4 o;uniform sampler2D tT;uniform float osc,tis,tisl,st_,sm,om;
 void main(){vec3 u=normalize(d);vec4 t=tx(tT,u,.8);vec3 b=t.rgb*t.a*2.;float lum=dot(b,vec3(.3,.5,.2));
-  float tierra=smoothstep(-.02,.05,t.r+t.g*.35-t.b*.72); b=mix(b,mix(vec3(lum),b,.72)*osc,tierra); b*=mix(1.,.30,smoothstep(-.80,-.90,u.y));float pol=(1.-luzg)*max(smoothstep(.9925,.9945,u.y),smoothstep(-.960,-.990,u.y));b=mix(b,u.y>0.?vec3(.045,.135,.235):vec3(.02,.03,.045),pol); b=b/(1.+max(lum*osc-.55,0.)*.9*tierra);
+  float tierra=smoothstep(-.02,.05,t.r+t.g*.35-t.b*.72); b=mix(mix(vec3(lum),b,sm)*om*mix(vec3(.95,.76,.84),vec3(1.12,1.07,1.08),smoothstep(.09,.25,lum)),mix(vec3(lum),b,st_)*osc,tierra); b=mix(b,b*.22+vec3(.012,.045,.095),smoothstep(-.80,-.90,u.y));float pol=(1.-luzg)*max(smoothstep(.9925,.9945,u.y),smoothstep(-.960,-.990,u.y));b=mix(b,u.y>0.?vec3(.045,.135,.235):vec3(.014,.050,.105),pol); b=b/(1.+max(lum*osc-.55,0.)*.9*tierra*(1.-pol));
   b*=luz(vn);
   if(tis>0.){float la=asin(u.y),lo=atan(u.x,u.z);float al=0.;for(int i=-1;i<=2;i++){float a=float(i)*.524;if(i==0)a=0.;float s=.698,l=round(lo/s)*s;vec3 q=vec3(cos(a)*sin(l),sin(a),cos(a)*cos(l));float w=acos(clamp(dot(q,u),-1.,1.))/.105;float aa=fwidth(w)*1.2;float f=clamp(tis*1.8-abs(float(i))*.3,0.,1.);
       al=max(al,f*((1.-smoothstep(1.-aa,1.,w))*(.30+.35*w*w)+.5*smoothstep(.86-aa,.86,w)*(1.-smoothstep(1.-aa,1.,w))));} b=mix(b,vec3(1.,.73,.26)*(.55+.45*luz(vn)),al*.9);}
@@ -31,7 +31,7 @@ PZ=COMUN+"uniform mat3 M;uniform float c0,off,hp,gr;\nvec3 pos(vec3 v,float lev,
 VS_P=PZ+"in vec3 v;out vec3 d,vn;uniform vec2 som;void main(){vec3 p=pos(v,0.,vn);d=v;gl_Position=proy(p);gl_Position.xy+=som/vec2(540.,-960.)*gl_Position.w;}"
 FS_P=COMUN+TX+"""in vec3 d,vn;out vec4 o;uniform sampler2D tT;uniform vec3 col;uniform float alfa,modo,brillo,celn;uniform vec3 S[14];uniform mat3 Bc;
 void main(){ if(modo>1.5){if(vn.z<.05&&luzg>.1)discard;o=vec4(0,0,0,alfa);return;}
- vec3 u=normalize(d);vec4 t=tx(tT,u,.7);float l=clamp(dot(t.rgb,vec3(.4,.45,.15))*1.5,0.,1.25);float s=min(t.a*2.,1.6);vec3 c=mix(col,vec3(1.),.10*l)*(.54+.34*l)*(.22+.78*s);
+ vec3 u=normalize(d);vec4 t=tx(tT,u,.7);float l=clamp(dot(t.rgb,vec3(.4,.45,.15))*1.5,0.,1.25);float s=min(t.a*2.,1.6);vec3 c=mix(col,vec3(1.),.10*l)*(.68+.24*l)*(.24+.76*s);
  if(celn>0.){vec3 q=Bc*u;vec2 x=q.xy*sqrt(2./(1.+q.z))*6.371;float b1=-1e9,b2=-1e9;int j=0,j2=0;for(int i=0;i<14;i++){vec2 r=x-S[i].xy;float w=-dot(r,r)+S[i].z;if(w>b1){b2=b1;j2=j;b1=w;j=i;}else if(w>b2){b2=w;j2=i;}}
    float f=clamp(celn-float(j),0.,1.);float db=(b1-b2)/(2.*length(S[j].xy-S[j2].xy));float aa=length(fwidth(x));vec3 k=vec3(1.,.66,.16)*(j%3==0?1.06:j%3==1?.84:.64)*(.50+.52*l)*(.36+.64*s);k+=vec3(1.,.8,.4)*.55*f*(1.-f)*4.*.5;c=mix(c,k,smoothstep(0.,.6,f));c=mix(c,vec3(.10,.05,.02),(1.-smoothstep(.022,.022+aa*1.4,db))*.85*step(.02,celn));}
  c*=luz(vn)*(1.+brillo);o=vec4(c,1.)*alfa;}"""
@@ -84,7 +84,7 @@ class Motor:
     def pinta(s,e):
         c=s.c;s.fb.use();c.viewport=(0,0,s.w,s.h);c.clear(0,0,0,1);C_=s.cam(e);comun=dict(res=(s.w,s.h),e=s.e,tT=0,**C_)
         R=e['z']/max(C_['k'],.3);s.set(s.pF,k=float(C_['luzg']),gl=(CX+C_['tem'][0],CY+e['t']*R*.0-C_['tem'][1],R/(1+R/F_)*1.004),mx=e['lon']*.02)
-        c.enable_only(0);s.vF.render();c.enable_only(moderngl.DEPTH_TEST);s.set(s.pM,osc=e['osc'],tis=e['tis'],**comun);s.vM.render()
+        c.enable_only(0);s.vF.render();c.enable_only(moderngl.DEPTH_TEST);s.set(s.pM,osc=e['osc'],st_=e.get('st',1.3),sm=e.get('sm',1.1),om=e.get('om',1.05),tis=e['tis'],**comun);s.vM.render()
         ON=(moderngl.ONE,moderngl.ONE_MINUS_SRC_ALPHA);BL=moderngl.BLEND
         def pieza(p,l):
             M=l['M'];m=M@v3(*s.G[l['g']]['c']);lo,_=angulos(m);s.set(p,M=M,c0=float(lo),off=float(wrap(lo-C_['clon'])+l.get('vuelta',0)),hp=float(l['h']),gr=float(l['gr']),col=COL[l['g']],**comun)

@@ -1,4 +1,4 @@
-"""Siete comparaciones al ritmo de la música (80 pulsos por minuto: 0,75 s por pulso). Cada país del norte cae en su pulso."""
+"""Siete comparaciones al ritmo de la música (84 pulsos por minuto, compás de 2,857 s). Cada país del norte cae cada dos compases; la música estalla en los dos últimos."""
 import os,pickle,numpy as np
 from scipy.interpolate import PchipInterpolator
 from geometria import C,giro,v3,area_merc
@@ -7,15 +7,15 @@ def ss(t,a,b): x=cl((t-a)/(b-a));return x*x*x*(x*(6*x-15)+10)
 def vent(t,a,b,c,d): return ss(t,a,b)*(1-ss(t,c,d))
 Y=lambda la:float(np.arctanh(np.sin(np.radians(la))))
 LA=lambda y:float(np.degrees(np.arcsin(np.tanh(y))))
-DUR=46.5;G_=pickle.load(open(C+'geo.pkl','rb'))
+CO=240/84;DUR=48.5;G_=pickle.load(open(C+'geo.pkl','rb'))
 # norte, sur, instante en que cae, km² norte, km² sur, rótulos, destino, encuadre del mapa (lon,y,z), encuadre final (lon,y,z), polvo
-P=[('GRL','ARG',6.,2166086,2780400,'Groenlandia','Argentina',(-64.8,-37.),(-52,.90,186),(-64.6,-.70,800),1),
-   ('SWE','CHL',11.25,450295,756102,'Suecia','Chile',(-70.6,-34.),(-29,.33,255),(-70.5,-.73,790),0),
-   ('ALA','MEX',16.5,1723337,1964375,'Alaska','México',(-101.5,24.5),(-127,1.03,470),(-102.,.43,1060),0),
-   ('ISL','CUB',21.75,103000,109884,'Islandia','Cuba',(-79.3,21.9),(-49,.96,530),(-79.5,.37,2500),0),
-   ('EUR3','PER',27.,1152327,1285216,'Francia + Alemania + Reino Unido','Perú',(-74.6,-8.6),(-34,.46,440),(-74.8,-.16,1750),1),
-   ('NOF','COL',33.,723662,1141748,'Noruega + Finlandia','Colombia',(-70.3,5.),(-24,1.30,300),(-71.8,.085,1560),0),
-   ('RUS','SUR',39.,17098246,17840000,'Rusia','Sudamérica','',(56,.80,168),(-59.,-.44,505),1)]
+P=[('GRL','ARG',CO*2,2166086,2780400,'Groenlandia','Argentina',(-64.8,-37.),(-52,.90,186),(-64.6,-.70,800),1),
+   ('SWE','CHL',CO*4,450295,756102,'Suecia','Chile',(-70.6,-34.),(-29,.33,255),(-70.5,-.73,790),0),
+   ('ALA','MEX',CO*6,1723337,1964375,'Alaska','México',(-101.5,24.5),(-127,1.03,470),(-102.,.43,1060),0),
+   ('ISL','CUB',CO*8,103000,109884,'Islandia','Cuba',(-79.3,21.9),(-49,.96,530),(-79.5,.37,2500),0),
+   ('EUR3','PER',CO*10,1152327,1285216,'Francia + Alemania + Reino Unido','Perú',(-74.6,-8.6),(-34,.46,440),(-74.8,-.16,1750),0),
+   ('NOF','COL',CO*12,723662,1141748,'Noruega + Finlandia','Colombia',(-70.3,5.),(-24,1.30,300),(-71.8,.085,1560),1),
+   ('RUS','SUR',CO*14,17098246,17840000,'Rusia','Sudamérica','',(56,.80,168),(-59.,-.44,505),1)]
 P[6]=P[6][:7]+((-59.,-21.),)+P[6][8:]
 LP=[0.]+[p[2] for p in P];VU=[2.35,1.85,1.8,1.8,1.9,1.9,2.5]            # cuánto dura cada bajada
 K=[(0.,-52,Y(0)*0+.90,184,.08)]
@@ -42,7 +42,7 @@ def polvo(M,e,g,Mg,t,c,n=420):
     return o
 def num(n): return f'{n:,}'.replace(',','.')
 def estado(t,M=None):
-    e=camara(t);e.update(osc=.46,tis=0.,granos=[]);s=np.zeros(2);pz=[];T=[]
+    e=camara(t);e.update(osc=.98,st=1.38,sm=1.,om=1.,tis=0.,granos=[]);s=np.zeros(2);pz=[];T=[]
     for i,p in enumerate(P):
         L=p[2];d=t-L
         if p[10] and 0<=d<.55: s+=13*np.exp(-d*7.5)*np.array([np.sin(d*71),np.cos(d*83)])

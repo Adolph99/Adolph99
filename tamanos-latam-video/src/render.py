@@ -36,8 +36,8 @@ def capa(M,e,t):
         cap=Image.alpha_composite(cap,k)
     return cap
 def cuadro(M,t):
-    e=E.estado(t,M);a=M.pinta(e);cap=capa(M,e,t);al=np.asarray(cap)[...,3].astype(np.float32)/255;so=lambda r,k:np.clip(cv2.GaussianBlur(al,(0,0),r*ESC)*k,0,.8)
-    a=a*(1-np.maximum(so(5,1.3),so(18,1.05))[...,None]);q=np.asarray(cap).astype(np.float32)/255;a=a*(1-q[...,3:])+q[...,:3]*q[...,3:]
+    e=E.estado(t,M);a=M.pinta(e);cap=capa(M,e,t);al=np.asarray(cap)[...,3].astype(np.float32)/255;so=lambda r,k:np.clip(cv2.GaussianBlur(al,(0,0),r*ESC)*k,0,.78)
+    a=a*(1-np.maximum(so(6,1.6),so(26,1.5))[...,None]);q=np.asarray(cap).astype(np.float32)/255;a=a*(1-q[...,3:])+q[...,:3]*q[...,3:]
     if os.environ.get('GUIA'): a=a.copy();cv2.rectangle(a,(int(86*ESC),int(346*ESC)),(int(918*ESC),int(1344*ESC)),(1,0,1),1)
     n=(np.random.default_rng(int(t*1000)).random((H,W,1),np.float32)-.5)/255;return np.clip((a+n)*255+.5,0,255).astype(np.uint8)
 if __name__=='__main__':

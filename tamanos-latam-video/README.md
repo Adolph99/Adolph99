@@ -1,9 +1,10 @@
 # El mapa te mintió toda la vida (sin voz)
 
-Vídeo vertical para @geomad.mapas, 46,5 s, solo música y rótulos. Siete territorios del norte, inflados por el mapa de Mercator, bajan sobre países de América Latina y se ven a su tamaño real. Pedido tras ver `groenlandia-argentina-video/`, de donde sale el motor.
+Vídeo vertical para @geomad.mapas, 48,5 s, solo música y rótulos. Siete territorios del norte, inflados por el mapa de Mercator, bajan sobre países de América Latina y se ven a su tamaño real. Pedido tras ver `groenlandia-argentina-video/`, de donde sale el motor.
 
-- `src/escenas.py`: la tabla `P` lo manda todo (pareja, segundo en que cae, cifras, destino y encuadres). Los instantes van en pulsos de 0,75 s, el ritmo de la música. Para cambiar o añadir una pareja: una fila en `P` y su grupo en `GRUPOS` de `src/geometria.py`.
-- Polvo y temblor solo en tres caídas (Argentina, Perú y Sudamérica).
+- `src/escenas.py`: la tabla `P` lo manda todo (pareja, segundo en que cae, cifras, destino y encuadres). Cada caída va cada dos compases de la música (84 pulsos por minuto); las dos últimas coinciden con sus estallidos. Para cambiar o añadir una pareja: una fila en `P` y su grupo en `GRUPOS` de `src/geometria.py`.
+- Polvo y temblor solo en tres caídas (Argentina, Colombia y Sudamérica).
+- Color del mapa: vivo, calibrado con la imagen de Sudamérica que mandó el usuario (`osc`, `st`, `sm`, `om` en `estado()`).
 - Instalación: la misma que en `groenlandia-argentina-video/README.md`.
 
 ```
