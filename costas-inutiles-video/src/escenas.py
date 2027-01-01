@@ -26,7 +26,8 @@ CAM_ = [
  (g.fin + .75, 24.6, 63.6, 19.5, 0, 0), (g.cong, 24.2, 63.0, 18.5, 0, 0, "l"), (g.mas, 23.9, 62.7, 17.2, 0, 0, "l"), (g.sin + .2, 23.2, 61.6, 14.2, 0, 0), (g.enc + .25, 23.3, 61.7, 13.2, 0, 0, "l"),
  (g.nam + .9, 17.2, -22.6, 21, 0, 0), (g.prob, 17.0, -22.7, 19.5, 0, 0, "l"), (g.des + .9, 14.95, -24.35, 2.5, 42, 14), (g.orilla + .25, 14.90, -24.15, 2.2, 46, 8, "l"), (g.tramo + 1.2, 13.35, -19.5, 7.6, 0, 0), (g.hue - .1, 13.3, -19.4, 7.2, 0, 0, "l"), (g.bar + .7, 12.55, -18.75, 2.9, 30, 0), (g.arena + .45, 12.50, -18.62, 2.7, 34, -4, "l"),
  (g.congo + .1, 22.6, -3.6, 37, 0, 0), (g.ysu - .05, 22.6, -3.7, 36, 0, 0, "l"), (g.ray + .15, 12.55, -5.87, 2.5, 0, 0), (g.ang - .1, 12.55, -5.87, 2.35, 0, 0, "l"), (g.dos + .45, 12.75, -5.95, 3.3, 0, 0, "l"),
- (g.bos + .85, 17.8, 43.95, 8.4, 0, 0), (g.menos + .1, 17.8, 43.9, 7.6, 0, 0, "l"), (g.vein + .45, 17.62, 42.95, .62, 0, 0), (g.cro + .6, 17.62, 42.95, .57, 0, 0, "l"), (g.puente - .1, 17.560, 42.940, .215, 30, -10), (g.todo, 17.560, 42.940, .205, 32, -8, "l"), (g.deb + .45, 17.548, 42.942, .200, 34, 2, "l"),
+ (g.bos + .8, 17.8, 43.95, 8.4, 0, 0), (g.menos - .25, 17.8, 43.9, 7.4, 0, 0, "l"), (g.vein + .40, 17.618, 42.925, .150, 16, -4), (g.cro + .15, 17.614, 42.926, .158, 22, -8, "l"), (g.justo + .9, 17.604, 42.9225, .066, 55, -40), (g.puente - .75, 17.598, 42.9255, .061, 57, -43, "l"),
+ (g.puente + .55, 17.5352, 42.9322, .054, 54, -30), (g.todo + .3, 17.5350, 42.9324, .051, 56, -26, "l"), (g.deb + .45, 17.5320, 42.9335, .056, 52, -14, "l"),
  (g.bol + 1.0, -66.5, -19.6, 23, 0, 0), (g.chile + .4, -66.9, -20.0, 21.5, 0, 0, "l"), (g.en92 + 1.1, -73.2, -13.0, 26, 0, 0), (g.peru + .1, -73.0, -13.2, 25, 0, 0, "l"), (g.playa + .4, -71.246, -17.748, .205, 26, 0), (g.hoy, -71.243, -17.750, .175, 32, 5, "l"), (g.aban + .6, -71.241, -17.752, .160, 34, 8, "l"),
  (g.no - .55, 2, 19.5, 152, 0, 0), (DUR + .5, 4, 20.5, 143, 0, 0, "l")]
 assert all(a[0] < b[0] for a, b in zip(CAM_, CAM_[1:])), [(round(a[0], 2), round(b[0], 2)) for a, b in zip(CAM_, CAM_[1:]) if a[0] >= b[0]]
@@ -58,6 +59,15 @@ def _duo(partes, px=150):
 _f = ImageFont.truetype(FD, 100); an = lambda s: _f.getlength(s) / 100 + TR * len(s)
 def _luz(): X, Y = np.meshgrid(np.linspace(-1, 1, 128), np.linspace(-1, 1, 128)); r = np.hypot(X, Y); q = np.exp(-(r / .10) ** 2) + .50 * np.exp(-(r / .34) ** 2) * np.clip(1.6 - 1.6 * r, 0, 1); c = np.exp(-(r / .13) ** 2)[..., None]; return Image.fromarray((np.dstack([.72 + .28 * np.repeat(c, 3, 2), np.clip(q, 0, 1)]) * 255).astype(np.uint8), "RGBA")
 def _aro(): X, Y = np.meshgrid(np.linspace(-1, 1, 256), np.linspace(-1, 1, 256)); r = np.hypot(X, Y); q = np.exp(-((r - .86) / .035) ** 2) + .25 * np.exp(-((r - .80) / .10) ** 2); return Image.fromarray((np.dstack([np.ones((256, 256, 3)), np.clip(q, 0, 1) * (r < .99)]) * 255).astype(np.uint8), "RGBA")
+def _tarjeta(nom, w=700, h=440):
+    """foto real recortada, con borde fino y sombra suave; (nombre en public/fotos, centro vertical del recorte 0…1)"""
+    def mk():
+        f, cy = FOTOS[nom][:2]; m = Image.open(HERE + f"/../public/fotos/{f}").convert("RGB"); k = max(w / m.width, h / m.height) * 2; m = m.resize((round(m.width * k), round(m.height * k)), Image.LANCZOS); x, y = (m.width - 2 * w) // 2, int((m.height - 2 * h) * cy); m = m.crop((x, y, x + 2 * w, y + 2 * h)); M_ = 70; W_, H_ = 2 * w + 2 * M_, 2 * h + 2 * M_
+        R = Image.new("L", (W_, H_), 0); ImageDraw.Draw(R).rounded_rectangle([M_, M_, W_ - M_, H_ - M_], 20, 255); B = Image.new("L", (W_, H_), 0); ImageDraw.Draw(B).rounded_rectangle([M_ - 5, M_ - 5, W_ - M_ + 5, H_ - M_ + 5], 24, 255); a = np.asarray(B, np.float32) / 255; sm = cv2.GaussianBlur(np.roll(a, 10, 0), (0, 0), 24) * .62; i = np.full((H_, W_, 3), .965, np.float32); g_ = np.zeros((H_, W_, 3), np.float32); g_[M_:M_ + 2 * h, M_:M_ + 2 * w] = np.asarray(m, np.float32) / 255 * (1 - .62 * np.clip((np.linspace(0, 1, 2 * h) - .70) / .24, 0, 1) ** 1.2)[:, None, None]; q = (np.asarray(R, np.float32) / 255)[..., None]; i = i * (1 - q) + g_ * q; al = a + sm * (1 - a); return Image.fromarray((np.clip(np.dstack([i * (a / np.maximum(al, 1e-4))[..., None], al]), 0, 1) * 255).astype(np.uint8), "RGBA")
+    return mk
+# foto, centro del recorte, rótulo
+FOTOS = {"neum": ("neum.jpg", .55, "NEUM, BOSNIA"), "namibia": ("namibia.jpg", .5, "COSTA DE NAMIBIA"), "finlandia": ("finlandia.jpg", .5, "FÄBODA, FINLANDIA")}
+FOTOS = {k: q for k, q in FOTOS.items() if os.path.exists(HERE + "/../public/fotos/" + q[0])}
 CAJAS = []      # rectángulos de los rótulos del último fotograma, para tools/revisa.py
 def _igual(Q, n=600):
     """la misma línea con puntos a distancias iguales: las luces la recorren a velocidad constante"""
@@ -106,11 +116,11 @@ SALE = _igual(_suave(_px([(352, 416), (330, 404), (300, 392), (272, 383), (250, 
 K_PU = float(np.argmin(np.hypot(*(SALE - PC).T)) / (len(SALE) - 1))
 
 def pinta(f, t):
-    e = f.e; f.borders = 0.; f.dim, f.desat = .82, .10; f.fade = L(-.3, -.05, t) * (1 - L(DUR - .45, DUR - .02, t)); G = {}; CAJAS.clear(); polvo(f, t, CAM); v = f.v; wd = v.w * 360
+    e = f.e; f.borders = 0.; f.dim, f.desat = .92, .04; f.fade = L(-.3, -.05, t) * (1 - L(DUR - .45, DUR - .02, t)); G = {}; CAJAS.clear(); polvo(f, t, CAM); v = f.v; wd = v.w * 360; f.marx = li(1., .45, L(12, 70, wd)); fino = min(1., max(.27, (wd / 6) ** .32))      # cuanto más cerca, más fino el perímetro
     def pon(who, k, lift=0., col=ORO, edge=None, ecol=None, w=3.2):
         for c in (who.split() if isinstance(who, str) else who):
             if k > .004 or (edge or 0) > .01:
-                o = G.get(c); G[c] = q_ = dict(k=max(k, .003), lift=lift, col=col, ecol=ecol or mez(col, (1, 1, 1), .45), edge=k if edge is None else edge, wpx=w, on=min(1., max(k, .003)))
+                o = G.get(c); G[c] = q_ = dict(k=max(k, .003), lift=lift, col=col, ecol=ecol or mez(col, (1, 1, 1), .45), edge=k if edge is None else edge, wpx=w * fino, on=min(1., max(k, .003)))
                 if o: q = q_["k"] / (q_["k"] + o["k"]); q_.update(k=max(q_["k"], o["k"]), edge=max(q_["edge"], o["edge"]), lift=max(lift, o["lift"]), on=max(q_["on"], o["on"]), col=mez(o["col"], q_["col"], q), ecol=mez(o["ecol"], q_["ecol"], q), wpx=li(o["wpx"], w, q))      # dos escenas a la vez: se funden
     def xy(lo, la, lift=0.): p = v.vp @ np.array([(float(geo.mx(lo)) - v.x) / v.w, -(float(geo.my(la)) - v.y) / v.w, lift, 1.]); return (p[0] / p[3] * .5 + .5) * W, (.5 - p[1] / p[3] * .5) * H
     def duo(partes, x, y, px, k, lift=0., geo_=True, dy=0., caja=True, dx=0.):
@@ -130,7 +140,12 @@ def pinta(f, t):
     def rumbo(Q, u, d=.012):
         """giro en pantalla para que la proa mire hacia donde avanza"""
         p, q = _n(Q, max(0, u - d)), _n(Q, min(1, u + d)); a, b = xy(*p), xy(*q); return math.atan2(-(b[1] - a[1]), b[0] - a[0]) - math.pi / 2
-    def litoral(c, a, col, fin=1., w=6.): raya("c_" + c, CO[c], a, 0, max(.001, fin), w, col)
+    def foto(nom, a, b, y=572, h=440):
+        """foto de la playa real en la mitad alta de la zona segura; el mapa sigue vivo debajo"""
+        k = v_(t, a, b, .35, .3)
+        if nom not in FOTOS or k < .01: return
+        z_ = .965 + .035 * out(t, a, .5) + .012 * L(a, b, t); f.spr(e.img(("foto", nom), _tarjeta(nom, 700, h)), 0, 0, (h + 70) * z_, k, 2, px=(502, y + 14 * (1 - out(t, a, .5)))); CAJAS.append(("FOTO " + nom, 502 - 352 * z_, y - h / 2 * z_, 502 + 352 * z_, y + h / 2 * z_, k)); duo([(FOTOS[nom][2], BL)], 502, y + h / 2 - 44, 44, k, geo_=False, caja=False)
+    def litoral(c, a, col, fin=1., w=6.): raya("c_" + c, CO[c], a, 0, max(.001, fin), w * fino, col)
 
     # ---------- 1 · un puerto sin mar ----------
     if t < g.tienen:
@@ -141,12 +156,12 @@ def pinta(f, t):
         u = L(g.km0 - .25, g.km0 + .6, t); a = v_(t, g.km0 - .25, g.pero + .4, .2, .5); raya("dist", np.array([MO, AG]), a, 0, max(.002, u), 6, BL, dash=.022); punto_(AG, a * L(.85, 1, u), CEL, 24); duo([("97 KM", OR)], (MO[0] + AG[0]) / 2 + .62, (MO[1] + AG[1]) / 2 + .03, 104, a * L(.3, .8, u))
     # ---------- 2 · cinco países con el mar delante ----------
     if g.pero + .2 < t < g.fin + .6:
-        z = 1 - L(g.fin - .35, g.fin + .35, t); r = L(g.casi - .15, g.casi + .35, t); f.dim = .76
+        z = 1 - L(g.fin - .35, g.fin + .35, t); r = L(g.casi - .15, g.casi + .35, t); f.dim = .90
         for n, c in enumerate(CUATRO): b = g.tienen - .55 + .16 * n; k = L(b, b + .5, t) * z; pon([c], .9 * k, 0, mez(ORO, ROJ, r), edge=k, w=3.); 
     # ---------- 3 · Finlandia ----------
     if g.fin - .2 < t < g.nam + .5:
-        z = 1 - L(g.nam - .4, g.nam + .2, t); k = L(g.fin - .1, g.fin + .7, t) * z; r = L(g.enc - .35, g.enc + .15, t); f.dim = .80; pon(["FIN"], li(.50, .72, r) * k, 0, mez(ORO, ROJ, r), edge=.55 * k, w=2.6)
-        u = L(g.costa1 - .5, g.inv - .3, t); litoral("FIN", k * (1 - .5 * L(g.cong, g.todos + .6, t)), mez(OR, (1., .36, .26), r), u, 3.4); pill("FINLANDIA", 26.5, 62.75, 78, g.fin + .3, g.mas, BL)
+        z = 1 - L(g.nam - .4, g.nam + .2, t); k = L(g.fin - .1, g.fin + .7, t) * z; r = L(g.enc - .35, g.enc + .15, t); f.dim = .92; pon(["FIN"], li(.50, .72, r) * k, 0, mez(ORO, ROJ, r), edge=.55 * k, w=2.6)
+        u = L(g.costa1 - .5, g.inv - .3, t); litoral("FIN", k * (1 - .5 * L(g.cong, g.todos + .6, t)), mez(OR, (1., .36, .26), r), u, 3.4); pill("FINLANDIA", 26.5, 62.75, 78, g.fin + .3, g.costa1 if "finlandia" in FOTOS else g.mas, BL); foto("finlandia", g.costa1 - .1, g.inv + .25)
         f.seca = (1.06 * L(g.inv + .1, g.mas + .15, t) ** .9) * (1 - .0 * r) * (1 if t < g.nam + .25 else 0)
         for n, q in enumerate(PUERTOS): a = L(g.cong - .5 + .06 * n, g.cong - .1 + .06 * n, t) * z; f_ = L(g.todos - .2 + .05 * n, g.todos + .25 + .05 * n, t); punto_(q, a * .95, mez(OR, (1., .30, .22), f_), 20)
         for n, Q in enumerate(RUTAS):      # los barcos salen, y se quedan donde empieza el hielo
@@ -154,37 +169,39 @@ def pinta(f, t):
         a = L(g.sin + .1, g.sin + .5, t) * z; Q = RUTAS[0]; u = .88 - .70 * L(g.sin + .25, g.enc + 1.0, t); [f.linea("canal", Q, c_, a * k_, w=w_, dash=None, ini=u, fin=.97, halo=0, lift=.0015) for w_, c_, k_ in ((30, (.60, .76, .86), .55), (21, (.045, .17, .27), 1.))]; q = _n(Q, u); p_ = rumbo(Q, u) + math.pi; barco(ROMPE, float(q[0]), float(q[1]), 190, a, p_)      # el rompehielos abre el canal
     # ---------- 4 · Namibia ----------
     if g.nam - .1 < t < g.rep + .8:
-        z = 1 - L(g.rep - .3, g.rep + .4, t); k = L(g.nam, g.nam + .8, t) * z; cer = 1 - L(g.prob + .2, g.des + .2, t); f.dim = li(.98, .80, cer); pon(["NAM"], .55 * k * cer, 0, ORO, edge=k * li(.25, .9, cer), w=3.); pill("NAMIBIA", 17.4, -21.9, 92, g.nam + .35, g.prob + .3, BL)
+        z = 1 - L(g.rep - .3, g.rep + .4, t); k = L(g.nam, g.nam + .8, t) * z; cer = 1 - L(g.prob + .2, g.des + .2, t); f.dim = li(1.02, .94, cer); pon(["NAM"], .55 * k * cer, 0, ORO, edge=k * li(.25, .9, cer), w=3.); pill("NAMIBIA", 17.4, -21.9, 92, g.nam + .35, g.prob + .3, BL)
         u = L(g.nam + .9, g.prob - .3, t); litoral("NAM", k * (1 - L(g.tramo + .5, g.tramo + 1.2, t) * .75), OR, u, li(6, 5, cer))
         a = L(g.tramo + .7, g.tramo + 1.3, t) * z; litoral("ESQ", a, (1., .34, .22), L(g.tramo + .6, g.esq, t), 8.); pill("COSTA DE LOS", 14.60, -18.95, 64, g.esq - .7, g.hue + .75, BL); pill("ESQUELETOS", 14.60, -18.95, 64, g.esq - .7, g.hue + .75, BL, dy=1.02)
         for n, (q, r) in enumerate(ESQ_H): b = g.hue - .15 + .10 * n; f.spr(e.img("ballena", _ballena), float(q[0]) + .42 * wd / 7.4, float(q[1]), 225 * (.6 + .4 * pop(t, b, .4)), v_(t, b, g.arena + .9, .2, .5), 1, rot=r)
         for n, (q, r, s) in enumerate(ESQ_B): b = g.bar - .1 + .13 * n; barco(OXI, float(q[0]) + .035, float(q[1]), 185 * s * (.7 + .3 * pop(t, b, .4)), v_(t, b, g.rep + .3, .2, .4), r)
+        foto("namibia", g.des + .2, g.tramo + .15)
     # ---------- 5 · Congo ----------
     if g.rep < t < g.bos + .7:
-        z = 1 - L(g.bos - .35, g.bos + .3, t); k = L(g.rep + .2, g.congo, t) * z; T0 = CAIDAS[0][0]; cer = L(g.ysu, g.ray, t); f.dim = .78; pon(["COD"], li(.62, .34, cer) * k, 0, ORO, edge=.9 * k, w=3.); pill("R. D. DEL CONGO", 23.6, 7.9, 82, g.congo - .1, g.ysu + .1, BL)
+        z = 1 - L(g.bos - .35, g.bos + .3, t); k = L(g.rep + .2, g.congo, t) * z; T0 = CAIDAS[0][0]; cer = L(g.ysu, g.ray, t); f.dim = .95; pon(["COD"], li(.62, .34, cer) * k, 0, ORO, edge=.9 * k, w=3.); pill("R. D. DEL CONGO", 23.6, 7.9, 82, g.congo - .1, g.ysu + .1, BL)
         w_ = L(g.grande - .55, T0 - .22, t); m = L(g.grande - .55, g.grande - .2, t) * (1 - L(g.ysu - .05, g.ysu + .4, t))      # México, con su superficie real, cae encima
         if m > 0: G["MEX_"] = dict(k=.90 * m, lift=max(2e-4, .034 * baja(t, T0)), col=(.16, .78, .42), ecol=(.72, 1., .80), edge=m, wpx=3., on=m, off=min(1., max(.0001, w_)))
         u = L(g.ysu + .35, g.ray + .35, t); a = L(g.ysu + .3, g.ysu + .7, t) * z; litoral("COD", a, (1., .78, .30), u, 11.); duo([("37 KM", OR)], 11.98, -6.17, 118, v_(t, g.tre - .1, g.dos + .45, .3, .3))
         b = L(g.ang - .35, g.ang + .25, t) * z; pon(["AGO"], .78 * b, 0, ROJ, edge=b, ecol=SAL, w=4.); pill("ANGOLA", 12.62, -5.20, 74, g.ang - .1, g.dos + .45, BL); pill("ANGOLA", 13.25, -6.75, 74, g.ang + .15, g.dos + .45, BL)
     # ---------- 6 · Bosnia ----------
     if g.bos - .1 < t < g.bol + .8:
-        z = 1 - L(g.bol - .2, g.bol + .5, t); k = L(g.bos, g.bos + .7, t) * z; cer = L(g.menos, g.vein + .3, t); f.dim = li(.80, .92, cer); f.desat = .04; pu = L(g.justo + .3, g.puente, t); pon(["BIH"], li(.62, .46, cer) * k * (1 - .45 * pu), 0, ORO, edge=.95 * k, w=3.6); pill("BOSNIA Y HERZEGOVINA", 17.8, 45.72, 70, g.bos + .3, g.menos + .15, BL)
-        u = L(g.vein - .35, g.vein + .45, t); litoral("BIH", L(g.menos + .2, g.vein, t) * z, (1., .80, .34), u, 10.); duo([("20 KM", OR)], 17.70, 42.985, 104, v_(t, g.vein - .05, g.justo + .2, .3, .4))
-        b = L(g.rod - .2, g.cro + .1, t) * z; pon(["HRV"], .62 * b * (1 - .62 * pu), 0, ROJ, edge=.8 * b, ecol=SAL, w=3.4); pill("CROACIA", 17.475, 43.065, 66, g.cro - .2, g.justo + .15, BL); pill("CROACIA", 17.60, 42.855, 66, g.cro - .05, g.justo + .15, BL)
+        z = 1 - L(g.bol - .2, g.bol + .5, t); k = L(g.bos, g.bos + .7, t) * z; cer = L(g.menos, g.vein + .3, t); f.dim = li(.92, 1.08, cer); f.desat = 0.; pu = L(g.justo + .3, g.puente, t); pon(["BIH"], li(.62, .46, cer) * k * (1 - .45 * pu), 0, ORO, edge=.95 * k, w=3.6); pill("BOSNIA Y HERZEGOVINA", 17.8, 45.72, 70, g.bos + .25, g.menos - .2, BL)
+        u = L(g.vein - .35, g.vein + .45, t); litoral("BIH", L(g.menos + .2, g.vein, t) * z, (1., .80, .34), u, 10.); duo([("20 KM", OR)], 17.645, 42.953, 104, v_(t, g.vein + .1, g.justo - .25, .25, .3))
+        b = L(g.rod - .2, g.cro + .1, t) * z; pon(["HRV"], .62 * b * (1 - .62 * pu), 0, ROJ, edge=.8 * b, ecol=SAL, w=3.4); pill("CROACIA", 17.578, 42.958, 66, g.rod + .2, g.justo + .1, BL, d=.3); pill("CROACIA", 17.588, 42.889, 66, g.rod + .35, g.justo + .1, BL, d=.3)
         a = L(g.justo + .55, g.puente - .1, t) * z; u = L(g.puente - .55, g.puente + .28, t); ps = L(.4, .2, wd); uu = .05 + .62 * L(g.todo - .1, g.deb + 1.1, t) ** .95; bq = _n(SALE, uu)
         raya("sale", SALE, a * L(g.todo - .3, g.todo + .3, t) * .9, min(uu + .02, .97), 1., 4.5, CEL, dash=.018, halo=False); barco(CARGA, float(bq[0]), float(bq[1]), 158, a * L(g.todo - .3, g.todo + .1, t), rumbo(SALE, uu))
         raya("pu_s", PU + [.0010, -.0010], a * .55, 0, max(.002, u), 15, (.01, .03, .05), halo=False)
         raya("puente", PU, a, 0, max(.002, u), 13, (1., .96, .88)); raya("puente", PU, a, 0, max(.002, u), 3, (.55, .55, .58), halo=False)      # el barco pasa por debajo: el puente se dibuja después
-        pill("ABIERTO EN 2022", 17.552, 42.9625, 62, g.puente + .15, g.bol - .1, BL)
+        pill("ABIERTO EN 2022", float(PC[0]), float(PC[1]), 62, g.puente + .5, g.bol - .15, BL, dy=-3.3)
+        foto("neum", g.justo, g.puente - .5)
     # ---------- 7 · Bolivia ----------
     if g.bol < t < g.ento + .9:
-        z = 1 - L(g.ento - .1, g.ento + .6, t); k = L(g.bol + .1, g.bol + .9, t) * z; lej = 1 - L(g.peru + .5, g.playa, t); f.dim = .80; pon(["BOL"], .62 * k * lej, 0, ORO, edge=.95 * k * lej, w=3.2); pill("BOLIVIA", -65.0, -16.9, 92, g.bol + .4, g.en92 + .3, BL)
+        z = 1 - L(g.ento - .1, g.ento + .6, t); k = L(g.bol + .1, g.bol + .9, t) * z; lej = 1 - L(g.peru + .5, g.playa, t); f.dim = .94; pon(["BOL"], .62 * k * lej, 0, ORO, edge=.95 * k * lej, w=3.2); pill("BOLIVIA", -65.0, -16.9, 92, g.bol + .4, g.en92 + .3, BL)
         a = v_(t, g.perd - .75, g.en92 + .6, .5, .6) * z; r = L(g.chile - .35, g.chile + .1, t); pon(["LIT"], .85 * a, 0, mez(ORO, ROJ, r), edge=a, ecol=mez(OR, SAL, r), w=3.6); pon(["CHL"], .55 * r * a, 0, ROJ, edge=.8 * r * a, ecol=SAL, w=2.6); duo([("1879", SAL)], -73.3, -22.4, 92, v_(t, g.perd - .1, g.en92 + .1, .3, .4))
         b = L(g.en92 + .5, g.en92 + 1.2, t) * z; pon(["PER"], .55 * b * lej, 0, (.16, .78, .42), edge=.9 * b * lej, ecol=(.72, 1., .80), w=3.); pill("PERÚ", -74.9, -10.9, 96, g.en92 + .9, g.peru + .3, BL)
         ol = L(g.hoy - .1, g.aban + .1, t); u = L(g.playa - .1, g.cinco + .35, t); a = L(g.playa - .25, g.playa + .1, t) * z; litoral("PLAYA", a, mez((1., .78, .30), (.50, .52, .55), ol), u, 12.); m = CO["PLAYA"][len(CO["PLAYA"]) // 2]; duo([("5 KM", mez(OR, (.72, .74, .77), ol))], float(m[0]) - .020, float(m[1]) - .016, 108, v_(t, g.cinco - .05, g.ento, .3, .4)); pill("BOLIVIAMAR", float(m[0]) + .012, float(m[1]) + .026, 74, g.playa + .2, g.ento, BL)
         f.desat = li(f.desat, .62, ol * z); f.dim = li(f.dim, .58, ol * z)
     # ---------- 8 · ¿qué es peor? ----------
     if t > g.ento + .2:
-        f.dim = .74; a = L(g.no - .5, g.no + .1, t); b = L(g.ten - .3, g.ten + .25, t); pon([c for c in geo.SINMAR if c in e.paises], .80 * a * (1 - .62 * b), 0, (.62, .30, 1.), edge=.8 * a * (1 - .5 * b), ecol=(.84, .70, 1.), w=1.8)
+        f.dim = .88; a = L(g.no - .5, g.no + .1, t); b = L(g.ten - .3, g.ten + .25, t); pon([c for c in geo.SINMAR if c in e.paises], .80 * a * (1 - .62 * b), 0, (.62, .30, 1.), edge=.8 * a * (1 - .5 * b), ecol=(.84, .70, 1.), w=1.8)
         pon(CUATRO, .95 * b, 0, ORO, edge=b, w=3.2)
     f.groups = _agrupa(G)

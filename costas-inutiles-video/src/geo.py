@@ -161,7 +161,7 @@ def _paises(u=[]):
     return u
 def _level(z, x0, y0, x1, y1):
     """textura RGBA (color + sombreado) y alturas a media resolución del nivel z"""
-    key = hashlib.md5(f"v{(23 if z > 11 else 22) if z > 8 else 7} {z} {x0} {y0} {x1} {y1}".encode()).hexdigest()[:16]; p = f"{CACHE}/lev/{key}.npz"
+    import costafina; key = hashlib.md5(f"v{(28 if costafina.toca(z, x0, y0, x1, y1) else 23 if z > 11 else 22) if z > 8 else 7} {z} {x0} {y0} {x1} {y1}".encode()).hexdigest()[:16]; p = f"{CACHE}/lev/{key}.npz"
     if os.path.exists(p): d = np.load(p); return d["c"], d["h"]
     N = 256 << z; W, H = x1 - x0, y1 - y0; hz = min(z, 13); k = 1 << (z - hz); wm = 1080 / N
     h = mosaic("te", hz, x0 // k, y0 // k, -(-x1 // k), -(-y1 // k))
@@ -172,7 +172,10 @@ def _level(z, x0, y0, x1, y1):
     f = bm.astype(np.float32); blue = np.clip((f[..., 2] - 1.25 * f[..., 0] - 6) / 14, 0, 1)
     if z <= 8: sea = blue; col = grade_sea(bm, sea)
     else:
-        r, ok = s2(z, x0, y0, x1, y1); ok = cv2.GaussianBlur(cv2.erode(ok, np.ones((5, 5))), (0, 0), 2.5); g, n = r[..., 1], r[..., 3]; ndwi = (g - n) / (g + n + 1); dark = np.clip((1900 - r[..., :3].max(2)) / 700, 0, 1) * np.clip((1300 - n) / 500, 0, 1); wat = np.clip((ndwi - .02) / .12, 0, 1) * ok * dark
+        r, ok = s2(z, x0, y0, x1, y1)
+        if costafina.toca(z, x0, y0, x1, y1) and ok.min() < .5:      # huecos sin dato junto a la orilla: se rellenan con lo de alrededor
+            o_ = cv2.erode(ok, np.ones((5, 5))); q_ = np.clip(cv2.GaussianBlur(o_, (0, 0), 14), 1e-4, 1); f_ = cv2.GaussianBlur(r * o_[..., None], (0, 0), 14) / q_[..., None]; u_ = ((q_ > .03) & (mar_abierto(z, x0, y0, x1, y1) < .5)).astype(np.float32); r = np.where((o_ < .5)[..., None] & (u_ > 0)[..., None], f_, r); ok = np.maximum(ok, u_)
+        ok = cv2.GaussianBlur(cv2.erode(ok, np.ones((5, 5))), (0, 0), 2.5); g, n = r[..., 1], r[..., 3]; ndwi = (g - n) / (g + n + 1); dark = np.clip((1900 - r[..., :3].max(2)) / 700, 0, 1) * np.clip((1300 - n) / 500, 0, 1); wat = np.clip((ndwi - .02) / .12, 0, 1) * ok * dark
         v = np.clip(r[..., :3] / 10000, 0, 1); v = 255 * np.clip(v * 2.9, 0, 1.6) ** .78; v = 255 * (1 - np.exp(-v / 255 * 1.25)) / (1 - math.exp(-1.25))
         m = (ok > .9) & (wat < .1) & (blue < .1)
         if m.sum() > 2000:     # iguala el color al de Blue Marble (solo la media y el contraste de la zona)
@@ -218,7 +221,11 @@ def _pais(f):
     g = shapely.transform(shape(f["geometry"]), lambda a: np.c_[mx(a[:, 0]), my(np.clip(a[:, 1], -84, 84))]); c = f["properties"]["A3"]; c = {"SSD": "SDS", "XKX": "KOS"}.get(c, c); n = niveles(g, float(inv(0, (g.bounds[1] + g.bounds[3]) / 2)[1]), c in RELLENOS)
     caja = float(mx(44)), float(my(49)), float(mx(57)), float(my(35)); caspio = [shapely.make_valid(shapely.clip_by_rect(q, caja[0], caja[1], caja[2], caja[3])) for q in getattr(n[1], "geoms", [n[1]]) if shapely.box(*caja).intersects(shapely.box(*q.bounds))] if c in ("KAZ", "RUS", "AZE", "IRN", "TKM") else []
     return c, n, caspio
-def countries():
+def countries(u=[]):
+    """las fronteras de siempre, con la costa a 10 m donde la cámara se acerca mucho"""
+    if not u: import costafina; u.append(costafina.afina(_countries0()))
+    return u[0]
+def _countries0():
     """{código: fronteras de OpenStreetMap (±100 m) en mercator, con x hacia el este e y hacia el sur, en cuatro niveles de detalle}"""
     import shapely, pickle, tarfile; p = f"{CACHE}/ne/osmc_paises.pkl"; j = f"{CACHE}/ne/osmc100.geojson"
     if os.path.exists(p): return pickle.load(open(p, "rb"))

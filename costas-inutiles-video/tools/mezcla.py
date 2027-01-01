@@ -10,7 +10,7 @@ def suave(x, k): return np.convolve(np.pad(x, k, "edge"), np.hanning(2 * k + 1) 
 voz = np.zeros((N, 2)); v = L("voz.wav")
 pon(voz, v / rms(v[np.abs(v).max(1) > .01]) * db(-17), 0)
 MUS = float(os.environ.get("MUS", -15.))      # música respecto a la voz antes de agacharse
-INI = float(os.environ.get("INI", 33.65)); MUSICA = os.environ.get("MUSICA", "musica.ogg"); mus = fade(L(MUSICA, "bass=g=-5:f=130")[int(INI * SR):int((INI + D) * SR) + 9][:N], .5, 2.2)
+INI = float(os.environ.get("INI", 43.74)); MUSICA = os.environ.get("MUSICA", "musica.ogg"); mus = fade(L(MUSICA, "bass=g=-5:f=130")[int(INI * SR):int((INI + D) * SR) + 9][:N], .5, 2.2)
 def son(x):     # sonoridad percibida (LUFS): con músicas muy graves la media de energía engaña
     r = subprocess.run(["ffmpeg", "-hide_banner", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-af", "ebur128", "-f", "null", "-"], input=x.astype(np.float32).tobytes(), capture_output=True).stderr.decode()
     return float([l for l in r.splitlines() if " I: " in l][-1].split()[1])

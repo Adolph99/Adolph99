@@ -44,7 +44,7 @@ def _costa(C, c, n, vec):
     l = shapely.LineString(g.exterior.coords).difference(v); l = linemerge(l) if l.geom_type != "LineString" else l; return max(getattr(l, "geoms", [l]), key=lambda q: q.length)
 def _km(l): a = LL(l.coords); d = np.diff(a, axis=0); return float(np.hypot(d[:, 0] * np.cos(np.radians(a[:-1, 1])), d[:, 1]).sum() * 111.2)
 def zonas():
-    p = f"{geo.CACHE}/zonas_costas6.pkl"
+    p = f"{geo.CACHE}/zonas_costas10.pkl"
     if os.path.exists(p): return pickle.load(open(p, "rb"))
     C = geo.countries(); z = {}
     z["_costa"] = {c: LL(_costa(C, c, n, v).coords) for c, n, v in (("FIN", 1, ("SWE", "NOR", "RUS")), ("NAM", 1, ("AGO", "ZAF", "BWA")), ("COD", 0, ("AGO", "COG", "CAF", "SDS", "SDN", "UGA", "RWA", "BDI", "TZA", "ZMB")), ("BIH", 0, ("HRV", "MNE", "SRB")))}

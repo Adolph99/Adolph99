@@ -13,7 +13,7 @@ Comprobados el 2027-01-01. Tema tomado del vídeo de Facebook «Países con las 
 | R. D. del Congo, más grande que México | 2,34 frente a 1,96 millones de km²; medido en el mapa: 2,36 y 1,97 | México se dibuja con su superficie real |
 | 37 km de costa | DP World (nota del puerto de Banana) | |
 | Angola a los dos lados | Cabinda al norte, el resto al sur | |
-| Bosnia, unos 20 km | Medido en el mapa: 21 km, con la península de Klek | Otras fuentes dan de 9 a 24, según cómo se mida |
+| Bosnia, unos 20 km | Medido en el mapa: 21 km con la costa de 100 m y 23 con la de 10 m, con la península de Klek | Otras fuentes dan de 9 a 24, según cómo se mida |
 | Croacia construyó un puente en la salida; abierto en 2022 | Wikipedia (Pelješac Bridge): 26-7-2022 | Deja 55 m de altura libre: los barcos pasan. El guion no dice que lo bloquee |
 | Bolivia perdió su costa en una guerra con Chile | Guerra del Pacífico, 1879 | El litoral dibujado es aproximado: región de Antofagasta al norte del paralelo 24 |
 | Perú le prestó una playa de 5 km en 1992, por 99 años | BBC Mundo / T13, La República | Cesión sin soberanía. Tramo situado a 14-17 km del puerto de Ilo, aproximado |

@@ -1,5 +1,5 @@
 # Los países con el mar más inútil
-Vídeo vertical para @geomad.mapas, 88 s, a partir del tema de un vídeo de Facebook. Casos: Moynaq (Uzbekistán), Finlandia, Namibia, R. D. del Congo, Bosnia y Bolivia. Texto en `guion_tts.txt`; datos y matices en `fuentes.md`.
+Vídeo vertical para @geomad.mapas, 79 s, a partir del tema de un vídeo de Facebook. Casos: Moynaq (Uzbekistán), Finlandia, Namibia, R. D. del Congo, Bosnia y Bolivia. Texto en `guion_tts.txt`; datos y matices en `fuentes.md`.
 
 ```
 apt-get install -y libegl1 libegl-mesa0 libgl1-mesa-dri libegl-dev
@@ -10,6 +10,9 @@ P=4 ESC=1 FPS=60 CRF=20 tools/render_todo.sh out/costas.mp4              # final
 ```
 Si se corta, al repetir la orden sigue por donde iba.
 
-- **Cambiar la voz** (la de ahora es provisional, Piper): poner `public/voz.wav`, y luego `tools/reconocer.py public/voz.wav rec.json`, `tools/sincronizar.py rec.json`, `python3 -c "import sys,json;sys.path.insert(0,'src');import tiempos;json.dump(tiempos.DUR,open('publicar/dur.json','w'))"`, y borrar `public/mezcla.wav` y `out/tramos_*`. Las escenas se recolocan solas.
+- **Cambiar la voz** (la de ahora es la que mandó el usuario, entera y sin cortar): poner `public/voz.wav`, y luego `tools/reconocer.py public/voz.wav rec.json`, `tools/sincronizar.py rec.json`, `python3 -c "import sys,json;sys.path.insert(0,'src');import tiempos;json.dump(tiempos.DUR,open('publicar/dur.json','w'))"`, y borrar `public/mezcla.wav` y `out/tramos_*`. Las escenas se recolocan solas.
 - `src/escenas.py`: cámara, colores y rótulos. `src/capas.py`: Aral de 1960, hielo, costas, México a escala, puente y playa. Motor: el de `caspio-video`, con el Aral actual (MODIS, 5-9-2026) en lugar del de 2004.
+- **Agua** (`#if MARX` en `src/engine.py`): oleaje por sombreador, reflejo del relieve en una pasada aparte (`REF_V`) y cáusticas en los bajos junto a la orilla.
+- **Costa de cerca** (`src/costafina.py`): en Neum y Boliviamar sale a 10 m de Sentinel-2. El perímetro se afina al acercarse (`fino` en `src/escenas.py`).
+- **Fotos** (`public/fotos/`, función `foto`): tarjetas dentro de la zona segura. Si falta un archivo, la escena sale sin foto.
 - **Música**: la principal es «Ancient Mysteries». `publicar/musica-opcion-b.m4a` es la misma mezcla con «Sirens in Darkness» (cynicmusic, CC0, https://opengameart.org/content/sirens-in-darkness); para usarla: `MUSICA=/ruta/al.mp3 INI=19 python3 tools/mezcla.py`. `MUS` ajusta el nivel respecto a la voz.

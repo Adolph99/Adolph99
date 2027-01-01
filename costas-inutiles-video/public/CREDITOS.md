@@ -2,6 +2,10 @@
 - Satélite: Blue Marble Next Generation y MODIS Aqua del 5-9-2026 (mar de Aral), NASA GIBS (dominio público). De cerca: Sentinel-2 sin nubes, © ESA WorldCover 2021, contiene datos Copernicus Sentinel modificados (CC BY 4.0).
 - Relieve y fondo marino: Terrain Tiles en AWS. Atribución en https://github.com/tilezen/joerd/blob/master/docs/attribution.md
 - Fronteras y costas: © colaboradores de OpenStreetMap (ODbL), versión de 100 m de geo-maps. Aral de 1960 y Antofagasta: Natural Earth 1:10m (dominio público).
-- Música: «Ancient Mysteries» (versión con final), de sperrylion, CC0, https://opengameart.org/content/ancient-mysteries (desde el segundo 33,65, con algo menos de grave).
+- Fotos (recortadas, con el nombre del lugar encima), de Wikimedia Commons:
+  - Finlandia: «Fäboda ranta», Janne Rentola, CC BY 4.0, https://commons.wikimedia.org/wiki/File:F%C3%A4boda_ranta.jpg
+  - Namibia: «Namib Desert meets Atlantic Ocean», Sonse, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Namib_Desert_meets_Atlantic_Ocean_(37763100251).jpg
+  - Neum: «Zenit Beach in Neum, 2024 2», Bdx, CC0, https://commons.wikimedia.org/wiki/File:Zenit_Beach_in_Neum,_2024_2.jpg
+- Música: «Ancient Mysteries» (versión con final), de sperrylion, CC0, https://opengameart.org/content/ancient-mysteries (desde el segundo 43,74, con algo menos de grave).
 - Golpe suave: el mismo sonido CC0 de `linea-brasil-video`.
-- Tipografía: Barlow Condensed (OFL). Voz provisional: Piper, es_MX «claude».
+- Tipografía: Barlow Condensed (OFL). Voz: la que mandó el usuario (`public/voz.wav`).
