@@ -31,9 +31,9 @@ CAM = Cam([q_(-.6, -58, 2, 74), q_(T["avion"] + .6, -52, 3, 78, 0, "l"), *para(T
     *para(T["nos"] + .2, T["mon"] - .8, 20, 22, 128, 0), *para(T["mon"] + .9, T["jn"] - .5, 12.48, 42.2, 19, 6), *para(T["jn"] + 1.1, T["cta"] - .2, 35.2, 31.9, 15), *para(T["pico"] + .3, T["ult"] - .3, 20, 24, 126, 0), q_(T["suma"] + .9, 85.5, 27, 156), q_(DUR + 1, 85.5, 27, 151, 0, "l")])
 def _cortes():
     """parte el recorrido en tomas cuyas texturas caben en memoria"""
-    import hashlib; p = f"{geo.CACHE}/cortes_{hashlib.md5(repr((CAM.k, ESC)).encode()).hexdigest()[:10]}.json"
+    import hashlib; p = f"{geo.CACHE}/cortes_{hashlib.md5(repr((CAM.k, PZ)).encode()).hexdigest()[:10]}.json"
     if os.path.exists(p): return json.load(open(p))
-    c = [0.]; t = 0.; P = lambda a, b: sum((q[3] - q[1]) * (q[4] - q[2]) for q in plan(CAM, a, b)) / 1e6; tope = 26 if ESC < .7 else 90
+    c = [0.]; t = 0.; P = lambda a, b: sum((q[3] - q[1]) * (q[4] - q[2]) for q in plan(CAM, a, b)) / 1e6; tope = 26 if PZ < .7 else 90
     while t < DUR:
         d = 6.
         while d > .4 and P(t, min(t + d, DUR + .5)) > tope: d *= .8
