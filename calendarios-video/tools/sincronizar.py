@@ -1,7 +1,7 @@
 """guion_tts.txt + salida de tools/reconocer.py -> publicar/palabras.json [[palabra, segundo], ...]. Uso: python3 tools/sincronizar.py reconocido.json"""
 import sys, json, re, difflib, subprocess, unicodedata, numpy as np
 sys.path.insert(0, "tools"); from cifras import escribe
-W = [a for a, _ in escribe(open("guion_tts.txt").read().split())]; R = json.load(open(sys.argv[1])); n = lambda w: re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFD", w.lower()).encode("ascii", "ignore").decode())
+W = [a for a, _ in escribe(open("guion_tts.txt").read().split())]; R = json.load(open(sys.argv[1])); NUM = {"7": "siete", "8": "ocho", "1": "uno"}; R = [[NUM.get(re.sub(r"\W", "", r[0]), r[0]), *r[1:]] for r in R]; n = lambda w: re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFD", w.lower()).encode("ascii", "ignore").decode())
 a, b = [n(w) for w in W], [n(r[0]) for r in R]; T = [None] * len(W)
 for op, i0, i1, j0, j1 in difflib.SequenceMatcher(None, a, b, False).get_opcodes():
     if i0 == i1: print("de más:", [r[0] for r in R[j0:j1]]); continue

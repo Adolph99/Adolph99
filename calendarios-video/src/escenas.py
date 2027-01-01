@@ -1,7 +1,7 @@
 """Todo el vídeo en una sola función de tiempo. Los momentos salen de las palabras de la voz (tiempos.A). Arriba, un contador: el año en el que está el país al que llega la cámara."""
 import math, os, json, numpy as np
 from PIL import Image, ImageDraw, ImageFont
-import geo, capas
+import geo, capas, dibujo
 from tiempos import A, DUR
 from caida import baja, polvo, CAIDAS
 from engine import *
@@ -13,6 +13,7 @@ OROV, ORO, PIZ, ROJ, LUNA = (1.75, 1.18, .22), (1., .70, .16), (.34, .46, .60), 
 BL, OR, CEL, GRIS = (.97, .96, .93), (1., .80, .40), (.66, .84, 1.), (.72, .78, .86)
 MUNDO = [c for c in geo.countries() if c not in ("ATA", "_CAS")]
 HIJRI = "SAU YEM OMN ARE QAT BHR KWT IRQ JOR SYR EGY LBY TUN DZA MAR MRT SDN SOM DJI PAK AFG".split()      # mayoría musulmana: aquí el calendario islámico marca las fiestas (no es su calendario civil único)
+COLOR = dibujo.colores(geo.countries(), geo) if dibujo.E == 3 else {}
 # ---------- momentos ----------
 T = dict(avion=A("subirte"), dd=A("2019."), eti=A("en Etiopía todavía"), pais=A("Y hay un país"), m70=A("2570."), et2=A("Etiopía calculó"), jes=A("la fecha"), det=A("Por eso va entre"), tre=A("13 meses"), rel=A("su reloj"), sie=A("las siete"), una=A("es la una"),
     tai=A("El país del futuro"), tl=A("Tailandia. Cuenta"), bud=A("desde la muerte"), v543=A("nos lleva 543"), nep=A("Nepal va"), n83=A("2083."), ene=A("no cambia en enero"), abr=A("cambia en abril"), ira=A("En Irán"), i05=A("1405."), med=A("no llega a medianoche"), ins=A("llega en el instante"), pri=A("la primavera"),
@@ -54,6 +55,8 @@ def _duo(partes, px=150):
             x0 = x; u = Image.new("L", k.shape[::-1], 0); D = ImageDraw.Draw(u)
             for q in s: D.text((x, m), q, 255, f); x += f.getlength(q) + TR * px
             C[:, int(x0):int(x) + 1] = c; k = np.maximum(k, np.asarray(u, np.float32) / 255)
+        if dibujo.E:      # contorno grueso de tinta en vez de sombra
+            r = int(px * .075); b = cv2.GaussianBlur(cv2.dilate(k, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1, 2 * r + 1))), (0, 0), 1.); al = k + b * (1 - k); q = (k / np.maximum(al, 1e-4))[..., None]; return Image.fromarray((np.dstack([C * q + np.array(dibujo.NOCHE) * (1 - q), al]) * 255).astype(np.uint8), "RGBA")
         b = np.clip(cv2.GaussianBlur(k, (0, 0), px * .10) * 1.7 + cv2.GaussianBlur(k, (0, 0), px * .022) * .6, 0, 1) * .86; al = k + b * (1 - k); return Image.fromarray((np.dstack([C * (k / np.maximum(al, 1e-4))[..., None], al]) * 255).astype(np.uint8), "RGBA")
     return mk
 _f = ImageFont.truetype(FD, 100); an = lambda s: _f.getlength(s) / 100 + TR * len(s)
@@ -89,8 +92,8 @@ def pinta(f, t):
         u = (t - a0) / d
         if 0 < u < 1: f.spr(e.img("aro", _aro), lo, la, px * (.15 + .85 * (1 - (1 - u) ** 2)), (1 - u) ** 1.2 * .95, 1, col)
     def protagonista(who, a, b, lift=0., col=OROV, m=.80): k = L(a, a + .9, t) * (1 - L(b - .8, b, t)); pon(who, m * k, lift, col, edge=k, w=3.2)
-    f.velo(470, 900, 420, .62 * L(-.1, .5, t))
-    pon(MUNDO, 0, 0, PIZ, edge=.34, w=1.4)
+    if dibujo.E: pon(MUNDO, 0, 0, PIZ, edge=dibujo.BORDE[1], ecol=dibujo.BORDE[0], w=dibujo.BORDE[2])
+    else: f.velo(470, 900, 420, .62 * L(-.1, .5, t)); pon(MUNDO, 0, 0, PIZ, edge=.34, w=1.4)
     # ---------- contador ----------
     gira = any(a < t < b for a, b, _ in ANOS[1:]); casi = T["pico"] + .1; oculto = max(L(T["cor"] - .1, T["cor"] + .4, t) * (1 - L(T["ent"], T["ent"] + .4, t)), L(casi, casi + .3, t) * (1 - L(T["ult"], T["ult"] + .4, t)), L(T["afg"] + .1, T["afg"] + .5, t) * (1 - L(T["isl"], T["isl"] + .4, t)), L(T["sie"] - .5, T["sie"] - .2, t) * (1 - L(T["tai"], T["tai"] + .3, t)), L(T["emp"] + .2, T["emp"] + .45, t) * (1 - L(T["ent"], T["ent"] + .4, t)))
     dud = L(T["equ"], T["equ"] + .4, t) * (1 - L(T["ult"], T["ult"] + .5, t)); numero(str(ano(t)), L(-.1, .35, t) * (1 - oculto), mez(mez(OR, BL, .35 if gira else 0), (1., .48, .40), dud))
@@ -137,4 +140,8 @@ def pinta(f, t):
         k = L(T["ult"] + .6, T["suma"] + .8, t); pon("ETH IRN NPL JPN SAU", .62 * k, 0, ORO, edge=.9 * k, w=2.); z = .5 + .5 * math.sin((t - T["fin"]) * 5); pon("THA", .9 * k, 0, OROV, edge=k, w=3.); luz(101.3, 15.2, k * (.35 + .35 * z), 260)
         for n, (st, lo, la) in enumerate(MAPA): duo([(st, OR if st == "2570" else BL)], lo, la, 62 if st == "2570" else 52, L(T["suma"] + .5 + .13 * n, T["suma"] + .9 + .13 * n, t))
         alto_("TU AÑO + 543", T["suma"] + .2, DUR + 2, y=575, px=92); [aro(101.3, 15.2, T["fin"] + .5 * n, 420, OR, 1.3) for n in range(3)]
+    if dibujo.E:
+        for c, g in G.items():
+            a = min(1., g["k"] / .5); g["ecol"] = mez(dibujo.BORDE[0], dibujo.PROTA[0], a); g["wpx"] = li(dibujo.BORDE[2], dibujo.PROTA[1] if g["wpx"] > 2.5 else dibujo.BORDE[2] * 1.2, a); g["edge"] = max(g["edge"], dibujo.BORDE[1])
+            if dibujo.E == 3: col = g["col"]; col = (1., .72, .10) if col[0] > 1.2 else (.30, .42, .92) if col[2] > 1.2 else col; g["col"] = mez(dibujo.PASTEL[COLOR[c]], col, a); g["k"] = .9
     f.groups = _agrupa(G)

@@ -167,6 +167,7 @@ TER_G = """{
 #endif
 }
 """
+import dibujo; TER_F, TER_G = dibujo.sombreador(TER_F, TER_G)
 WALL_V = COMMON + "in vec3 q; uniform vec3 org; uniform float lift; out float s; out vec2 p; out vec3 P; out vec2 gd; void main(){p=(q.xy+org.xy)*org.z*vec2(1.,-1.); s=q.z; gd=q.xy*360.; P=vec3(p,alt(p)+lift*(q.z*1.03-.03)); gl_Position=vp*vec4(P,1.);}"
 WALL_F = """
 #version 330
@@ -213,6 +214,7 @@ def trocea(q):
         try: return [t for y in getattr(f(q), "geoms", [f(q)]) if y.geom_type == "Polygon" for t in shapely.constrained_delaunay_triangles(y).geoms]
         except shapely.errors.GEOSException: pass
     return []
+if dibujo.E: POST_F = dibujo.POST
 class Engine:
     def __init__(s, ss_=1.0):
         s.c = c = moderngl.create_context(standalone=True, backend="egl", require=330); s.res = (int(W * ss_), int(H * ss_)); s.paises = geo.countries(); s.tri = {}; s.lin = {}; s.txt = {}; s.lev = []; s.org = (0., 0.)
