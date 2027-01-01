@@ -12,7 +12,7 @@ float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);} float r
 float caja(vec2 p,vec2 b,float r){vec2 d=abs(p)-b+r; return length(max(d,0.))+min(max(d.x,d.y),0.)-r;}
 vec3 estudio(vec3 r){      // lo que se refleja: techo tenue, dos focos grandes y una barra de luz que pasa despacio
  vec3 k=mix(vec3(.035,.028,.022),vec3(.34,.33,.34),smoothstep(-.15,1.,r.z)); vec3 l1=normalize(vec3(-.52+.16*sin(t*.55),.40,.76)),l2=normalize(vec3(.72,-.18+.12*cos(t*.45),.60));
- k+=vec3(1.,.95,.86)*1.55*smoothstep(.90,.995,dot(r,l1))+vec3(.95,.97,1.)*.85*smoothstep(.84,.97,dot(r,l2)); float b=r.x*.80+r.y*.42-(fract(t*.11)*3.2-1.6); k+=vec3(1.,.96,.88)*1.25*exp(-b*b*150.)*smoothstep(.15,.6,r.z); return k;}
+ k+=vec3(1.,.95,.86)*1.25*smoothstep(.93,.997,dot(r,l1))+vec3(.95,.97,1.)*.85*smoothstep(.84,.97,dot(r,l2)); float b=r.x*.80+r.y*.42-(fract(t*.11)*3.2-1.6); k+=vec3(1.,.96,.88)*.85*exp(-b*b*260.)*smoothstep(.15,.6,r.z); return k;}
 void main(){
  if(tipo==2){if(bloom==1) discard; o=vec4(C.rgb,C.a*a); return;}
  vec3 n=normalize(N); vec2 m=vec2(atan(n.y,n.x)*.35+L.x+L.y*.3,L.z+L.y);
@@ -20,11 +20,11 @@ void main(){
  if(tipo==0){
   vec2 g=L.xy*26.+E.z*7.; vec2 w=vec2(ru(g+.6)-ru(g-.6),ru(g.yx+3.7)-ru(g.yx+2.3)); vec2 w2=vec2(ru(L.xy*7.+E.z*3.)-.5,ru(L.yx*7.+E.z*5.)-.5); n=normalize(n+vec3(w*.045+w2*.16,0.));      // superficie fundida: ondas suaves
   float sello=0.; if(abs(E.x)<2.){vec2 u=E.xy*vec2(2.,1.); float d=caja(u,vec2(1.28,.56),.16); float s1=exp(-pow(d/.05,2.)); float z=0.; for(int i=0;i<4;i++){float d2=caja(u-vec2(-.66+.44*float(i),.10),vec2(.13,.24),.07); z=max(z,exp(-pow(d2/.045,2.)));} z=max(z,smoothstep(.05,.02,caja(u-vec2(0.,-.33),vec2(.62,.045),.02))); sello=max(s1,z); n=normalize(n+vec3(.35*sello*sign(u.y),-.35*sello,0.));}
-  vec3 F0=vec3(1.,.735,.315); float fr=pow(1.-max(dot(n,v),0.),5.); vec3 e=estudio(reflect(-v,n)),e2=estudio(normalize(n+vec3(0.,0.,.25))); k=e*(F0+(1.-F0)*fr)*.95+e2*F0*.50+F0*vec3(.20,.15,.09); k*=mix(.16,1.,ao)*(1.-.42*sello)*C.rgb;}
+  vec3 F0=vec3(1.,.735,.315); float fr=pow(1.-max(dot(n,v),0.),5.); vec3 e=estudio(reflect(-v,n)),e2=estudio(normalize(n+vec3(0.,0.,.25))); k=e*(F0+(1.-F0)*fr)*.95+e2*F0*.50+F0*vec3(.36,.29,.17); k*=mix(.16,1.,ao)*(1.-.42*sello)*C.rgb;}
  else {
   float sucio=ru(m*vec2(30.,11.))*.6+ru(m*vec2(80.,40.))*.4; n=normalize(n+vec3(ru(L.xy*40.)-.5,ru(L.yx*40.)-.5,0.)*.07); float d=max(dot(n,normalize(vec3(-.55,.40,.74))),0.); float fr=.05+.55*pow(1.-max(dot(n,v),0.),4.); vec3 e=estudio(reflect(-v,n));
   k=C.rgb*(.16+.95*d)*mix(.80,1.08,sucio)+e*fr*1.15+e*C.rgb*.22; k=mix(k,k*vec3(.62,.52,.46),smoothstep(.66,.86,sucio)*.5); k*=mix(.10,1.,ao);}
- if(bloom==1){vec3 x=max(k-(tipo==0?.74:1.05),0.); x=x/(1.+x*1.2); o=vec4(x*vec3(1.,.86,.62)*(tipo==0?.55:.35)*a,1.); return;}
+ if(bloom==1){vec3 x=max(k-(tipo==0?.98:1.05),0.); x=x/(1.+x*1.2); o=vec4(x*vec3(1.,.86,.62)*(tipo==0?.34:.35)*a,1.); return;}
  o=vec4(1.-exp(-k*1.25),a);}
 """
 def _tri(T, P, n, c, ao, e):

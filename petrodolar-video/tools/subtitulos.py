@@ -5,7 +5,7 @@ EM = 92; FU = ImageFont.truetype("public/fonts/barlow-condensed-latin-700-normal
 W = json.load(open("publicar/palabras.json")); import sys; sys.path.insert(0, "src"); from tiempos import DUR; FIN = DUR - .1; MAX = 24.6; X, Y = 502, 1246      # posición fija, algo por debajo del centro
 FLOJAS = set("¿en le nueva estados 10 a al con contra de del desde el en ese esa es está están la las lo los más muy ni no o para pero por que qué se si sin su tan te tu un una unos y ¿quién entonces, unas dos hay ¿y ¿has cada todos todo donde porque hasta hacia cerca otra san su sus treinta catorce más ese grandes agua así seis diez grandes son tiene va unos dos mil 7.000 e quien quién sur corea dentro junto cinco menos punto gran buenos era fue hoy".split())
 # ---------- trozos de una línea ----------
-OCULTA = ["35 dólares", "15 de agosto de 1971.", "Petróleo.", "petrodólar.", "¿En el dólar… o en el oro?"]      # ya salen como título: no se repiten abajo
+OCULTA = ["petrodólar."]      # ya sale como título: no se repite abajo
 OC = set()
 for q in OCULTA:
     q = q.split(); i = next(i for i in range(len(W)) if [w for w, _ in W[i:i + len(q)]] == q); OC |= set(range(i, i + len(q)))

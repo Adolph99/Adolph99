@@ -102,7 +102,7 @@ void main(){
  vec3 k=t.rgb; {vec3 g=textureLod(cC,c,3.2).rgb; if(ib>=1.) g=mix(textureLod(cB,b,4.2).rgb,textureLod(cA,a,5.2).rgb,ins(a)*wA); float ar=smoothstep(.36,.62,k.r)*smoothstep(1.08,1.25,k.r/max(k.b,.01)); k=max(k+(k-g)*(.35+.30*ar),0.); k=mix(k,vec3(dot(k,vec3(.3,.55,.15))),.14*ar)*(1.-.17*ar);} float s=t.a*2.; float sh=1.; vec3 ad=vec3(0.); vec3 tn=vec3(1.); float tk=0.,bajo=0.,lz=0.;
 //GRUPOS
  {float som=0.,zr=(texture(hB,b).r-h0)*kz; vec2 D=normalize(vec2(-.72,.69)); for(int j=1;j<8;j++){float e=.0016*pow(float(j),1.55); vec2 pp=p+D*e,uu=pp*vec2(uB.z,-uB.w)+uB.xy; som=max(som,smoothstep(0.,.35,((texture(hB,uu).r-h0)*kz-zr-e*.62)/e));} sh*=1.-.58*som*smoothstep(62.,57.,abs(degrees(atan(sinh(3.14159265*(1.-2.*(gq.y-p.y*gq.z)))))));}
- tk*=1.-.8*smoothstep(.05,.13,t.b-1.3*t.r); float l=dot(k,vec3(.3,.55,.15)); float off=1.-any; k=mix(k,vec3(l),desat*off); if(marron>0.){float mar=smoothstep(.0,.05,t.b-1.12*t.r); float lt=dot(t.rgb,vec3(.3,.55,.15)); vec3 tierra=mix(vec3(.182,.142,.110),vec3(.50,.425,.340),pow(smoothstep(.02,.85,l*.55+lt*.45),.72)); vec3 hondo=vec3(.010,.020,.026)+k*vec3(.34,.36,.34); k=mix(k,mix(tierra,hondo,mar),marron*mix(off,1.,mar*.0));} k*=mix(1.,dim,off);   // los países ajenos a la historia, en marrón mate; el mar, casi negro
+ tk*=1.-.8*smoothstep(.05,.13,t.b-1.3*t.r); float l=dot(k,vec3(.3,.55,.15)); float off=1.-any; k=mix(k,vec3(l),desat*off); if(marron>0.){float mar=smoothstep(.0,.05,t.b-1.12*t.r); float lt=dot(t.rgb,vec3(.3,.55,.15)); vec3 tierra=mix(vec3(.245,.190,.145),vec3(.56,.475,.380),pow(smoothstep(.02,.85,l*.55+lt*.45),.72)); vec3 hondo=vec3(.014,.034,.048)+k*vec3(.42,.50,.50); k=mix(k,mix(tierra,hondo,mar),marron*mix(off,1.,mar*.0));} k*=mix(1.,dim,off);   // los países ajenos a la historia, en marrón mate; el mar, casi negro
  k=mix(k,k*(.60+tn*.40)*1.02,min(1.,tk*1.15)); {float lk=dot(k,vec3(.3,.55,.15)); k=mix(k,tn*mix(.12+1.02*pow(lk,.68),.50+.60*pow(lk,.60),fa),min(1.,tk*1.7)*solido);} vec3 alb=k*mix(1.,s,.35); float lu=s*sh; k*=lu*mix(vec3(.84,.97,1.18),vec3(1.06,1.01,.92),smoothstep(.30,1.15,lu));   // sombra fría, luz cálida
 
 #if GP>=0
@@ -214,7 +214,7 @@ POST_F = """
 #version 330
 in vec2 u; out vec4 o; uniform sampler2D tx,bl; vec3 B(vec2 u,float l){vec2 e=exp2(l)*.75/vec2(textureSize(bl,0)); vec3 k=textureLod(bl,u,l).rgb*.28; for(int i=0;i<8;i++){float a=float(i)*.7854; k+=textureLod(bl,u+e*vec2(cos(a),sin(a)),l).rgb*.09;} return k;}
 uniform mat3 mov; uniform float mueve; uniform float t,fade,vig; float h(vec2 p){p=fract(p*vec2(.1031,.1030)+t*.137); p+=dot(p,p.yx+33.33); return fract((p.x+p.y)*p.x*43.7);}
-void main(){vec3 k=texture(tx,u).rgb; if(mueve>0.){vec3 q=mov*vec3(u*2.-1.,1.); vec2 d=(q.xy/q.z*.5+.5-u); vec2 px=d*vec2(textureSize(tx,0)); if(dot(px,px)>.36){float j=h(gl_FragCoord.xy)-.5; k=vec3(0.); for(int i=0;i<13;i++) k+=texture(tx,u+d*((float(i)+j)/12.-.5)).rgb; k/=13.;}} vec3 b=max(textureLod(tx,u,4.).rgb-.42,0.)*.10+max(textureLod(tx,u,6.).rgb-.36,0.)*.16; k+=b; k+=B(u,1.)*.38+B(u,2.)*.42+B(u,3.)*.46+B(u,4.)*.50+B(u,5.)*.42; k=pow(k,vec3(.90))*1.20; k=mix(k,k*k*(3.-2.*min(k,1.)),.34); vec3 x=max(k-.72,0.); k=min(k,.72)+.28*(1.-exp(-x/.28)); float l=dot(k,vec3(.3,.55,.15)); k=mix(vec3(l),k,1.04); k*=mix(vec3(.93,.99,1.07),vec3(1.05,1.,.94),smoothstep(.05,.6,l));
+void main(){vec3 k=texture(tx,u).rgb; if(mueve>0.){vec3 q=mov*vec3(u*2.-1.,1.); vec2 d=(q.xy/q.z*.5+.5-u); vec2 px=d*vec2(textureSize(tx,0)); if(dot(px,px)>.36){float j=h(gl_FragCoord.xy)-.5; k=vec3(0.); for(int i=0;i<13;i++) k+=texture(tx,u+d*((float(i)+j)/12.-.5)).rgb; k/=13.;}} vec3 b=max(textureLod(tx,u,4.).rgb-.42,0.)*.10+max(textureLod(tx,u,6.).rgb-.36,0.)*.16; k+=b; k+=B(u,1.)*.38+B(u,2.)*.42+B(u,3.)*.46+B(u,4.)*.50+B(u,5.)*.42; k=pow(k,vec3(.88))*1.27; k=mix(k,k*k*(3.-2.*min(k,1.)),.34); vec3 x=max(k-.72,0.); k=min(k,.72)+.28*(1.-exp(-x/.28)); float l=dot(k,vec3(.3,.55,.15)); k=mix(vec3(l),k,1.04); k*=mix(vec3(.93,.99,1.07),vec3(1.05,1.,.94),smoothstep(.05,.6,l));
  vec2 q=(u-.5)*vec2(1.,1.15); k*=1.-vig*smoothstep(.28,.80,length(q)); k+=(h(gl_FragCoord.xy)-.5)*.018; o=vec4(k*fade,1.);}
 """
 
@@ -387,7 +387,7 @@ class Engine:
         for q in fr.sprites:
             if q["mode"] == 1 and id(q["tex"][0]) in br: dibuja(q, .55)
         c.blend_func = moderngl.SRC_ALPHA, moderngl.ONE_MINUS_SRC_ALPHA; s.bt.build_mipmaps(); s.bt.use(1)
-        s.fm.use(); s.fm.depth_mask = True; c.copy_framebuffer(s.fr, s.fm); s.rt.build_mipmaps(); s.rt.use(0); s.fo.use(); c.disable(moderngl.BLEND); s.set(s.pp, tx=0, bl=1, t=(t * 7.13) % 5, fade=fr.fade, vig=.32, mueve=0. if v2 is None else 1.); v2 is not None and s.set(s.pp, mov=v.hacia(v2)); s.vpst.render(moderngl.TRIANGLES, vertices=3)
+        s.fm.use(); s.fm.depth_mask = True; c.copy_framebuffer(s.fr, s.fm); s.rt.build_mipmaps(); s.rt.use(0); s.fo.use(); c.disable(moderngl.BLEND); s.set(s.pp, tx=0, bl=1, t=(t * 7.13) % 5, fade=fr.fade, vig=.18, mueve=0. if v2 is None else 1.); v2 is not None and s.set(s.pp, mov=v.hacia(v2)); s.vpst.render(moderngl.TRIANGLES, vertices=3)
         c.enable(moderngl.BLEND)      # los textos van encima del desenfoque de movimiento: siempre nítidos
         for q in fr.sprites:
             if q["mode"] == 2: dibuja(q, fr.fade)
