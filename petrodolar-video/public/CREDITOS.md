@@ -5,3 +5,4 @@
 - Música: «signal-pursuit», vitalezzz, CC0, opengameart.org. Golpes graves: sintetizados en `tools/mezcla.py`.
 - Golpe suave: el mismo sonido CC0 de `linea-brasil-video`.
 - Tipografías: Barlow Condensed y Source Serif 4 (OFL).
+- Banderas: paquete `flag-icons` (MIT, licencia en `public/banderas/LICENSE-flag-icons.txt`), pasadas a PNG.
