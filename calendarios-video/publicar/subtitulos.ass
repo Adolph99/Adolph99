@@ -1,0 +1,303 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: S,Barlow Condensed SemiBold,94,&H00FFFFFF,&H00FFFFFF,&H00140E0A,&H70000000,0,0,0,0,100,100,0.8,0,1,2.4,2,5,20,20,40,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.12,0:00:00.34,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Hoy puedes subirte
+Dialogue: 0,0:00:00.34,0:00:00.72,S,,0,0,0,,{\pos(502,1246)}Hoy puedes subirte
+Dialogue: 0,0:00:00.72,0:00:01.15,S,,0,0,0,,{\pos(502,1246)}Hoy puedes subirte
+Dialogue: 0,0:00:01.15,0:00:01.27,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}a un avión en 2027…
+Dialogue: 0,0:00:01.27,0:00:01.44,S,,0,0,0,,{\pos(502,1246)}a un avión en 2027…
+Dialogue: 0,0:00:01.44,0:00:01.76,S,,0,0,0,,{\pos(502,1246)}a un avión en 2027…
+Dialogue: 0,0:00:01.76,0:00:01.93,S,,0,0,0,,{\pos(502,1246)}a un avión en 2027…
+Dialogue: 0,0:00:01.93,0:00:02.63,S,,0,0,0,,{\pos(502,1246)\fad(0,90)}a un avión en 2027…
+Dialogue: 0,0:00:03.32,0:00:03.45,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}y bajarte en 2019.
+Dialogue: 0,0:00:03.45,0:00:03.96,S,,0,0,0,,{\pos(502,1246)}y bajarte en 2019.
+Dialogue: 0,0:00:03.96,0:00:04.16,S,,0,0,0,,{\pos(502,1246)}y bajarte en 2019.
+Dialogue: 0,0:00:04.16,0:00:04.87,S,,0,0,0,,{\pos(502,1246)\fad(0,90)}y bajarte en 2019.
+Dialogue: 0,0:00:05.53,0:00:05.74,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}No es un truco:
+Dialogue: 0,0:00:05.74,0:00:05.96,S,,0,0,0,,{\pos(502,1246)}No es un truco:
+Dialogue: 0,0:00:05.96,0:00:06.18,S,,0,0,0,,{\pos(502,1246)}No es un truco:
+Dialogue: 0,0:00:06.18,0:00:06.79,S,,0,0,0,,{\pos(502,1246)}No es un truco:
+Dialogue: 0,0:00:06.79,0:00:06.98,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}en {\1c&H66CCFF&}Etiopía{\1c&HFFFFFF&} todavía es 2019.
+Dialogue: 0,0:00:06.98,0:00:07.47,S,,0,0,0,,{\pos(502,1246)}en {\1c&H66CCFF&}Etiopía{\1c&HFFFFFF&} todavía es 2019.
+Dialogue: 0,0:00:07.47,0:00:07.96,S,,0,0,0,,{\pos(502,1246)}en {\1c&H66CCFF&}Etiopía{\1c&HFFFFFF&} todavía es 2019.
+Dialogue: 0,0:00:07.96,0:00:08.15,S,,0,0,0,,{\pos(502,1246)}en {\1c&H66CCFF&}Etiopía{\1c&HFFFFFF&} todavía es 2019.
+Dialogue: 0,0:00:08.15,0:00:08.86,S,,0,0,0,,{\pos(502,1246)\fad(0,90)}en {\1c&H66CCFF&}Etiopía{\1c&HFFFFFF&} todavía es 2019.
+Dialogue: 0,0:00:09.47,0:00:09.58,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Y hay un país que
+Dialogue: 0,0:00:09.58,0:00:09.80,S,,0,0,0,,{\pos(502,1246)}Y hay un país que
+Dialogue: 0,0:00:09.80,0:00:09.97,S,,0,0,0,,{\pos(502,1246)}Y hay un país que
+Dialogue: 0,0:00:09.97,0:00:10.25,S,,0,0,0,,{\pos(502,1246)}Y hay un país que
+Dialogue: 0,0:00:10.25,0:00:10.47,S,,0,0,0,,{\pos(502,1246)}Y hay un país que
+Dialogue: 0,0:00:10.47,0:00:10.64,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}ya va por el 2570.
+Dialogue: 0,0:00:10.64,0:00:10.81,S,,0,0,0,,{\pos(502,1246)}ya va por el 2570.
+Dialogue: 0,0:00:10.81,0:00:11.03,S,,0,0,0,,{\pos(502,1246)}ya va por el 2570.
+Dialogue: 0,0:00:11.03,0:00:11.20,S,,0,0,0,,{\pos(502,1246)}ya va por el 2570.
+Dialogue: 0,0:00:11.20,0:00:11.90,S,,0,0,0,,{\pos(502,1246)\fad(0,90)}ya va por el 2570.
+Dialogue: 0,0:00:13.11,0:00:13.65,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H66CCFF&}Etiopía{\1c&HFFFFFF&} calculó
+Dialogue: 0,0:00:13.65,0:00:14.20,S,,0,0,0,,{\pos(502,1246)}{\1c&H66CCFF&}Etiopía{\1c&HFFFFFF&} calculó
+Dialogue: 0,0:00:14.20,0:00:14.41,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}de otra manera la fecha
+Dialogue: 0,0:00:14.41,0:00:14.76,S,,0,0,0,,{\pos(502,1246)}de otra manera la fecha
+Dialogue: 0,0:00:14.76,0:00:15.24,S,,0,0,0,,{\pos(502,1246)}de otra manera la fecha
+Dialogue: 0,0:00:15.24,0:00:15.46,S,,0,0,0,,{\pos(502,1246)}de otra manera la fecha
+Dialogue: 0,0:00:15.46,0:00:15.87,S,,0,0,0,,{\pos(502,1246)}de otra manera la fecha
+Dialogue: 0,0:00:15.87,0:00:16.08,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}en que nació Jesús.
+Dialogue: 0,0:00:16.08,0:00:16.36,S,,0,0,0,,{\pos(502,1246)}en que nació Jesús.
+Dialogue: 0,0:00:16.36,0:00:16.78,S,,0,0,0,,{\pos(502,1246)}en que nació Jesús.
+Dialogue: 0,0:00:16.78,0:00:17.43,S,,0,0,0,,{\pos(502,1246)}en que nació Jesús.
+Dialogue: 0,0:00:17.43,0:00:17.68,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Por eso va entre siete
+Dialogue: 0,0:00:17.68,0:00:17.92,S,,0,0,0,,{\pos(502,1246)}Por eso va entre siete
+Dialogue: 0,0:00:17.92,0:00:18.11,S,,0,0,0,,{\pos(502,1246)}Por eso va entre siete
+Dialogue: 0,0:00:18.11,0:00:18.48,S,,0,0,0,,{\pos(502,1246)}Por eso va entre siete
+Dialogue: 0,0:00:18.48,0:00:18.84,S,,0,0,0,,{\pos(502,1246)}Por eso va entre siete
+Dialogue: 0,0:00:18.84,0:00:18.97,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}y ocho años por detrás.
+Dialogue: 0,0:00:18.97,0:00:19.28,S,,0,0,0,,{\pos(502,1246)}y ocho años por detrás.
+Dialogue: 0,0:00:19.28,0:00:19.59,S,,0,0,0,,{\pos(502,1246)}y ocho años por detrás.
+Dialogue: 0,0:00:19.59,0:00:19.83,S,,0,0,0,,{\pos(502,1246)}y ocho años por detrás.
+Dialogue: 0,0:00:19.83,0:00:20.49,S,,0,0,0,,{\pos(502,1246)}y ocho años por detrás.
+Dialogue: 0,0:00:20.49,0:00:21.23,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Además,
+Dialogue: 0,0:00:21.23,0:00:21.44,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}su año tiene 13 meses,
+Dialogue: 0,0:00:21.44,0:00:21.70,S,,0,0,0,,{\pos(502,1246)}su año tiene 13 meses,
+Dialogue: 0,0:00:21.70,0:00:22.09,S,,0,0,0,,{\pos(502,1246)}su año tiene 13 meses,
+Dialogue: 0,0:00:22.09,0:00:22.48,S,,0,0,0,,{\pos(502,1246)}su año tiene 13 meses,
+Dialogue: 0,0:00:22.48,0:00:22.94,S,,0,0,0,,{\pos(502,1246)}su año tiene 13 meses,
+Dialogue: 0,0:00:22.94,0:00:23.08,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}y su reloj empieza
+Dialogue: 0,0:00:23.08,0:00:23.27,S,,0,0,0,,{\pos(502,1246)}y su reloj empieza
+Dialogue: 0,0:00:23.27,0:00:23.64,S,,0,0,0,,{\pos(502,1246)}y su reloj empieza
+Dialogue: 0,0:00:23.64,0:00:24.13,S,,0,0,0,,{\pos(502,1246)}y su reloj empieza
+Dialogue: 0,0:00:24.13,0:00:24.26,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}a contar al amanecer:
+Dialogue: 0,0:00:24.26,0:00:24.69,S,,0,0,0,,{\pos(502,1246)}a contar al amanecer:
+Dialogue: 0,0:00:24.69,0:00:24.89,S,,0,0,0,,{\pos(502,1246)}a contar al amanecer:
+Dialogue: 0,0:00:24.89,0:00:25.62,S,,0,0,0,,{\pos(502,1246)}a contar al amanecer:
+Dialogue: 0,0:00:25.62,0:00:25.98,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}cuando para ti son las
+Dialogue: 0,0:00:25.98,0:00:26.24,S,,0,0,0,,{\pos(502,1246)}cuando para ti son las
+Dialogue: 0,0:00:26.24,0:00:26.40,S,,0,0,0,,{\pos(502,1246)}cuando para ti son las
+Dialogue: 0,0:00:26.40,0:00:26.61,S,,0,0,0,,{\pos(502,1246)}cuando para ti son las
+Dialogue: 0,0:00:26.61,0:00:26.82,S,,0,0,0,,{\pos(502,1246)}cuando para ti son las
+Dialogue: 0,0:00:26.82,0:00:27.13,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}siete de la mañana,
+Dialogue: 0,0:00:27.13,0:00:27.29,S,,0,0,0,,{\pos(502,1246)}siete de la mañana,
+Dialogue: 0,0:00:27.29,0:00:27.45,S,,0,0,0,,{\pos(502,1246)}siete de la mañana,
+Dialogue: 0,0:00:27.45,0:00:27.93,S,,0,0,0,,{\pos(502,1246)}siete de la mañana,
+Dialogue: 0,0:00:27.93,0:00:28.29,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}allí es la una.
+Dialogue: 0,0:00:28.29,0:00:28.51,S,,0,0,0,,{\pos(502,1246)}allí es la una.
+Dialogue: 0,0:00:28.51,0:00:28.72,S,,0,0,0,,{\pos(502,1246)}allí es la una.
+Dialogue: 0,0:00:28.72,0:00:29.55,S,,0,0,0,,{\pos(502,1246)}allí es la una.
+Dialogue: 0,0:00:29.55,0:00:29.72,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}El país del futuro
+Dialogue: 0,0:00:29.72,0:00:30.00,S,,0,0,0,,{\pos(502,1246)}El país del futuro
+Dialogue: 0,0:00:30.00,0:00:30.23,S,,0,0,0,,{\pos(502,1246)}El país del futuro
+Dialogue: 0,0:00:30.23,0:00:30.62,S,,0,0,0,,{\pos(502,1246)}El país del futuro
+Dialogue: 0,0:00:30.62,0:00:30.79,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}es {\1c&H66CCFF&}Tailandia.{\1c&HFFFFFF&}
+Dialogue: 0,0:00:30.79,0:00:31.56,S,,0,0,0,,{\pos(502,1246)}es {\1c&H66CCFF&}Tailandia.{\1c&HFFFFFF&}
+Dialogue: 0,0:00:31.56,0:00:31.92,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Cuenta los años
+Dialogue: 0,0:00:31.92,0:00:32.12,S,,0,0,0,,{\pos(502,1246)}Cuenta los años
+Dialogue: 0,0:00:32.12,0:00:32.37,S,,0,0,0,,{\pos(502,1246)}Cuenta los años
+Dialogue: 0,0:00:32.37,0:00:32.68,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}desde la muerte de Buda,
+Dialogue: 0,0:00:32.68,0:00:32.83,S,,0,0,0,,{\pos(502,1246)}desde la muerte de Buda,
+Dialogue: 0,0:00:32.83,0:00:33.19,S,,0,0,0,,{\pos(502,1246)}desde la muerte de Buda,
+Dialogue: 0,0:00:33.19,0:00:33.34,S,,0,0,0,,{\pos(502,1246)}desde la muerte de Buda,
+Dialogue: 0,0:00:33.34,0:00:33.72,S,,0,0,0,,{\pos(502,1246)}desde la muerte de Buda,
+Dialogue: 0,0:00:33.72,0:00:33.83,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}y nos lleva 543
+Dialogue: 0,0:00:33.83,0:00:34.06,S,,0,0,0,,{\pos(502,1246)}y nos lleva 543
+Dialogue: 0,0:00:34.06,0:00:34.40,S,,0,0,0,,{\pos(502,1246)}y nos lleva 543
+Dialogue: 0,0:00:34.40,0:00:34.99,S,,0,0,0,,{\pos(502,1246)\fad(0,90)}y nos lleva 543
+Dialogue: 0,0:00:35.87,0:00:36.04,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}de ventaja.
+Dialogue: 0,0:00:36.04,0:00:37.01,S,,0,0,0,,{\pos(502,1246)}de ventaja.
+Dialogue: 0,0:00:37.01,0:00:37.38,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H66CCFF&}Nepal{\1c&HFFFFFF&} va por el 2083.
+Dialogue: 0,0:00:37.38,0:00:37.57,S,,0,0,0,,{\pos(502,1246)}{\1c&H66CCFF&}Nepal{\1c&HFFFFFF&} va por el 2083.
+Dialogue: 0,0:00:37.57,0:00:37.82,S,,0,0,0,,{\pos(502,1246)}{\1c&H66CCFF&}Nepal{\1c&HFFFFFF&} va por el 2083.
+Dialogue: 0,0:00:37.82,0:00:38.02,S,,0,0,0,,{\pos(502,1246)}{\1c&H66CCFF&}Nepal{\1c&HFFFFFF&} va por el 2083.
+Dialogue: 0,0:00:38.02,0:00:38.73,S,,0,0,0,,{\pos(502,1246)\fad(0,90)}{\1c&H66CCFF&}Nepal{\1c&HFFFFFF&} va por el 2083.
+Dialogue: 0,0:00:39.58,0:00:39.74,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Y allí el año
+Dialogue: 0,0:00:39.74,0:00:40.14,S,,0,0,0,,{\pos(502,1246)}Y allí el año
+Dialogue: 0,0:00:40.14,0:00:40.38,S,,0,0,0,,{\pos(502,1246)}Y allí el año
+Dialogue: 0,0:00:40.38,0:00:40.70,S,,0,0,0,,{\pos(502,1246)}Y allí el año
+Dialogue: 0,0:00:40.70,0:00:40.95,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}no cambia en enero:
+Dialogue: 0,0:00:40.95,0:00:41.50,S,,0,0,0,,{\pos(502,1246)}no cambia en enero:
+Dialogue: 0,0:00:41.50,0:00:41.74,S,,0,0,0,,{\pos(502,1246)}no cambia en enero:
+Dialogue: 0,0:00:41.74,0:00:42.41,S,,0,0,0,,{\pos(502,1246)}no cambia en enero:
+Dialogue: 0,0:00:42.41,0:00:42.99,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}cambia en abril.
+Dialogue: 0,0:00:42.99,0:00:43.25,S,,0,0,0,,{\pos(502,1246)}cambia en abril.
+Dialogue: 0,0:00:43.25,0:00:44.30,S,,0,0,0,,{\pos(502,1246)}cambia en abril.
+Dialogue: 0,0:00:44.30,0:00:44.48,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}En {\1c&H66CCFF&}Irán{\1c&HFFFFFF&} es 1405.
+Dialogue: 0,0:00:44.48,0:00:44.78,S,,0,0,0,,{\pos(502,1246)}En {\1c&H66CCFF&}Irán{\1c&HFFFFFF&} es 1405.
+Dialogue: 0,0:00:44.78,0:00:44.97,S,,0,0,0,,{\pos(502,1246)}En {\1c&H66CCFF&}Irán{\1c&HFFFFFF&} es 1405.
+Dialogue: 0,0:00:44.97,0:00:45.67,S,,0,0,0,,{\pos(502,1246)\fad(0,90)}En {\1c&H66CCFF&}Irán{\1c&HFFFFFF&} es 1405.
+Dialogue: 0,0:00:46.55,0:00:46.73,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Su año nuevo no llega
+Dialogue: 0,0:00:46.73,0:00:46.98,S,,0,0,0,,{\pos(502,1246)}Su año nuevo no llega
+Dialogue: 0,0:00:46.98,0:00:47.33,S,,0,0,0,,{\pos(502,1246)}Su año nuevo no llega
+Dialogue: 0,0:00:47.33,0:00:47.52,S,,0,0,0,,{\pos(502,1246)}Su año nuevo no llega
+Dialogue: 0,0:00:47.52,0:00:47.87,S,,0,0,0,,{\pos(502,1246)}Su año nuevo no llega
+Dialogue: 0,0:00:47.87,0:00:48.00,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}a medianoche:
+Dialogue: 0,0:00:48.00,0:00:48.82,S,,0,0,0,,{\pos(502,1246)}a medianoche:
+Dialogue: 0,0:00:48.82,0:00:49.14,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}llega en el instante
+Dialogue: 0,0:00:49.14,0:00:49.30,S,,0,0,0,,{\pos(502,1246)}llega en el instante
+Dialogue: 0,0:00:49.30,0:00:49.47,S,,0,0,0,,{\pos(502,1246)}llega en el instante
+Dialogue: 0,0:00:49.47,0:00:49.94,S,,0,0,0,,{\pos(502,1246)}llega en el instante
+Dialogue: 0,0:00:49.94,0:00:50.31,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}exacto en que empieza
+Dialogue: 0,0:00:50.31,0:00:50.47,S,,0,0,0,,{\pos(502,1246)}exacto en que empieza
+Dialogue: 0,0:00:50.47,0:00:50.68,S,,0,0,0,,{\pos(502,1246)}exacto en que empieza
+Dialogue: 0,0:00:50.68,0:00:51.10,S,,0,0,0,,{\pos(502,1246)}exacto en que empieza
+Dialogue: 0,0:00:51.10,0:00:51.27,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}la primavera.
+Dialogue: 0,0:00:51.27,0:00:52.31,S,,0,0,0,,{\pos(502,1246)}la primavera.
+Dialogue: 0,0:00:52.31,0:00:52.53,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Su vecino,
+Dialogue: 0,0:00:52.53,0:00:53.17,S,,0,0,0,,{\pos(502,1246)}Su vecino,
+Dialogue: 0,0:00:53.17,0:00:54.08,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H66CCFF&}Afganistán,{\1c&HFFFFFF&} usaba
+Dialogue: 0,0:00:54.08,0:00:54.45,S,,0,0,0,,{\pos(502,1246)}{\1c&H66CCFF&}Afganistán,{\1c&HFFFFFF&} usaba
+Dialogue: 0,0:00:54.45,0:00:54.64,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}el mismo calendario.
+Dialogue: 0,0:00:54.64,0:00:55.01,S,,0,0,0,,{\pos(502,1246)}el mismo calendario.
+Dialogue: 0,0:00:55.01,0:00:55.91,S,,0,0,0,,{\pos(502,1246)}el mismo calendario.
+Dialogue: 0,0:00:55.91,0:00:56.24,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Hasta que los talibanes,
+Dialogue: 0,0:00:56.24,0:00:56.47,S,,0,0,0,,{\pos(502,1246)}Hasta que los talibanes,
+Dialogue: 0,0:00:56.47,0:00:56.70,S,,0,0,0,,{\pos(502,1246)}Hasta que los talibanes,
+Dialogue: 0,0:00:56.70,0:00:57.37,S,,0,0,0,,{\pos(502,1246)}Hasta que los talibanes,
+Dialogue: 0,0:00:57.37,0:00:57.55,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}en su primer gobierno,
+Dialogue: 0,0:00:57.55,0:00:57.73,S,,0,0,0,,{\pos(502,1246)}en su primer gobierno,
+Dialogue: 0,0:00:57.73,0:00:58.13,S,,0,0,0,,{\pos(502,1246)}en su primer gobierno,
+Dialogue: 0,0:00:58.13,0:00:58.78,S,,0,0,0,,{\pos(502,1246)}en su primer gobierno,
+Dialogue: 0,0:00:58.78,0:00:59.36,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}impusieron el lunar…
+Dialogue: 0,0:00:59.36,0:00:59.52,S,,0,0,0,,{\pos(502,1246)}impusieron el lunar…
+Dialogue: 0,0:00:59.52,0:01:00.21,S,,0,0,0,,{\pos(502,1246)}impusieron el lunar…
+Dialogue: 0,0:01:00.21,0:01:00.35,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}y el país saltó
+Dialogue: 0,0:01:00.35,0:01:00.54,S,,0,0,0,,{\pos(502,1246)}y el país saltó
+Dialogue: 0,0:01:00.54,0:01:00.86,S,,0,0,0,,{\pos(502,1246)}y el país saltó
+Dialogue: 0,0:01:00.86,0:01:01.24,S,,0,0,0,,{\pos(502,1246)}y el país saltó
+Dialogue: 0,0:01:01.24,0:01:01.50,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}más de 40
+Dialogue: 0,0:01:01.50,0:01:01.70,S,,0,0,0,,{\pos(502,1246)}más de 40
+Dialogue: 0,0:01:01.70,0:01:02.26,S,,0,0,0,,{\pos(502,1246)}más de 40
+Dialogue: 0,0:01:02.26,0:01:02.58,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}años de golpe.
+Dialogue: 0,0:01:02.58,0:01:02.78,S,,0,0,0,,{\pos(502,1246)}años de golpe.
+Dialogue: 0,0:01:02.78,0:01:03.69,S,,0,0,0,,{\pos(502,1246)}años de golpe.
+Dialogue: 0,0:01:03.69,0:01:03.87,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}El calendario islámico
+Dialogue: 0,0:01:03.87,0:01:04.52,S,,0,0,0,,{\pos(502,1246)}El calendario islámico
+Dialogue: 0,0:01:04.52,0:01:05.05,S,,0,0,0,,{\pos(502,1246)}El calendario islámico
+Dialogue: 0,0:01:05.05,0:01:05.41,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}sigue a la Luna,
+Dialogue: 0,0:01:05.41,0:01:05.54,S,,0,0,0,,{\pos(502,1246)}sigue a la Luna,
+Dialogue: 0,0:01:05.54,0:01:05.73,S,,0,0,0,,{\pos(502,1246)}sigue a la Luna,
+Dialogue: 0,0:01:05.73,0:01:06.16,S,,0,0,0,,{\pos(502,1246)}sigue a la Luna,
+Dialogue: 0,0:01:06.16,0:01:06.31,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}y su año es unos
+Dialogue: 0,0:01:06.31,0:01:06.53,S,,0,0,0,,{\pos(502,1246)}y su año es unos
+Dialogue: 0,0:01:06.53,0:01:06.82,S,,0,0,0,,{\pos(502,1246)}y su año es unos
+Dialogue: 0,0:01:06.82,0:01:07.04,S,,0,0,0,,{\pos(502,1246)}y su año es unos
+Dialogue: 0,0:01:07.04,0:01:07.40,S,,0,0,0,,{\pos(502,1246)}y su año es unos
+Dialogue: 0,0:01:07.40,0:01:07.76,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}11 días más corto.
+Dialogue: 0,0:01:07.76,0:01:08.12,S,,0,0,0,,{\pos(502,1246)}11 días más corto.
+Dialogue: 0,0:01:08.12,0:01:08.40,S,,0,0,0,,{\pos(502,1246)}11 días más corto.
+Dialogue: 0,0:01:08.40,0:01:09.07,S,,0,0,0,,{\pos(502,1246)}11 días más corto.
+Dialogue: 0,0:01:09.07,0:01:09.35,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Por eso, en 2030
+Dialogue: 0,0:01:09.35,0:01:09.75,S,,0,0,0,,{\pos(502,1246)}Por eso, en 2030
+Dialogue: 0,0:01:09.75,0:01:09.93,S,,0,0,0,,{\pos(502,1246)}Por eso, en 2030
+Dialogue: 0,0:01:09.93,0:01:10.79,S,,0,0,0,,{\pos(502,1246)}Por eso, en 2030
+Dialogue: 0,0:01:10.79,0:01:11.13,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}habrá dos ramadanes.
+Dialogue: 0,0:01:11.13,0:01:11.35,S,,0,0,0,,{\pos(502,1246)}habrá dos ramadanes.
+Dialogue: 0,0:01:11.35,0:01:12.42,S,,0,0,0,,{\pos(502,1246)}habrá dos ramadanes.
+Dialogue: 0,0:01:12.42,0:01:12.62,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}En {\1c&H66CCFF&}Japón{\1c&HFFFFFF&} es el
+Dialogue: 0,0:01:12.62,0:01:13.00,S,,0,0,0,,{\pos(502,1246)}En {\1c&H66CCFF&}Japón{\1c&HFFFFFF&} es el
+Dialogue: 0,0:01:13.00,0:01:13.19,S,,0,0,0,,{\pos(502,1246)}En {\1c&H66CCFF&}Japón{\1c&HFFFFFF&} es el
+Dialogue: 0,0:01:13.19,0:01:13.39,S,,0,0,0,,{\pos(502,1246)}En {\1c&H66CCFF&}Japón{\1c&HFFFFFF&} es el
+Dialogue: 0,0:01:13.39,0:01:13.65,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}año 9.
+Dialogue: 0,0:01:13.65,0:01:14.20,S,,0,0,0,,{\pos(502,1246)}año 9.
+Dialogue: 0,0:01:14.20,0:01:14.58,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Cuando llega
+Dialogue: 0,0:01:14.58,0:01:14.91,S,,0,0,0,,{\pos(502,1246)}Cuando llega
+Dialogue: 0,0:01:14.91,0:01:15.08,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}un emperador nuevo,
+Dialogue: 0,0:01:15.08,0:01:15.62,S,,0,0,0,,{\pos(502,1246)}un emperador nuevo,
+Dialogue: 0,0:01:15.62,0:01:16.07,S,,0,0,0,,{\pos(502,1246)}un emperador nuevo,
+Dialogue: 0,0:01:16.07,0:01:16.24,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}la cuenta vuelve
+Dialogue: 0,0:01:16.24,0:01:16.63,S,,0,0,0,,{\pos(502,1246)}la cuenta vuelve
+Dialogue: 0,0:01:16.63,0:01:17.01,S,,0,0,0,,{\pos(502,1246)}la cuenta vuelve
+Dialogue: 0,0:01:17.01,0:01:17.13,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}a empezar.
+Dialogue: 0,0:01:17.13,0:01:18.10,S,,0,0,0,,{\pos(502,1246)}a empezar.
+Dialogue: 0,0:01:18.10,0:01:18.40,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H66CCFF&}Corea{\1c&HFFFFFF&} del {\1c&H66CCFF&}Norte{\1c&HFFFFFF&} contaba
+Dialogue: 0,0:01:18.40,0:01:18.61,S,,0,0,0,,{\pos(502,1246)}{\1c&H66CCFF&}Corea{\1c&HFFFFFF&} del {\1c&H66CCFF&}Norte{\1c&HFFFFFF&} contaba
+Dialogue: 0,0:01:18.61,0:01:18.92,S,,0,0,0,,{\pos(502,1246)}{\1c&H66CCFF&}Corea{\1c&HFFFFFF&} del {\1c&H66CCFF&}Norte{\1c&HFFFFFF&} contaba
+Dialogue: 0,0:01:18.92,0:01:19.33,S,,0,0,0,,{\pos(502,1246)}{\1c&H66CCFF&}Corea{\1c&HFFFFFF&} del {\1c&H66CCFF&}Norte{\1c&HFFFFFF&} contaba
+Dialogue: 0,0:01:19.33,0:01:19.64,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}desde el nacimiento
+Dialogue: 0,0:01:19.64,0:01:19.80,S,,0,0,0,,{\pos(502,1246)}desde el nacimiento
+Dialogue: 0,0:01:19.80,0:01:20.35,S,,0,0,0,,{\pos(502,1246)}desde el nacimiento
+Dialogue: 0,0:01:20.35,0:01:20.51,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}de su fundador.
+Dialogue: 0,0:01:20.51,0:01:20.67,S,,0,0,0,,{\pos(502,1246)}de su fundador.
+Dialogue: 0,0:01:20.67,0:01:21.35,S,,0,0,0,,{\pos(502,1246)}de su fundador.
+Dialogue: 0,0:01:21.35,0:01:21.63,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Pero en 2024,
+Dialogue: 0,0:01:21.63,0:01:21.80,S,,0,0,0,,{\pos(502,1246)}Pero en 2024,
+Dialogue: 0,0:01:21.80,0:01:22.51,S,,0,0,0,,{\pos(502,1246)\fad(0,90)}Pero en 2024,
+Dialogue: 0,0:01:22.99,0:01:23.21,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}ese calendario
+Dialogue: 0,0:01:23.21,0:01:23.79,S,,0,0,0,,{\pos(502,1246)}ese calendario
+Dialogue: 0,0:01:23.79,0:01:24.17,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}empezó a desaparecer
+Dialogue: 0,0:01:24.17,0:01:24.28,S,,0,0,0,,{\pos(502,1246)}empezó a desaparecer
+Dialogue: 0,0:01:24.28,0:01:24.91,S,,0,0,0,,{\pos(502,1246)}empezó a desaparecer
+Dialogue: 0,0:01:24.91,0:01:25.08,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}de sus periódicos.
+Dialogue: 0,0:01:25.08,0:01:25.30,S,,0,0,0,,{\pos(502,1246)}de sus periódicos.
+Dialogue: 0,0:01:25.30,0:01:26.40,S,,0,0,0,,{\pos(502,1246)}de sus periódicos.
+Dialogue: 0,0:01:26.40,0:01:27.13,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Entonces,
+Dialogue: 0,0:01:27.13,0:01:27.49,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}¿quién tiene la razón?
+Dialogue: 0,0:01:27.49,0:01:27.80,S,,0,0,0,,{\pos(502,1246)}¿quién tiene la razón?
+Dialogue: 0,0:01:27.80,0:01:27.96,S,,0,0,0,,{\pos(502,1246)}¿quién tiene la razón?
+Dialogue: 0,0:01:27.96,0:01:28.50,S,,0,0,0,,{\pos(502,1246)}¿quién tiene la razón?
+Dialogue: 0,0:01:28.50,0:01:29.07,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Nosotros tampoco.
+Dialogue: 0,0:01:29.07,0:01:29.81,S,,0,0,0,,{\pos(502,1246)}Nosotros tampoco.
+Dialogue: 0,0:01:29.81,0:01:30.29,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Nuestro año uno lo calculó
+Dialogue: 0,0:01:30.29,0:01:30.53,S,,0,0,0,,{\pos(502,1246)}Nuestro año uno lo calculó
+Dialogue: 0,0:01:30.53,0:01:30.77,S,,0,0,0,,{\pos(502,1246)}Nuestro año uno lo calculó
+Dialogue: 0,0:01:30.77,0:01:30.96,S,,0,0,0,,{\pos(502,1246)}Nuestro año uno lo calculó
+Dialogue: 0,0:01:30.96,0:01:31.43,S,,0,0,0,,{\pos(502,1246)}Nuestro año uno lo calculó
+Dialogue: 0,0:01:31.43,0:01:31.61,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}un monje hace 1500 años…
+Dialogue: 0,0:01:31.61,0:01:31.97,S,,0,0,0,,{\pos(502,1246)}un monje hace 1500 años…
+Dialogue: 0,0:01:31.97,0:01:32.27,S,,0,0,0,,{\pos(502,1246)}un monje hace 1500 años…
+Dialogue: 0,0:01:32.27,0:01:33.15,S,,0,0,0,,{\pos(502,1246)}un monje hace 1500 años…
+Dialogue: 0,0:01:33.15,0:01:33.77,S,,0,0,0,,{\pos(502,1246)}un monje hace 1500 años…
+Dialogue: 0,0:01:33.77,0:01:33.88,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}y casi todos los
+Dialogue: 0,0:01:33.88,0:01:34.14,S,,0,0,0,,{\pos(502,1246)}y casi todos los
+Dialogue: 0,0:01:34.14,0:01:34.45,S,,0,0,0,,{\pos(502,1246)}y casi todos los
+Dialogue: 0,0:01:34.45,0:01:34.65,S,,0,0,0,,{\pos(502,1246)}y casi todos los
+Dialogue: 0,0:01:34.65,0:01:35.36,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}historiadores creen
+Dialogue: 0,0:01:35.36,0:01:35.67,S,,0,0,0,,{\pos(502,1246)}historiadores creen
+Dialogue: 0,0:01:35.67,0:01:35.88,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}que se equivocó.
+Dialogue: 0,0:01:35.88,0:01:36.04,S,,0,0,0,,{\pos(502,1246)}que se equivocó.
+Dialogue: 0,0:01:36.04,0:01:36.72,S,,0,0,0,,{\pos(502,1246)}que se equivocó.
+Dialogue: 0,0:01:36.72,0:01:37.11,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Jesús habría nacido
+Dialogue: 0,0:01:37.11,0:01:37.57,S,,0,0,0,,{\pos(502,1246)}Jesús habría nacido
+Dialogue: 0,0:01:37.57,0:01:38.03,S,,0,0,0,,{\pos(502,1246)}Jesús habría nacido
+Dialogue: 0,0:01:38.03,0:01:38.50,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}varios años antes.
+Dialogue: 0,0:01:38.50,0:01:38.83,S,,0,0,0,,{\pos(502,1246)}varios años antes.
+Dialogue: 0,0:01:38.83,0:01:39.46,S,,0,0,0,,{\pos(502,1246)}varios años antes.
+Dialogue: 0,0:01:39.46,0:01:39.67,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Con la cuenta bien hecha,
+Dialogue: 0,0:01:39.67,0:01:39.84,S,,0,0,0,,{\pos(502,1246)}Con la cuenta bien hecha,
+Dialogue: 0,0:01:39.84,0:01:40.21,S,,0,0,0,,{\pos(502,1246)}Con la cuenta bien hecha,
+Dialogue: 0,0:01:40.21,0:01:40.47,S,,0,0,0,,{\pos(502,1246)}Con la cuenta bien hecha,
+Dialogue: 0,0:01:40.47,0:01:40.91,S,,0,0,0,,{\pos(502,1246)}Con la cuenta bien hecha,
+Dialogue: 0,0:01:40.91,0:01:41.09,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}ya estaríamos
+Dialogue: 0,0:01:41.09,0:01:41.71,S,,0,0,0,,{\pos(502,1246)}ya estaríamos
+Dialogue: 0,0:01:41.71,0:01:41.89,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}en el 2030 y pico.
+Dialogue: 0,0:01:41.89,0:01:42.07,S,,0,0,0,,{\pos(502,1246)}en el 2030 y pico.
+Dialogue: 0,0:01:42.07,0:01:42.97,S,,0,0,0,,{\pos(502,1246)}en el 2030 y pico.
+Dialogue: 0,0:01:42.97,0:01:43.09,S,,0,0,0,,{\pos(502,1246)}en el 2030 y pico.
+Dialogue: 0,0:01:43.09,0:01:43.91,S,,0,0,0,,{\pos(502,1246)}en el 2030 y pico.
+Dialogue: 0,0:01:43.91,0:01:44.28,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Ahora haz la prueba:
+Dialogue: 0,0:01:44.28,0:01:44.53,S,,0,0,0,,{\pos(502,1246)}Ahora haz la prueba:
+Dialogue: 0,0:01:44.53,0:01:44.73,S,,0,0,0,,{\pos(502,1246)}Ahora haz la prueba:
+Dialogue: 0,0:01:44.73,0:01:45.34,S,,0,0,0,,{\pos(502,1246)}Ahora haz la prueba:
+Dialogue: 0,0:01:45.34,0:01:45.71,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}súmale 543 al año
+Dialogue: 0,0:01:45.71,0:01:47.08,S,,0,0,0,,{\pos(502,1246)}súmale 543 al año
+Dialogue: 0,0:01:47.08,0:01:47.24,S,,0,0,0,,{\pos(502,1246)}súmale 543 al año
+Dialogue: 0,0:01:47.24,0:01:47.45,S,,0,0,0,,{\pos(502,1246)}súmale 543 al año
+Dialogue: 0,0:01:47.45,0:01:47.61,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}en que naciste,
+Dialogue: 0,0:01:47.61,0:01:47.82,S,,0,0,0,,{\pos(502,1246)}en que naciste,
+Dialogue: 0,0:01:47.82,0:01:48.36,S,,0,0,0,,{\pos(502,1246)}en que naciste,
+Dialogue: 0,0:01:48.36,0:01:48.48,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}y dime en los comentarios
+Dialogue: 0,0:01:48.48,0:01:48.77,S,,0,0,0,,{\pos(502,1246)}y dime en los comentarios
+Dialogue: 0,0:01:48.77,0:01:48.94,S,,0,0,0,,{\pos(502,1246)}y dime en los comentarios
+Dialogue: 0,0:01:48.94,0:01:49.18,S,,0,0,0,,{\pos(502,1246)}y dime en los comentarios
+Dialogue: 0,0:01:49.18,0:01:49.85,S,,0,0,0,,{\pos(502,1246)}y dime en los comentarios
+Dialogue: 0,0:01:49.85,0:01:50.03,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}en qué año naciste…
+Dialogue: 0,0:01:50.03,0:01:50.26,S,,0,0,0,,{\pos(502,1246)}en qué año naciste…
+Dialogue: 0,0:01:50.26,0:01:50.49,S,,0,0,0,,{\pos(502,1246)}en qué año naciste…
+Dialogue: 0,0:01:50.49,0:01:51.32,S,,0,0,0,,{\pos(502,1246)}en qué año naciste…
+Dialogue: 0,0:01:51.32,0:01:51.70,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}según {\1c&H66CCFF&}Tailandia.{\1c&HFFFFFF&}
+Dialogue: 0,0:01:51.70,0:01:52.68,S,,0,0,0,,{\pos(502,1246)\fad(0,90)}según {\1c&H66CCFF&}Tailandia.{\1c&HFFFFFF&}
