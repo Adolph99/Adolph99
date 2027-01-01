@@ -1,0 +1,16 @@
+# La promesa rota del dólar (petrodólar)
+Vídeo vertical 9:16 de 2:18 para @geomad.mapas, versión en español y contrastada del reel de Oga Atlas «The Real Reason US Troops Are in the Middle East». Texto de la voz: `guion_tts.txt`. Datos: `fuentes.md`.
+
+**Estado:** versión ligera con voz provisional (Piper). Falta la voz definitiva.
+
+```
+python3 tools/voz_provisional.py CARPETA_PIPER 1.18                      # solo para el borrador
+python3 tools/reconocer.py CARPETA_PARAKEET public/voz.wav rec.json && python3 tools/sincronizar.py rec.json     # segundo de cada palabra
+python3 tools/subtitulos.py && python3 tools/mezcla.py && ESC=.5 python3 tools/revisa.py
+P=4 ESC=.5 FPS=30 CRF=25 K=32 tools/render_todo.sh out/petrodolar_ligera.mp4     # revisión
+P=4 ESC=1 FPS=60 CRF=20 tools/render_todo.sh out/petrodolar.mp4                  # final
+```
+- Con otra voz, cámara, golpes, rótulos y duración se recolocan solos: todo se ancla a palabras (`src/tiempos.py`). Antes de la final, borrar `out/tramos_*` si cambió algo.
+- `src/escenas.py`: cámara y escenas. `src/pila.py`: lingotes y barriles. `src/nave.py`: barcos y avión. `src/rutas.py`: rutas de mar (`python3 src/rutas.py` comprueba que no pisan tierra). Motor de `estrechos-peor-video`.
+- Hace falta: `moderngl opencv-python-headless shapely scipy rasterio soundfile sherpa-onnx==1.12.28` y los paquetes `libegl1 libegl-mesa0 libgl1-mesa-dri libegl-dev`.
+- Modelos (GitHub, k2-fsa/sherpa-onnx): `vits-piper-es_MX-claude-high` (tts-models) y `sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8` (asr-models).
