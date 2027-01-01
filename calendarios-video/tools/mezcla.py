@@ -20,4 +20,4 @@ for n, x in (("voz", voz), ("música", mus), ("golpes", fx)): print(n, round(20 
 Y = np.clip(Y / 4, -1, 1); w = wave.open(R + "_t.wav", "wb"); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((Y * 32767).astype(np.int16).tobytes()); w.close()
 def lufs(f): import re; e = subprocess.run(["ffmpeg", "-hide_banner", "-i", f, "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr; return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", e)[-1])
 g = -14.3 - lufs(R + "_t.wav")      # una sola ganancia para todo el vídeo
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", R + "_t.wav", "-af", f"volume={g}dB,alimiter=limit=.86:level=false:attack=3:release=60", "-ar", "48000", R + "mezcla.wav"], check=True); os.remove(R + "_t.wav"); print("LUFS", lufs(R + "mezcla.wav"))
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", R + "_t.wav", "-af", f"volume={g}dB,aresample=192000,alimiter=limit=.80:level=false:attack=3:release=60", "-ar", "48000", R + "mezcla.wav"], check=True); os.remove(R + "_t.wav"); print("LUFS", lufs(R + "mezcla.wav"))
