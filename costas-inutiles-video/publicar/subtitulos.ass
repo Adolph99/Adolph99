@@ -1,0 +1,243 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: S,Barlow Condensed SemiBold,94,&H00FFFFFF,&H00FFFFFF,&H00140E0A,&H70000000,0,0,0,0,100,100,0.8,0,1,2.4,2,5,20,20,40,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.30,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Este puerto todavía
+Dialogue: 0,0:00:00.30,0:00:00.74,S,,0,0,0,,{\pos(502,1246)}Este puerto todavía
+Dialogue: 0,0:00:00.74,0:00:01.08,S,,0,0,0,,{\pos(502,1246)}Este puerto todavía
+Dialogue: 0,0:00:01.08,0:00:01.54,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}tiene barcos.
+Dialogue: 0,0:00:01.54,0:00:02.25,S,,0,0,0,,{\pos(502,1246)}tiene barcos.
+Dialogue: 0,0:00:02.25,0:00:02.44,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Lo que ya no tiene…
+Dialogue: 0,0:00:02.44,0:00:02.58,S,,0,0,0,,{\pos(502,1246)}Lo que ya no tiene…
+Dialogue: 0,0:00:02.58,0:00:02.78,S,,0,0,0,,{\pos(502,1246)}Lo que ya no tiene…
+Dialogue: 0,0:00:02.78,0:00:02.96,S,,0,0,0,,{\pos(502,1246)}Lo que ya no tiene…
+Dialogue: 0,0:00:02.96,0:00:03.74,S,,0,0,0,,{\pos(502,1246)}Lo que ya no tiene…
+Dialogue: 0,0:00:03.74,0:00:03.98,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}es mar.
+Dialogue: 0,0:00:03.98,0:00:04.54,S,,0,0,0,,{\pos(502,1246)}es mar.
+Dialogue: 0,0:00:04.54,0:00:04.74,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Es {\1c&H66CCFF&}Moynaq,{\1c&HFFFFFF&}
+Dialogue: 0,0:00:04.74,0:00:05.50,S,,0,0,0,,{\pos(502,1246)}Es {\1c&H66CCFF&}Moynaq,{\1c&HFFFFFF&}
+Dialogue: 0,0:00:05.50,0:00:05.68,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}en Uzbekistán,
+Dialogue: 0,0:00:05.68,0:00:06.36,S,,0,0,0,,{\pos(502,1246)}en Uzbekistán,
+Dialogue: 0,0:00:06.36,0:00:06.66,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}y el agua se fue
+Dialogue: 0,0:00:06.66,0:00:06.80,S,,0,0,0,,{\pos(502,1246)}y el agua se fue
+Dialogue: 0,0:00:06.80,0:00:07.02,S,,0,0,0,,{\pos(502,1246)}y el agua se fue
+Dialogue: 0,0:00:07.02,0:00:07.24,S,,0,0,0,,{\pos(502,1246)}y el agua se fue
+Dialogue: 0,0:00:07.24,0:00:07.46,S,,0,0,0,,{\pos(502,1246)}y el agua se fue
+Dialogue: 0,0:00:07.46,0:00:07.60,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}a casi cien kilómetros.
+Dialogue: 0,0:00:07.60,0:00:07.82,S,,0,0,0,,{\pos(502,1246)}a casi cien kilómetros.
+Dialogue: 0,0:00:07.82,0:00:08.14,S,,0,0,0,,{\pos(502,1246)}a casi cien kilómetros.
+Dialogue: 0,0:00:08.14,0:00:09.37,S,,0,0,0,,{\pos(502,1246)}a casi cien kilómetros.
+Dialogue: 0,0:00:09.37,0:00:09.58,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Pero hay países
+Dialogue: 0,0:00:09.58,0:00:09.80,S,,0,0,0,,{\pos(502,1246)}Pero hay países
+Dialogue: 0,0:00:09.80,0:00:10.16,S,,0,0,0,,{\pos(502,1246)}Pero hay países
+Dialogue: 0,0:00:10.16,0:00:10.46,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}con el problema contrario:
+Dialogue: 0,0:00:10.46,0:00:10.58,S,,0,0,0,,{\pos(502,1246)}con el problema contrario:
+Dialogue: 0,0:00:10.58,0:00:10.92,S,,0,0,0,,{\pos(502,1246)}con el problema contrario:
+Dialogue: 0,0:00:10.92,0:00:12.06,S,,0,0,0,,{\pos(502,1246)}con el problema contrario:
+Dialogue: 0,0:00:12.06,0:00:12.34,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}tienen el mar delante…
+Dialogue: 0,0:00:12.34,0:00:12.56,S,,0,0,0,,{\pos(502,1246)}tienen el mar delante…
+Dialogue: 0,0:00:12.56,0:00:12.72,S,,0,0,0,,{\pos(502,1246)}tienen el mar delante…
+Dialogue: 0,0:00:12.72,0:00:13.58,S,,0,0,0,,{\pos(502,1246)}tienen el mar delante…
+Dialogue: 0,0:00:13.58,0:00:13.72,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}y casi no les sirve.
+Dialogue: 0,0:00:13.72,0:00:13.98,S,,0,0,0,,{\pos(502,1246)}y casi no les sirve.
+Dialogue: 0,0:00:13.98,0:00:14.20,S,,0,0,0,,{\pos(502,1246)}y casi no les sirve.
+Dialogue: 0,0:00:14.20,0:00:14.38,S,,0,0,0,,{\pos(502,1246)}y casi no les sirve.
+Dialogue: 0,0:00:14.38,0:00:15.34,S,,0,0,0,,{\pos(502,1246)}y casi no les sirve.
+Dialogue: 0,0:00:15.34,0:00:15.92,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H66CCFF&}Finlandia{\1c&HFFFFFF&} tiene
+Dialogue: 0,0:00:15.92,0:00:16.22,S,,0,0,0,,{\pos(502,1246)}{\1c&H66CCFF&}Finlandia{\1c&HFFFFFF&} tiene
+Dialogue: 0,0:00:16.22,0:00:16.44,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}más de mil kilómetros
+Dialogue: 0,0:00:16.44,0:00:16.60,S,,0,0,0,,{\pos(502,1246)}más de mil kilómetros
+Dialogue: 0,0:00:16.60,0:00:16.80,S,,0,0,0,,{\pos(502,1246)}más de mil kilómetros
+Dialogue: 0,0:00:16.80,0:00:17.36,S,,0,0,0,,{\pos(502,1246)}más de mil kilómetros
+Dialogue: 0,0:00:17.36,0:00:17.60,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}de costa.
+Dialogue: 0,0:00:17.60,0:00:18.22,S,,0,0,0,,{\pos(502,1246)}de costa.
+Dialogue: 0,0:00:18.22,0:00:18.44,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Pero en un invierno normal
+Dialogue: 0,0:00:18.44,0:00:18.60,S,,0,0,0,,{\pos(502,1246)}Pero en un invierno normal
+Dialogue: 0,0:00:18.60,0:00:18.72,S,,0,0,0,,{\pos(502,1246)}Pero en un invierno normal
+Dialogue: 0,0:00:18.72,0:00:19.20,S,,0,0,0,,{\pos(502,1246)}Pero en un invierno normal
+Dialogue: 0,0:00:19.20,0:00:19.58,S,,0,0,0,,{\pos(502,1246)}Pero en un invierno normal
+Dialogue: 0,0:00:19.58,0:00:19.84,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}se le pueden congelar
+Dialogue: 0,0:00:19.84,0:00:19.94,S,,0,0,0,,{\pos(502,1246)}se le pueden congelar
+Dialogue: 0,0:00:19.94,0:00:20.20,S,,0,0,0,,{\pos(502,1246)}se le pueden congelar
+Dialogue: 0,0:00:20.20,0:00:20.78,S,,0,0,0,,{\pos(502,1246)}se le pueden congelar
+Dialogue: 0,0:00:20.78,0:00:21.02,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}todos los puertos.
+Dialogue: 0,0:00:21.02,0:00:21.34,S,,0,0,0,,{\pos(502,1246)}todos los puertos.
+Dialogue: 0,0:00:21.34,0:00:22.13,S,,0,0,0,,{\pos(502,1246)}todos los puertos.
+Dialogue: 0,0:00:22.13,0:00:22.30,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Y más del noventa
+Dialogue: 0,0:00:22.30,0:00:22.46,S,,0,0,0,,{\pos(502,1246)}Y más del noventa
+Dialogue: 0,0:00:22.46,0:00:22.60,S,,0,0,0,,{\pos(502,1246)}Y más del noventa
+Dialogue: 0,0:00:22.60,0:00:22.66,S,,0,0,0,,{\pos(502,1246)}Y más del noventa
+Dialogue: 0,0:00:22.66,0:00:22.92,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}por ciento de su comercio
+Dialogue: 0,0:00:22.92,0:00:23.36,S,,0,0,0,,{\pos(502,1246)}por ciento de su comercio
+Dialogue: 0,0:00:23.36,0:00:23.70,S,,0,0,0,,{\pos(502,1246)}por ciento de su comercio
+Dialogue: 0,0:00:23.70,0:00:23.84,S,,0,0,0,,{\pos(502,1246)}por ciento de su comercio
+Dialogue: 0,0:00:23.84,0:00:24.32,S,,0,0,0,,{\pos(502,1246)}por ciento de su comercio
+Dialogue: 0,0:00:24.32,0:00:24.66,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}viaja por mar.
+Dialogue: 0,0:00:24.66,0:00:24.86,S,,0,0,0,,{\pos(502,1246)}viaja por mar.
+Dialogue: 0,0:00:24.86,0:00:25.38,S,,0,0,0,,{\pos(502,1246)}viaja por mar.
+Dialogue: 0,0:00:25.38,0:00:25.68,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Sin barcos rompehielos,
+Dialogue: 0,0:00:25.68,0:00:26.08,S,,0,0,0,,{\pos(502,1246)}Sin barcos rompehielos,
+Dialogue: 0,0:00:26.08,0:00:27.01,S,,0,0,0,,{\pos(502,1246)}Sin barcos rompehielos,
+Dialogue: 0,0:00:27.01,0:00:27.26,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}se queda encerrada.
+Dialogue: 0,0:00:27.26,0:00:27.48,S,,0,0,0,,{\pos(502,1246)}se queda encerrada.
+Dialogue: 0,0:00:27.48,0:00:28.62,S,,0,0,0,,{\pos(502,1246)}se queda encerrada.
+Dialogue: 0,0:00:28.62,0:00:29.12,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H66CCFF&}Namibia{\1c&HFFFFFF&} tiene
+Dialogue: 0,0:00:29.12,0:00:29.38,S,,0,0,0,,{\pos(502,1246)}{\1c&H66CCFF&}Namibia{\1c&HFFFFFF&} tiene
+Dialogue: 0,0:00:29.38,0:00:29.62,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}más de mil quinientos
+Dialogue: 0,0:00:29.62,0:00:29.78,S,,0,0,0,,{\pos(502,1246)}más de mil quinientos
+Dialogue: 0,0:00:29.78,0:00:29.84,S,,0,0,0,,{\pos(502,1246)}más de mil quinientos
+Dialogue: 0,0:00:29.84,0:00:30.20,S,,0,0,0,,{\pos(502,1246)}más de mil quinientos
+Dialogue: 0,0:00:30.20,0:00:31.02,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}kilómetros
+Dialogue: 0,0:00:31.02,0:00:31.32,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}frente al Atlántico.
+Dialogue: 0,0:00:31.32,0:00:31.60,S,,0,0,0,,{\pos(502,1246)}frente al Atlántico.
+Dialogue: 0,0:00:31.60,0:00:32.48,S,,0,0,0,,{\pos(502,1246)}frente al Atlántico.
+Dialogue: 0,0:00:32.48,0:00:32.68,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}El problema
+Dialogue: 0,0:00:32.68,0:00:33.06,S,,0,0,0,,{\pos(502,1246)}El problema
+Dialogue: 0,0:00:33.06,0:00:33.66,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}es lo que hay detrás:
+Dialogue: 0,0:00:33.66,0:00:33.80,S,,0,0,0,,{\pos(502,1246)}es lo que hay detrás:
+Dialogue: 0,0:00:33.80,0:00:33.92,S,,0,0,0,,{\pos(502,1246)}es lo que hay detrás:
+Dialogue: 0,0:00:33.92,0:00:34.14,S,,0,0,0,,{\pos(502,1246)}es lo que hay detrás:
+Dialogue: 0,0:00:34.14,0:00:34.87,S,,0,0,0,,{\pos(502,1246)}es lo que hay detrás:
+Dialogue: 0,0:00:34.87,0:00:35.10,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}un desierto
+Dialogue: 0,0:00:35.10,0:00:35.54,S,,0,0,0,,{\pos(502,1246)}un desierto
+Dialogue: 0,0:00:35.54,0:00:35.74,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}que llega hasta la orilla.
+Dialogue: 0,0:00:35.74,0:00:35.98,S,,0,0,0,,{\pos(502,1246)}que llega hasta la orilla.
+Dialogue: 0,0:00:35.98,0:00:36.26,S,,0,0,0,,{\pos(502,1246)}que llega hasta la orilla.
+Dialogue: 0,0:00:36.26,0:00:36.42,S,,0,0,0,,{\pos(502,1246)}que llega hasta la orilla.
+Dialogue: 0,0:00:36.42,0:00:37.06,S,,0,0,0,,{\pos(502,1246)}que llega hasta la orilla.
+Dialogue: 0,0:00:37.06,0:00:37.24,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}A este tramo
+Dialogue: 0,0:00:37.24,0:00:37.46,S,,0,0,0,,{\pos(502,1246)}A este tramo
+Dialogue: 0,0:00:37.46,0:00:37.52,S,,0,0,0,,{\pos(502,1246)}A este tramo
+Dialogue: 0,0:00:37.52,0:00:37.84,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}lo llaman la Costa
+Dialogue: 0,0:00:37.84,0:00:38.20,S,,0,0,0,,{\pos(502,1246)}lo llaman la Costa
+Dialogue: 0,0:00:38.20,0:00:38.40,S,,0,0,0,,{\pos(502,1246)}lo llaman la Costa
+Dialogue: 0,0:00:38.40,0:00:38.78,S,,0,0,0,,{\pos(502,1246)}lo llaman la Costa
+Dialogue: 0,0:00:38.78,0:00:38.88,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}de los Esqueletos,
+Dialogue: 0,0:00:38.88,0:00:39.02,S,,0,0,0,,{\pos(502,1246)}de los Esqueletos,
+Dialogue: 0,0:00:39.02,0:00:39.68,S,,0,0,0,,{\pos(502,1246)}de los Esqueletos,
+Dialogue: 0,0:00:39.68,0:00:39.92,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}por los huesos
+Dialogue: 0,0:00:39.92,0:00:40.08,S,,0,0,0,,{\pos(502,1246)}por los huesos
+Dialogue: 0,0:00:40.08,0:00:40.46,S,,0,0,0,,{\pos(502,1246)}por los huesos
+Dialogue: 0,0:00:40.46,0:00:40.62,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}de ballena…
+Dialogue: 0,0:00:40.62,0:00:41.48,S,,0,0,0,,{\pos(502,1246)}de ballena…
+Dialogue: 0,0:00:41.48,0:00:41.62,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}y los barcos que acabaron
+Dialogue: 0,0:00:41.62,0:00:41.78,S,,0,0,0,,{\pos(502,1246)}y los barcos que acabaron
+Dialogue: 0,0:00:41.78,0:00:42.20,S,,0,0,0,,{\pos(502,1246)}y los barcos que acabaron
+Dialogue: 0,0:00:42.20,0:00:42.36,S,,0,0,0,,{\pos(502,1246)}y los barcos que acabaron
+Dialogue: 0,0:00:42.36,0:00:42.84,S,,0,0,0,,{\pos(502,1246)}y los barcos que acabaron
+Dialogue: 0,0:00:42.84,0:00:43.00,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}en la arena.
+Dialogue: 0,0:00:43.00,0:00:43.12,S,,0,0,0,,{\pos(502,1246)}en la arena.
+Dialogue: 0,0:00:43.12,0:00:44.04,S,,0,0,0,,{\pos(502,1246)}en la arena.
+Dialogue: 0,0:00:44.04,0:00:44.24,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}La República Democrática
+Dialogue: 0,0:00:44.24,0:00:44.64,S,,0,0,0,,{\pos(502,1246)}La República Democrática
+Dialogue: 0,0:00:44.64,0:00:45.50,S,,0,0,0,,{\pos(502,1246)}La República Democrática
+Dialogue: 0,0:00:45.50,0:00:45.72,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}del {\1c&H66CCFF&}Congo{\1c&HFFFFFF&} es más grande
+Dialogue: 0,0:00:45.72,0:00:46.06,S,,0,0,0,,{\pos(502,1246)}del {\1c&H66CCFF&}Congo{\1c&HFFFFFF&} es más grande
+Dialogue: 0,0:00:46.06,0:00:46.42,S,,0,0,0,,{\pos(502,1246)}del {\1c&H66CCFF&}Congo{\1c&HFFFFFF&} es más grande
+Dialogue: 0,0:00:46.42,0:00:46.68,S,,0,0,0,,{\pos(502,1246)}del {\1c&H66CCFF&}Congo{\1c&HFFFFFF&} es más grande
+Dialogue: 0,0:00:46.68,0:00:47.08,S,,0,0,0,,{\pos(502,1246)}del {\1c&H66CCFF&}Congo{\1c&HFFFFFF&} es más grande
+Dialogue: 0,0:00:47.08,0:00:47.24,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}que México.
+Dialogue: 0,0:00:47.24,0:00:47.92,S,,0,0,0,,{\pos(502,1246)}que México.
+Dialogue: 0,0:00:47.92,0:00:48.06,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}¿Y su costa?
+Dialogue: 0,0:00:48.06,0:00:48.20,S,,0,0,0,,{\pos(502,1246)}¿Y su costa?
+Dialogue: 0,0:00:48.20,0:00:48.84,S,,0,0,0,,{\pos(502,1246)}¿Y su costa?
+Dialogue: 0,0:00:48.84,0:00:49.16,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Esta rayita.
+Dialogue: 0,0:00:49.16,0:00:49.88,S,,0,0,0,,{\pos(502,1246)}Esta rayita.
+Dialogue: 0,0:00:49.88,0:00:49.94,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Treinta y siete kilómetros,
+Dialogue: 0,0:00:49.94,0:00:50.00,S,,0,0,0,,{\pos(502,1246)}Treinta y siete kilómetros,
+Dialogue: 0,0:00:50.00,0:00:50.62,S,,0,0,0,,{\pos(502,1246)}Treinta y siete kilómetros,
+Dialogue: 0,0:00:50.62,0:00:51.68,S,,0,0,0,,{\pos(502,1246)}Treinta y siete kilómetros,
+Dialogue: 0,0:00:51.68,0:00:51.88,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}con Angola
+Dialogue: 0,0:00:51.88,0:00:52.26,S,,0,0,0,,{\pos(502,1246)}con Angola
+Dialogue: 0,0:00:52.26,0:00:52.42,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}a los dos lados.
+Dialogue: 0,0:00:52.42,0:00:52.54,S,,0,0,0,,{\pos(502,1246)}a los dos lados.
+Dialogue: 0,0:00:52.54,0:00:52.76,S,,0,0,0,,{\pos(502,1246)}a los dos lados.
+Dialogue: 0,0:00:52.76,0:00:53.80,S,,0,0,0,,{\pos(502,1246)}a los dos lados.
+Dialogue: 0,0:00:53.80,0:00:54.28,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}{\1c&H66CCFF&}Bosnia{\1c&HFFFFFF&} y Herzegovina
+Dialogue: 0,0:00:54.28,0:00:54.46,S,,0,0,0,,{\pos(502,1246)}{\1c&H66CCFF&}Bosnia{\1c&HFFFFFF&} y Herzegovina
+Dialogue: 0,0:00:54.46,0:00:55.04,S,,0,0,0,,{\pos(502,1246)}{\1c&H66CCFF&}Bosnia{\1c&HFFFFFF&} y Herzegovina
+Dialogue: 0,0:00:55.04,0:00:55.36,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}tiene todavía menos:
+Dialogue: 0,0:00:55.36,0:00:55.74,S,,0,0,0,,{\pos(502,1246)}tiene todavía menos:
+Dialogue: 0,0:00:55.74,0:00:56.63,S,,0,0,0,,{\pos(502,1246)}tiene todavía menos:
+Dialogue: 0,0:00:56.63,0:00:56.88,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}unos veinte,
+Dialogue: 0,0:00:56.88,0:00:57.69,S,,0,0,0,,{\pos(502,1246)}unos veinte,
+Dialogue: 0,0:00:57.69,0:00:58.22,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}rodeados por Croacia.
+Dialogue: 0,0:00:58.22,0:00:58.52,S,,0,0,0,,{\pos(502,1246)}rodeados por Croacia.
+Dialogue: 0,0:00:58.52,0:00:59.31,S,,0,0,0,,{\pos(502,1246)}rodeados por Croacia.
+Dialogue: 0,0:00:59.31,0:00:59.50,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Y justo en la salida,
+Dialogue: 0,0:00:59.50,0:00:59.74,S,,0,0,0,,{\pos(502,1246)}Y justo en la salida,
+Dialogue: 0,0:00:59.74,0:00:59.94,S,,0,0,0,,{\pos(502,1246)}Y justo en la salida,
+Dialogue: 0,0:00:59.94,0:01:00.02,S,,0,0,0,,{\pos(502,1246)}Y justo en la salida,
+Dialogue: 0,0:01:00.02,0:01:00.82,S,,0,0,0,,{\pos(502,1246)}Y justo en la salida,
+Dialogue: 0,0:01:00.82,0:01:01.22,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Croacia construyó
+Dialogue: 0,0:01:01.22,0:01:01.84,S,,0,0,0,,{\pos(502,1246)}Croacia construyó
+Dialogue: 0,0:01:01.84,0:01:01.96,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}un puente.
+Dialogue: 0,0:01:01.96,0:01:02.64,S,,0,0,0,,{\pos(502,1246)}un puente.
+Dialogue: 0,0:01:02.64,0:01:02.88,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Todo barco que quiera
+Dialogue: 0,0:01:02.88,0:01:03.72,S,,0,0,0,,{\pos(502,1246)}Todo barco que quiera
+Dialogue: 0,0:01:03.72,0:01:03.84,S,,0,0,0,,{\pos(502,1246)}Todo barco que quiera
+Dialogue: 0,0:01:03.84,0:01:04.14,S,,0,0,0,,{\pos(502,1246)}Todo barco que quiera
+Dialogue: 0,0:01:04.14,0:01:04.40,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}llegar a mar abierto
+Dialogue: 0,0:01:04.40,0:01:04.70,S,,0,0,0,,{\pos(502,1246)}llegar a mar abierto
+Dialogue: 0,0:01:04.70,0:01:05.02,S,,0,0,0,,{\pos(502,1246)}llegar a mar abierto
+Dialogue: 0,0:01:05.02,0:01:05.38,S,,0,0,0,,{\pos(502,1246)}llegar a mar abierto
+Dialogue: 0,0:01:05.38,0:01:05.68,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}tiene que pasar
+Dialogue: 0,0:01:05.68,0:01:05.88,S,,0,0,0,,{\pos(502,1246)}tiene que pasar
+Dialogue: 0,0:01:05.88,0:01:06.18,S,,0,0,0,,{\pos(502,1246)}tiene que pasar
+Dialogue: 0,0:01:06.18,0:01:06.44,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}por debajo.
+Dialogue: 0,0:01:06.44,0:01:07.39,S,,0,0,0,,{\pos(502,1246)}por debajo.
+Dialogue: 0,0:01:07.39,0:01:07.58,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Y {\1c&H66CCFF&}Bolivia{\1c&HFFFFFF&} ni siquiera
+Dialogue: 0,0:01:07.58,0:01:07.86,S,,0,0,0,,{\pos(502,1246)}Y {\1c&H66CCFF&}Bolivia{\1c&HFFFFFF&} ni siquiera
+Dialogue: 0,0:01:07.86,0:01:08.08,S,,0,0,0,,{\pos(502,1246)}Y {\1c&H66CCFF&}Bolivia{\1c&HFFFFFF&} ni siquiera
+Dialogue: 0,0:01:08.08,0:01:08.50,S,,0,0,0,,{\pos(502,1246)}Y {\1c&H66CCFF&}Bolivia{\1c&HFFFFFF&} ni siquiera
+Dialogue: 0,0:01:08.50,0:01:08.82,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}tiene costa:
+Dialogue: 0,0:01:08.82,0:01:09.65,S,,0,0,0,,{\pos(502,1246)}tiene costa:
+Dialogue: 0,0:01:09.65,0:01:09.82,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}la perdió en una guerra
+Dialogue: 0,0:01:09.82,0:01:10.18,S,,0,0,0,,{\pos(502,1246)}la perdió en una guerra
+Dialogue: 0,0:01:10.18,0:01:10.30,S,,0,0,0,,{\pos(502,1246)}la perdió en una guerra
+Dialogue: 0,0:01:10.30,0:01:10.46,S,,0,0,0,,{\pos(502,1246)}la perdió en una guerra
+Dialogue: 0,0:01:10.46,0:01:10.72,S,,0,0,0,,{\pos(502,1246)}la perdió en una guerra
+Dialogue: 0,0:01:10.72,0:01:10.98,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}con Chile.
+Dialogue: 0,0:01:10.98,0:01:11.59,S,,0,0,0,,{\pos(502,1246)}con Chile.
+Dialogue: 0,0:01:11.59,0:01:11.82,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Pero en 1992,
+Dialogue: 0,0:01:11.82,0:01:11.96,S,,0,0,0,,{\pos(502,1246)}Pero en 1992,
+Dialogue: 0,0:01:11.96,0:01:12.67,S,,0,0,0,,{\pos(502,1246)\fad(0,90)}Pero en 1992,
+Dialogue: 0,0:01:14.30,0:01:14.56,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Perú le prestó una playa.
+Dialogue: 0,0:01:14.56,0:01:14.68,S,,0,0,0,,{\pos(502,1246)}Perú le prestó una playa.
+Dialogue: 0,0:01:14.68,0:01:15.04,S,,0,0,0,,{\pos(502,1246)}Perú le prestó una playa.
+Dialogue: 0,0:01:15.04,0:01:15.20,S,,0,0,0,,{\pos(502,1246)}Perú le prestó una playa.
+Dialogue: 0,0:01:15.20,0:01:15.88,S,,0,0,0,,{\pos(502,1246)}Perú le prestó una playa.
+Dialogue: 0,0:01:15.88,0:01:16.24,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Cinco kilómetros de arena,
+Dialogue: 0,0:01:16.24,0:01:16.88,S,,0,0,0,,{\pos(502,1246)}Cinco kilómetros de arena,
+Dialogue: 0,0:01:16.88,0:01:17.04,S,,0,0,0,,{\pos(502,1246)}Cinco kilómetros de arena,
+Dialogue: 0,0:01:17.04,0:01:17.66,S,,0,0,0,,{\pos(502,1246)}Cinco kilómetros de arena,
+Dialogue: 0,0:01:17.66,0:01:17.84,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}por noventa y nueve años.
+Dialogue: 0,0:01:17.84,0:01:17.90,S,,0,0,0,,{\pos(502,1246)}por noventa y nueve años.
+Dialogue: 0,0:01:17.90,0:01:17.96,S,,0,0,0,,{\pos(502,1246)}por noventa y nueve años.
+Dialogue: 0,0:01:17.96,0:01:18.28,S,,0,0,0,,{\pos(502,1246)}por noventa y nueve años.
+Dialogue: 0,0:01:18.28,0:01:18.99,S,,0,0,0,,{\pos(502,1246)\fad(0,90)}por noventa y nueve años.
+Dialogue: 0,0:01:19.31,0:01:19.95,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Hoy…
+Dialogue: 0,0:01:19.95,0:01:20.28,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}está abandonada.
+Dialogue: 0,0:01:20.28,0:01:21.57,S,,0,0,0,,{\pos(502,1246)}está abandonada.
+Dialogue: 0,0:01:21.57,0:01:22.48,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Entonces, ¿qué es peor:
+Dialogue: 0,0:01:22.48,0:01:22.64,S,,0,0,0,,{\pos(502,1246)}Entonces, ¿qué es peor:
+Dialogue: 0,0:01:22.64,0:01:22.86,S,,0,0,0,,{\pos(502,1246)}Entonces, ¿qué es peor:
+Dialogue: 0,0:01:22.86,0:01:23.40,S,,0,0,0,,{\pos(502,1246)}Entonces, ¿qué es peor:
+Dialogue: 0,0:01:23.40,0:01:23.60,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}no tener mar…
+Dialogue: 0,0:01:23.60,0:01:23.88,S,,0,0,0,,{\pos(502,1246)}no tener mar…
+Dialogue: 0,0:01:23.88,0:01:24.58,S,,0,0,0,,{\pos(502,1246)}no tener mar…
+Dialogue: 0,0:01:24.58,0:01:24.74,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}o tenerlo
+Dialogue: 0,0:01:24.74,0:01:25.22,S,,0,0,0,,{\pos(502,1246)}o tenerlo
+Dialogue: 0,0:01:25.22,0:01:25.58,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}y no poder usarlo?
+Dialogue: 0,0:01:25.58,0:01:25.72,S,,0,0,0,,{\pos(502,1246)}y no poder usarlo?
+Dialogue: 0,0:01:25.72,0:01:26.00,S,,0,0,0,,{\pos(502,1246)}y no poder usarlo?
+Dialogue: 0,0:01:26.00,0:01:26.82,S,,0,0,0,,{\pos(502,1246)\fad(0,90)}y no poder usarlo?

@@ -1,0 +1,14 @@
+# Los países con el mar más inútil
+Vídeo vertical para @geomad.mapas, 88 s, a partir del tema de un vídeo de Facebook. Casos: Moynaq (Uzbekistán), Finlandia, Namibia, R. D. del Congo, Bosnia y Bolivia. Texto en `guion_tts.txt`; datos y matices en `fuentes.md`.
+
+```
+apt-get install -y libegl1 libegl-mesa0 libgl1-mesa-dri libegl-dev
+pip install moderngl shapely scipy pillow opencv-python-headless rasterio soundfile piper-tts faster-whisper
+python3 tools/subtitulos.py && python3 tools/mezcla.py && python3 tools/revisa.py
+P=4 ESC=.5 FPS=30 CRF=24 tools/render_todo.sh out/costas_ligera.mp4      # revisión: unos 12 min, más 8 de descarga la primera vez
+P=4 ESC=1 FPS=60 CRF=20 tools/render_todo.sh out/costas.mp4              # final
+```
+Si se corta, al repetir la orden sigue por donde iba.
+
+- **Cambiar la voz** (la de ahora es provisional, Piper): poner `public/voz.wav`, y luego `tools/reconocer.py public/voz.wav rec.json`, `tools/sincronizar.py rec.json`, `python3 -c "import sys,json;sys.path.insert(0,'src');import tiempos;json.dump(tiempos.DUR,open('publicar/dur.json','w'))"`, y borrar `public/mezcla.wav` y `out/tramos_*`. Las escenas se recolocan solas.
+- `src/escenas.py`: cámara, colores y rótulos. `src/capas.py`: Aral de 1960, hielo, costas, México a escala, puente y playa. Motor: el de `caspio-video`, con el Aral actual (MODIS, 5-9-2026) en lugar del de 2004.
