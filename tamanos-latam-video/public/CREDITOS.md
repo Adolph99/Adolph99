@@ -1,0 +1,3 @@
+- Tierra: Blue Marble Next Generation, NASA / GIBS (dominio público). Relieve: Terrain Tiles en AWS (atribución en https://github.com/tilezen/joerd/blob/master/docs/attribution.md). Fronteras: Natural Earth (dominio público).
+- Música: «Unsolicited trailer music», CC0, https://opengameart.org/content/unsolicited-trailer-music (desde el segundo 33). Golpe: CC0, el de `granjero-omaha-video`; graves sintetizados en `tools/mezcla.py`.
+- Tipografía: Barlow Condensed (OFL).
