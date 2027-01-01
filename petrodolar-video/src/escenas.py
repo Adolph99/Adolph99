@@ -242,7 +242,7 @@ def pinta(f, t):
     if AHO + .2 < t < YFR + .9:
         z = v_(t, AHO + .7, YFR + .7, .6, .6); f.dim = li(f.dim, .74 + .16, z); q = L(PEA - .1, PEA + .3, t); y_ = L(YUA - .2, YUA + .4, t); YU = (1., .30, .16); pon("IRN", .55 * z, 0, ROJ); pill("IRÁN", 56.0, 27.55, 80, AHO + 1.0, YFR, PRO)
         C = tuple(li(li(a, b, q), c, y_) for a, b, c in zip(PETR, (1., .72, .2), YU))
-        for i, n in enumerate(("norte", "sur")): ruta(n, z * (.8 if i == 0 else .5 - .4 * q), 0, 1, C if i == 0 else PETR, 4, None); barcos(n, 4, .030 if i == 0 else .030 * (1 - .9 * q), .105, z * (1 if i == 0 else 1 - .9 * q), tipo=2 * i, fase=.10 * i)
+        for i, n in enumerate(("norte", "sur")): ruta(n, z * (.8 if i == 0 else .5 - .4 * q), 0, 1, C if i == 0 else PETR, 4, None); barcos(n, 3 - i, .030 if i == 0 else .030 * (1 - .9 * q), .100, z * (1 if i == 0 else 1 - .9 * q), tipo=2 * i, fase=.10 + .12 * i)
         muro_ = [(56.28, 26.98), (56.62, 26.46)]; raya("peaje", muro_, z * q, 0, L(PEA - .1, PEA + .2, t), 11, C, None); [aro(56.47, 26.77, PEA + .1 + .12 * j, 460, (1., .8, .5)) for j in range(2)]; [aro(56.47, 26.77, YUA + .1 + .12 * j, 560, (1., .5, .35)) for j in range(2)]; faro((56.47, 26.77), z * q, C, 130, 1)
         alto_("2026", D26, PEA - .12, BLANCO, y=424, px=170, golpe=.25); alto_("PEAJE EN ORMUZ", PEA - .02, SEG_ + .1, ORO, y=404, px=120, golpe=.25); alto_("YUANES, NO DÓLARES", YUA - .05, YFR + .05, BLANCO, y=404, px=108, golpe=.3)
     if YFR < t < PAH + .8:
@@ -262,4 +262,7 @@ def pinta(f, t):
         for c in who.split():
             if b < .004: continue
             g = G.get(c); w = clamp(g["k"] / .6) if g else 0.; g = g or dict(k=0., lift=0., col=col, ecol=col, edge=0., wpx=3.2, on=0., ban=1., luzb=1.); e_ = tuple(li(q, 1., .72) for q in col); G[c] = dict(g, k=max(g["k"], b), col=tuple(li(x, y, w) for x, y in zip(col, g["col"])), ecol=tuple(li(x, y, w) for x, y in zip(e_, g["ecol"])), edge=max(g["edge"], .55 * b), on=1.)
+    z = .52 * v_(t, AHO + .7, YFR + .7, .6, .6)      # en Ormuz la orilla sur se apaga: manda Irán y los subtítulos se leen
+    for c in "SAU ARE OMN QAT BHR KWT".split():
+        if c in G and z > .004: G[c] = dict(G[c], luzb=G[c].get("luzb", 1.) * (1 - z))
     f.groups = _agrupa(G)
