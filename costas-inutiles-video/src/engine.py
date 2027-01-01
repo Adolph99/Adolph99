@@ -88,7 +88,7 @@ vec2 mundo(vec2 q){return vec2(gq.x+q.x*gq.z,gq.y-q.y*gq.z);}
 uniform float vacia,olas,seca,thr,seg,aleon; uniform sampler2D tale; uniform vec4 alea;
 float hh(vec2 v){return fract(sin(dot(v,vec2(127.1,311.7)))*43758.5453);} float ru(vec2 v){vec2 i=floor(v),f=fract(v);f=f*f*(3.-2.*f);return mix(mix(hh(i),hh(i+vec2(1,0)),f.x),mix(hh(i+vec2(0,1)),hh(i+vec2(1,1)),f.x),f.y);}
 #if MARX
-uniform float marx,lodm,grz,baj; uniform vec4 wv0,wv1; uniform sampler2D trf,hA; uniform vec2 tam;
+uniform float marx,grz,baj; uniform vec4 wv0,wv1; uniform sampler2D trf,hA,tono; uniform vec2 tam; uniform float apag,paso;
 vec2 onda(vec2 x,vec2 d,float f,float ts){float q=dot(d,x)*f+ts,w=exp(sin(q)-1.); return vec2(w,-w*cos(q));}
 float ola(vec2 x){float ph=.6,f=1.,tm=1.1,w=1.,a=0.,sw=0.; for(int i=0;i<9;i++){vec2 d=vec2(sin(ph),cos(ph)),r=onda(x,d,f,seg*tm+ph); x+=d*r.y*w*.34; a+=r.x*w; sw+=w; w*=.79; f*=1.21; tm*=1.10; ph+=1232.4;} return a/sw;}
 vec2 pend(vec2 x){const float e=.05; x+=7.*vec2(ru(x*.09),ru(x*.09+37.))+2.2*vec2(ru(x*.31+5.),ru(x*.31+71.)); float h=ola(x); return vec2(ola(x+vec2(e,0.))-h,ola(x+vec2(0.,e))-h)/e;}
@@ -168,17 +168,18 @@ void main(){
   float pt=mer[i].z<.985?exp(-dot(vec2(x,(yy-mer[i].z)/gq.z),vec2(x,(yy-mer[i].z)/gq.z))/.00045):0.; k+=(merc[i].rgb*.6+.4)*pt*mer[i].w*.9;}
 #if MARX
  {   // mar: oleaje animado, destellos, reflejo del terreno (pasada aparte con el relieve invertido) y cáusticas en los bajos
-  float hm=mix(texture(hB,b).r,texture(hA,a).r,ins(a)*wA); float wz=max(smoothstep(.015,.07,t.b-1.15*t.r)*smoothstep(4.,1.,hm),pa.x)*smoothstep(.34,.20,t.r)*(1.-aleon)*marx*smoothstep(-61.,-54.,la);
+  float hm=mix(texture(hB,b).r,texture(hA,a).r,ins(a)*wA); float wz=max(smoothstep(.012,.045,t.b-1.15*t.r)*smoothstep(9.,2.,hm),pa.x)*smoothstep(.34,.20,t.r)*(1.-aleon)*marx*smoothstep(-61.,-54.,la);
   if(wz>.01){
    vec2 gr=vec2(0.); vec2 q0=wv0.xy+p*vec2(1.,-1.)*wv0.z,q1=wv1.xy+p*vec2(1.,-1.)*wv1.z; if(wv0.w>.02) gr+=pend(q0)*wv0.w; if(wv1.w>.02) gr+=pend(q1)*wv1.w; gr.y=-gr.y;
    {vec2 qf=(wv1.w>wv0.w?q1:q0)*2.3+gr; gr+=(vec2(ru(qf+vec2(seg*.7,0.)),ru(qf+vec2(31.,seg*.6)))-.5)*.34;} vec3 n=normalize(vec3(-gr*.50,1.)),V=normalize(eye-vec3(p,z)),L=normalize(vec3(-.46,.52,.72)),H=normalize(L+V); float nv=max(dot(n,V),0.);
-   float cer=0.; for(int j=0;j<3;j++){vec3 m=textureLod(cB,b,lodm+float(j)).rgb; cer+=smoothstep(.075,.0,m.b-1.15*m.r);} cer=mix(clamp(cer/3.*1.7,0.,1.),1.-smoothstep(0.,.16,pa.y),pa.x);
-   float cer0=smoothstep(.06,.0,textureLod(cB,b,lodm-2.9).b-1.15*textureLod(cB,b,lodm-2.9).r)*(1.-pa.x);
-   vec3 w=k*(1.+.34*(dot(n.xy,vec2(-.6,.7)))+.34*(ru((wv1.w>wv0.w?q1:q0)*.055+seg*.05)*.6+ru((wv1.w>wv0.w?q1:q0)*.017+4.)*.4-.5))*mix(1.,.86,grz); w+=vec3(.010,.105,.115)*pow(cer,1.3)*baj;
+   float lB=log2(paso*uB.z*float(textureSize(cB,0).x)),lC=log2(paso*uC.z*float(textureSize(cC,0).x)); float cer=0.; for(int j=0;j<3;j++){vec3 m=mix(textureLod(cC,c,max(0.,lC+float(j))).rgb,textureLod(cB,b,max(0.,lB+float(j))).rgb,ib); cer+=smoothstep(.055,.0,m.b-1.15*m.r);} cer=mix(clamp(cer/3.*1.7,0.,1.),1.-smoothstep(0.,.16,pa.y),pa.x);
+   vec3 m0_=mix(textureLod(cC,c,max(0.,lC-2.9)).rgb,textureLod(cB,b,max(0.,lB-2.9)).rgb,ib); float cer0=smoothstep(.05,.0,m0_.b-1.15*m0_.r)*(1.-pa.x);
+   vec3 tm=texture(tono,mundo(p)).rgb*(1.+.22*(s-1.))*mix(1.,sh,.8); tm=mix(tm,vec3(dot(tm,vec3(.3,.55,.15))),.62*apag)*(1.-.42*apag);      // un solo tono de mar, atado al mundo: no depende del nivel de detalle ni de la escena
+   vec3 w=tm*(1.+.34*(dot(n.xy,vec2(-.6,.7)))+.34*(ru((wv1.w>wv0.w?q1:q0)*.055+seg*.05)*.6+ru((wv1.w>wv0.w?q1:q0)*.017+4.)*.4-.5)); w+=vec3(.009,.088,.098)*pow(cer,1.8)*baj;
    vec2 qc=(wv1.w>wv0.w?q1:q0)*.50+gr*.30; float c1=caus(qc,seg*.55),c2=caus(qc*1.31+7.,seg*.47+3.); w+=vec3(.22,.50,.48)*min(c1,c2*1.5+.16*c1)*(.002+1.9*pow(cer,1.25))*baj*mix(1.,nv,.4);
-   float F=clamp(.035+.95*pow(1.-nv,2.6),0.,.85); vec3 cielo=mix(vec3(.30,.43,.56),vec3(.10,.20,.33),clamp(nv*1.15,0.,1.)); vec2 uf=gl_FragCoord.xy/tam+n.xy*vec2(.016,.040)*grz; vec4 rf=(texture(trf,uf)*2.+texture(trf,uf+vec2(0.,.006))+texture(trf,uf-vec2(0.,.006)))*.25; rf.rgb/=max(rf.a,.01); vec3 R=mix(cielo,rf.rgb,rf.a); F=mix(F,min(.92,F*1.5+.46),rf.a*grz); w=mix(w,R,F*(.35+.65*grz));
-   float sp=pow(max(dot(n,H),0.),170.)*.42*smoothstep(.42,.78,ru((wv1.w>wv0.w?q1:q0)*.045+vec2(seg*.06,0.))*.7+ru((wv1.w>wv0.w?q1:q0)*.16-seg*.1)*.3)+pow(max(dot(n,H),0.),22.)*.08; w+=vec3(1.,.95,.84)*sp*.62;
-   float esp=cer0*smoothstep(.25,.75,.5+.5*sin(cer0*9.-seg*1.5+5.*ru(qc*.8)))*ru(qc*3.+seg*.4); w+=vec3(.55,.60,.60)*esp*.55*baj; k=mix(k,w,wz);}}
+   float F=clamp(.035+.95*pow(1.-nv,2.6),0.,.85); vec3 cielo=mix(tm*1.9+.04,tm*1.15+.01,clamp(nv*1.15,0.,1.)); vec2 uf=gl_FragCoord.xy/tam+n.xy*vec2(.016,.040)*grz; vec4 rf=(texture(trf,uf)*2.+texture(trf,uf+vec2(0.,.006))+texture(trf,uf-vec2(0.,.006)))*.25; rf.rgb/=max(rf.a,.01); vec3 R=mix(cielo,rf.rgb*.62+tm*.38,rf.a); F=mix(F,min(.92,F*1.5+.38),rf.a*grz); w=mix(w,R,F*(.35+.65*grz));
+   float sp=pow(max(dot(n,H),0.),170.)*.20*smoothstep(.42,.78,ru((wv1.w>wv0.w?q1:q0)*.045+vec2(seg*.06,0.))*.7+ru((wv1.w>wv0.w?q1:q0)*.16-seg*.1)*.3)+pow(max(dot(n,H),0.),22.)*.08; w+=vec3(1.,.95,.84)*sp*.62;
+   float esp=cer0*smoothstep(.25,.75,.5+.5*sin(cer0*9.-seg*1.5+5.*ru(qc*.8)))*ru(qc*3.+seg*.4); w+=vec3(.55,.60,.60)*esp*.55*baj; w=mix(vec3(.022,.048,.082),w,smoothstep(-62.,-34.,la)); k=mix(k,w,wz);}}
 #endif
  float d=length(vec3(p,z)-eye)-length(eye); k=mix(k,vec3(.17,.27,.39),1.-exp(-max(d,0.)*haze*(1.+.9*max(d,0.)))); o=vec4(k,1.);}
 """
@@ -214,7 +215,7 @@ TER_G = """{
 #endif
 }
 """
-REF_V = COMMON + "in vec2 g; uniform mat3 hom; out vec2 p; out float hs; void main(){vec3 q=hom*vec3(g*1.06,1.); p=q.xy/q.z; float z=alt(p); hs=z/kz+h0; gl_Position=vp*vec4(p,-h0*kz-(z+h0*kz)*3.8,1.);}"      # el relieve boca abajo respecto al nivel del mar, estirado para que unas laderas suaves también se reflejen
+REF_V = COMMON + "in vec2 g; uniform mat3 hom; out vec2 p; out float hs; void main(){vec3 q=hom*vec3(g*1.06,1.); p=q.xy/q.z; float z=alt(p); hs=z/kz+h0; gl_Position=vp*vec4(p,-h0*kz-(z+h0*kz)*3.2,1.);}"      # el relieve boca abajo respecto al nivel del mar, estirado para que unas laderas suaves también se reflejen
 REF_F = """
 #version 330
 in vec2 p; in float hs; out vec4 o; uniform sampler2D cA,cB,cC; uniform vec4 uA,uB,uC; uniform float wA,dim;
@@ -420,6 +421,7 @@ class Engine:
             for n in g["who"]:
                 if hit(s.geom(n, simple).bounds) or g.get("off"): line(("b", n, simple), lambda: s.contorno(s.geom(n, simple), simple), g.get("ecol", g["col"]), g["edge"], g["wpx"], g["lift"] * 1.004, cap=1, tapa=.0035 if g["lift"] < 1e-3 else 0.)
         s.set(s.pl, org=org)
+        import nave; nave.pinta(s, v, [q for q in fr.naves if q.get("bajo")], cm); c.disable(moderngl.DEPTH_TEST)
         for q in fr.lines:
             u_ = v.w
             if q.get("halo", 1) == 2:      # resplandor: máximo en vez de mezcla, así los tramos cortos no se acumulan
@@ -428,7 +430,7 @@ class Engine:
             line(q["key"], q["make"], q["col"], q["a"], q["w"], q["lift"], q["dash"] and (q["dash"] * u_, q["duty"], q["ph"] * u_, 0), q["rng"], 1, False)
         s.aire(v, fr, cm)
         if fr.naves:
-            import nave; nave.pinta(s, v, fr.naves, cm, k)
+            nave.pinta(s, v, [q for q in fr.naves if not q.get("bajo")], cm)
         c.disable(moderngl.DEPTH_TEST); right = (math.cos(v.b), -math.sin(v.b))
         def dibuja(q, op=1.):
             (tx, wh, ex) = q["tex"]; tx.use(8); hgt = q["size"] / ex; sz = (hgt * wh[0] / wh[1], hgt); md = q["mode"]
@@ -441,13 +443,25 @@ class Engine:
         for q in fr.sprites:
             if q["mode"] == 2: dibuja(q, fr.fade)
         return np.frombuffer(s.fo.read(components=3, alignment=1), np.uint8).reshape(s.sal[1], s.sal[0], 3)[::-1]
+    PASO = 2. ** 4.3 / 540      # ancho del halo de la orilla, en fracción de pantalla: el mismo con cualquier zoom
+    def tono(s):
+        """color del mar de todo el mundo en una sola textura: sale de la profundidad, muy suavizada, y se usa igual de lejos que de cerca"""
+        if not hasattr(s, "_tono"):
+            p = f"{geo.CACHE}/tono1.npy"
+            if not os.path.exists(p):
+                h = geo.mosaic("te", 4, 0, 0, 4096, 4096).astype(np.float32); G = lambda a, r: cv2.GaussianBlur(a, (0, 0), r); m = (h < -2).astype(np.float32); q = np.zeros_like(h); w = np.zeros_like(h)
+                for r, k in ((3, 1.), (12, .02), (50, .0004)): g = G(m, r); q += k * G(np.minimum(h, 0) * m, r); w += k * g
+                d = np.where(w > 1e-7, q / np.maximum(w, 1e-7), -60); P = [-7000, -4500, -2500, -900, -200, 0]; C = np.array([(10, 33, 52), (11, 36, 56), (13, 40, 61), (15, 45, 67), (17, 50, 73), (19, 54, 77)], np.float32)
+                np.save(p, np.clip(np.dstack([G(np.interp(d, P, C[:, i]).astype(np.float32), 2) for i in range(3)]) * 64, 0, 65535).astype(np.uint16))
+            a = np.load(p); s._tono = s.c.texture((4096, 4096), 3, (a.astype(np.float32) / 64 / 255).astype("f2").tobytes(), dtype="f2"); s._tono.filter = (moderngl.LINEAR, moderngl.LINEAR); s._tono.repeat_y = False
+        return s._tono
     def mar(s, v, fr, cm, t):
         """datos del agua: dos escalas de oleaje que se relevan con el zoom (ancladas al mapa) y, con la cámara inclinada, el reflejo del relieve"""
         c = s.c; grz = ss(v.p, math.radians(10), math.radians(34)); n = math.log2(95 / v.w); i = math.floor(n); u = n - i; u = u * u * (3 - 2 * u); r = []
         for j, a in ((i, 1 - u), (i + 1, u)): F = 2. ** j; r.append((v.x * F % 2048., v.y * F % 2048., v.w * F, a))
         s.frf.use(); s.frf.clear(0, 0, 0, 0, depth=1)
         if grz > .01: c.enable(moderngl.DEPTH_TEST); c.disable(moderngl.BLEND); s.set(s.prf, hA=3, hB=4, hC=5, cA=0, cB=1, cC=2, hom=v.hom, dim=fr.dim, **{k: cm[k] for k in ("h0", "uA", "uB", "uC", "wA", "kz", "vp")}); s.vrf.render()
-        s.trf.use(10); s.fm.use(); return dict(trf=10, marx=fr.marx, grz=grz, baj=fr.bajos, lodm=4.3 + math.log2(s.res[0] / 540) * .9, wv0=r[0], wv1=r[1], tam=tuple(map(float, s.res)))
+        s.trf.use(10); s.tono().use(16); s.fm.use(); return dict(trf=10, marx=fr.marx, grz=grz, baj=fr.bajos, apag=fr.apag, paso=s.PASO, tono=16, wv0=r[0], wv1=r[1], tam=tuple(map(float, s.res)))
     def pos(s, v, lon, lat, z, h0):
         """lon/lat y altura en grados -> unidades de cuadro"""
         return np.stack(np.broadcast_arrays((geo.mx(lon) - v.x) / v.w, -(geo.my(lat) - v.y) / v.w, z / 360 / v.w - h0 * v.kz), -1).astype("f4")
@@ -524,7 +538,7 @@ class Engine:
 
 class Frame:
     """lo que una escena pide dibujar en un instante"""
-    def __init__(s, e, v): s.e, s.v, s.groups, s.lines, s.sprites = e, v, [], [], []; s.marx, s.bajos = 0., 1.; s.dim, s.desat, s.borders, s.fade, s.noche = .72, .25, .30, 1., 0.; s.capa, s.aire = [0., 0., 0., 0.], []; s.mer, s.lado, s.amer, s.naves, s.hoja = [], (0., 0., 0.), 0., [], None; s.nivel, s.vacia, s.torre, s.olas, s.seca = 0., 0., 0., 0., 0.
+    def __init__(s, e, v): s.e, s.v, s.groups, s.lines, s.sprites = e, v, [], [], []; s.marx, s.bajos, s.apag = 0., 1., 0.; s.dim, s.desat, s.borders, s.fade, s.noche = .72, .25, .30, 1., 0.; s.capa, s.aire = [0., 0., 0., 0.], []; s.mer, s.lado, s.amer, s.naves, s.hoja = [], (0., 0., 0.), 0., [], None; s.nivel, s.vacia, s.torre, s.olas, s.seca = 0., 0., 0., 0., 0.
     def grupo(s, who, k=1., lift=0., col=AMBAR, edge=None, w=3.4, on=None): s.groups.append(dict(who=who.split() if isinstance(who, str) else who, k=k, lift=lift, col=col, edge=k if edge is None else edge, wpx=w, on=min(1, k * 1.0) if on is None else on))
     def linea(s, key, pts, col=BLANCO, a=1., w=6, dash=.026, duty=.58, ini=0., fin=1., lift=0., ph=0., halo=1):
         """pts en lon/lat; ini..fin = tramo visible"""
