@@ -1,7 +1,7 @@
 # En este país todavía es 2019
 Vídeo vertical 9:16 para @geomad.mapas sobre los calendarios del mundo, a partir del mapa Dhnkdk1D4UD (con sus errores corregidos: `fuentes.md`). Texto para la voz: `guion_tts.txt`.
 
-**Estado:** versión ligera con voz provisional (Piper). Voz del autor recibida y sincronizada (1:45). Pendiente: que el autor elija el estilo de dibujo del mapa (`ESTILO=1..4`, `src/dibujo.py`; 0 = realista) y repetir la ligera.
+**Estado:** versión ligera con voz provisional (Piper). Voz del autor recibida y sincronizada (1:45). El autor eligió «países de colores» con la paleta del post original (`ESTILO=5`, por defecto, en `src/dibujo.py`; 0 = realista, 1–4 = los otros bocetos). Pendiente: su visto bueno a la ligera antes de la final.
 
 ```
 pip install moderngl opencv-python-headless shapely scikit-image rasterio pyproj piper-tts; apt-get install -y libegl1 libegl-mesa0 libgl1-mesa-dri

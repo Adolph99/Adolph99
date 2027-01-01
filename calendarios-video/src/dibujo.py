@@ -1,10 +1,23 @@
-"""Aspecto de dibujo animado del mapa (solo de este vídeo). ESTILO: 0 realista · 1 plano · 2 cómic · 3 países de colores · 4 relieve animado. Cambia el sombreador del motor; la geografía es la misma."""
+"""Aspecto de dibujo animado del mapa (solo de este vídeo). ESTILO: 0 realista · 1 plano · 2 cómic · 3 países de colores · 4 relieve animado · 5 países de colores con la paleta elegida por el autor (la del post de @maven.mapping): fondo casi negro y un color por calendario. Cambia el sombreador del motor; la geografía es la misma."""
 import os
-E = int(os.environ.get("ESTILO", 0)); NOCHE = (.055, .10, .20)
+E = int(os.environ.get("ESTILO", 5)); NOCHE = (.03, .03, .05) if E == 5 else (.055, .10, .20)
+c_ = lambda r, g, b: (r / 255, g / 255, b / 255)      # tonos medidos en la leyenda del post
+GREG, TINTA = c_(54, 146, 109), c_(12, 11, 17)
+CAL = {"ETH": c_(150, 94, 159), "THA": c_(169, 198, 70), "NPL": c_(202, 154, 44), "IRN": c_(220, 228, 80), "JPN": c_(120, 68, 176), "PRK": c_(228, 55, 57), "TWN": c_(187, 87, 89), "MMR": c_(1, 71, 167), "BGD": c_(72, 194, 199), "IND": c_(63, 178, 65), "BTN": c_(207, 65, 141), "CHN": c_(143, 88, 111), "ISR": c_(42, 40, 105)}
+ISLAM = c_(224, 187, 119); cal = lambda c, H=(): CAL.get(c) or (ISLAM if c in H else GREG); claro = lambda c, k=.45: tuple(q + (1 - q) * k for q in c)
 #          borde del mundo (color, fuerza, grosor)     borde del país protagonista
-BORDE = {1: ((1., 1., 1.), .90, 2.8), 2: (NOCHE, 1., 4.6), 3: ((1., 1., 1.), 1., 3.4), 4: ((1., .98, .90), .75, 2.4)}.get(E)
-PROTA = {1: ((1., 1., 1.), 6.5), 2: (NOCHE, 9.), 3: (NOCHE, 7.5), 4: ((1., 1., 1.), 6.5)}.get(E)
+BORDE = {1: ((1., 1., 1.), .90, 2.8), 2: (NOCHE, 1., 4.6), 3: ((1., 1., 1.), 1., 3.4), 4: ((1., .98, .90), .75, 2.4), 5: ((.80, .93, .88), .50, 1.9)}.get(E)
+PROTA = {1: ((1., 1., 1.), 6.5), 2: (NOCHE, 9.), 3: (NOCHE, 7.5), 4: ((1., 1., 1.), 6.5), 5: ((1., 1., 1.), 4.6)}.get(E)
 PASTEL = [(.98, .66, .55), (.99, .82, .48), (.66, .84, .55), (.86, .73, .58), (.80, .68, .90), (.96, .72, .80)]
+DIB5 = """
+{
+ vec4 q=textureLod(tbase,u,0.); float tie=smoothstep(.35,.65,q.a); vec3 K=q.rgb/max(q.a,.02); float act=clamp(tk*2.1,0.,1.);
+ K*=mix(dim,1.,act); K=mix(K,tn*1.02+.012,act); K*=.55+.45*shG;
+ vec4 g2=textureLod(tbase,u,3.2),g4=textureLod(tbase,u,4.8),g6=textureLod(tbase,u,6.2);      // resplandor de la costa con el color de cada país
+ vec3 M=vec3(.040,.038,.056); float la=degrees(atan(sinh(3.14159265*(1.-2.*(gq.y-p.y*gq.z))))),lo=(gq.x+p.x*gq.z)*360.; vec2 r=abs(fract(vec2(lo,la)/15.+.5)-.5)*15./(fwidth(vec2(lo,la))+1e-6)*tpx; M+=.040*(1.-smoothstep(.7,2.2,min(r.x,r.y)));
+ M+=(g2.rgb*.30+g4.rgb*.26+g6.rgb*.16)*mix(.55,1.,dim); K=mix(M,K,tie)+ad*(1.-act)*1.15; K*=1.-.6*bajo; k=K;
+}
+"""
 DIB = """
 {
  vec3 W0=vec3(.36,.78,.90),W1=vec3(.24,.68,.86),W2=vec3(.15,.56,.78),W3=vec3(.10,.46,.70); vec3 L0=vec3(.30,.62,.34),L1=vec3(.52,.76,.38),L2=vec3(.80,.82,.46),L3=vec3(.96,.84,.56),NV=vec3(.96,.98,1.);
@@ -64,8 +77,8 @@ def sombreador(fs, grupos):
     """añade a TER_F y TER_G lo que hace falta; sin estilo, los deja igual"""
     if not E: return fs, grupos
     def cambia(s, x, y): assert x in s, x; return s.replace(x, y, 1)
-    fs = cambia(fs, "//DEFS", f"//DEFS\n#define EST {E}"); fs = cambia(fs, "tk=0.,bajo=0.,lz=0.;", "tk=0.,bajo=0.,lz=0.,tierra=0.,cos3=0.,cos5=0.;"); fs = cambia(fs, " {float som=0.,zr=", " float shG=sh;\n {float som=0.,zr=")
-    fs = cambia(fs, " float d=length(vec3(p,z)-eye)", DIB + " float d=length(vec3(p,z)-eye)"); i = fs.index(" float d=length(vec3(p,z)-eye)"); fs = fs[:i] + " o=vec4(k,1.);}\n"
+    fs = cambia(fs, "//DEFS", f"//DEFS\n#define EST {E}\nuniform sampler2D tbase;"); fs = cambia(fs, "tk=0.,bajo=0.,lz=0.;", "tk=0.,bajo=0.,lz=0.,tierra=0.,cos3=0.,cos5=0.;"); fs = cambia(fs, " {float som=0.,zr=", " float shG=sh;\n {float som=0.,zr=")
+    fs = cambia(fs, " float d=length(vec3(p,z)-eye)", (DIB5 if E == 5 else DIB) + " float d=length(vec3(p,z)-eye)"); i = fs.index(" float d=length(vec3(p,z)-eye)"); fs = fs[:i] + " o=vec4(k,1.);}\n"
     grupos = cambia(grupos, " any=max(any,m*tint[I_].a);", " tierra=max(tierra,m); cos3+=b3; cos5+=b5; any=max(any,m*tint[I_].a);"); return fs, grupos
 def colores(paises, geo):
     """reparto de colores sin que dos vecinos repitan (estilo 3)"""

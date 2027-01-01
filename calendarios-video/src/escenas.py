@@ -12,8 +12,10 @@ mez = lambda a, b, k: tuple(li(p, q, k) for p, q in zip(a, b))
 OROV, ORO, PIZ, ROJ, LUNA = (1.75, 1.18, .22), (1., .70, .16), (.34, .46, .60), (.88, .16, .11), (.04, .42, 1.30)
 BL, OR, CEL, GRIS = (.97, .96, .93), (1., .80, .40), (.66, .84, 1.), (.72, .78, .86)
 MUNDO = [c for c in geo.countries() if c not in ("ATA", "_CAS")]
-HIJRI = "SAU YEM OMN ARE QAT BHR KWT IRQ JOR SYR EGY LBY TUN DZA MAR MRT SDN SOM DJI PAK AFG".split()      # mayoría musulmana: aquí el calendario islámico marca las fiestas (no es su calendario civil único)
+HIJRI = "SAU YEM OMN ARE QAT BHR KWT IRQ JOR SYR EGY LBY TUN DZA MAR MRT SDN SOM DJI PAK AFG ESH PSE".split()      # mayoría musulmana: aquí el calendario islámico marca las fiestas (no es su calendario civil único)
 COLOR = dibujo.colores(geo.countries(), geo) if dibujo.E == 3 else {}
+if dibujo.E == 5: OR, ORO, OROV, LUNA = (1., 1., 1.), (1., 1., 1.), (1., 1., 1.), dibujo.ISLAM
+BASE = {c: dibujo.cal(c, HIJRI) for c in MUNDO} if dibujo.E == 5 else None; GREG = [c for c in MUNDO if BASE and BASE[c] == dibujo.GREG]
 # ---------- momentos ----------
 T = dict(avion=A("subirte"), dd=A("2019."), eti=A("en Etiopía todavía"), pais=A("Y hay un país"), m70=A("2570."), et2=A("Etiopía calculó"), jes=A("la fecha"), det=A("Por eso va entre"), tre=A("13 meses"), rel=A("su reloj"), sie=A("las siete"), una=A("es la una"),
     tai=A("El país del futuro"), tl=A("Tailandia. Cuenta"), bud=A("desde la muerte"), v543=A("nos lleva 543"), nep=A("Nepal va"), n83=A("2083."), ene=A("no cambia en enero"), abr=A("cambia en abril"), ira=A("En Irán"), i05=A("1405."), med=A("no llega a medianoche"), ins=A("llega en el instante"), pri=A("la primavera"),
@@ -67,9 +69,15 @@ def _curva(a, b, h, n=90): return [(li(a[0], b[0], u), li(a[1], b[1], u) + h * m
 VUELO = _curva(BOG, ADD, 13)
 MAPA = [("2019", 39.5, 8.6), ("1448", 44.5, 23.6), ("1405", 54.5, 32.4), ("2083", 83.5, 29.3), ("9", 138.6, 36.9), ("2570", 101.5, 14.5)]      # años del plano final
 NY, NP = 425, 190      # contador: altura y cuerpo
+def acento(t):
+    """con la paleta del post, los rótulos destacados van en el color (aclarado) del calendario del que se habla"""
+    c = [(-9, "ETH"), (T["pais"] + .6, "THA"), (T["et2"], "ETH"), (T["tai"] + .2, "THA"), (T["nep"], "NPL"), (T["ira"], "IRN"), (T["isl"], "SAU"), (T["jap"], "JPN"), (T["cor"], "PRK"), (T["ent"], "MEX"), (T["ult"], "THA")]
+    return dibujo.claro(dibujo.cal(next(q for a, q in reversed(c) if t >= a), HIJRI), .45)
 def pinta(f, t):
+    OR = acento(t) if dibujo.E == 5 else globals()["OR"]
     e = f.e; f.borders = 0.; f.dim, f.desat = .80, .12; f.fade = L(-.2, .0, t) * (1 - L(DUR - .55, DUR - .05, t)); G = {}; CAJAS.clear(); polvo(f, t, CAM); v = f.v
     def pon(who, k, lift=0., col=ORO, edge=None, ecol=None, w=3.2):
+        if dibujo.E == 5 and len(who) > 100 and k > 0: return      # el mundo ya lleva sus colores
         for c in (who.split() if isinstance(who, str) else who):
             if k > .004 or (edge or 0) > .01:
                 o = G.get(c); G[c] = g = dict(k=max(k, .003), lift=lift, col=col, ecol=ecol or mez(col, (1, 1, 1), .45), edge=k if edge is None else edge, wpx=w, on=min(1., max(k, .003)))
@@ -110,7 +118,7 @@ def pinta(f, t):
         s_ = v_(t, T["sie"] - .25, T["tai"] + .2, .35, .4); w_ = L(T["una"] - .1, T["una"] + .3, t); duo([("PARA TI", GRIS)], 300, 375, 54, s_, geo_=False); duo([("7:00", mez(BL, GRIS, w_))], 300, 480, 150, s_, geo_=False); duo([("ALLÍ", GRIS)], 706, 375, 54, s_ * w_, geo_=False); duo([("1:00", OR)], 706, 480, 150, s_ * w_, geo_=False); luz(*ADD, s_ * .8, 200)
     # ---------- 3 · Tailandia ----------
     if T["tai"] + .2 < t < T["nep"] + 1.6:
-        protagonista("THA", T["tl"] - .5, T["nep"] + 1.3); pill("TAILANDIA", 101.3, 15.1, 78, T["tl"] + .5, T["nep"] - .4); alto_("+543 AÑOS", T["v543"] + .2, T["nep"] - .3, y=575, px=84); [aro(101.3, 15.2, T["bud"] + .5 * n, 560, OR, 1.5) for n in range(3)]
+        protagonista("THA", T["tl"] - .5, T["nep"] + 1.3); pill("TAILANDIA", 101.3, 14.4, 78, T["tl"] + .5, T["nep"] - .4); alto_("+543 AÑOS", T["v543"] + .2, T["nep"] - .3, y=575, px=84); [aro(101.3, 15.2, T["bud"] + .5 * n, 560, OR, 1.5) for n in range(3)]
     # ---------- 4 · Nepal ----------
     if T["nep"] < t < T["ira"] + 1.6:
         protagonista("NPL", T["n83"] - .5, T["ira"] + 1.3); pill("NEPAL", 84.9, 29.9, 76, T["n83"] + .15, T["ene"] + .1); x = L(T["abr"] - .05, T["abr"] + .35, t); a = v_(t, T["ene"] - .1, T["ira"] + .2, .35, .4); duo([("ENERO", mez(BL, (.58, .63, .70), x))], 350, 575, 78, a * (1 - .25 * x), geo_=False); duo([("ABRIL", OR)], 654, 575, 78, a * x, geo_=False)
@@ -126,7 +134,7 @@ def pinta(f, t):
         k = L(T["isl"] + .5, T["isl"] + 1.5, t) * (1 - L(T["jap"] + .2, T["jap"] + 1.1, t)); pon(HIJRI, .66 * k, 0, LUNA, edge=.9 * k, w=2.); alto_("CALENDARIO ISLÁMICO", T["isl"] + .7, T["once"] - .2, y=570, px=70); alto_("11 DÍAS MÁS CORTO", T["once"], T["d30"] - .25, y=570, px=78); alto_([("2030: ", BL), ("2 RAMADANES", OR)], T["d30"], T["jap"] + .2, y=570, px=78)
     # ---------- 8 · Japón ----------
     if T["jap"] < t < T["cor"] + 1.8:
-        protagonista("JPN", T["j9"] - .7, T["cor"] + 1.3); pill("JAPÓN", 131.0, 39.2, 88, T["j9"] + .5, T["cor"] + .05); k = v_(t, T["emp"] + .3, T["cor"] + .15, .3, .3); numero("1", k, BL); aro(139.75, 35.7, T["emp"] + .3, 560, OR, 1.3); aro(139.75, 35.7, T["emp"] + .7, 560, OR, 1.3); alto_("EMPERADOR NUEVO, AÑO 1", T["emp"] + .4, T["cor"] + .15, y=570, px=70)
+        protagonista("JPN", T["j9"] - .7, T["cor"] + 1.3); pill("JAPÓN", 132.5, 39.6, 88, T["j9"] + .5, T["cor"] + .05); k = v_(t, T["emp"] + .3, T["cor"] + .15, .3, .3); numero("1", k, BL); aro(139.75, 35.7, T["emp"] + .3, 560, OR, 1.3); aro(139.75, 35.7, T["emp"] + .7, 560, OR, 1.3); alto_("EMPERADOR NUEVO, AÑO 1", T["emp"] + .4, T["cor"] + .15, y=570, px=70)
     # ---------- 9 · Corea del Norte ----------
     if T["cor"] < t < T["ent"] + 1.8:
         d = L(T["des"] + .1, T["des"] + 1.6, t); protagonista("PRK", T["cor"] + .3, T["ent"] + 1.3, 0., mez(OROV, PIZ, .8 * d)); pill("COREA DEL NORTE", 127.3, 40.3, 70, T["cor"] + 1.1, T["ent"] - .05); numero("113", v_(t, T["fun"], T["ent"] + .1, .4, .5) * (1 - .97 * d), OR); alto_("1912 = AÑO 1", T["fun"] + .5, T["c24"] - .1, y=575, px=78); alto_("2024", T["c24"], T["ent"] + .1, y=575, px=100)
@@ -144,4 +152,13 @@ def pinta(f, t):
         for c, g in G.items():
             a = min(1., g["k"] / .5); g["ecol"] = mez(dibujo.BORDE[0], dibujo.PROTA[0], a); g["wpx"] = li(dibujo.BORDE[2], dibujo.PROTA[1] if g["wpx"] > 2.5 else dibujo.BORDE[2] * 1.2, a); g["edge"] = max(g["edge"], dibujo.BORDE[1])
             if dibujo.E == 3: col = g["col"]; col = (1., .72, .10) if col[0] > 1.2 else (.30, .42, .92) if col[2] > 1.2 else col; g["col"] = mez(dibujo.PASTEL[COLOR[c]], col, a); g["k"] = .9
+    if dibujo.E == 5:
+        k = L(T["ent"] + .3, T["nos"] + .2, t) * (1 - L(T["mon"] - .2, T["mon"] + .8, t)) + L(T["cta"] + .6, T["pico"] + .6, t) * (1 - L(T["ult"] + .3, T["ult"] + 1.3, t))
+        if k > .01: [G[c].update(k=.8 * k, on=1.) for c in GREG]
+        f.base = dict(BASE)
+        if t > T["ult"]: [g.update(wpx=min(g["wpx"], 2.2)) for g in G.values()]
+        if T["afg"] - 3 < t < T["isl"]: f.base["AFG"] = mez(dibujo.CAL["IRN"], dibujo.ISLAM, L(T["lun"], T["lun"] + .8, t))      # antes usaba el mismo calendario que Irán
+        for c, g in G.items(): g["col"] = f.base[c] if g["k"] > .01 else dibujo.GREG
+        if T["cor"] < t < T["ent"] + 1.8: q = L(T["des"] + .1, T["des"] + 1.6, t) * (1 - L(T["ent"] + .3, T["ent"] + 1.6, t)); f.base["PRK"] = G["PRK"]["col"] = mez(dibujo.CAL["PRK"], dibujo.GREG, q)      # su cuenta desaparece
+        f.dim = 1 - .36 * min(1., max(g["k"] for g in G.values()) / .62) * (1 - min(1, k))
     f.groups = _agrupa(G)
