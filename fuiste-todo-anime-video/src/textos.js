@@ -3,13 +3,13 @@ import {F} from './tiempos.js';
 const s = (a, b, x) => {x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x);};
 /** El resaltado (*…*) puede seguir en la línea siguiente. */
 const lineas = q => {let on = false; return q.split('|').map(l => {const r = []; let esp = true; l.split('*').forEach((p, i) => {if (i) on = !on; if (!p) return; p.trim().split(' ').forEach((w, j) => {if (w) r.push({x: w, c: on, pega: !j && !esp && !p.startsWith(' ')});}); esp = p.endsWith(' ');}); return r;});};
-const SUB = F.map(([a, b, x]) => [a, b, lineas(x)]), CX = 502, CY = 1255, TAM = 72, ALTO = 90;
+const SUB = F.map(([a, b, x, p]) => [a, b, lineas(x), p]), CX = 502, CY = 1255, TAM = 72, ALTO = 90;
 export function textos(g, W, H, t) {
   const k = W / 1080; g.save(); g.scale(k, k); g.textBaseline = 'alphabetic'; g.textAlign = 'left';
-  for (const [i, [a, b, L]] of SUB.entries()) {
+  for (const [i, [a, b, L, piensa]] of SUB.entries()) {
     const fin = Math.min(b + .2, (SUB[i + 1]?.[0] ?? 1e9) - .05); if (t < a - .1 || t > fin) continue; const al = s(a - .1, a + .15, t) * (1 - s(fin - .2, fin, t)), d = (b - a) * .55;
     const som = g.createLinearGradient(0, 860, 0, 1920); for (let j = 0; j <= 12; j++) som.addColorStop(j / 12, `rgba(8,5,18,${(.55 * al * s(0, .55, j / 12)).toFixed(3)})`); g.fillStyle = som; g.fillRect(0, 860, 1080, 1060);
-    const F0 = c => `${c ? 'italic 600' : '500'} ${TAM}px Fraunces`; let tot = 0; for (const l of L) for (const p of l) {g.font = F0(p.c); p.w = g.measureText(p.x).width; tot += p.x.length + 1;}
+    const F0 = c => `${c ? 'italic 600' : piensa ? 'italic 500' : '500'} ${TAM}px Fraunces`; let tot = 0; for (const l of L) for (const p of l) {g.font = F0(p.c); p.w = g.measureText(p.x).width; tot += p.x.length + 1;}
     g.font = F0(false); const e = g.measureText(' ').width, ancho = l => l.reduce((q, p, j) => q + p.w + (j && !p.pega ? e : 0), 0), z = Math.min(1, 800 / Math.max(...L.map(ancho))); let n = 0, y = CY - (L.length - 1) * ALTO / 2;
     for (const l of L) {let x = -ancho(l) / 2; g.save(); g.translate(CX, y); g.scale(z, z); l.forEach((p, j) => {if (j && !p.pega) x += e; const t0 = a + n / tot * d; n += p.x.length + 1; const q = s(t0 - .08, t0 + .2, t); g.globalAlpha = q * al; g.font = F0(p.c); g.fillStyle = p.c ? '#ffc98a' : '#fff8ee'; g.shadowColor = 'rgba(8,5,18,.9)'; g.shadowBlur = 28 * k; g.lineJoin = 'round'; g.lineWidth = 8; g.strokeStyle = 'rgba(16,10,30,.72)'; g.strokeText(p.x, x, (1 - q) * 8); g.shadowBlur = 5 * k; g.fillText(p.x, x, (1 - q) * 8); x += p.w;}); g.restore(); y += ALTO;}
   }

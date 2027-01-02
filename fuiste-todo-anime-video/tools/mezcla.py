@@ -23,6 +23,10 @@ for c in (8.24, 13.03, 17.83, 22.63, 28.97): pon(lee('sfx/foto.ogg'), c-.02, -9)
 def mar(d, f): T = np.arange(S(d))/SR; return filt(filt(ruido(d), 900, 'low'), 90, 'high')*(.35+.65*(.5+.5*np.sin(2*np.pi*.27*T+f))**2)[:, None]
 pon(tramo(mar(4.97, 1), 0, 4.97, .2, .2), 0, -24); pon(tramo(mar(14.4, 0), 28.97, 43.37, .2, .4), 28.97, -25); pon(tramo(filt(mar(4.8, 2), 350, 'low'), 43.37, 48.17, .2, .4), 43.37, -29)
 v = filt(lee('sfx/viento.ogg'), 1400, 'low'); pon(tramo(v[S(8):], 19.37, 22.7), 19.37, -25); pon(tramo(v[S(12):], 48.17, 52.97, .4, .2), 48.17, -28); pon(tramo(v[S(3):], 52.97, 57.6, .3, 1.5), 52.97, -23)
+# ella se va por la pasarela: pasos sobre la madera y las ruedas de la maleta, cada vez más lejos
+PASOS = (37.2, 37.75, 38.3, 38.8)
+for i, c in enumerate(PASOS): pon(filt(lee(f'sfx/paso{i%2+1}.ogg'), 2600, 'low'), c, -19-1.8*i, .15+.1*i)
+T = np.arange(S(1.95))/SR; rue = filt(filt(ruido(1.95), 1300, 'low'), 180, 'high')*(.55+.45*(np.sin(2*np.pi*9.5*T) > .75))[:, None]; pon(tramo(rue, 0, 1.95, .06, .5)*np.interp(T, [0, 1.95], [1, .5])[:, None], 37.0, -27, .3)
 # estuche: se cierra a su espalda, se cierra al entrar ella, se abre cuando ya es tarde
 pon(lee('sfx/caja.ogg'), 4.02, -13); pon(lee('sfx/caja.ogg'), 26.95, -17); pon(lee('sfx/caja.ogg'), 42.15, -18); pon(lee('sfx/puerta.ogg'), 26.15, -14, .3)
 r = filt(filt(ruido(4.8), 500, 'high'), 7000, 'low'); pon(tramo(r, 14.57, 19.3, .15, .5)*np.interp(np.arange(S(4.73))/SR, [0, 3.2, 3.5, 4.73], [1, 1, .35, .3])[:, None], 14.57, -21)
