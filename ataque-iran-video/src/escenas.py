@@ -19,7 +19,7 @@ g = type("T", (), dict(isla=A("esta isla"), casi=A("Casi diez"), lejos=A("Y a ca
  resp=A("Irán respondió"), cis=A("contra Israel"), cgo=A("contra países"), ara=A("Arabia"), cinco=A("cinco."), que=A("¿Qué viene"), eeuu=A("Estados Unidos habla"), ysen=A("Y Trump ya"), pick=A("la montaña"), sosp=A("donde se"), bajo=A("bajo tierra."),
  pero=A("Pero lo"), orm=A("el estrecho"), antes=A("Antes de"), quinta=A("quinta"), barril=A("El barril"), nov=A("noventa"), ysi=A("Y si"), cien=A("cien."), ult=A("Quedan tres"), q1=A("Si el líder"), q2=A("Si el petróleo"), q3=A("Y quién")))
 I1, I2 = GOLPES
-FA, MAS, TEH, FOR, NAT, PIC, CAP, FLO = capas.FARSI, (59.606, 36.297), (51.395, 35.700), (50.996, 34.885), (51.727, 33.724), (51.713, 33.690), (-77.0091, 38.8899), (-80.037, 26.677)
+FA, MAS, TEH, FOR, NAT, PIC, CAP, FLO = capas.FARSI, (59.606, 36.297), (51.395, 35.700), (50.996, 34.885), (51.7285, 33.7245), (51.711, 33.7052), (-77.0091, 38.8899), (-80.037, 26.677)
 def _suave(Q):
     Q = np.array(Q, float); Q = np.vstack([2 * Q[0] - Q[1], Q, 2 * Q[-1] - Q[-2]]); r = []
     for i in range(1, len(Q) - 2):
@@ -45,11 +45,11 @@ CAM_ = [
  (g.trump + .6, -81.5, 28.6, 13, 0, 0), (g.inmi + .2, -81.2, 28.4, 11.5, 0, 0, "l"), *_sigue(),
  (g.mar + 1.4, 59.6, 24.7, 9.5, 40, 0), (g.tom + .3, 59.2, 25.2, 9.2, 42, 4, "l"), (g.aire + 1.3, 53.6, 29.6, 12.5, 32, 8), (g.cieg + .7, 53.2, 30.1, 11.8, 32, 4, "l"), (g.isr + .3, 41.6, 31.6, 25.5, 0, 0), (g.big - .35, 41.9, 31.7, 24.5, 0, 0, "l"),
  (g.salio - .05, FA[0] - .003, FA[1] + .001, .036, 34, 38), (I2 + .9, FA[0], FA[1] + .003, .031, 46, 22, "l"), (g.base + .7, FA[0], FA[1] + .003, .034, 46, 16, "l"), (g.golfo + 1.1, 51.3, 27.6, 9.4, 0, 0), (g.dice + .2, 51.3, 27.9, 9.0, 0, 0, "l"),
- (g.golp + .6, FOR[0], FOR[1] - .006, .110, 54, 158), (g.media - .2, FOR[0], FOR[1] - .006, .096, 57, 172, "l"), (g.prov - .1, 53.9, 32.3, 22.5, 0, 0), (g.mash - .1, 53.9, 32.4, 21.3, 0, 0, "l"),
+ (g.golp + .6, FOR[0], FOR[1] + .018, .110, 54, 158), (g.media - .2, FOR[0], FOR[1] + .017, .096, 57, 172, "l"), (g.prov - .1, 53.9, 32.3, 22.5, 0, 0), (g.mash - .1, 53.9, 32.4, 21.3, 0, 0, "l"),
  (g.blanco - .1, MAS[0], MAS[1], .40, 32, -10), (g.padre - .2, MAS[0], MAS[1], .34, 37, 0, "l"), (g.mataron + .9, TEH[0], TEH[1], .42, 30, 0), (g.calc - .2, TEH[0], TEH[1], .37, 34, 8, "l"),
  (g.calc + 1.5, MAS[0], MAS[1], .78, 24, 0), (g.porq - .2, MAS[0], MAS[1], .68, 30, 10, "l"), (g.aseg + .6, -96.5, 33, 66, 0, 0), (g.niega - .9, -95.5, 33.4, 61, 0, 0, "l"), (g.niega + .9, 53.9, 32.3, 25, 0, 0), (g.dem + .5, 53.9, 32.4, 24, 0, 0, "l"), (g.dem + 2.3, CAP[0], CAP[1], .115, 42, 12), (g.resp - .5, CAP[0], CAP[1], .092, 47, 26, "l"),
  (g.resp + 1.2, 42.0, 30.2, 27.0, 0, 0), (g.cgo + .3, 42.2, 29.9, 26.3, 0, 0, "l"), (g.ara + .6, 48.4, 27.3, 13.5, 24, 0), (g.cinco + .5, 48.3, 27.0, 12.8, 27, 0, "l"), (g.eeuu + .1, 53.9, 32.3, 22.5, 0, 0), (g.ysen, 53.8, 32.4, 21.4, 0, 0, "l"),
- (g.pick + .5, PIC[0] + .004, PIC[1] + .008, .105, 55, 30), (g.bajo + .5, PIC[0] + .003, PIC[1] + .008, .088, 59, 48, "l"), (g.orm + .2, 56.35, 26.45, 3.1, 30, 0), (g.barril - .2, 56.40, 26.40, 2.7, 36, 10, "l"), (g.cien + .6, 56.45, 26.35, 2.45, 40, 16, "l"),
+ (g.pick + .5, PIC[0] + .004, PIC[1] + .005, .066, 44, -14), (g.bajo + .5, PIC[0] + .003, PIC[1] + .005, .056, 50, 2, "l"), (g.orm + .2, 56.35, 26.45, 3.1, 30, 0), (g.barril - .2, 56.40, 26.40, 2.7, 36, 10, "l"), (g.cien + .6, 56.45, 26.35, 2.45, 40, 16, "l"),
  (g.q1 - .2, 56.2, 33.6, 23.5, 0, 0), (g.q3 - .3, 56.0, 33.5, 22.5, 0, 0, "l"), (g.q3 + 1.5, 49.5, 29.5, 44, 0, 0), (DUR + .5, 49.0, 29.3, 48, 0, 0, "l")]
 assert all(a[0] < b[0] for a, b in zip(CAM_, CAM_[1:])), [(round(a[0], 2), round(b[0], 2)) for a, b in zip(CAM_, CAM_[1:]) if a[0] >= b[0]]
 CAM = Cam(CAM_)
@@ -203,7 +203,7 @@ def pinta(f, t):
         u_ = L(g.aseg - .2, g.aseg + .5, t) * (1 - L(g.niega - .3, g.niega + .5, t)); i_ = L(g.niega - .4, g.niega + .4, t) * (1 - L(g.dem + .6, g.dem + 1.4, t)); pon("USA", .34 * u_, AZUL, edge=.9 * u_, ecol=CEL, w=2.6); pon("IRN", .50 * i_, ROJ, edge=.9 * i_, ecol=(1., .80, .70))
         pill("TRUMP ACUSA", -97.5, 39.5, 92, g.aseg + .3, g.niega - .5, BL); pill("IRÁN NIEGA", 53.9, 32.6, 92, g.niega + .4, g.dem + .5, BL)
     if g.dem < t < g.resp + .6:
-        alto_("JIM HIMES, CÁMARA DE EE. UU.", g.dem + 1.5, g.resp - .1, BL, 424, 56); a = v_(t, g.inf + .5, g.resp + .1, .45, .45); u = round(rec(g.inf + .8, g.nada + 1.4, t) * 44) / 44
+        alto_("CONGRESISTA JIM HIMES", g.dem + 1.5, g.resp - .1, BL, 424, 56); a = v_(t, g.inf + .5, g.resp + .1, .45, .45); u = round(rec(g.inf + .8, g.nada + 1.4, t) * 44) / 44
         if a > .01: f.dim = li(f.dim, .72, a); f.spr(e.img(("hoja", u), lambda: fx.hoja(u)), 0, 0, 700 * (.95 + .05 * out(t, g.inf + .5, .5)), a, 2, px=(502, 800), rot=-.035); CAJAS.append(("HOJA", 215, 470, 790, 1130, a))
     # ---------- 8 · la respuesta ----------
     if g.resp - .1 < t < g.que + 1.4:
@@ -213,14 +213,14 @@ def pinta(f, t):
     if g.que < t < g.pick + .9:
         z = 1 - L(g.pick - .5, g.pick + .2, t); k = L(g.que + .5, g.eeuu, t) * z; pon("IRN", .50 * k, ROJ, ecol=(1., .80, .70)); [chispa(q, g.eeuu + .35 + .27 * n, 74, z) for n, q in enumerate(AMP)]
     if g.pick - .6 < t < g.orm + .4:
-        mira_(PIC, g.pick + .2, g.pero + .5, 230); pill("MONTAÑA PICKAXE", *PIC, 72, g.pick + .3, g.pero + .3, BL, dy=-2.2); k = v_(t, g.sosp, g.pero + .4); punto_(NAT, k, CEL, 20); pill("NATANZ", *NAT, 52, g.sosp + .4, g.pero + .3, CEL, dy=-.95)
+        mira_(PIC, g.pick + .2, g.pero + .5, 230); pill("MONTAÑA PICKAXE", *PIC, 72, g.pick + .3, g.pero + .3, BL, dy=2.3); k = v_(t, g.sosp, g.pero + .4); punto_(NAT, k, CEL, 20); pill("NATANZ", *NAT, 52, g.sosp + .4, g.pero + .3, CEL, dy=-1.0)
     # ---------- 10 · Ormuz ----------
     if g.pero + .3 < t < g.q1 + .6:
-        z = v_(t, g.pero + .6, g.q1 + .2, .7, .7); al = L(g.ysi - .1, g.ysi + .7, t); raya("os", ORM_S, .55 * z, 0, 1, 3.4, mez(CEL, SAL, al), dash=.02, halo=False); raya("oe", ORM_E, .40 * z, 0, 1, 3.0, mez(CEL, SAL, al), dash=.02, halo=False)
+        z = v_(t, g.pero + .6, g.ult + .5, .7, .7); al = L(g.ysi - .1, g.ysi + .7, t); zr = z * (1 - .7 * v_(t, g.barril - .1, g.ult + .2, .4, .5)); raya("os", ORM_S, .55 * zr, 0, 1, 3.4, mez(CEL, SAL, al), dash=.02, halo=False); raya("oe", ORM_E, .40 * zr, 0, 1, 3.0, mez(CEL, SAL, al), dash=.02, halo=False)
         for Q, N, s_ in ((ORM_S, 9, 0), (ORM_E, 8, 1)):
-            for n in range(N): u = (n / N + .011 * (t - g.pero) * (1 - .0 * al) + .04 * s_) % 1; q = _n(Q, u); nave_("tanque", float(q[0]), float(q[1]), 150 * min(1.25, 2.9 / wd) * L(9, 4, wd), z * v_(u, 0, 1, .06, .06), rumbo(Q, u))
-        pill("ESTRECHO DE ORMUZ", 56.35, 26.0, 70, g.orm, g.barril - .1, BL, dy=-4.9); pill("IRÁN", 56.5, 27.3, 62, g.orm + .9, g.barril - .1, BL); pill("OMÁN", 56.28, 25.75, 54, g.orm + .6, g.barril - .1, BL, dy=.9)
-        a = v_(t, g.barril - .1, g.ult + .2, .4, .5); k = round(L(g.barril + .1, g.nov + .2, t) * 30) / 30; u = round(L(g.ysi + .6, g.cien + .1, t) * 40) / 40; f.dim = li(f.dim, .74, a)
+            for n in range(N): u = (n / N + .011 * (t - g.pero) * (1 - .0 * al) + .04 * s_) % 1; q = _n(Q, u); nave_("tanque", float(q[0]), float(q[1]), 112 * min(1.25, 2.9 / wd) * L(9, 4, wd), z * (1 - .72 * v_(t, g.barril - .1, g.ult + .2, .4, .5)) * v_(u, 0, 1, .06, .06), rumbo(Q, u))
+        pill("ESTRECHO DE ORMUZ", 56.35, 26.0, 70, g.orm, g.barril - .1, BL, dy=-4.9); pill("IRÁN", 56.6, 27.75, 62, g.orm + .9, g.barril - .1, BL); pill("OMÁN", 56.28, 25.75, 54, g.orm + .6, g.barril - .1, BL, dy=.9)
+        a = v_(t, g.barril - .1, g.ult + .2, .4, .5); k = round(L(g.barril + .1, g.nov + .2, t) * 30) / 30; u = round(L(g.ysi + .6, g.cien + .1, t) * 40) / 40; f.dim = li(f.dim, .40, a); f.desat = li(f.desat, .4, a)
         if a > .01: f.spr(e.img(("precio", k, u), lambda: fx.precio(k, u)), 0, 0, 560, a, 2, px=(502, 690)); CAJAS.append(("PRECIO", 115, 420, 890, 970, a)); duo([("BARRIL DE BRENT", BL)], 502, 1010, 56, a, geo_=False)
     # ---------- 11 · tres preguntas ----------
     if t > g.ult:

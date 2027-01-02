@@ -74,7 +74,7 @@ def precio(k, u):
         if raya:
             for i in range(-700, 900, 34): q.line([x - 120 + i, b, x - 120 + i + 500, b - 500], (*c, 190), 9)
             m = Image.new("L", im.size, 0); ImageDraw.Draw(m).rectangle([x - 120, y, x + 120, b - 3], fill=255); l.putalpha(Image.fromarray(np.minimum(np.asarray(l)[..., 3], np.asarray(m)))); ImageDraw.Draw(l).rectangle([x - 120, y, x + 120, b - 3], outline=(*c, 255), width=6)
-        im.alpha_composite(l); D = ImageDraw.Draw(im); f = F_(112); D.text((x - f.getlength(s) / 2, y - 132), s, (255, 255, 255, int(255 * min(1, k * 1.6))), f); f = F_(50); D.text((x - f.getlength(pie) / 2, b + 12), pie, (225, 228, 232, int(255 * min(1, k * 1.6))), f)
+        im.alpha_composite(l); D = ImageDraw.Draw(im); f = F_(112); D.text((x - f.getlength(s) / 2, y - 132), s, (255, 255, 255, int(255 * min(1, k * 1.6))), f); f = F_(64); D.text((x - f.getlength(pie) / 2, b + 8), pie, (225, 228, 232, int(255 * min(1, k * 1.6))), f)
     barra(300, 90.33, (240, 178, 66), k, False, "90,33 $", "31 DIC"); barra(700, 103, (226, 62, 42), u, True, "+100 $", "SI ESCALA"); return _sombrea(im, 9, .85)
 def insignia(iso, n=420, m=36):
     """bandera redonda con luz suave y sombra"""
