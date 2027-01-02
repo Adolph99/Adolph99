@@ -15,6 +15,8 @@ export function textos(g, W, H, t) {
   }
   g.restore();
 }
+/** Dónde y cuándo: letra a mano, arriba de la zona segura. */
+export const rotulo = (g, W, x, t, d, y = 412, cx = 502) => {d = Math.min(d, 2.7); const k = W / 1080, q = s(.12, .5, t) * (1 - s(d - .35, d - .05, t)); if (q <= 0) return; g.save(); g.scale(k, k); g.globalAlpha = q; g.font = '700 74px Caveat'; g.textAlign = 'center'; g.fillStyle = '#fff3dc'; g.shadowColor = 'rgba(8,5,18,.85)'; g.shadowBlur = 22 * k; for (let i = 0; i < 2; i++) g.fillText(x, cx, y - 8 * s(0, d, t)); g.restore();};
 /** Fogonazo y foto que cae en pantalla; a = segundos desde el clic. */
 export function instantanea(g, W, a, hoja, giro) {const k = W / 1080, e = 1 - Math.pow(1 - Math.min(1, a / .75), 3), w = 1120 + (700 - 1120) * e + 14 * a; g.save(); g.scale(k, k); g.translate(502, 850); g.rotate(giro * e); g.shadowColor = 'rgba(6,2,16,.6)'; g.shadowBlur = 50 * k; g.shadowOffsetY = 20 * k; g.imageSmoothingQuality = 'high'; g.drawImage(hoja, -w / 2, -w * .6, w, w * 1.2); g.restore();}
 export const fogonazo = (g, W, H, q) => {if (q > .004) {g.fillStyle = `rgba(255,252,242,${q.toFixed(3)})`; g.fillRect(0, 0, W, H);}};
