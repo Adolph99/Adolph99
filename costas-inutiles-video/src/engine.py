@@ -127,7 +127,7 @@ void main(){
  float tie=(1.-smoothstep(.0,.05,t.b-1.15*t.r))*ib*(1.-aleon)*(1.-pa.x);
  if(tie>.01){   // relieve por píxel: luz rasante a tres escalas, fondos de valle más oscuros y crestas más claras
   vec2 D=normalize(vec2(-.72,.69)); float lx=log2(max(uB.z*float(textureSize(hB,0).x)/1080.,.01)), lz_=0.,oc=0.,h_=hq(p,max(0.,lx));
-  for(int j=0;j<3;j++){float px=j==0?2.:j==1?6.:18.,e=px/1080.,lo=max(0.,lx+log2(px)-1.); lz_+=clamp((hq(p-D*e,lo)-hq(p+D*e,lo))*kz/(2.*e),-1.2,1.2)*(j==0?.36:j==1?.38:.18); oc+=clamp((.25*(hq(p+vec2(e,0.),lo)+hq(p-vec2(e,0.),lo)+hq(p+vec2(0.,e),lo)+hq(p-vec2(0.,e),lo))-h_)*kz/e*1.4,-.5,.9)*.34;}
+  for(int j=0;j<3;j++){float px=j==0?2.:j==1?6.:18.,e=px/1080.,lo=max(0.,lx+log2(px)-1.); float x1=hq(p+vec2(e,0.),lo),x0=hq(p-vec2(e,0.),lo),y1=hq(p+vec2(0.,e),lo),y0=hq(p-vec2(0.,e),lo); lz_+=clamp(dot(vec2(x0-x1,y0-y1),D)*kz/(2.*e),-1.2,1.2)*(j==0?.36:j==1?.38:.18); oc+=clamp((.25*(x0+x1+y0+y1)-h_)*kz/e*1.4,-.5,.9)*.34;}
   float q=clamp(1.+.60*lz_-.42*oc,.55,1.5); k*=mix(1.,q,tie*relv);
   // nitidez fina y grano del terreno (matas y pedregal a 11 y 24 m), solo cuando un píxel mide pocos metros
   vec3 b1=mix(texture(cB,b,1.6).rgb,texture(cA,a,1.6).rgb,ins(a)*wA); k+=clamp((t.rgb-b1)*.55,-.12,.12)*tie*relv;
