@@ -376,7 +376,7 @@ def TB_(f, t, xy):
     # ¿dólar u oro?
     b = ENQ - .25, 1e9
     if b[0] < t:
-        m = M(b[0], DUR + 9, "oscuro", 1, zoom=.10); d, g = L(DOLF, DOLF + .3, t), L(OROF, OROF + .3, t); ang = .05 * math.sin((t - ENQ) * 2.4) * (1 - d); ang = ang + .24 * d if t < OROF else TB.rebote(t, OROF, .24, -.24, 6, .16) if t < OROF + .75 else li(TB.rebote(t, OROF, .24, -.24, 6, .16), .10 * math.sin((t - OROF - .75) * 2.6), L(OROF + .75, OROF + 1.4, t))
+        m = M(b[0], DUR + 9, "oscuro", 1, zoom=.10); d, g = L(DOLF, DOLF + .3, t), L(OROF, OROF + .3, t); ang = .05 * math.sin((t - ENQ) * 2.4) * (1 - d); ang = ang + .24 * d if t < OROF else TB.rebote(t, OROF, .24, -.20, 6, .42) if t < OROF + .75 else li(TB.rebote(t, OROF, .24, -.20, 6, .42), .10 * math.sin((t - OROF - .75) * 2.6), L(OROF + .75, OROF + 1.4, t))
         m.brillo(X - 255, 800, 760, .45 * d * (1 - g), (.3, 1., .5)); m.brillo(X + 255, 800, 760, .45 * g, (1., .8, .35)); q1, q2 = pop(t, ENQ + .15, .4), pop(t, ENQ + .30, .4)
         TB.balanza(m, ang, lambda x, y: m.s(m.icono("dolar"), x, y - 92, 230 * max(.01, q1), min(1., q1), mez3((.75, .78, .76), (1.06, 1.1, 1.06), d * (1 - g))), lambda x, y: m.s(m.icono("pila"), x, y - 84, 220 * max(.01, q2), min(1., q2), mez3((.92, .90, .88), (1.1, 1.08, 1.04), g)))
 NOE = A("no en dólares:"); TB_ORO = tuple(q / 255 for q in TB.PLACA); mez3 = TB.mez

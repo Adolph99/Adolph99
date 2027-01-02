@@ -29,14 +29,15 @@ def _brillo(): X, Y = np.meshgrid(np.linspace(-1, 1, 160), np.linspace(-1, 1, 16
 def _mancha(): X, Y = np.meshgrid(np.linspace(-1, 1, 160), np.linspace(-1, 1, 160)); r = np.hypot(X, Y); return Image.fromarray((np.dstack([np.zeros((160, 160, 3)), .62 * np.clip(1 - r, 0, 1) ** 1.3]) * 255).astype(np.uint8), "RGBA")
 def _bola(): X, Y = np.meshgrid(np.linspace(-1, 1, 96), np.linspace(-1, 1, 96)); r = np.hypot(X, Y); k = np.clip(.86 + .30 * np.exp(-((X + .3) ** 2 + (Y + .35) ** 2) / .16), 0, 1); return Image.fromarray((np.dstack([np.repeat(k[..., None], 3, 2), np.clip((.92 - r) * 48 / 1.5, 0, 1)]) * 255).astype(np.uint8), "RGBA")
 def _liso(): return Image.new("RGBA", (16, 16), (255, 255, 255, 255))
-def _ocho(w, h, c): return [(c, 0), (w - c, 0), (w, c), (w, h - c), (w - c, h), (c, h), (0, h - c), (0, c)]
 def _placa(iso):
-    """insignia de ocho lados con la bandera satinada y filo de oro"""
+    """insignia redonda con la bandera satinada y filo de oro"""
     def mk():
-        w, h, m, c = 560, 480, 40, 120; im = Image.new("RGBA", (w + 2 * m, h + 2 * m), (0, 0, 0, 0)); b = Image.open(f"{HERE}/../public/banderas/{iso}.png").convert("RGB"); e = max(w / b.width, h / b.height); b = b.resize((int(b.width * e + 1), int(b.height * e + 1)), Image.LANCZOS); x = (b.width - w) // 2 if iso not in ("USA",) else 0; b = b.crop((x, 0, x + w, h))
-        X, Y = np.meshgrid(np.linspace(0, 1, w), np.linspace(0, 1, h)); d = X * .8 + Y * .6; sh = .80 + .26 * np.exp(-((d - .52) / .16) ** 2) + .05 * np.sin(d * 22) - .16 * Y; b = Image.fromarray((np.clip(_a(b) * sh[..., None] + .05 * np.exp(-((d - .52) / .12) ** 2)[..., None], 0, 1) * 255).astype(np.uint8))
-        o = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(o).polygon([(x + m + 8, y + m + 14) for x, y in _ocho(w, h, c)], fill=(0, 0, 0, 200)); im.alpha_composite(o.filter(ImageFilter.GaussianBlur(13))); d = ImageDraw.Draw(im); d.polygon([(x + m, y + m) for x, y in _ocho(w, h, c)], fill=(*PLACA, 255)); q = 15; M = Image.new("L", im.size, 0); ImageDraw.Draw(M).polygon([(m + q + x * (w - 2 * q) / w, m + q + y * (h - 2 * q) / h) for x, y in _ocho(w, h, c)], fill=255); f = Image.new("RGBA", im.size); f.paste(b, (m, m)); im.paste(f, (0, 0), M)
-        d.line([(x + m, y + m) for x, y in _ocho(w, h, c)[:2]], fill=(255, 216, 110, 255), width=5); return _im(_a(im.resize((im.width // 2 * (1 if ESC < .7 else 2), im.height // 2 * (1 if ESC < .7 else 2)), Image.LANCZOS)))
+        n, m, q, S = 480, 40, 16, 2; N = n + 2 * m; b = Image.open(f"{HERE}/../public/banderas/{iso}.png").convert("RGB"); e = n / b.height; b = b.resize((int(b.width * e + 1), n), Image.LANCZOS); x = int((b.width - n) * (.10 if iso == "USA" else .5)); b = b.crop((x, 0, x + n, n))
+        X, Y = np.meshgrid(np.linspace(0, 1, n), np.linspace(0, 1, n)); d = X * .8 + Y * .6; sh = .82 + .26 * np.exp(-((d - .52) / .16) ** 2) + .05 * np.sin(d * 22) - .16 * Y; b = Image.fromarray((np.clip(_a(b) * sh[..., None] + .05 * np.exp(-((d - .52) / .12) ** 2)[..., None], 0, 1) * 255).astype(np.uint8))
+        def circ(r, dx=0, dy=0): M = Image.new("L", (N * S, N * S), 0); c = N * S / 2; ImageDraw.Draw(M).ellipse([c + (dx - r) * S, c + (dy - r) * S, c + (dx + r) * S, c + (dy + r) * S], fill=255); return M.resize((N, N), Image.LANCZOS)
+        im = Image.new("RGBA", (N, N), (0, 0, 0, 0)); o = im.copy(); o.paste((0, 0, 0, 200), (0, 0), circ(n / 2, 8, 14)); im.alpha_composite(o.filter(ImageFilter.GaussianBlur(13)))
+        Z = np.linspace(1.28, .74, N)[:, None, None] * (np.array(PLACA) / 255)[None, None] * np.ones((1, N, 1)); im.paste(Image.fromarray((np.clip(Z, 0, 1) * 255).astype(np.uint8)), (0, 0), circ(n / 2)); f = Image.new("RGB", (N, N)); f.paste(b, (m, m)); im.paste(f, (0, 0), circ(n / 2 - q))
+        k = N // 2 if ESC < .7 else N; return _im(_a(im.resize((k, k), Image.LANCZOS)))
     return mk
 def _billete():
     """billete propio, sin retrato: orla, medallón y signo"""
