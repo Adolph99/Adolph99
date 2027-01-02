@@ -1,14 +1,19 @@
-"""Banda sonora: piano con cuerdas CC0 + efectos CC0 (los dos de amor-prohibido-video/public) + mar, lluvia, fuegos y sirena sintetizados. → public/mezcla.wav"""
+"""Banda sonora: «La muerte de Åse» de Grieg (orquesta, dominio público) + efectos CC0 (amor-prohibido-video/public/sfx) + mar, lluvia, fuegos y sirena sintetizados. → public/mezcla.wav"""
 import subprocess, numpy as np, soundfile as sf, os
 from scipy.signal import butter, sosfilt, fftconvolve
 P = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../amor-prohibido-video/public/'); SR = 48000; DUR = 58.0; N = int(DUR*SR); S = lambda t: int(round(t*SR)); rng = np.random.default_rng(7)
 def lee(f): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', P+f, '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).reshape(-1, 2).astype(float)
 def filt(x, f, tipo): return sosfilt(butter(2, f, tipo, fs=SR, output='sos'), x, axis=0)
 def ruido(d): return rng.normal(size=(S(d), 2))
-# música: de 48,17 se salta a la última frase, que empieza en el mismo acorde; casi se calla en «Para ti, sí…»
-p = lee('piano_cuerdas_cc0.ogg'); y = np.zeros((N, 2)); k = S(.03); a0, b0 = S(48.17-.05), S(67.37-.05); y[:a0+k] = p[:a0+k]; w = np.linspace(0, 1, k)[:, None]; y[a0:a0+k] = y[a0:a0+k]*(1-w)+p[b0:b0+k]*w; m = min(N-a0-k, len(p)-b0-k); y[a0+k:a0+k+m] = p[b0+k:b0+k+m]
+# música (el archivo empieza en el segundo 50 de la pieza): el crescendo termina en una respiración justo antes de «Para ti, sí…»; el golpe de 129,48 s cae en «y tú fuiste todo»
+# y el susurro de después, en el álbum y el banco. En medio, solo el eco de la sala y el mar.
+p = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', 'public/grieg_muerte_de_ase_dp.ogg', '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).reshape(-1, 2).astype(float)
+y = np.zeros((N, 2))
+def trozo(a, b, en, e, s_): x = p[S(a-50):S(b-50)].copy(); T = np.arange(len(x))/SR; x *= np.interp(T, [0, e, b-a-s_, b-a], [0, 1, 1, 0])[:, None]; i = S(en); n = min(len(x), N-i); y[i:i+n] += x[:n]
+trozo(52.80, 90.05, 0, .03, .25); trozo(129.43, 149, 38.92, .02, .1)
 L = S(3.2); ir = rng.normal(size=(L, 2))*np.exp(-np.arange(L)/SR*1.7)[:, None]; ir = filt(ir, 3000, 'low'); ir /= np.sqrt((ir**2).sum(0)); wet = np.stack([fftconvolve(y[:, c], ir[:, c])[:N] for c in (0, 1)], 1); t = np.arange(N)/SR
-y += wet*np.interp(t, [0, 36, 37.4, 39, 54, 57], [.1, .1, .3, .12, .12, .35])[:, None]; y *= .72/np.abs(y).max()
+g = np.interp(t, [0, 4, 6, 13, 15, 24, 27, 33, 37, 38.8, 43, 44.4, 45.2, 58], [1, 1, -1, -1, 4, 4, 1, 2, 3, 2, 2, 8, 12, 12]); y *= 10**(g/20)[:, None]; wet *= 10**(g/20)[:, None]
+y += wet*np.interp(t, [0, 35.5, 36.9, 38.9, 39.3, 54, 57], [.08, .08, .45, .45, .1, .1, .3])[:, None]; y *= .72/np.abs(y).max()
 fx = np.zeros((N, 2))
 def pon(x, en, db, pan=0):
     x = x if x.ndim == 2 else np.stack([x, x], 1); x = x/np.abs(x).max()*10**(db/20)*np.array([min(1, 1-pan), min(1, 1+pan)]); i = S(en); n = min(len(x), N-i); fx[i:i+n] += x[:n]
@@ -28,4 +33,6 @@ T = np.arange(S(2.6))/SR; h = sum(a*np.sin(2*np.pi*f*T+.3*np.sin(2*np.pi*4.5*T)*
 mo = filt(ruido(4.4), 160, 'low'); T = np.arange(len(mo))/SR; pon(mo*((.7+.3*np.sin(2*np.pi*7*T))*np.interp(T, [0, .8, 2.2, 4.4], [0, .6, 1, .1]))[:, None], 39.0, -20, .2)
 pon(lee('sfx/papel.ogg')[:S(.7)], 44.15, -19); pon(lee('sfx/papel.ogg'), 45.95, -14)
 z = (y+fx)*np.interp(t, [0, .05, 56.6, 57.95, 58], [0, 1, 1, 0, 0])[:, None]; z *= .9/np.abs(z).max(); sf.write('public/_m.wav', z, SR)
-subprocess.run('ffmpeg -v error -y -i public/_m.wav -af loudnorm=I=-15:TP=-1.2:LRA=14 -ar 48000 public/mezcla.wav && rm public/_m.wav', shell=True, check=True)
+# volumen fijo para −15 LUFS + limitador: no se aplasta el contraste entre el estallido y el silencio
+e = subprocess.run('ffmpeg -hide_banner -i public/_m.wav -af ebur128 -f null -', shell=True, capture_output=True, text=True).stderr; I = float(e[e.rindex('I:')+2:].split()[0])
+subprocess.run(f'ffmpeg -v error -y -i public/_m.wav -af volume={-15-I:.2f}dB,aresample=192000,alimiter=limit=.84:attack=4:release=120:level=0,aresample=48000 public/mezcla.wav && rm public/_m.wav', shell=True, check=True)

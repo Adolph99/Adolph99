@@ -12,7 +12,7 @@ PLANO=exper,todo bash tools/rinde.sh 540 out/ligera 15
 sh tools/unir.sh out/ligera out/fuiste-todo-ligera.mp4 23
 ```
 
-- `src/tiempos.js`: diálogos, planos y clics de la cámara de fotos, pegados al piano (una frase = 4,8 s).
+- `src/tiempos.js`: diálogos, planos y clics de la cámara de fotos, (la música se encaja a ellos en `tools/mezcla.py`).
 - `src/planos.js`: actuación, luz y cámara. `FOTOS`: qué instante y recorte usa cada foto instantánea.
 - `src/escenarios.js`: muelle, girasoles, noria, calle, colina (4 estaciones), casa. `src/objetos.js`: cámara, estuche, álbum, paraguas…
 - `src/reparto.js`, `src/edad.js`: ella, él y él de mayor (ropa, pelo, poses).

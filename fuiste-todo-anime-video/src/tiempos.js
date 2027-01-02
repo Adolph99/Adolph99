@@ -1,4 +1,4 @@
-// Tiempos de la historia, pegados al piano: una frase de la música = 4,8 s.
+// Tiempos de la historia: un pulso cada 4,8 s. La música se encaja a ellos en tools/mezcla.py.
 export const FPS = 30, DUR = 58;
 /** Lo que se dice: [empieza, acaba, texto]   *…* = resaltado   | = salto de línea */
 export const F = [
