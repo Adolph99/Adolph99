@@ -64,7 +64,7 @@ t1 = PL["seva"]; n = int(4.0 * SR); u = np.arange(n) / SR; tr = filtro(rng.stand
 for i in range(5): tecla(PL["una"] + .1 + .62 * (i + .55), -28, 900)
 u0 = PL["final1"]; t2 = PL["manda"]; [tecla(t2 + .12 + .13 * i, -24) for i in range(6)]; nota(d["E"], 520, 880, -24); vib(d["A"], -22); ef("campanita", d["A"] + .05, -23)
 fx = fx[:N]; fx += reverb(fx, 1.5, 4000, 7)[:N] * db(-15)
-voz = load("voz.wav")[:N]; voz = np.pad(voz, ((0, N - len(voz)), (0, 0))); amb *= db(-6); fx *= db(-7); y = voz + mus + amb + fx
+voz = load("voz.wav")[:N]; voz = np.pad(voz, ((0, N - len(voz)), (0, 0))); amb *= db(-6); fx *= db(-7); SIN = OTRA and "sin" in sys.argv[1]; mus *= 0 if SIN else 1; y = voz + mus + amb + fx  # «sin» en el nombre: sin música, para ponerla en la app
 def guarda(x, f): subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-c:a", "pcm_s16le", f], input=x.astype(np.float32).tobytes(), check=True)
 def lufs(f): e = subprocess.run(["ffmpeg", "-hide_banner", "-i", f, "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr; return float(re.findall(r"I:\s+(-?[\d.]+)", e)[-1]), float(re.findall(r"Peak:\s+(-?[\d.]+)", e)[-1])
 guarda(y * .5, f"out/pre{OTRA:d}.wav"); y *= db(-14.5 - lufs(f"out/pre{OTRA:d}.wav")[0]) * .5; a = np.abs(y).max(1); lim = db(-2.2); gr = np.minimum(1, lim / np.maximum(a, 1e-9))
@@ -73,4 +73,5 @@ if gr.min() < 1:
 SAL = sys.argv[1] if OTRA else P + "mezcla.wav"; guarda(y, SAL); print("LUFS, pico:", lufs(SAL), "limitación máx %.1f dB" % (20 * np.log10(gr.min())), "duración", DUR)
 r = lambda x, a, b: 20 * np.log10(np.sqrt((x[int(a * SR):int(b * SR)] ** 2).mean()) + 1e-9)
 for i in PL: print("%-9s %5.1f  voz %4.0f  música %4.0f  amb %4.0f  fx %4.0f" % (i, PL[i], *(r(q, PL[i], fin[i]) for q in (voz, mus, amb, fx))))
+if SIN: sys.exit()
 h = (np.sqrt((voz[:M * paso] ** 2).reshape(M, -1).mean(1)) > db(-35)); print("voz sobre música mientras se habla: %.1f dB" % (10 * np.log10((voz[:M * paso] ** 2).reshape(M, -1).mean(1)[h].mean() / (mus[:M * paso] ** 2).reshape(M, -1).mean(1)[h].mean())))
