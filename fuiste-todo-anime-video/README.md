@@ -1,6 +1,6 @@
 # «Fuiste todo» (personajes anime 3D)
 
-Vídeo vertical (1080 × 1920, 30 fps, 74 s). Misma historia que `../fuiste-todo-video` (monigotes), con el motor de «La última palabra»: three.js + three-vrm en Chromium.
+Vídeo vertical (1080 × 1920, 30 fps, 73 s). Misma historia que `../fuiste-todo-video` (monigotes), con el motor de «La última palabra»: three.js + three-vrm en Chromium.
 
 ```bash
 npm install
@@ -16,7 +16,7 @@ sh tools/unir.sh out/ligera out/fuiste-todo-ligera.mp4 23
 - `src/planos.js`: actuación, luz y cámara. `FOTOS`: qué instante y recorte usa cada foto instantánea.
 - `src/escenarios.js`: muelle, girasoles, noria, calle, colina (4 estaciones), casa. `src/objetos.js`: cámara, estuche, álbum, paraguas…
 - `src/reparto.js`, `src/edad.js`: ella, él y él de mayor (ropa, pelo, poses).
-- La historia en orden: en casa ensaya la pedida → ella entra con la maleta → él esconde el anillo → muelle, al día siguiente → la última foto → antes (las otras fotos) → la despedida → él mira cómo se va hasta que cae la noche → horas después lo piensa → el anillo → ella, esa noche → los años. `ROTULO` (en `tiempos.js`) pone los letreros.
+- La historia en orden: «No me esperes» y el anillo escondido → los recuerdos → la pedida que ensaya y «Me voy» → la última foto → la despedida → él mira cómo se va ella hasta que cae la noche → horas después lo piensa → el anillo → el álbum → los años. El orden del original no se cambia; solo se movió lo que dice él. `ROTULO` (en `tiempos.js`) pone letreros.
 - Luz: `muelle().hora(0…1)` lleva del sol poniente a la noche con luna y estrellas; `E.sol` da los rayos; el borde de los personajes toma el color del contraluz (`luz` en `planos.js`).
 - `src/motor.js`, `actor.js`, `personaje.js`, `mundo.js`, `lagrima.js`: el motor (profundidad de campo, resplandor, rayos de sol, destello anamórfico, contraste y color).
 - `voz/corta.py`: coloca las frases de las dos voces; de ahí salen la boca de ella y la entrada de cada palabra (`src/voz.js`). Él no mueve la boca: lo piensa.
