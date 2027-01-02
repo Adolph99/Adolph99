@@ -1,5 +1,6 @@
 node_modules/
 out/
 public/mezcla.wav
+public/voz.wav
 *.mp4
 !escribiendo-540.mp4

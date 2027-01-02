@@ -1,5 +1,6 @@
 # Créditos y licencias
 
+- **Voces**: generadas y aportadas por el autor del canal (`public/voces`).
 - **Música**: «Solo Piano 4», Tozan, CC0. https://opengameart.org/content/solo-piano-4
 - **Personajes**: AvatarSample_A y AvatarSample_C, VRoid Project (pixiv). Licencia VRoid Hub: uso comercial, modificación y redistribución permitidos, crédito no necesario. Colores y ropa modificados.
 - **Andar y respirar** (`mov.glb`): animaciones de Mixamo (Adobe), las mismas que en «La última palabra».

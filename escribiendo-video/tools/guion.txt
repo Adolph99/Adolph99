@@ -1,0 +1,42 @@
+# quién ; pausa antes (= la del audio) ; inicio-fin en su audio ; texto
+el ; 0 ; 0.02-3.13 ; Cuando ella murió,|su hermana me dio su teléfono.
+el ; = ; 3.49-5.56 ; Había una carpeta|con *mi nombre*.
+el ; .85 ; 6.59-9.24 ; Dentro, *ciento doce*|capturas de pantalla.
+el ; .85 ; 10.22-12.38 ; Y en ninguna|yo le decía *nada*.
+el ; 1.25 ; 13.865-15.77 ; Nos conocíamos|desde hacía ocho años.
+el ; .7 ; 16.31-17.81 ; Cada noche, a las once,
+el ; .5 ; 18.45-19.64 ; yo abría su chat
+el ; = ; 19.64-21.37 ; y escribía: *«Te amo»*.
+el ; 1.0 ; 22.36-23.25 ; Lo miraba un rato.
+el ; .8 ; 24.11-24.63 ; Lo borraba.
+el ; .9 ; 25.75-27.33 ; Y le mandaba: *«Descansa»*.
+el ; 1.0 ; 28.44-29.53 ; Ella siempre contestaba:
+ella ; .45 ; 0.0-0.63 ; *«Tú también»*.
+el ; 1.0 ; 30.11-32.30 ; Un día le ofrecieron|trabajo en otro país.
+el ; .75 ; 33.12-34.18 ; La acompañé|a la estación.
+el ; 1.0 ; 35.25-37.04 ; Antes de subir,|me preguntó:
+ella ; .55 ; 2.467-4.25 ; *«¿No tienes nada|que decirme?»*
+el ; 1.2 ; 37.90-38.75 ; Lo tenía *todo*.
+el ; 1.6 ; 39.69-41.65 ; Le dije: *«Buen viaje»*.
+el ; 1.15 ; 42.59-43.29 ; Ella sonrió,
+el ; = ; 43.87-44.82 ; como sonríe la gente
+el ; = ; 44.82-46.62 ; que ya no va|a esperar más.
+el ; 1.7 ; 47.907-48.72 ; No volví a verla.
+el ; 2.3 ; 49.996-52.61 ; Esa noche, con su|teléfono en la mano,
+el ; = ; 53.017-55.65 ; abrí las capturas|una por una.
+el ; .95 ; 56.634-57.73 ; Todas eran de|nuestro chat.
+el ; = ; 58.64-59.945 ; Todas, *a las once*.
+el ; .85 ; 60.754-63.01 ; Y en todas, debajo|de mi nombre,
+el ; = ; 63.237-63.82 ; ponía lo mismo:
+el ; .8 ; 64.754-65.42 ; *«Escribiendo…»*
+el ; 1.7 ; 66.603-67.36 ; Ella estaba ahí.
+el ; .8 ; 68.013-70.01 ; Cada noche,|del otro lado,
+el ; = ; 70.943-72.52 ; esperando a que yo|*no lo borrara*.
+el ; 1.6 ; 73.91-75.73 ; Entonces abrí|nuestro chat.
+el ; .9 ; 76.27-77.44 ; Había un mensaje|sin enviar,
+el ; = ; 78.18-79.03 ; del día de la estación:
+ella ; 1.0 ; 6.374-8.54 ; *«Si me lo pides,|me quedo»*.
+el ; 2.5 ; 80.12-81.12 ; He olvidado casi todo
+el ; = ; 81.12-82.80 ; lo que le dije|en ocho años.
+el ; 1.4 ; 83.62-85.01 ; Pero las palabras|que nunca dije…
+el ; 2.5 ; 86.058-87.12 ; son las que más|*recuerdo*.
