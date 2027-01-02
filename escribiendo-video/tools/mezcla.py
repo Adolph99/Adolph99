@@ -20,14 +20,18 @@ def dentro(*ids, ent=.25, sal=.25):
     return e[:, None]
 def bucle(f, lo, hi):
     x = load(f); k = int(.5 * SR); y = x[:-k].copy(); r = np.linspace(0, 1, k)[:, None]; y[:k] = y[:k] * np.sqrt(r) + x[-k:] * np.sqrt(1 - r); y = filtro(np.tile(y, (N // len(y) + 1, 1))[:N], lo, hi); return y / np.sqrt((y ** 2).mean())
-# --- música: «I Miss You» (chelo, cuerdas y vibráfono), entera y con una sola pausa. Entra en «su hermana…»; calla tras «Lo tenía todo»
-# y deja solos «Buen viaje» y «Ella sonrió»; vuelve en «como sonríe la gente» y corre seguida hasta su propio final, tras «recuerdo».
+# --- música: entra en «su hermana…», calla tras «Lo tenía todo» (quedan solos «Buen viaje» y «Ella sonrió») y vuelve en «como sonríe la gente».
 # Mientras se habla va 16 dB por debajo de la voz; solo sube en los silencios elegidos (SUBE) y en el cierre.
-VOZ = -18.4; OTRA = len(sys.argv) > 1  # con un argumento: la alternativa a piano solo, «Kiss and Goodbye», en ese archivo
-m = load("../alternativas/kiss_and_goodbye_ccby.ogg" if OTRA else "i_miss_you_ccby.ogg"); mus = np.zeros((N, 2)); E1 = en(0, 3) - (.33 if OTRA else .02); E2 = en(20) - .22 - (50.43 if OTRA else 40.0); FINAL = en(40, -1) + .1
-for a, b, k in ((0, 40.05 if OTRA else 39.95, 1.3), ((50.38 if OTRA else 39.95), 120, .05)):
-    x = m[int(a * SR):int(b * SR)].copy(); e, k = int(.03 * SR), int(k * SR); x[:e] *= np.linspace(0, 1, e)[:, None]; x[-k:] *= np.linspace(1, 0, k)[:, None] ** 1.5; suma(mus, x, a + (E2 if a else E1))
-paso = int(.1 * SR); M = N // paso; e = (mus[:M * paso] ** 2).reshape(M, -1).mean(1); tt = (np.arange(M) + .5) * .1; c, f = int(FINAL * 10), int((E2 + 95.5) * 10) if not OTRA else int(FINAL * 10 + 30)
+# PISTAS: archivo, primer ataque, fin del primer tramo, entrada del segundo, [segundo de la pieza, segundo del vídeo] que se hacen coincidir, fin.
+# satie: «Gymnopédie n.º 1»; su cadencia final (dos últimos acordes) cae tras «recuerdo». python3 tools/mezcla.py [pista] [salida]
+VOZ = -18.4; REC = en(40, -1) + .4; PISTAS = {
+    "satie": ("gymnopedie1_alciatore_pd.ogg", 2.23, 42.80, 119.72, (173.15, REC), 177 + 6.5), "satie_usuario": ("../out/privado/gymnopedie_usuario.mp3", .04, 40.60, 170.33, (223.0, REC), 234),
+    "extrano": ("i_miss_you_ccby.ogg", .02, 39.95, 39.95, (40, en(20) - .22), 99.9), "piano": ("../alternativas/kiss_and_goodbye_ccby.ogg", .33, 40.05, 50.38, (50.43, en(20) - .22), 109.4), "sin": None}
+PISTA = sys.argv[1] if len(sys.argv) > 1 else "satie"; SAL = sys.argv[2] if len(sys.argv) > 2 else P + "mezcla.wav"; SIN = PISTA == "sin"
+arch, p0, f1, i2, (ma, mv), f2 = PISTAS["extrano" if SIN else PISTA]; m = load(arch); mus = np.zeros((N, 2)); E1, E2 = en(0, 3) - p0, mv - ma; FINAL = en(40, -1) + .1
+for a, b, k, t in ((max(0, p0 - .05), f1, 1.3, E1), (i2, f2, .6, E2)):
+    x = m[int(a * SR):int(b * SR)].copy(); e, k = int(.03 * SR), int(k * SR); x[:e] *= np.linspace(0, 1, e)[:, None]; x[-k:] *= np.linspace(1, 0, k)[:, None] ** 1.5; suma(mus, x, a + t)
+paso = int(.1 * SR); M = N // paso; e = (mus[:M * paso] ** 2).reshape(M, -1).mean(1); tt = (np.arange(M) + .5) * .1; f = int(FINAL * 10)
 v5 = lambda q: np.convolve(np.pad(q, 30, "edge"), np.ones(61) / 61, "valid"); niv = 10 * np.log10(v5(e) + 1e-12); p = (tt > en(17, -1) - 3) & (tt < en(20) - .25); niv[p] = niv[int((en(17, -1) - 3) * 10)]
 q = (tt >= en(20) - .25) & (tt < en(20) + 3); niv[q] = niv[int((en(20) + 3) * 10)]; niv[:30] = niv[30]; niv[f:] = niv[f]; meta = np.full(M, VOZ - 16)
 SUBE = [(en(3, -1), en(4), 3), (en(21, -1), en(22), 6), (en(22, -1), en(23), 7), (en(29, -1), en(30), 6), (en(32, -1), en(33), 5), (en(36, -1), en(37), 8), (en(38, -1), en(39), 3), (en(39, -1), en(40), 7)]
@@ -64,13 +68,13 @@ t1 = PL["seva"]; n = int(4.0 * SR); u = np.arange(n) / SR; tr = filtro(rng.stand
 for i in range(5): tecla(PL["una"] + .1 + .62 * (i + .55), -28, 900)
 u0 = PL["final1"]; t2 = PL["manda"]; [tecla(t2 + .12 + .13 * i, -24) for i in range(6)]; nota(d["E"], 520, 880, -24); vib(d["A"], -22); ef("campanita", d["A"] + .05, -23)
 fx = fx[:N]; fx += reverb(fx, 1.5, 4000, 7)[:N] * db(-15)
-voz = load("voz.wav")[:N]; voz = np.pad(voz, ((0, N - len(voz)), (0, 0))); amb *= db(-6); fx *= db(-7); SIN = OTRA and "sin" in sys.argv[1]; mus *= 0 if SIN else 1; y = voz + mus + amb + fx  # «sin» en el nombre: sin música, para ponerla en la app
+voz = load("voz.wav")[:N]; voz = np.pad(voz, ((0, N - len(voz)), (0, 0))); amb *= db(-6); fx *= db(-7); mus *= 0 if SIN else 1; y = voz + mus + amb + fx
 def guarda(x, f): subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-c:a", "pcm_s16le", f], input=x.astype(np.float32).tobytes(), check=True)
 def lufs(f): e = subprocess.run(["ffmpeg", "-hide_banner", "-i", f, "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr; return float(re.findall(r"I:\s+(-?[\d.]+)", e)[-1]), float(re.findall(r"Peak:\s+(-?[\d.]+)", e)[-1])
-guarda(y * .5, f"out/pre{OTRA:d}.wav"); y *= db(-14.5 - lufs(f"out/pre{OTRA:d}.wav")[0]) * .5; a = np.abs(y).max(1); lim = db(-2.2); gr = np.minimum(1, lim / np.maximum(a, 1e-9))
+guarda(y * .5, f"out/pre_{PISTA}.wav"); y *= db(-14.5 - lufs(f"out/pre_{PISTA}.wav")[0]) * .5; a = np.abs(y).max(1); lim = db(-2.2); gr = np.minimum(1, lim / np.maximum(a, 1e-9))
 if gr.min() < 1:
     w = int(.004 * SR); gr = np.min(np.lib.stride_tricks.sliding_window_view(np.pad(gr, (w, w), "edge"), 2 * w + 1), 1); h = np.hanning(2 * w + 1); gr = np.convolve(np.pad(gr, (w, w), "edge"), h / h.sum(), "valid"); y *= gr[:, None]
-SAL = sys.argv[1] if OTRA else P + "mezcla.wav"; guarda(y, SAL); print("LUFS, pico:", lufs(SAL), "limitación máx %.1f dB" % (20 * np.log10(gr.min())), "duración", DUR)
+guarda(y, SAL); print("LUFS, pico:", lufs(SAL), "limitación máx %.1f dB" % (20 * np.log10(gr.min())), "duración", DUR)
 r = lambda x, a, b: 20 * np.log10(np.sqrt((x[int(a * SR):int(b * SR)] ** 2).mean()) + 1e-9)
 for i in PL: print("%-9s %5.1f  voz %4.0f  música %4.0f  amb %4.0f  fx %4.0f" % (i, PL[i], *(r(q, PL[i], fin[i]) for q in (voz, mus, amb, fx))))
 if SIN: sys.exit()
