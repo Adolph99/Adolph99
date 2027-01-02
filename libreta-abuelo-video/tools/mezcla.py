@@ -42,12 +42,13 @@ toque(14.72, -27); toque(17.3, -30); toque(19.85, -30)
 def papel(t, g, vel=1.0): x = load("sfx/papel.ogg").mean(1); x = x / np.abs(x).max(); x = np.interp(np.arange(0, len(x) - 1, vel), np.arange(len(x)), x); suma(fx, filtro(np.stack([x, x], 1), 200, 7000), M(t), db(g))
 papel(24.6, -29, .9); papel(26.62, -27, .85); papel(32.85, -23, .85); papel(35.05, -23, .8); papel(37.0, -30, .9)
 fx = fx[:N]; fx += reverb(fx, 1.0, 4500, 7)[:N] * db(-15)
-y = voz + mus + amb + fx; y *= curva([(0, 0), (.15, 1), (DUR - 1.0, 1), (DUR - .05, 0), (DUR, 0)])
+import sys; SINM = 'sin-musica' in sys.argv; SAL = 'out/sin-musica.wav' if SINM else P + 'mezcla.wav' # sin-musica: para poner la canción dentro de Instagram o TikTok
+y = voz + (0 if SINM else mus) + amb + fx; y *= curva([(0, 0), (.15, 1), (DUR - 1.0, 1), (DUR - .05, 0), (DUR, 0)])
 def guarda(x, f): subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-c:a", "pcm_s16le", f], input=x.astype(np.float32).tobytes(), check=True)
 def lufs(f): e = subprocess.run(["ffmpeg", "-hide_banner", "-i", f, "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr; return float(re.findall(r"I:\s+(-?[\d.]+)", e)[-1]), float(re.findall(r"Peak:\s+(-?[\d.]+)", e)[-1])
 guarda(y * .5, "out/pre.wav"); g = db(-14 - lufs("out/pre.wav")[0]) * .5; y = y * g; a = np.abs(y).max(1); lim = db(-2.3); w = int(.004 * SR)
 from scipy.ndimage import maximum_filter1d
 pk = maximum_filter1d(a, 2 * w + 1); gr = np.minimum(1, lim / np.maximum(pk, 1e-9)); h = np.hanning(2 * w + 1); gr = np.convolve(np.pad(gr, (w, w), "edge"), h / h.sum(), "valid"); y *= gr[:, None]
-guarda(y, P + "mezcla.wav"); print("LUFS, pico:", lufs(P + "mezcla.wav"), "limitación máx (dB): %.1f" % (20 * np.log10(gr.min())))
+guarda(y, SAL); print("LUFS, pico:", lufs(SAL), "limitación máx (dB): %.1f" % (20 * np.log10(gr.min())))
 rms = lambda x, a, b: 20 * np.log10(np.sqrt((x[int(a * SR):int(b * SR)] ** 2).mean()) + 1e-9)
 for a, b in ((.5, 3.5), (4.4, 5.3), (6.2, 9), (12.2, 14.5), (16.7, 17.3), (24, 26), (39.7, 42.5), (50, 52.5), (56.5, 58)): print(a, b, "voz %.0f música %.0f amb %.0f fx %.0f" % tuple(rms(q * g, a, b) for q in (voz, mus, amb, fx)))
