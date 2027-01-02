@@ -3,5 +3,5 @@
 - **Movimiento base:** `Xbot.glb`, de los ejemplos de three.js; animaciones de Mixamo.
 - **Música:** «Forget Me Not», de mentassss, CC0, https://opengameart.org/content/forget-me-not
 - **Efecto de papel:** `various-paper-sound-effects`, CC0, opengameart.org. Lápiz, grillos, pájaros, madera y ambiente: sintetizados en `tools/mezcla.py`.
-- **Voz provisional:** sintética, Kokoro (Apache-2.0), voces `em_alex` y `em_santa`.
+- **Voz:** generada por el usuario con TTS (`voz/narrador.flac` y `voz/abuelo.flac`); se corta y coloca con `voz/corta.py`.
 - **Tipografía:** Fraunces (SIL OFL).
