@@ -26,3 +26,5 @@ Contrastado el 1 de enero de 2027, en su mayor parte con resúmenes de búsqueda
 
 ## Lo que es esquema
 Los arcos de dinero, oro y armas; las pilas; los barcos y aviones; los puntos de tropas de 1990. Los cinco puntos que quedan están cerca de bases reales (Kuwait, Arabia Saudita, Catar, Jordania y Emiratos). En 1974 el petróleo rodea África porque el canal de Suez estaba cerrado (1967-1975).
+
+- Peaje de Ormuz, revisado el 2 de enero de 2027: lo último encontrado es de finales de noviembre de 2026 (AGBI, https://www.agbi.com/analysis/shipping/2026/11/inside-irans-hormuz-toll-ships-pay-with-crypto-for-insurance/): se paga en criptomonedas, también las ligadas al dólar, y en yuanes. «Según varios reportes, en yuanes» describe el inicio (marzo y abril de 2026, Lloyd's List), no la única forma de pago actual.

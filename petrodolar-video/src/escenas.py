@@ -299,7 +299,7 @@ def TB_(f, t, xy):
         for i, u in enumerate((.105, .29, .475)):
             x, y = xy(*geo_ruta("oro", u)); q = pop(t, FILA - .35 + .16 * i, .35); S.s(S.tex("globo", _globo), x + 30, y - 150, 150 * q, k * min(1., q)); S.s(S.icono("lingote"), x + 30, y - 166, 62 * q, k * min(1., q))
     # la cámara acorazada se vacía
-    b = POC + .10, Q15 - .25; u = L(POC + 1.0, PERD + 1.25, t); ano = li(1949, 1971.62, L(POC + .7, Q15 + .15, t))
+    b = POC + .10, Q15 - .25; u = L(POC + 1.0, PERD + 1.25, t); ano = 1949 + 22 * u + .62 * L(Q15 - .55, Q15 + .15, t)
     if b[0] < t < b[1]:
         m = M(*b, "oscuro", 1); im = m.icono("lingote"); m.brillo(X, 620, 1100, .20 * (1 - .6 * u), (1., .8, .35)); fuera = u * 12.9
         for i in range(22):
