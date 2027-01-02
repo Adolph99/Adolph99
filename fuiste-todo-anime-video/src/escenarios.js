@@ -83,7 +83,7 @@ export function calle() {
 
 // ---------- la colina: mismo sitio, árbol y estación distintos ----------
 const COL = {
-  ocaso: {cie: ['#4a5cae', '#e07f8e', '#ffc27e'], nie: '#e6a088', hemi: ['#ffd0c4', '#7a5a44', 1.2], h: ['#6f8f3a', '#8aa046', '#a8a84e'], pel: '#7c8a3c', edad: .16, hoja: ['#7fb04a', '#98c25a'], sol: 1},
+  ocaso: {cie: ['#4a5cae', '#d8748c', '#f2a468'], nie: '#d08c80', hemi: ['#ffd0c4', '#7a5a44', 1.2], h: ['#6f8f3a', '#8aa046', '#a8a84e'], pel: '#7c8a3c', edad: .16, hoja: ['#7fb04a', '#98c25a'], sol: .55},
   primavera: {cie: ['#5f9fe0', '#a8d2f0', '#fff0dc'], nie: '#dcecf0', hemi: ['#e4eeff', '#86a05c', 1.3], h: ['#6aa84c', '#86c05c', '#9ccc6a'], pel: '#6aa04c', edad: .45, hoja: ['#ffb7cf', '#ffd0df', '#f79bbd'], sol: .4},
   otono: {cie: ['#6e84b4', '#d9b08c', '#ffdca8'], nie: '#e4c09a', hemi: ['#ffe4cc', '#8a6440', 1.2], h: ['#a88a3e', '#c09a46', '#98783a'], pel: '#9a803e', edad: .78, hoja: ['#e8862c', '#d2541f', '#f0b23c', '#b83c20'], sol: .7},
   invierno: {cie: ['#5c6f9c', '#a9b6d0', '#f0d6cc'], nie: '#c4cde0', hemi: ['#dbe6ff', '#8c90ac', 1.3], h: ['#d4dcec', '#e6ecf6', '#c6cfe2'], pel: '#dfe6f2', edad: 1, hoja: [], sol: .4, nieve: 1}};
@@ -102,7 +102,7 @@ export function colina(que) {
   // hojas, pétalos o nieve en el aire
   const nv = M.nieve ? 420 : que === 'ocaso' ? 26 : 70, D = Array.from({length: nv}, () => [R(), R(), R(), R()]), gv = M.nieve ? new THREE.CircleGeometry(.011, 8) : new THREE.PlaneGeometry(.055, .035), mv = M.nieve ? new THREE.MeshBasicMaterial({color: new THREE.Color(1.1, 1.12, 1.18)}) : std('#ffffff', .9, 0, {side: THREE.DoubleSide}), vu = new THREE.InstancedMesh(gv, mv, nv), d = new THREE.Object3D(), cc = new THREE.Color(); vu.frustumCulled = false; if (!M.nieve) D.forEach((_, i) => vu.setColorAt(i, cc.set(M.hoja[i % M.hoja.length]))); s.add(vu);
   const paso = t => {u.t.value = t; D.forEach(([a, b, c, e], i) => {const ve = M.nieve ? .45 + .3 * e : .28 + .25 * e, y = 3.4 - (b * 3.4 + t * ve) % 3.4; d.position.set(-3.2 + 6.4 * ((a + t * .05 * (.5 + e)) % 1) + .16 * Math.sin(t * 1.6 + i), y, -3.4 + 4.6 * c); M.nieve ? d.rotation.set(0, 0, 0) : d.rotation.set(t * (1 + e) + i, t * 1.3 + i * 2, i); d.scale.setScalar(.6 + .8 * e); d.updateMatrix(); vu.setMatrixAt(i, d.matrix);}); vu.instanceMatrix.needsUpdate = true;};
-  return {s, suelo: null, ...L, arbol: T, banco: ban, sol: que === 'ocaso' ? {p: new V3(16, 8, -110), c: '#ffb870', k: .55} : {p: new V3(26, 9, -95), c: que === 'otono' ? '#ffc888' : '#ffe6c8', k: .8 * M.sol}, som: M.nieve ? '#152048' : que === 'otono' ? '#2c1230' : '#12283c', paso};
+  return {s, suelo: null, ...L, arbol: T, banco: ban, sol: que === 'ocaso' ? {p: new V3(16, 8, -110), c: '#ffa860', k: .22} : {p: new V3(26, 9, -95), c: que === 'otono' ? '#ffc888' : '#ffe6c8', k: .8 * M.sol}, som: M.nieve ? '#152048' : que === 'otono' ? '#2c1230' : '#12283c', paso};
 }
 
 // ---------- la casa: salón con las fotos colgadas y la puerta ----------
