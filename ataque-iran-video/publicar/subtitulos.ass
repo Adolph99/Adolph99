@@ -1,0 +1,403 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: S,Barlow Condensed SemiBold,94,&H00FFFFFF,&H00FFFFFF,&H00140E0A,&H70000000,0,0,0,0,100,100,0.8,0,1,2.4,2,5,20,20,40,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.64,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Estados Unidos acaba
+Dialogue: 0,0:00:00.64,0:00:01.12,S,,0,0,0,,{\pos(502,1246)}Estados Unidos acaba
+Dialogue: 0,0:00:01.12,0:00:01.44,S,,0,0,0,,{\pos(502,1246)}Estados Unidos acaba
+Dialogue: 0,0:00:01.44,0:00:01.60,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}de lanzar sobre esta
+Dialogue: 0,0:00:01.60,0:00:02.08,S,,0,0,0,,{\pos(502,1246)}de lanzar sobre esta
+Dialogue: 0,0:00:02.08,0:00:02.32,S,,0,0,0,,{\pos(502,1246)}de lanzar sobre esta
+Dialogue: 0,0:00:02.32,0:00:02.48,S,,0,0,0,,{\pos(502,1246)}de lanzar sobre esta
+Dialogue: 0,0:00:02.48,0:00:02.88,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}isla diminuta la bomba
+Dialogue: 0,0:00:02.88,0:00:03.60,S,,0,0,0,,{\pos(502,1246)}isla diminuta la bomba
+Dialogue: 0,0:00:03.60,0:00:03.68,S,,0,0,0,,{\pos(502,1246)}isla diminuta la bomba
+Dialogue: 0,0:00:03.68,0:00:04.00,S,,0,0,0,,{\pos(502,1246)}isla diminuta la bomba
+Dialogue: 0,0:00:04.00,0:00:04.24,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}no nuclear más grande
+Dialogue: 0,0:00:04.24,0:00:04.80,S,,0,0,0,,{\pos(502,1246)}no nuclear más grande
+Dialogue: 0,0:00:04.80,0:00:04.96,S,,0,0,0,,{\pos(502,1246)}no nuclear más grande
+Dialogue: 0,0:00:04.96,0:00:05.20,S,,0,0,0,,{\pos(502,1246)}no nuclear más grande
+Dialogue: 0,0:00:05.20,0:00:05.36,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}que ha usado en combate.
+Dialogue: 0,0:00:05.36,0:00:05.52,S,,0,0,0,,{\pos(502,1246)}que ha usado en combate.
+Dialogue: 0,0:00:05.52,0:00:05.84,S,,0,0,0,,{\pos(502,1246)}que ha usado en combate.
+Dialogue: 0,0:00:05.84,0:00:05.92,S,,0,0,0,,{\pos(502,1246)}que ha usado en combate.
+Dialogue: 0,0:00:05.92,0:00:06.38,S,,0,0,0,,{\pos(502,1246)}que ha usado en combate.
+Dialogue: 0,0:00:06.38,0:00:06.72,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Casi diez toneladas.
+Dialogue: 0,0:00:06.72,0:00:07.12,S,,0,0,0,,{\pos(502,1246)}Casi diez toneladas.
+Dialogue: 0,0:00:07.12,0:00:07.95,S,,0,0,0,,{\pos(502,1246)}Casi diez toneladas.
+Dialogue: 0,0:00:07.95,0:00:08.24,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Y a casi mil trescientos
+Dialogue: 0,0:00:08.24,0:00:08.40,S,,0,0,0,,{\pos(502,1246)}Y a casi mil trescientos
+Dialogue: 0,0:00:08.40,0:00:08.64,S,,0,0,0,,{\pos(502,1246)}Y a casi mil trescientos
+Dialogue: 0,0:00:08.64,0:00:08.70,S,,0,0,0,,{\pos(502,1246)}Y a casi mil trescientos
+Dialogue: 0,0:00:08.70,0:00:09.44,S,,0,0,0,,{\pos(502,1246)}Y a casi mil trescientos
+Dialogue: 0,0:00:09.44,0:00:09.92,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}kilómetros de ahí,
+Dialogue: 0,0:00:09.92,0:00:10.00,S,,0,0,0,,{\pos(502,1246)}kilómetros de ahí,
+Dialogue: 0,0:00:10.00,0:00:10.40,S,,0,0,0,,{\pos(502,1246)}kilómetros de ahí,
+Dialogue: 0,0:00:10.40,0:00:10.64,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}otro ataque
+Dialogue: 0,0:00:10.64,0:00:11.04,S,,0,0,0,,{\pos(502,1246)}otro ataque
+Dialogue: 0,0:00:11.04,0:00:11.52,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}buscaba matar al hombre
+Dialogue: 0,0:00:11.52,0:00:11.68,S,,0,0,0,,{\pos(502,1246)}buscaba matar al hombre
+Dialogue: 0,0:00:11.68,0:00:11.84,S,,0,0,0,,{\pos(502,1246)}buscaba matar al hombre
+Dialogue: 0,0:00:11.84,0:00:12.08,S,,0,0,0,,{\pos(502,1246)}buscaba matar al hombre
+Dialogue: 0,0:00:12.08,0:00:12.24,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}que manda en Irán.
+Dialogue: 0,0:00:12.24,0:00:12.56,S,,0,0,0,,{\pos(502,1246)}que manda en Irán.
+Dialogue: 0,0:00:12.56,0:00:12.72,S,,0,0,0,,{\pos(502,1246)}que manda en Irán.
+Dialogue: 0,0:00:12.72,0:00:13.15,S,,0,0,0,,{\pos(502,1246)}que manda en Irán.
+Dialogue: 0,0:00:13.15,0:00:13.36,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Y ahora mismo,
+Dialogue: 0,0:00:13.36,0:00:13.60,S,,0,0,0,,{\pos(502,1246)}Y ahora mismo,
+Dialogue: 0,0:00:13.60,0:00:14.00,S,,0,0,0,,{\pos(502,1246)}Y ahora mismo,
+Dialogue: 0,0:00:14.00,0:00:14.32,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}nadie ha confirmado
+Dialogue: 0,0:00:14.32,0:00:14.48,S,,0,0,0,,{\pos(502,1246)}nadie ha confirmado
+Dialogue: 0,0:00:14.48,0:00:15.04,S,,0,0,0,,{\pos(502,1246)}nadie ha confirmado
+Dialogue: 0,0:00:15.04,0:00:15.20,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}si sigue vivo.
+Dialogue: 0,0:00:15.20,0:00:15.52,S,,0,0,0,,{\pos(502,1246)}si sigue vivo.
+Dialogue: 0,0:00:15.52,0:00:16.34,S,,0,0,0,,{\pos(502,1246)}si sigue vivo.
+Dialogue: 0,0:00:16.34,0:00:16.48,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}La noche anterior,
+Dialogue: 0,0:00:16.48,0:00:16.80,S,,0,0,0,,{\pos(502,1246)}La noche anterior,
+Dialogue: 0,0:00:16.80,0:00:17.28,S,,0,0,0,,{\pos(502,1246)}La noche anterior,
+Dialogue: 0,0:00:17.28,0:00:17.68,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Trump había dicho que un
+Dialogue: 0,0:00:17.68,0:00:17.92,S,,0,0,0,,{\pos(502,1246)}Trump había dicho que un
+Dialogue: 0,0:00:17.92,0:00:18.16,S,,0,0,0,,{\pos(502,1246)}Trump había dicho que un
+Dialogue: 0,0:00:18.16,0:00:18.32,S,,0,0,0,,{\pos(502,1246)}Trump había dicho que un
+Dialogue: 0,0:00:18.32,0:00:18.40,S,,0,0,0,,{\pos(502,1246)}Trump había dicho que un
+Dialogue: 0,0:00:18.40,0:00:18.80,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}ataque no era inminente.
+Dialogue: 0,0:00:18.80,0:00:18.96,S,,0,0,0,,{\pos(502,1246)}ataque no era inminente.
+Dialogue: 0,0:00:18.96,0:00:19.12,S,,0,0,0,,{\pos(502,1246)}ataque no era inminente.
+Dialogue: 0,0:00:19.12,0:00:19.92,S,,0,0,0,,{\pos(502,1246)}ataque no era inminente.
+Dialogue: 0,0:00:19.92,0:00:20.16,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Al día siguiente,
+Dialogue: 0,0:00:20.16,0:00:20.40,S,,0,0,0,,{\pos(502,1246)}Al día siguiente,
+Dialogue: 0,0:00:20.40,0:00:20.96,S,,0,0,0,,{\pos(502,1246)}Al día siguiente,
+Dialogue: 0,0:00:20.96,0:00:21.68,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}bombarderos B-1
+Dialogue: 0,0:00:21.68,0:00:22.24,S,,0,0,0,,{\pos(502,1246)}bombarderos B-1
+Dialogue: 0,0:00:22.24,0:00:22.32,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}que salieron en secreto
+Dialogue: 0,0:00:22.32,0:00:22.72,S,,0,0,0,,{\pos(502,1246)}que salieron en secreto
+Dialogue: 0,0:00:22.72,0:00:22.88,S,,0,0,0,,{\pos(502,1246)}que salieron en secreto
+Dialogue: 0,0:00:22.88,0:00:23.28,S,,0,0,0,,{\pos(502,1246)}que salieron en secreto
+Dialogue: 0,0:00:23.28,0:00:23.44,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}de Estados Unidos
+Dialogue: 0,0:00:23.44,0:00:23.68,S,,0,0,0,,{\pos(502,1246)}de Estados Unidos
+Dialogue: 0,0:00:23.68,0:00:24.08,S,,0,0,0,,{\pos(502,1246)}de Estados Unidos
+Dialogue: 0,0:00:24.08,0:00:24.72,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}atacaban Irán,
+Dialogue: 0,0:00:24.72,0:00:25.07,S,,0,0,0,,{\pos(502,1246)}atacaban Irán,
+Dialogue: 0,0:00:25.07,0:00:25.36,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}tras más de quince
+Dialogue: 0,0:00:25.36,0:00:25.52,S,,0,0,0,,{\pos(502,1246)}tras más de quince
+Dialogue: 0,0:00:25.52,0:00:25.68,S,,0,0,0,,{\pos(502,1246)}tras más de quince
+Dialogue: 0,0:00:25.68,0:00:26.00,S,,0,0,0,,{\pos(502,1246)}tras más de quince
+Dialogue: 0,0:00:26.00,0:00:26.24,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}horas de vuelo.
+Dialogue: 0,0:00:26.24,0:00:26.40,S,,0,0,0,,{\pos(502,1246)}horas de vuelo.
+Dialogue: 0,0:00:26.40,0:00:27.15,S,,0,0,0,,{\pos(502,1246)}horas de vuelo.
+Dialogue: 0,0:00:27.15,0:00:27.36,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Desde el mar,
+Dialogue: 0,0:00:27.36,0:00:27.60,S,,0,0,0,,{\pos(502,1246)}Desde el mar,
+Dialogue: 0,0:00:27.60,0:00:27.92,S,,0,0,0,,{\pos(502,1246)}Desde el mar,
+Dialogue: 0,0:00:27.92,0:00:28.56,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}destructores disparaban
+Dialogue: 0,0:00:28.56,0:00:29.12,S,,0,0,0,,{\pos(502,1246)}destructores disparaban
+Dialogue: 0,0:00:29.12,0:00:29.60,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}misiles Tomahawk.
+Dialogue: 0,0:00:29.60,0:00:30.44,S,,0,0,0,,{\pos(502,1246)}misiles Tomahawk.
+Dialogue: 0,0:00:30.44,0:00:30.56,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}En el aire,
+Dialogue: 0,0:00:30.56,0:00:30.72,S,,0,0,0,,{\pos(502,1246)}En el aire,
+Dialogue: 0,0:00:30.72,0:00:31.28,S,,0,0,0,,{\pos(502,1246)}En el aire,
+Dialogue: 0,0:00:31.28,0:00:31.68,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}cazas F-35 y aviones
+Dialogue: 0,0:00:31.68,0:00:32.64,S,,0,0,0,,{\pos(502,1246)}cazas F-35 y aviones
+Dialogue: 0,0:00:32.64,0:00:32.72,S,,0,0,0,,{\pos(502,1246)}cazas F-35 y aviones
+Dialogue: 0,0:00:32.72,0:00:33.12,S,,0,0,0,,{\pos(502,1246)}cazas F-35 y aviones
+Dialogue: 0,0:00:33.12,0:00:33.28,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}que ciegan los radares.
+Dialogue: 0,0:00:33.28,0:00:33.76,S,,0,0,0,,{\pos(502,1246)}que ciegan los radares.
+Dialogue: 0,0:00:33.76,0:00:33.92,S,,0,0,0,,{\pos(502,1246)}que ciegan los radares.
+Dialogue: 0,0:00:33.92,0:00:34.71,S,,0,0,0,,{\pos(502,1246)}que ciegan los radares.
+Dialogue: 0,0:00:34.71,0:00:34.80,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Y a la vez,
+Dialogue: 0,0:00:34.80,0:00:34.96,S,,0,0,0,,{\pos(502,1246)}Y a la vez,
+Dialogue: 0,0:00:34.96,0:00:35.12,S,,0,0,0,,{\pos(502,1246)}Y a la vez,
+Dialogue: 0,0:00:35.12,0:00:35.44,S,,0,0,0,,{\pos(502,1246)}Y a la vez,
+Dialogue: 0,0:00:35.44,0:00:36.00,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Israel lanzaba
+Dialogue: 0,0:00:36.00,0:00:36.48,S,,0,0,0,,{\pos(502,1246)}Israel lanzaba
+Dialogue: 0,0:00:36.48,0:00:36.72,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}sus propios ataques.
+Dialogue: 0,0:00:36.72,0:00:37.04,S,,0,0,0,,{\pos(502,1246)}sus propios ataques.
+Dialogue: 0,0:00:37.04,0:00:38.19,S,,0,0,0,,{\pos(502,1246)}sus propios ataques.
+Dialogue: 0,0:00:38.19,0:00:38.25,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}La bomba gigante salió
+Dialogue: 0,0:00:38.25,0:00:38.64,S,,0,0,0,,{\pos(502,1246)}La bomba gigante salió
+Dialogue: 0,0:00:38.64,0:00:39.04,S,,0,0,0,,{\pos(502,1246)}La bomba gigante salió
+Dialogue: 0,0:00:39.04,0:00:39.36,S,,0,0,0,,{\pos(502,1246)}La bomba gigante salió
+Dialogue: 0,0:00:39.36,0:00:39.52,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}de un avión de carga.
+Dialogue: 0,0:00:39.52,0:00:39.60,S,,0,0,0,,{\pos(502,1246)}de un avión de carga.
+Dialogue: 0,0:00:39.60,0:00:39.92,S,,0,0,0,,{\pos(502,1246)}de un avión de carga.
+Dialogue: 0,0:00:39.92,0:00:40.00,S,,0,0,0,,{\pos(502,1246)}de un avión de carga.
+Dialogue: 0,0:00:40.00,0:00:40.56,S,,0,0,0,,{\pos(502,1246)}de un avión de carga.
+Dialogue: 0,0:00:40.56,0:00:40.96,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Según varios medios,
+Dialogue: 0,0:00:40.96,0:00:41.28,S,,0,0,0,,{\pos(502,1246)}Según varios medios,
+Dialogue: 0,0:00:41.28,0:00:41.68,S,,0,0,0,,{\pos(502,1246)}Según varios medios,
+Dialogue: 0,0:00:41.68,0:00:42.08,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}cayó en {\1c&H66CCFF&}Farsi,{\1c&HFFFFFF&}
+Dialogue: 0,0:00:42.08,0:00:42.24,S,,0,0,0,,{\pos(502,1246)}cayó en {\1c&H66CCFF&}Farsi,{\1c&HFFFFFF&}
+Dialogue: 0,0:00:42.24,0:00:42.95,S,,0,0,0,,{\pos(502,1246)}cayó en {\1c&H66CCFF&}Farsi,{\1c&HFFFFFF&}
+Dialogue: 0,0:00:42.95,0:00:43.20,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}una base de la Guardia
+Dialogue: 0,0:00:43.20,0:00:43.44,S,,0,0,0,,{\pos(502,1246)}una base de la Guardia
+Dialogue: 0,0:00:43.44,0:00:43.52,S,,0,0,0,,{\pos(502,1246)}una base de la Guardia
+Dialogue: 0,0:00:43.52,0:00:43.60,S,,0,0,0,,{\pos(502,1246)}una base de la Guardia
+Dialogue: 0,0:00:43.60,0:00:44.00,S,,0,0,0,,{\pos(502,1246)}una base de la Guardia
+Dialogue: 0,0:00:44.00,0:00:44.72,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Revolucionaria en medio
+Dialogue: 0,0:00:44.72,0:00:44.80,S,,0,0,0,,{\pos(502,1246)}Revolucionaria en medio
+Dialogue: 0,0:00:44.80,0:00:45.04,S,,0,0,0,,{\pos(502,1246)}Revolucionaria en medio
+Dialogue: 0,0:00:45.04,0:00:45.20,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}del golfo Pérsico.
+Dialogue: 0,0:00:45.20,0:00:45.52,S,,0,0,0,,{\pos(502,1246)}del golfo Pérsico.
+Dialogue: 0,0:00:45.52,0:00:46.51,S,,0,0,0,,{\pos(502,1246)}del golfo Pérsico.
+Dialogue: 0,0:00:46.51,0:00:46.80,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Irán dice que también
+Dialogue: 0,0:00:46.80,0:00:47.04,S,,0,0,0,,{\pos(502,1246)}Irán dice que también
+Dialogue: 0,0:00:47.04,0:00:47.20,S,,0,0,0,,{\pos(502,1246)}Irán dice que también
+Dialogue: 0,0:00:47.20,0:00:47.44,S,,0,0,0,,{\pos(502,1246)}Irán dice que también
+Dialogue: 0,0:00:47.44,0:00:48.00,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}golpearon {\1c&H66CCFF&}Fordo,{\1c&HFFFFFF&} su planta
+Dialogue: 0,0:00:48.00,0:00:48.62,S,,0,0,0,,{\pos(502,1246)}golpearon {\1c&H66CCFF&}Fordo,{\1c&HFFFFFF&} su planta
+Dialogue: 0,0:00:48.62,0:00:48.88,S,,0,0,0,,{\pos(502,1246)}golpearon {\1c&H66CCFF&}Fordo,{\1c&HFFFFFF&} su planta
+Dialogue: 0,0:00:48.88,0:00:49.12,S,,0,0,0,,{\pos(502,1246)}golpearon {\1c&H66CCFF&}Fordo,{\1c&HFFFFFF&} su planta
+Dialogue: 0,0:00:49.12,0:00:49.60,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}nuclear enterrada
+Dialogue: 0,0:00:49.60,0:00:50.16,S,,0,0,0,,{\pos(502,1246)}nuclear enterrada
+Dialogue: 0,0:00:50.16,0:00:50.24,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}en una montaña.
+Dialogue: 0,0:00:50.24,0:00:50.40,S,,0,0,0,,{\pos(502,1246)}en una montaña.
+Dialogue: 0,0:00:50.40,0:00:51.33,S,,0,0,0,,{\pos(502,1246)}en una montaña.
+Dialogue: 0,0:00:51.33,0:00:51.39,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}La Media Luna Roja
+Dialogue: 0,0:00:51.39,0:00:51.76,S,,0,0,0,,{\pos(502,1246)}La Media Luna Roja
+Dialogue: 0,0:00:51.76,0:00:52.16,S,,0,0,0,,{\pos(502,1246)}La Media Luna Roja
+Dialogue: 0,0:00:52.16,0:00:52.48,S,,0,0,0,,{\pos(502,1246)}La Media Luna Roja
+Dialogue: 0,0:00:52.48,0:00:52.80,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}habla de veintisiete
+Dialogue: 0,0:00:52.80,0:00:52.96,S,,0,0,0,,{\pos(502,1246)}habla de veintisiete
+Dialogue: 0,0:00:52.96,0:00:53.52,S,,0,0,0,,{\pos(502,1246)}habla de veintisiete
+Dialogue: 0,0:00:53.52,0:00:54.00,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}provincias atacadas
+Dialogue: 0,0:00:54.00,0:00:54.64,S,,0,0,0,,{\pos(502,1246)}provincias atacadas
+Dialogue: 0,0:00:54.64,0:00:54.80,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}y al menos diez muertos.
+Dialogue: 0,0:00:54.80,0:00:54.96,S,,0,0,0,,{\pos(502,1246)}y al menos diez muertos.
+Dialogue: 0,0:00:54.96,0:00:55.20,S,,0,0,0,,{\pos(502,1246)}y al menos diez muertos.
+Dialogue: 0,0:00:55.20,0:00:55.60,S,,0,0,0,,{\pos(502,1246)}y al menos diez muertos.
+Dialogue: 0,0:00:55.60,0:00:56.69,S,,0,0,0,,{\pos(502,1246)}y al menos diez muertos.
+Dialogue: 0,0:00:56.69,0:00:56.75,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Y en {\1c&H66CCFF&}Mashhad,{\1c&HFFFFFF&}
+Dialogue: 0,0:00:56.75,0:00:56.96,S,,0,0,0,,{\pos(502,1246)}Y en {\1c&H66CCFF&}Mashhad,{\1c&HFFFFFF&}
+Dialogue: 0,0:00:56.96,0:00:57.76,S,,0,0,0,,{\pos(502,1246)}Y en {\1c&H66CCFF&}Mashhad,{\1c&HFFFFFF&}
+Dialogue: 0,0:00:57.76,0:00:57.92,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}en la otra punta
+Dialogue: 0,0:00:57.92,0:00:58.00,S,,0,0,0,,{\pos(502,1246)}en la otra punta
+Dialogue: 0,0:00:58.00,0:00:58.24,S,,0,0,0,,{\pos(502,1246)}en la otra punta
+Dialogue: 0,0:00:58.24,0:00:58.56,S,,0,0,0,,{\pos(502,1246)}en la otra punta
+Dialogue: 0,0:00:58.56,0:00:58.64,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}del país, el blanco
+Dialogue: 0,0:00:58.64,0:00:59.04,S,,0,0,0,,{\pos(502,1246)}del país, el blanco
+Dialogue: 0,0:00:59.04,0:00:59.20,S,,0,0,0,,{\pos(502,1246)}del país, el blanco
+Dialogue: 0,0:00:59.20,0:00:59.52,S,,0,0,0,,{\pos(502,1246)}del país, el blanco
+Dialogue: 0,0:00:59.52,0:00:59.76,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}era Mojtaba Jamenei,
+Dialogue: 0,0:00:59.76,0:01:00.40,S,,0,0,0,,{\pos(502,1246)}era Mojtaba Jamenei,
+Dialogue: 0,0:01:00.40,0:01:01.12,S,,0,0,0,,{\pos(502,1246)}era Mojtaba Jamenei,
+Dialogue: 0,0:01:01.12,0:01:01.28,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}el líder supremo.
+Dialogue: 0,0:01:01.28,0:01:01.60,S,,0,0,0,,{\pos(502,1246)}el líder supremo.
+Dialogue: 0,0:01:01.60,0:01:02.38,S,,0,0,0,,{\pos(502,1246)}el líder supremo.
+Dialogue: 0,0:01:02.38,0:01:02.48,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}A su padre lo mataron
+Dialogue: 0,0:01:02.48,0:01:02.64,S,,0,0,0,,{\pos(502,1246)}A su padre lo mataron
+Dialogue: 0,0:01:02.64,0:01:02.96,S,,0,0,0,,{\pos(502,1246)}A su padre lo mataron
+Dialogue: 0,0:01:02.96,0:01:03.12,S,,0,0,0,,{\pos(502,1246)}A su padre lo mataron
+Dialogue: 0,0:01:03.12,0:01:03.60,S,,0,0,0,,{\pos(502,1246)}A su padre lo mataron
+Dialogue: 0,0:01:03.60,0:01:03.68,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}el primer día de
+Dialogue: 0,0:01:03.68,0:01:03.92,S,,0,0,0,,{\pos(502,1246)}el primer día de
+Dialogue: 0,0:01:03.92,0:01:04.16,S,,0,0,0,,{\pos(502,1246)}el primer día de
+Dialogue: 0,0:01:04.16,0:01:04.40,S,,0,0,0,,{\pos(502,1246)}el primer día de
+Dialogue: 0,0:01:04.40,0:01:04.56,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}esta guerra.
+Dialogue: 0,0:01:04.56,0:01:05.23,S,,0,0,0,,{\pos(502,1246)}esta guerra.
+Dialogue: 0,0:01:05.23,0:01:05.52,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Trump calcula
+Dialogue: 0,0:01:05.52,0:01:06.08,S,,0,0,0,,{\pos(502,1246)}Trump calcula
+Dialogue: 0,0:01:06.08,0:01:06.16,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}las probabilidades de que
+Dialogue: 0,0:01:06.16,0:01:06.72,S,,0,0,0,,{\pos(502,1246)}las probabilidades de que
+Dialogue: 0,0:01:06.72,0:01:06.80,S,,0,0,0,,{\pos(502,1246)}las probabilidades de que
+Dialogue: 0,0:01:06.80,0:01:06.96,S,,0,0,0,,{\pos(502,1246)}las probabilidades de que
+Dialogue: 0,0:01:06.96,0:01:07.28,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}haya muerto en 50-50,
+Dialogue: 0,0:01:07.28,0:01:07.68,S,,0,0,0,,{\pos(502,1246)}haya muerto en 50-50,
+Dialogue: 0,0:01:07.68,0:01:08.00,S,,0,0,0,,{\pos(502,1246)}haya muerto en 50-50,
+Dialogue: 0,0:01:08.00,0:01:09.28,S,,0,0,0,,{\pos(502,1246)}haya muerto en 50-50,
+Dialogue: 0,0:01:09.28,0:01:09.76,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}quizá 70-30.
+Dialogue: 0,0:01:09.76,0:01:11.10,S,,0,0,0,,{\pos(502,1246)}quizá 70-30.
+Dialogue: 0,0:01:11.10,0:01:11.52,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Irán no ha aclarado
+Dialogue: 0,0:01:11.52,0:01:11.76,S,,0,0,0,,{\pos(502,1246)}Irán no ha aclarado
+Dialogue: 0,0:01:11.76,0:01:11.82,S,,0,0,0,,{\pos(502,1246)}Irán no ha aclarado
+Dialogue: 0,0:01:11.82,0:01:12.40,S,,0,0,0,,{\pos(502,1246)}Irán no ha aclarado
+Dialogue: 0,0:01:12.40,0:01:12.80,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}cómo está.
+Dialogue: 0,0:01:12.80,0:01:13.57,S,,0,0,0,,{\pos(502,1246)}cómo está.
+Dialogue: 0,0:01:13.57,0:01:13.84,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}¿Por qué ahora?
+Dialogue: 0,0:01:13.84,0:01:14.08,S,,0,0,0,,{\pos(502,1246)}¿Por qué ahora?
+Dialogue: 0,0:01:14.08,0:01:14.91,S,,0,0,0,,{\pos(502,1246)}¿Por qué ahora?
+Dialogue: 0,0:01:14.91,0:01:15.12,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Trump asegura que Irán
+Dialogue: 0,0:01:15.12,0:01:15.52,S,,0,0,0,,{\pos(502,1246)}Trump asegura que Irán
+Dialogue: 0,0:01:15.52,0:01:15.76,S,,0,0,0,,{\pos(502,1246)}Trump asegura que Irán
+Dialogue: 0,0:01:15.76,0:01:16.08,S,,0,0,0,,{\pos(502,1246)}Trump asegura que Irán
+Dialogue: 0,0:01:16.08,0:01:16.64,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}desarrollaba armas
+Dialogue: 0,0:01:16.64,0:01:16.88,S,,0,0,0,,{\pos(502,1246)}desarrollaba armas
+Dialogue: 0,0:01:16.88,0:01:17.28,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}químicas y planeaba
+Dialogue: 0,0:01:17.28,0:01:17.36,S,,0,0,0,,{\pos(502,1246)}químicas y planeaba
+Dialogue: 0,0:01:17.36,0:01:17.84,S,,0,0,0,,{\pos(502,1246)}químicas y planeaba
+Dialogue: 0,0:01:17.84,0:01:18.32,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}asesinar a políticos
+Dialogue: 0,0:01:18.32,0:01:18.40,S,,0,0,0,,{\pos(502,1246)}asesinar a políticos
+Dialogue: 0,0:01:18.40,0:01:18.88,S,,0,0,0,,{\pos(502,1246)}asesinar a políticos
+Dialogue: 0,0:01:18.88,0:01:19.94,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}estadounidenses.
+Dialogue: 0,0:01:19.94,0:01:20.32,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Irán niega
+Dialogue: 0,0:01:20.32,0:01:20.80,S,,0,0,0,,{\pos(502,1246)}Irán niega
+Dialogue: 0,0:01:20.80,0:01:20.96,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}lo de las armas.
+Dialogue: 0,0:01:20.96,0:01:21.04,S,,0,0,0,,{\pos(502,1246)}lo de las armas.
+Dialogue: 0,0:01:21.04,0:01:21.20,S,,0,0,0,,{\pos(502,1246)}lo de las armas.
+Dialogue: 0,0:01:21.20,0:01:21.82,S,,0,0,0,,{\pos(502,1246)}lo de las armas.
+Dialogue: 0,0:01:21.82,0:01:21.88,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Y un demócrata que vio
+Dialogue: 0,0:01:21.88,0:01:22.00,S,,0,0,0,,{\pos(502,1246)}Y un demócrata que vio
+Dialogue: 0,0:01:22.00,0:01:22.56,S,,0,0,0,,{\pos(502,1246)}Y un demócrata que vio
+Dialogue: 0,0:01:22.56,0:01:22.72,S,,0,0,0,,{\pos(502,1246)}Y un demócrata que vio
+Dialogue: 0,0:01:22.72,0:01:22.96,S,,0,0,0,,{\pos(502,1246)}Y un demócrata que vio
+Dialogue: 0,0:01:22.96,0:01:23.12,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}los informes clasificados
+Dialogue: 0,0:01:23.12,0:01:23.44,S,,0,0,0,,{\pos(502,1246)}los informes clasificados
+Dialogue: 0,0:01:23.44,0:01:24.24,S,,0,0,0,,{\pos(502,1246)}los informes clasificados
+Dialogue: 0,0:01:24.24,0:01:24.56,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}dice que nada mostraba
+Dialogue: 0,0:01:24.56,0:01:24.80,S,,0,0,0,,{\pos(502,1246)}dice que nada mostraba
+Dialogue: 0,0:01:24.80,0:01:25.04,S,,0,0,0,,{\pos(502,1246)}dice que nada mostraba
+Dialogue: 0,0:01:25.04,0:01:25.52,S,,0,0,0,,{\pos(502,1246)}dice que nada mostraba
+Dialogue: 0,0:01:25.52,0:01:25.68,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}una amenaza inminente.
+Dialogue: 0,0:01:25.68,0:01:26.16,S,,0,0,0,,{\pos(502,1246)}una amenaza inminente.
+Dialogue: 0,0:01:26.16,0:01:27.31,S,,0,0,0,,{\pos(502,1246)}una amenaza inminente.
+Dialogue: 0,0:01:27.31,0:01:27.68,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Irán respondió
+Dialogue: 0,0:01:27.68,0:01:28.16,S,,0,0,0,,{\pos(502,1246)}Irán respondió
+Dialogue: 0,0:01:28.16,0:01:28.40,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}esa misma noche,
+Dialogue: 0,0:01:28.40,0:01:28.64,S,,0,0,0,,{\pos(502,1246)}esa misma noche,
+Dialogue: 0,0:01:28.64,0:01:29.12,S,,0,0,0,,{\pos(502,1246)}esa misma noche,
+Dialogue: 0,0:01:29.12,0:01:29.28,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}con misiles contra Israel
+Dialogue: 0,0:01:29.28,0:01:29.76,S,,0,0,0,,{\pos(502,1246)}con misiles contra Israel
+Dialogue: 0,0:01:29.76,0:01:30.00,S,,0,0,0,,{\pos(502,1246)}con misiles contra Israel
+Dialogue: 0,0:01:30.00,0:01:30.48,S,,0,0,0,,{\pos(502,1246)}con misiles contra Israel
+Dialogue: 0,0:01:30.48,0:01:30.64,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}y contra países del Golfo.
+Dialogue: 0,0:01:30.64,0:01:30.88,S,,0,0,0,,{\pos(502,1246)}y contra países del Golfo.
+Dialogue: 0,0:01:30.88,0:01:31.20,S,,0,0,0,,{\pos(502,1246)}y contra países del Golfo.
+Dialogue: 0,0:01:31.20,0:01:31.36,S,,0,0,0,,{\pos(502,1246)}y contra países del Golfo.
+Dialogue: 0,0:01:31.36,0:01:32.11,S,,0,0,0,,{\pos(502,1246)}y contra países del Golfo.
+Dialogue: 0,0:01:32.11,0:01:32.48,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Arabia Saudita dice
+Dialogue: 0,0:01:32.48,0:01:32.88,S,,0,0,0,,{\pos(502,1246)}Arabia Saudita dice
+Dialogue: 0,0:01:32.88,0:01:33.12,S,,0,0,0,,{\pos(502,1246)}Arabia Saudita dice
+Dialogue: 0,0:01:33.12,0:01:33.28,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}que derribó cinco.
+Dialogue: 0,0:01:33.28,0:01:33.84,S,,0,0,0,,{\pos(502,1246)}que derribó cinco.
+Dialogue: 0,0:01:33.84,0:01:34.60,S,,0,0,0,,{\pos(502,1246)}que derribó cinco.
+Dialogue: 0,0:01:34.60,0:01:34.88,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}¿Qué viene ahora?
+Dialogue: 0,0:01:34.88,0:01:35.28,S,,0,0,0,,{\pos(502,1246)}¿Qué viene ahora?
+Dialogue: 0,0:01:35.28,0:01:36.00,S,,0,0,0,,{\pos(502,1246)}¿Qué viene ahora?
+Dialogue: 0,0:01:36.00,0:01:36.40,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Estados Unidos habla de
+Dialogue: 0,0:01:36.40,0:01:36.72,S,,0,0,0,,{\pos(502,1246)}Estados Unidos habla de
+Dialogue: 0,0:01:36.72,0:01:37.04,S,,0,0,0,,{\pos(502,1246)}Estados Unidos habla de
+Dialogue: 0,0:01:37.04,0:01:37.20,S,,0,0,0,,{\pos(502,1246)}Estados Unidos habla de
+Dialogue: 0,0:01:37.20,0:01:37.28,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}al menos dos o tres
+Dialogue: 0,0:01:37.28,0:01:37.52,S,,0,0,0,,{\pos(502,1246)}al menos dos o tres
+Dialogue: 0,0:01:37.52,0:01:37.76,S,,0,0,0,,{\pos(502,1246)}al menos dos o tres
+Dialogue: 0,0:01:37.76,0:01:37.92,S,,0,0,0,,{\pos(502,1246)}al menos dos o tres
+Dialogue: 0,0:01:37.92,0:01:38.16,S,,0,0,0,,{\pos(502,1246)}al menos dos o tres
+Dialogue: 0,0:01:38.16,0:01:38.40,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}días de bombardeos.
+Dialogue: 0,0:01:38.40,0:01:38.48,S,,0,0,0,,{\pos(502,1246)}días de bombardeos.
+Dialogue: 0,0:01:38.48,0:01:39.41,S,,0,0,0,,{\pos(502,1246)}días de bombardeos.
+Dialogue: 0,0:01:39.41,0:01:39.52,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Y Trump ya señaló
+Dialogue: 0,0:01:39.52,0:01:39.84,S,,0,0,0,,{\pos(502,1246)}Y Trump ya señaló
+Dialogue: 0,0:01:39.84,0:01:40.00,S,,0,0,0,,{\pos(502,1246)}Y Trump ya señaló
+Dialogue: 0,0:01:40.00,0:01:40.48,S,,0,0,0,,{\pos(502,1246)}Y Trump ya señaló
+Dialogue: 0,0:01:40.48,0:01:40.56,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}un próximo blanco
+Dialogue: 0,0:01:40.56,0:01:40.96,S,,0,0,0,,{\pos(502,1246)}un próximo blanco
+Dialogue: 0,0:01:40.96,0:01:41.36,S,,0,0,0,,{\pos(502,1246)}un próximo blanco
+Dialogue: 0,0:01:41.36,0:01:41.52,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}muy probable:
+Dialogue: 0,0:01:41.52,0:01:42.15,S,,0,0,0,,{\pos(502,1246)}muy probable:
+Dialogue: 0,0:01:42.15,0:01:42.24,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}la montaña {\1c&H66CCFF&}Pickaxe,{\1c&HFFFFFF&}
+Dialogue: 0,0:01:42.24,0:01:42.64,S,,0,0,0,,{\pos(502,1246)}la montaña {\1c&H66CCFF&}Pickaxe,{\1c&HFFFFFF&}
+Dialogue: 0,0:01:42.64,0:01:43.52,S,,0,0,0,,{\pos(502,1246)}la montaña {\1c&H66CCFF&}Pickaxe,{\1c&HFFFFFF&}
+Dialogue: 0,0:01:43.52,0:01:43.68,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}donde se sospecha
+Dialogue: 0,0:01:43.68,0:01:43.76,S,,0,0,0,,{\pos(502,1246)}donde se sospecha
+Dialogue: 0,0:01:43.76,0:01:44.24,S,,0,0,0,,{\pos(502,1246)}donde se sospecha
+Dialogue: 0,0:01:44.24,0:01:44.32,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}que hay otra instalación
+Dialogue: 0,0:01:44.32,0:01:44.48,S,,0,0,0,,{\pos(502,1246)}que hay otra instalación
+Dialogue: 0,0:01:44.48,0:01:44.72,S,,0,0,0,,{\pos(502,1246)}que hay otra instalación
+Dialogue: 0,0:01:44.72,0:01:45.20,S,,0,0,0,,{\pos(502,1246)}que hay otra instalación
+Dialogue: 0,0:01:45.20,0:01:45.60,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}nuclear bajo tierra.
+Dialogue: 0,0:01:45.60,0:01:45.92,S,,0,0,0,,{\pos(502,1246)}nuclear bajo tierra.
+Dialogue: 0,0:01:45.92,0:01:46.58,S,,0,0,0,,{\pos(502,1246)}nuclear bajo tierra.
+Dialogue: 0,0:01:46.58,0:01:46.80,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Pero lo que te puede
+Dialogue: 0,0:01:46.80,0:01:46.96,S,,0,0,0,,{\pos(502,1246)}Pero lo que te puede
+Dialogue: 0,0:01:46.96,0:01:47.04,S,,0,0,0,,{\pos(502,1246)}Pero lo que te puede
+Dialogue: 0,0:01:47.04,0:01:47.28,S,,0,0,0,,{\pos(502,1246)}Pero lo que te puede
+Dialogue: 0,0:01:47.28,0:01:47.52,S,,0,0,0,,{\pos(502,1246)}Pero lo que te puede
+Dialogue: 0,0:01:47.52,0:01:47.84,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}tocar el bolsillo está aquí:
+Dialogue: 0,0:01:47.84,0:01:48.08,S,,0,0,0,,{\pos(502,1246)}tocar el bolsillo está aquí:
+Dialogue: 0,0:01:48.08,0:01:48.80,S,,0,0,0,,{\pos(502,1246)}tocar el bolsillo está aquí:
+Dialogue: 0,0:01:48.80,0:01:49.04,S,,0,0,0,,{\pos(502,1246)}tocar el bolsillo está aquí:
+Dialogue: 0,0:01:49.04,0:01:49.50,S,,0,0,0,,{\pos(502,1246)}tocar el bolsillo está aquí:
+Dialogue: 0,0:01:49.50,0:01:49.76,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}el estrecho de {\1c&H66CCFF&}Ormuz.{\1c&HFFFFFF&}
+Dialogue: 0,0:01:49.76,0:01:50.16,S,,0,0,0,,{\pos(502,1246)}el estrecho de {\1c&H66CCFF&}Ormuz.{\1c&HFFFFFF&}
+Dialogue: 0,0:01:50.16,0:01:50.32,S,,0,0,0,,{\pos(502,1246)}el estrecho de {\1c&H66CCFF&}Ormuz.{\1c&HFFFFFF&}
+Dialogue: 0,0:01:50.32,0:01:51.11,S,,0,0,0,,{\pos(502,1246)}el estrecho de {\1c&H66CCFF&}Ormuz.{\1c&HFFFFFF&}
+Dialogue: 0,0:01:51.11,0:01:51.44,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Antes de la guerra,
+Dialogue: 0,0:01:51.44,0:01:51.52,S,,0,0,0,,{\pos(502,1246)}Antes de la guerra,
+Dialogue: 0,0:01:51.52,0:01:51.60,S,,0,0,0,,{\pos(502,1246)}Antes de la guerra,
+Dialogue: 0,0:01:51.60,0:01:51.92,S,,0,0,0,,{\pos(502,1246)}Antes de la guerra,
+Dialogue: 0,0:01:51.92,0:01:52.08,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}por este paso salía cerca
+Dialogue: 0,0:01:52.08,0:01:52.24,S,,0,0,0,,{\pos(502,1246)}por este paso salía cerca
+Dialogue: 0,0:01:52.24,0:01:52.56,S,,0,0,0,,{\pos(502,1246)}por este paso salía cerca
+Dialogue: 0,0:01:52.56,0:01:53.04,S,,0,0,0,,{\pos(502,1246)}por este paso salía cerca
+Dialogue: 0,0:01:53.04,0:01:53.28,S,,0,0,0,,{\pos(502,1246)}por este paso salía cerca
+Dialogue: 0,0:01:53.28,0:01:53.44,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}de una quinta parte
+Dialogue: 0,0:01:53.44,0:01:53.76,S,,0,0,0,,{\pos(502,1246)}de una quinta parte
+Dialogue: 0,0:01:53.76,0:01:54.16,S,,0,0,0,,{\pos(502,1246)}de una quinta parte
+Dialogue: 0,0:01:54.16,0:01:54.40,S,,0,0,0,,{\pos(502,1246)}de una quinta parte
+Dialogue: 0,0:01:54.40,0:01:54.56,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}del petróleo del mundo.
+Dialogue: 0,0:01:54.56,0:01:55.12,S,,0,0,0,,{\pos(502,1246)}del petróleo del mundo.
+Dialogue: 0,0:01:55.12,0:01:55.28,S,,0,0,0,,{\pos(502,1246)}del petróleo del mundo.
+Dialogue: 0,0:01:55.28,0:01:55.74,S,,0,0,0,,{\pos(502,1246)}del petróleo del mundo.
+Dialogue: 0,0:01:55.74,0:01:55.84,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}El barril ya estaba
+Dialogue: 0,0:01:55.84,0:01:56.32,S,,0,0,0,,{\pos(502,1246)}El barril ya estaba
+Dialogue: 0,0:01:56.32,0:01:56.56,S,,0,0,0,,{\pos(502,1246)}El barril ya estaba
+Dialogue: 0,0:01:56.56,0:01:56.80,S,,0,0,0,,{\pos(502,1246)}El barril ya estaba
+Dialogue: 0,0:01:56.80,0:01:56.96,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}por encima de los noventa
+Dialogue: 0,0:01:56.96,0:01:57.36,S,,0,0,0,,{\pos(502,1246)}por encima de los noventa
+Dialogue: 0,0:01:57.36,0:01:57.44,S,,0,0,0,,{\pos(502,1246)}por encima de los noventa
+Dialogue: 0,0:01:57.44,0:01:57.60,S,,0,0,0,,{\pos(502,1246)}por encima de los noventa
+Dialogue: 0,0:01:57.60,0:01:58.08,S,,0,0,0,,{\pos(502,1246)}por encima de los noventa
+Dialogue: 0,0:01:58.08,0:01:58.48,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}dólares antes
+Dialogue: 0,0:01:58.48,0:01:58.72,S,,0,0,0,,{\pos(502,1246)}dólares antes
+Dialogue: 0,0:01:58.72,0:01:58.88,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}de estas bombas.
+Dialogue: 0,0:01:58.88,0:01:59.12,S,,0,0,0,,{\pos(502,1246)}de estas bombas.
+Dialogue: 0,0:01:59.12,0:01:59.60,S,,0,0,0,,{\pos(502,1246)}de estas bombas.
+Dialogue: 0,0:01:59.60,0:01:59.76,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Y si Irán responde
+Dialogue: 0,0:01:59.76,0:01:59.92,S,,0,0,0,,{\pos(502,1246)}Y si Irán responde
+Dialogue: 0,0:01:59.92,0:02:00.32,S,,0,0,0,,{\pos(502,1246)}Y si Irán responde
+Dialogue: 0,0:02:00.32,0:02:00.72,S,,0,0,0,,{\pos(502,1246)}Y si Irán responde
+Dialogue: 0,0:02:00.72,0:02:00.96,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}contra el petróleo,
+Dialogue: 0,0:02:00.96,0:02:01.04,S,,0,0,0,,{\pos(502,1246)}contra el petróleo,
+Dialogue: 0,0:02:01.04,0:02:01.61,S,,0,0,0,,{\pos(502,1246)}contra el petróleo,
+Dialogue: 0,0:02:01.61,0:02:01.84,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}hay analistas que lo ven
+Dialogue: 0,0:02:01.84,0:02:02.32,S,,0,0,0,,{\pos(502,1246)}hay analistas que lo ven
+Dialogue: 0,0:02:02.32,0:02:02.48,S,,0,0,0,,{\pos(502,1246)}hay analistas que lo ven
+Dialogue: 0,0:02:02.48,0:02:02.72,S,,0,0,0,,{\pos(502,1246)}hay analistas que lo ven
+Dialogue: 0,0:02:02.72,0:02:02.96,S,,0,0,0,,{\pos(502,1246)}hay analistas que lo ven
+Dialogue: 0,0:02:02.96,0:02:03.20,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}por encima de los cien.
+Dialogue: 0,0:02:03.20,0:02:03.60,S,,0,0,0,,{\pos(502,1246)}por encima de los cien.
+Dialogue: 0,0:02:03.60,0:02:03.76,S,,0,0,0,,{\pos(502,1246)}por encima de los cien.
+Dialogue: 0,0:02:03.76,0:02:03.92,S,,0,0,0,,{\pos(502,1246)}por encima de los cien.
+Dialogue: 0,0:02:03.92,0:02:04.85,S,,0,0,0,,{\pos(502,1246)}por encima de los cien.
+Dialogue: 0,0:02:04.85,0:02:05.28,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Quedan tres
+Dialogue: 0,0:02:05.28,0:02:05.60,S,,0,0,0,,{\pos(502,1246)}Quedan tres
+Dialogue: 0,0:02:05.60,0:02:06.00,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}preguntas abiertas.
+Dialogue: 0,0:02:06.00,0:02:06.75,S,,0,0,0,,{\pos(502,1246)}preguntas abiertas.
+Dialogue: 0,0:02:06.75,0:02:06.96,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Si el líder de Irán
+Dialogue: 0,0:02:06.96,0:02:07.04,S,,0,0,0,,{\pos(502,1246)}Si el líder de Irán
+Dialogue: 0,0:02:07.04,0:02:07.28,S,,0,0,0,,{\pos(502,1246)}Si el líder de Irán
+Dialogue: 0,0:02:07.28,0:02:07.44,S,,0,0,0,,{\pos(502,1246)}Si el líder de Irán
+Dialogue: 0,0:02:07.44,0:02:07.76,S,,0,0,0,,{\pos(502,1246)}Si el líder de Irán
+Dialogue: 0,0:02:07.76,0:02:08.00,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}sigue vivo.
+Dialogue: 0,0:02:08.00,0:02:08.34,S,,0,0,0,,{\pos(502,1246)}sigue vivo.
+Dialogue: 0,0:02:08.34,0:02:08.56,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Si el petróleo sigue
+Dialogue: 0,0:02:08.56,0:02:08.64,S,,0,0,0,,{\pos(502,1246)}Si el petróleo sigue
+Dialogue: 0,0:02:08.64,0:02:09.12,S,,0,0,0,,{\pos(502,1246)}Si el petróleo sigue
+Dialogue: 0,0:02:09.12,0:02:09.36,S,,0,0,0,,{\pos(502,1246)}Si el petróleo sigue
+Dialogue: 0,0:02:09.36,0:02:09.60,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}pasando por {\1c&H66CCFF&}Ormuz.{\1c&HFFFFFF&}
+Dialogue: 0,0:02:09.60,0:02:09.84,S,,0,0,0,,{\pos(502,1246)}pasando por {\1c&H66CCFF&}Ormuz.{\1c&HFFFFFF&}
+Dialogue: 0,0:02:09.84,0:02:10.52,S,,0,0,0,,{\pos(502,1246)}pasando por {\1c&H66CCFF&}Ormuz.{\1c&HFFFFFF&}
+Dialogue: 0,0:02:10.52,0:02:10.80,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}Y quién va a parar
+Dialogue: 0,0:02:10.80,0:02:11.04,S,,0,0,0,,{\pos(502,1246)}Y quién va a parar
+Dialogue: 0,0:02:11.04,0:02:11.12,S,,0,0,0,,{\pos(502,1246)}Y quién va a parar
+Dialogue: 0,0:02:11.12,0:02:11.28,S,,0,0,0,,{\pos(502,1246)}Y quién va a parar
+Dialogue: 0,0:02:11.28,0:02:11.52,S,,0,0,0,,{\pos(502,1246)}Y quién va a parar
+Dialogue: 0,0:02:11.52,0:02:11.76,S,,0,0,0,,{\pos(502,1246)\fad(70,0)}esto primero.
+Dialogue: 0,0:02:11.76,0:02:12.63,S,,0,0,0,,{\pos(502,1246)\fad(0,90)}esto primero.

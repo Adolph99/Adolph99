@@ -1,4 +1,4 @@
-# Fuentes del guion (datos a 2 de enero de 2027, 05:30 UTC)
+# Fuentes del guion (datos a 2 de enero de 2027; última comprobación 06:15 UTC)
 
 Leídas completas: NBC News, CBS News y Telemundo (directos del 1 y 2 de enero) y Wikipedia (Iran war, Farsi Island).
 Solo por resumen de buscador, sin abrir el artículo: las marcadas con (B).
@@ -28,8 +28,13 @@ Solo por resumen de buscador, sin abrir el artículo: las marcadas con (B).
 | Congreso demócrata desde el domingo 3 y votación sobre la guerra | NBC y CBS |
 
 ## Lo que puede cambiar
-- Si Jamenei está vivo o muerto (frases 4 y 5 del inicio, párrafo de Mashhad y cierre).
+- Si Jamenei está vivo o muerto (final del primer párrafo, párrafo de Mashhad y cierre). Trump dijo que se sabría en 24 o 48 horas.
 - Número de muertos y provincias.
 - Quién atacó en Mashhad: Trump dice que EE. UU.; el Canal 12 dice que Israel. El guion no lo atribuye.
 - Rueda de prensa de Trump: sábado 2, 9:00 de la mañana del Este.
 - Precio del petróleo: los mercados abren el domingo por la noche.
+
+## Lo que es esquemático en el mapa
+- Los blancos con nombre son Farsi, Fordo y Mashhad (y Teherán por el ataque del 28 de febrero de 2026). Los demás destellos dentro de Irán son un esquema: no señalan impactos confirmados.
+- La ruta de los B-1, las salidas de los misiles y la posición de los destructores también son esquemáticas: no se han hecho públicas.
+- «27 de 31 provincias»: 27 es la cifra de la Media Luna Roja (B); 31 son las provincias que tiene Irán.
