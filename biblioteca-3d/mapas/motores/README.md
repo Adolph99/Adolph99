@@ -41,5 +41,16 @@ FRONTERAS=.6 ESC=2 python3 src/foto.py grande.jpg -61 -22 62 0        # con fron
 
 | Motor | Órdenes | Probado en enero de 2027 |
 |---|---|---|
-@@
+| `plano` | `python3 src/foto.py …` (arriba) | Sí: dos imágenes. La primera vez de una zona tarda 1–5 minutos; luego, segundos |
+| `globo` | `python3 src/baja.py && tools/nubes.sh && tools/hojas.sh prueba "3 9" "38 53"` → `out/` | Sí: cuatro cuadros |
+| `tamano_real` | `sh src/descarga.sh && python3 src/texturas.py && python3 src/geometria.py && ESC=.3 python3 src/render.py hoja out/h.jpg 2 8 20 40` | Sí: cuatro cuadros |
+| `tierra_por_dentro` | `src/baja.sh && (cd src && python3 hornea.py) && python3 src/video.py hoja out/h.jpg 300 5 24 57 80` | Sí: cuatro cuadros |
+| `planetas` | `src/baja.sh && (cd src && python3 hornea.py tierra otros montes) && python3 src/video.py hoja out/h.jpg 300 2.5 9 17 30` | Sí: cuatro cuadros |
+| `pangea` | `bash tools/datos.sh && python3 src/video.py cache out/h.jpg 2 8 15 20` | Sí: cuatro cuadros |
+| `densidad_3d` | `bash tools/datos.sh; for p in src/prep src/paises tools/cifras src/capas src/grupos; do python3 $p.py $PWD/cache; done; python3 src/render.py $PWD/cache hoja out/h.jpg 1 20 60` | Sí: tres cuadros |
+| `torres_de_luces` | ver su `README.md`; hay que preparar los once sitios antes de ver nada | @T |
+| `nivel_del_mar` | `bash tools/datos.sh && python3 src/video.py foto 27,43,58,71 out/h.jpg` (pide unos 10 GB de memoria libre) | @N |
+| `noche` | `python3 src/capas.py base && python3 src/capas.py piramide`, y los parches de su `README.md` (unos 5 GB) | @O |
+
+Cada orden se lanza dentro de la carpeta del motor, después de `mkdir -p out`.
 Van sin las voces ni la música de sus vídeos: para renderizar con sonido hay que poner las nuevas en `public/` (ver el `README.md` de cada uno).
