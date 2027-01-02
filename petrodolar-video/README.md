@@ -1,7 +1,7 @@
 # La promesa rota del dólar (petrodólar)
 Vídeo vertical 9:16 de 2:24 para @geomad.mapas, versión en español y contrastada del reel de Oga Atlas «The Real Reason US Troops Are in the Middle East». Texto de la voz: `guion_tts.txt`. Datos: `fuentes.md`.
 
-**Estado:** con la voz definitiva del usuario (`public/voz.wav`, 1 de enero de 2027). Cuarta versión ligera aprobada el 2 de enero de 2027; la final (1080p, 60 fps) sale con la última orden de abajo y queda en `out/`, fuera del repositorio.
+**Estado:** con la voz definitiva del usuario (`public/voz.wav`, 1 de enero de 2027). Cuarta versión ligera aprobada el 2 de enero de 2027; final (1080p, 60 fps) entregada ese día. Los vídeos quedan en `out/`, fuera del repositorio; la final se repite con la última orden de abajo.
 
 ```
 python3 tools/voz_provisional.py CARPETA_PIPER 1.18                      # solo para el borrador
