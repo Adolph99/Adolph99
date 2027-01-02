@@ -2,3 +2,5 @@ node_modules/
 out/
 public/mezcla.wav
 *.mp4
+public/voz_*.wav
+public/cancion_privada.*
