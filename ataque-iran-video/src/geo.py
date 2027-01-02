@@ -161,7 +161,59 @@ def mar_abierto(z, x0, y0, x1, y1):
 def _paises(u=[]):
     if not u: u += [g[0] for g in countries().values()]
     return u
+# ---------- color de cerca igual en todos los recortes ----------
+# cada recorte de satélite igualaba su color con la media de lo que abarca: al cambiar de recorte, saltaba el tono. Ahora el ajuste depende del lugar.
+SITIOS = ((59.606, 36.297, .35), (51.395, 35.700, .35), (50.996, 34.885, .35), (51.72, 33.71, .35), (-77.009, 38.890, .35), (56.35, 26.45, .9), (50.2, 28.0, 1.4))
+def _tono_s2(r): v = 255 * np.clip(np.clip(r[..., :3] / 10000, 0, 1) * 2.9, 0, 1.6) ** .78; return 255 * (1 - np.exp(-v / 255 * 1.25)) / (1 - math.exp(-1.25))
+def _ajustes(u=[]):
+    """por sitio: pendiente y término de cada canal (color = a·satélite + c)"""
+    p = f"{CACHE}/ajustes1.npy"
+    if not u and os.path.exists(p): u.append(np.load(p))
+    if not u:
+        R = []
+        for lo, la, d in SITIOS:
+            z = 10 if d < .5 else 9; N = 256 << z; b = [int(float(mx(lo - d)) * N), int(float(my(la + d)) * N), int(float(mx(lo + d)) * N), int(float(my(la - d)) * N)]; r, ok = s2(z, *b); k = 1 << (z - 8); f = cv2.resize(mosaic("bm", 8, b[0] // k, b[1] // k, -(-b[2] // k), -(-b[3] // k)), (b[2] - b[0], b[3] - b[1]), interpolation=cv2.INTER_CUBIC).astype(np.float32); v = _tono_s2(r); g, n = r[..., 1], r[..., 3]; m = (ok > .9) & ((g - n) / (g + n + 1) < 0) & (f[..., 2] < 1.25 * f[..., 0] + 6)
+            ma, mb = v[m].mean(0), f[m].mean(0); q = np.clip((mb * 1.08 + 6) / ma, .55, 1.6); a = np.clip(.65 + .35 * f[m].std(0).mean() / v[m].std(0).mean(), .8, 1.25) * q; R.append(np.r_[a, ma * (.25 + .75 * q) - ma * a])
+        np.save(p, np.array(R)); u.append(np.array(R))
+    return u[0]
+def _muestras(z, x0, y0, x1, y1, c, n=150):
+    """parejas satélite-color en ventanitas repartidas por el recorte"""
+    N = 256 << z; q = 360 / N; f = min(16, max(1, 2 ** int(math.log2(q / (1 / 12000)) + .35))); n_ = 12000 // f; g = np.random.default_rng(5); A, B = [], []
+    for _ in range(n * 3):
+        if len(A) >= n: break
+        x, y = int(g.integers(0, x1 - x0 - 48)), int(g.integers(0, y1 - y0 - 48)); o = c[y:y + 48, x:x + 48].astype(np.float32); lon = inv((np.arange(x, x + 48) + x0 + .5) / N, .5)[0]; lat = inv(0, (np.arange(y, y + 48) + y0 + .5) / N)[1]; L, M = math.floor(lon[0]), math.floor(lat[-1])
+        if L != math.floor(lon[-1]) or M != math.floor(lat[0]): continue
+        p = f"{CACHE}/s2/{'N' if M >= 0 else 'S'}{abs(M):02d}{'E' if L >= 0 else 'W'}{abs(L):03d}_{n_}.npy"
+        if not os.path.exists(p): continue
+        t = np.load(p, mmap_mode="r")
+        if not t.size: continue
+        X, Y = (lon - L) * n_ - .5, (M + 1 - lat) * n_ - .5; a0, b0 = max(0, int(X[0]) - 2), max(0, int(Y[0]) - 2); w = np.array(t[b0:int(Y[-1]) + 4, a0:int(X[-1]) + 4]).astype(np.float32); r = cv2.remap(w, np.broadcast_to((X - a0).astype(np.float32), (48, 48)), np.broadcast_to((Y - b0).astype(np.float32)[:, None], (48, 48)), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); k = (r[..., :3].min(2) > 1) & ((r[..., 1] - r[..., 3]) / (r[..., 1] + r[..., 3] + 1) < -.03) & (o[..., 2] < o[..., 0] * 1.05) & (o[..., :3].max(2) < 250) & (o[..., :3].min(2) > 3)
+        if k.sum() > 400: A.append(_tono_s2(r)[k][::7]); B.append(o[..., :3][k][::7])
+    return (np.concatenate(A), np.concatenate(B)) if len(A) > 4 else (None, None)
+_W = np.array([.3, .55, .15], np.float32)
+def _iguala(z, x0, y0, x1, y1, c):
+    A, B = _muestras(z, x0, y0, x1, y1, c)
+    if A is None: return c
+    LUT = (255 * (np.arange(256) / 255) ** (1 / 1.14)).astype(np.float32); u = LUT[B.astype(int)]; l = (u @ _W)[:, None]; u = l + (u - l) / 1.45; P = []
+    for i in range(3):      # recta robusta: lo que hizo el recorte antiguo en cada canal
+        a, b = np.polyfit(A[:, i], u[:, i], 1); e = np.abs(a * A[:, i] + b - u[:, i]); k = e < np.quantile(e, .8); a, b = np.polyfit(A[k, i], u[k, i], 1); P.append((a, b))
+    P = np.array(P, np.float32); N = 256 << z; T = _ajustes(); H, W = c.shape[:2]; gx, gy = np.meshgrid((np.linspace(0, W, 33) + x0) / N, (np.linspace(0, H, 33) + y0) / N); w = np.stack([1 / (np.hypot(gx - float(mx(a)), gy - float(my(b))) + 2e-4) ** 3 for a, b, _ in SITIOS], -1); F = (w @ T / w.sum(-1, keepdims=True)).astype(np.float32); F[..., 3:] -= F[..., :3] / P[:, 0] * P[:, 1]; F[..., :3] /= P[:, 0]; out = c.copy()
+    for y in range(0, H, 1024):      # por franjas, para no llenar la memoria
+        s = c[y:y + 1024]; h = len(s); M = np.concatenate([cv2.remap(F[..., j:j + 3], np.ascontiguousarray(np.broadcast_to(np.linspace(0, 32, W, dtype=np.float32), (h, W))), np.ascontiguousarray(np.broadcast_to(((np.arange(y, y + h) / H) * 32).astype(np.float32)[:, None], (h, W))), cv2.INTER_LINEAR) for j in (0, 3)], -1)
+        u = LUT[s[..., :3]]; l = (u @ _W)[..., None]; v = (l + (u - l) / 1.45) * M[..., :3] + M[..., 3:]; l = (v @ _W)[..., None]; v = 255 * np.clip((l + (v - l) * 1.45) / 255, 0, 1) ** 1.14; f = s[..., :3].astype(np.float32); t = np.clip((1.22 - (f[..., 2] + 2) / (f[..., 0] + 2)) / .14, 0, 1)[..., None]; out[y:y + h, :, :3] = np.clip(f * (1 - t) + v * t + .5, 0, 255).astype(np.uint8)
+    return out
 def _level(z, x0, y0, x1, y1):
+    p = f"{CACHE}/lev/c1_{z}_{x0}_{y0}_{x1}_{y1}.npz"
+    if os.path.exists(p): d = np.load(p); return d["c"], d["h"]
+    W, H = x1 - x0, y1 - y0
+    if W * H > 3.0e7 and z > 8:      # las piezas enormes, por trozos con margen: enteras no caben en la memoria
+        nx, ny = math.ceil(W / 4600), math.ceil(H / 4600); X = [round(W * i / nx / 128) * 128 for i in range(nx)] + [W]; Y = [round(H * i / ny / 128) * 128 for i in range(ny)] + [H]; c = np.zeros((H, W, 4), np.uint8); h = np.zeros((H // 2, W // 2), np.float16); M = 192
+        for ya, yb in zip(Y, Y[1:]):
+            for xa, xb in zip(X, X[1:]):
+                a, b, a1, b1 = max(0, xa - M), max(0, ya - M), min(W, xb + M), min(H, yb + M); B = (z, x0 + a, y0 + b, x0 + a1, y0 + b1); k, q = _level0(*B); k = _iguala(*B, k); c[ya:yb, xa:xb] = k[ya - b:yb - b, xa - a:xb - a]; h[ya // 2:yb // 2, xa // 2:xb // 2] = q[(ya - b) // 2:(yb - b) // 2, (xa - a) // 2:(xb - a) // 2]; f = f"{CACHE}/lev/" + hashlib.md5(f"v{23 if z > 11 else 22} {B[0]} {B[1]} {B[2]} {B[3]} {B[4]}".encode()).hexdigest()[:16] + ".npz"; os.path.exists(f) and os.remove(f); del k, q
+    else: c, h = _level0(z, x0, y0, x1, y1); c = _iguala(z, x0, y0, x1, y1, c) if z > 8 else c
+    q = p[:-4] + f".{os.getpid()}.npz"; np.savez(q, c=c, h=h); os.replace(q, p); return c, h
+def _level0(z, x0, y0, x1, y1):
     """textura RGBA (color + sombreado) y alturas a media resolución del nivel z"""
     import costafina; key = hashlib.md5(f"v{(28 if costafina.toca(z, x0, y0, x1, y1) else 23 if z > 11 else 22) if z > 8 else 7} {z} {x0} {y0} {x1} {y1}".encode()).hexdigest()[:16]; p = f"{CACHE}/lev/{key}.npz"
     if os.path.exists(p): d = np.load(p); return d["c"], d["h"]
