@@ -213,6 +213,15 @@ def _pais(f):
     g = shapely.transform(shape(f["geometry"]), lambda a: np.c_[mx(a[:, 0]), my(np.clip(a[:, 1], -84, 84))]); c = f["properties"]["A3"]; c = {"SSD": "SDS", "XKX": "KOS"}.get(c, c); n = niveles(g, float(inv(0, (g.bounds[1] + g.bounds[3]) / 2)[1]), c in RELLENOS)
     caja = float(mx(44)), float(my(49)), float(mx(57)), float(my(35)); caspio = [shapely.make_valid(shapely.clip_by_rect(q, caja[0], caja[1], caja[2], caja[3])) for q in getattr(n[1], "geoms", [n[1]]) if shapely.box(*caja).intersects(shapely.box(*q.bounds))] if c in ("KAZ", "RUS", "AZE", "IRN", "TKM") else []
     return c, n, caspio
+def union(n, quien):
+    """varios países unidos en uno solo, sin las fronteras de dentro"""
+    import shapely, pickle; p = f"{CACHE}/ne/union_{n}.pkl"
+    if os.path.exists(p): return pickle.load(open(p, "rb"))
+    P = countries(); r = []
+    for i in range(4):
+        e = (1e-6, 4e-6, 1.5e-5, 4e-5)[i]; g = shapely.union_all([shapely.make_valid(P[c][i]).buffer(e, quad_segs=1, join_style="mitre") for c in quien.split()]).buffer(-e, quad_segs=1, join_style="mitre"); g = shapely.make_valid(g)
+        r.append(shapely.MultiPolygon([shapely.Polygon(y.exterior, [h for h in y.interiors if shapely.Polygon(h).area > 3e-5]) for y in getattr(g, "geoms", [g]) if y.geom_type == "Polygon"]))
+    pickle.dump(tuple(r), open(p + str(os.getpid()), "wb")); os.replace(p + str(os.getpid()), p); return tuple(r)
 def countries():
     """{código: fronteras de OpenStreetMap (±100 m) en mercator, con x hacia el este e y hacia el sur, en cuatro niveles de detalle}"""
     import shapely, pickle, tarfile; p = f"{CACHE}/ne/osmc_paises.pkl"; j = f"{CACHE}/ne/osmc100.geojson"

@@ -98,17 +98,17 @@ void main(){
 #endif
 
  vec2 a=p*vec2(uA.z,-uA.w)+uA.xy,b=p*vec2(uB.z,-uB.w)+uB.xy,c=p*vec2(uC.z,-uC.w)+uC.xy; float ib=ins(b); vec4 t=vec4(0.); if(ib<1.) t=texture(cC,c); t=mix(t,texture(cB,b),ib); t=mix(t,texture(cA,a),ins(a)*wA);
- float any=0.,fa=0.; vec4 bq=textureLod(tban,u,0.); vec3 bc=bq.rgb/max(bq.a,.004);
+ float any=0.,fa=0.,hal=0.; vec4 bq=textureLod(tban,u,0.); vec3 bc=bq.rgb/max(bq.a,.004);
  vec3 k=t.rgb; {vec3 g=textureLod(cC,c,3.2).rgb; if(ib>=1.) g=mix(textureLod(cB,b,4.2).rgb,textureLod(cA,a,5.2).rgb,ins(a)*wA); float ar=smoothstep(.36,.62,k.r)*smoothstep(1.08,1.25,k.r/max(k.b,.01)); k=max(k+(k-g)*(.35+.30*ar),0.); k=mix(k,vec3(dot(k,vec3(.3,.55,.15))),.14*ar)*(1.-.17*ar);} float s=t.a*2.; float sh=1.; vec3 ad=vec3(0.); vec3 tn=vec3(1.); float tk=0.,bajo=0.,lz=0.;
 //GRUPOS
  {float som=0.,zr=(texture(hB,b).r-h0)*kz; vec2 D=normalize(vec2(-.72,.69)); for(int j=1;j<8;j++){float e=.0016*pow(float(j),1.55); vec2 pp=p+D*e,uu=pp*vec2(uB.z,-uB.w)+uB.xy; som=max(som,smoothstep(0.,.35,((texture(hB,uu).r-h0)*kz-zr-e*.62)/e));} sh*=1.-.58*som*smoothstep(62.,57.,abs(degrees(atan(sinh(3.14159265*(1.-2.*(gq.y-p.y*gq.z)))))));}
- tk*=1.-.8*smoothstep(.05,.13,t.b-1.3*t.r); float l=dot(k,vec3(.3,.55,.15)); float off=1.-any; k=mix(k,vec3(l),desat*off); if(marron>0.){float mar=smoothstep(.0,.05,t.b-1.12*t.r); float lt=dot(t.rgb,vec3(.3,.55,.15)); vec3 tierra=mix(vec3(.245,.190,.145),vec3(.56,.475,.380),pow(smoothstep(.02,.85,l*.55+lt*.45),.72)); vec3 hondo=vec3(.014,.034,.048)+k*vec3(.42,.50,.50); k=mix(k,mix(tierra,hondo,mar),marron*mix(off,1.,mar*.0));} k*=mix(1.,dim,off);   // los países ajenos a la historia, en marrón mate; el mar, casi negro
+ tk*=1.-.8*smoothstep(.05,.13,t.b-1.3*t.r); float l=dot(k,vec3(.3,.55,.15)); float off=1.-any; k=mix(k,vec3(l),desat*off); if(marron>0.){float mar=smoothstep(.0,.05,t.b-1.12*t.r); float lt=dot(t.rgb,vec3(.3,.55,.15)); vec3 tierra=mix(vec3(.215,.172,.118),vec3(.515,.452,.338),pow(smoothstep(.02,.85,l*.55+lt*.45),.72)); vec3 hondo=vec3(.030,.036,.0285)+dot(k,vec3(.3,.5,.2))*vec3(.33,.40,.33); k=mix(k,mix(tierra,hondo,mar),marron*mix(off,1.,mar*.0));} k*=mix(1.,dim,off);   // los países ajenos a la historia, en marrón mate; el mar, casi negro
  k=mix(k,k*(.60+tn*.40)*1.02,min(1.,tk*1.15)); {float lk=dot(k,vec3(.3,.55,.15)); k=mix(k,tn*mix(.12+1.02*pow(lk,.68),.50+.60*pow(lk,.60),fa),min(1.,tk*1.7)*solido);} vec3 alb=k*mix(1.,s,.35); float lu=s*sh; k*=lu*mix(vec3(.84,.97,1.18),vec3(1.06,1.01,.92),smoothstep(.30,1.15,lu));   // sombra fría, luz cálida
 
 #if GP>=0
  k*=1.+.08*min(1.,lifts[GP]*50.);
 #endif
- k+=ad*(.55+.45*s)*.8; k*=1.-.93*bajo;
+ k+=ad*(.55+.45*s)*.8+vec3(.80,.92,.88)*hal*(1.-any); k*=1.-.93*bajo;
 
 #if NOCHE
  if(noche>0.){   // de noche: cada desierto es un foco; el campo de luz (dirección y fuerza) baña el relieve y las montañas dan sombra
@@ -123,7 +123,7 @@ void main(){
  float bd=capa.x*banda(la,28.,7.5)+capa.y*banda(la,-28.,7.5); float lb=1.-.80*smoothstep(.12,.50,dot(k,vec3(.3,.55,.15))); k=k*(1.+.40*bd*lb)+vec3(.27,.140,.032)*bd*lb;
  k=k*(1.+capa.z*exp(-la*la/70.)*.35)+vec3(.46,.15,.025)*capa.z*exp(-la*la/55.)*.62;
  float cst=mix(-71.3,-81.,smoothstep(-20.,-4.,la)); cst=mix(cst,-75.,smoothstep(-30.,-46.,la)); k+=vec3(.01,.10,.17)*capa.w*agua*smoothstep(8.,0.,abs(lo-cst+3.))*smoothstep(-52.,-38.,la)*smoothstep(-2.,-10.,la);
- k=mix(vec3(.022,.048,.082),k,smoothstep(84.,76.,la)*smoothstep(-63.,-54.,la));
+ k=mix(vec3(.040,.048,.038),k,smoothstep(84.,76.,la)*smoothstep(-63.,-54.,la));
 
 #if AMER
  float bo=borra(p); if(bo>0.){vec2 m=mundo(p)*tpx; m=1.-abs(1.-mod(m,2.)); vec4 q=texture(tmar,m); k=mix(k,q.rgb*q.a*2.*vec3(.92,.98,1.04),bo);}
@@ -160,7 +160,7 @@ TER_G = """{
  if(luz[I_]>0.){lz=max(lz,luz[I_]*smoothstep(.0,.9,m*.45+b3*.6)*(.62+.38*b5)); }
 #endif
 
-  vec3 tc=mix(tint[I_].rgb,bc,ban[I_]*step(.01,bq.a)); fa=max(fa,m*ban[I_]); tn=mix(tn,tc,m*glow[I_]*.62/(glow[I_]*.62+tk+1e-5)); tk=max(tk,m*glow[I_]*.62); ad+=tint[I_].rgb*glow[I_]*(m*pow(1.-b3,1.4)*.16+(1.-m)*(b5*.13+b3*.05));
+  vec3 tc=mix(tint[I_].rgb,bc,ban[I_]*step(.01,bq.a)); fa=max(fa,m*ban[I_]); tn=mix(tn,tc,m*glow[I_]*.62/(glow[I_]*.62+tk+1e-5)); tk=max(tk,m*glow[I_]*.62); ad+=tint[I_].rgb*glow[I_]*(m*pow(1.-b3,1.4)*.16+(1.-m)*b5*.03); hal=max(hal,glow[I_]*(1.-m)*(pow(b3,1.3)*.34+b5*.16));
   
 #if GP<0 && LIFT_
 {float q=0.; for(int j=1;j<7;j++){float e=float(j)/6.; q=max(q,mval(I_,u-vec2(.86,-.42)*lifts[I_]*mk.zw*1.75*e,.8+2.6*e)*(1.-.35*e));} sh*=(1.-.80*q*(1.-m)*min(1.,lifts[I_]*60.))*(1.-.75*max(b5,b3)*(1.-m)*min(1.,lifts[I_]*70.)); bajo=max(bajo,smoothstep(.08,.5,mval(I_,u,1.2))*min(1.,lifts[I_]*120.));}
@@ -226,7 +226,7 @@ def trocea(q):
     return []
 class Engine:
     def __init__(s, ss_=1.0):
-        s.c = c = moderngl.create_context(standalone=True, backend="egl", require=330); s.res = (int(W * ss_), int(H * ss_)); s.paises = geo.countries(); s.tri = {}; s.lin = {}; s.txt = {}; s.lev = []; s.org = (0., 0.)
+        s.c = c = moderngl.create_context(standalone=True, backend="egl", require=330); s.res = (int(W * ss_), int(H * ss_)); s.paises = geo.countries(); s.paises["SUN"] = geo.union("SUN", "RUS UKR BLR MDA EST LVA LTU GEO ARM AZE KAZ UZB TKM TJK KGZ"); s.tri = {}; s.lin = {}; s.txt = {}; s.lev = []; s.org = (0., 0.)
         P = lambda v, f: c.program(vertex_shader=v, fragment_shader=f); s.pt, s.pw, s.pl, s.ps, s.pm = None, P(WALL_V, WALL_F), P(LINE_V, LINE_F), P(SPR_V, SPR_F), P(MASK_V, MASK_F); s.pf = P(FLAG_V, FLAG_F); s.pa, s.pn, s.ptp = P(AIR_V, AIR_F), P(NUB_V, NUB_F), P(TAP_V, TAP_F); s.ix = {}; s.pp = P("#version 330\nout vec2 u; void main(){u=vec2(gl_VertexID&1,(gl_VertexID>>1)&1)*2.; gl_Position=vec4(u*2.-1.,0.,1.);}", POST_F)
         gx, gy = map(int, os.environ.get("MALLA", "300,540").split(",")); X, Y = np.meshgrid(np.linspace(-1.12, 1.12, gx + 1), np.linspace(-1.22, 1.12, gy + 1)); s.gy = gy; s.gx = gx; vb = c.buffer(np.dstack([X, Y]).astype("f4").tobytes())
         i = np.arange(gx) + np.arange(gy)[:, None] * (gx + 1); ib = np.stack([i, i + 1, i + gx + 1, i + 1, i + gx + 2, i + gx + 1], -1).astype("i4"); s.mb = (vb, c.buffer(ib.tobytes())); s.var = {}
@@ -311,6 +311,7 @@ class Engine:
     # ---------- fotograma ----------
     def frame(s, v, fr, t, v2=None):
         """v2 = cámara al cerrar el obturador: el mapa deja el rastro real de su movimiento"""
+        if fr.solo: return s.plano(v, fr)
         c = s.c; z = v.zc; L = {l["z"]: l for l in s.lev}; f0 = math.floor(z); far = s.lev[0]; B = L.get(f0) or (far if f0 < far["z"] else s.lev[-1]); A = L.get(f0 + 1) or B; wa = z - f0
         def u(l): b = l["b"]; return ((v.x - b[0]) / (b[2] - b[0]), (v.y - b[1]) / (b[3] - b[1]), v.w / (b[2] - b[0]), v.w / (b[3] - b[1]))
         for i, (l, n) in enumerate(((A, "A"), (B, "B"), (far, "C"))): l["c"].use(i); l["h"].use(3 + i)
@@ -390,8 +391,28 @@ class Engine:
         s.fm.use(); s.fm.depth_mask = True; c.copy_framebuffer(s.fr, s.fm); s.rt.build_mipmaps(); s.rt.use(0); s.fo.use(); c.disable(moderngl.BLEND); s.set(s.pp, tx=0, bl=1, t=(t * 7.13) % 5, fade=fr.fade, vig=.18, mueve=0. if v2 is None else 1.); v2 is not None and s.set(s.pp, mov=v.hacia(v2)); s.vpst.render(moderngl.TRIANGLES, vertices=3)
         c.enable(moderngl.BLEND)      # los textos van encima del desenfoque de movimiento: siempre nítidos
         for q in fr.sprites:
-            if q["mode"] == 2: dibuja(q, fr.fade)
+            if q["mode"] == 2: s.letrero(q, fr.fade)
         return np.frombuffer(s.fo.read(components=3, alignment=1), np.uint8).reshape(s.sal[1], s.sal[0], 3)[::-1]
+    def letrero(s, q, op=1.):
+        """dibujo en píxeles de pantalla, encima de todo"""
+        (tx, wh, ex) = q["tex"]; k = s.res[0] / W; hgt = q["size"] / ex; suma = q.get("suma"); tx.use(8)
+        if suma: s.c.blend_func = moderngl.SRC_ALPHA, moderngl.ONE
+        s.set(s.ps, tx=8, anc=(q["x"] * k, (H - q["y"]) * k), siz=(hgt * wh[0] / wh[1] * k, hgt * k), pivot=q["pivot"], lift=0., rot=q["rot"], mode=2, res=s.res, col=(*q["col"], q["a"] * op), wipe=(q["wipe"], 0)); s.vq.render(moderngl.TRIANGLE_STRIP, vertices=4)
+        if suma: s.c.blend_func = moderngl.SRC_ALPHA, moderngl.ONE_MINUS_SRC_ALPHA
+    def plano(s, v, fr):
+        """fotograma sin mapa: solo la tabla que lo tapa entero"""
+        c = s.c; s.set(s.ps, hA=3, hB=4, hC=5); s.fo.use(); s.fo.clear(0, 0, 0); c.disable(moderngl.DEPTH_TEST | moderngl.CULL_FACE); c.enable(moderngl.BLEND); c.blend_func = moderngl.SRC_ALPHA, moderngl.ONE_MINUS_SRC_ALPHA
+        for q in fr.sprites:
+            if q["mode"] == 2 and q.get("tabla"): s.letrero(q, fr.fade)
+        return np.frombuffer(s.fo.read(components=3, alignment=1), np.uint8).reshape(s.sal[1], s.sal[0], 3)[::-1]
+    def horno(s, n, pinta, pitch=0., giro=0., t=1.3, margen=6, luz=1.2):
+        """retrata una pieza 3D sobre fondo transparente para usarla en las tablas; pinta(vista) la dibuja en el centro"""
+        if n not in s.txt:
+            c = s.c; K = 1.0 if ESC < .7 else 1.6; R = (int(W * K), int(H * K)); tx = c.texture(R, 4); a = c.framebuffer([c.renderbuffer(R, 4, samples=4)], c.depth_renderbuffer(R, samples=4)); b = c.framebuffer([tx]); v = View(.37, .52, .1, math.radians(pitch), math.radians(giro)); g = s.fm; s.fm = a
+            a.use(); a.clear(0, 0, 0, 0); c.enable(moderngl.BLEND); c.blend_func = moderngl.SRC_ALPHA, moderngl.ONE_MINUS_SRC_ALPHA, moderngl.ONE, moderngl.ONE_MINUS_SRC_ALPHA; pinta(v); s.fm = g; c.copy_framebuffer(b, a); c.blend_func = moderngl.SRC_ALPHA, moderngl.ONE_MINUS_SRC_ALPHA
+            im = np.frombuffer(tx.read(alignment=1), np.uint8).reshape(R[1], R[0], 4)[::-1].astype(np.float32) / 255; y, x = np.where(im[..., 3] > .01); im = im[max(0, y.min() - margen):y.max() + margen, max(0, x.min() - margen):x.max() + margen]
+            A_ = im[..., 3:]; im = np.dstack([np.clip(im[..., :3] / np.maximum(A_, .02), 0, 1), A_]); im[..., :3] = np.clip(im[..., :3] ** .88 * luz, 0, 1); s.txt[n] = s.tex(sangra(im), (im.shape[1], im.shape[0])); [q.release() for q in (a, b, tx)]
+        return s.txt[n]
     def pos(s, v, lon, lat, z, h0):
         """lon/lat y altura en grados -> unidades de cuadro"""
         return np.stack(np.broadcast_arrays((geo.mx(lon) - v.x) / v.w, -(geo.my(lat) - v.y) / v.w, z / 360 / v.w - h0 * v.kz), -1).astype("f4")
@@ -462,9 +483,15 @@ class Engine:
             e = ctypes.CDLL("libEGL.so.1"); e.eglGetProcAddress.restype = ctypes.c_void_p; f = lambda n, *a: ctypes.CFUNCTYPE(None, *a)(e.eglGetProcAddress(n)); I = ctypes.c_uint; s._gl = (f(b"glBindFramebuffer", I, I), f(b"glReadBuffer", I), f(b"glBlitFramebuffer", *[ctypes.c_int] * 8, I, I))
         b, r, bl = s._gl; b(0x8CA8, src); r(0x8CE0 + i); b(0x8CA9, dst); bl(0, 0, *s.ms, 0, 0, *s.ms, 0x4000, 0x2600); r(0x8CE0)
 
+def sangra(a):
+    """extiende el color por debajo de lo transparente: sin cerco oscuro en los bordes"""
+    a = np.asarray(a, np.float32).copy(); m = a[..., 3:] > .004; q, w = a[..., :3] * m, m.astype(np.float32)[..., 0]
+    for r in (2, 6, 16): b, n = cv2.GaussianBlur(q, (0, 0), r), cv2.GaussianBlur(w, (0, 0), r)[..., None]; v = ~m & (n > .003); a[..., :3] = np.where(v, b / np.maximum(n, 1e-4), a[..., :3]); m = m | v
+    return a
+
 class Frame:
     """lo que una escena pide dibujar en un instante"""
-    def __init__(s, e, v): s.e, s.v, s.groups, s.lines, s.sprites = e, v, [], [], []; s.dim, s.desat, s.borders, s.fade, s.noche, s.solido, s.marron = .72, .25, .30, 1., 0., .42, 0.; s.capa, s.aire = [0., 0., 0., 0.], []; s.mer, s.lado, s.amer, s.naves, s.hoja, s.pilas = [], (0., 0., 0.), 0., [], None, []
+    def __init__(s, e, v): s.e, s.v, s.groups, s.lines, s.sprites = e, v, [], [], []; s.dim, s.desat, s.borders, s.fade, s.noche, s.solido, s.marron = .72, .25, .30, 1., 0., .42, 0.; s.capa, s.aire = [0., 0., 0., 0.], []; s.solo = False; s.mer, s.lado, s.amer, s.naves, s.hoja, s.pilas = [], (0., 0., 0.), 0., [], None, []
     def grupo(s, who, k=1., lift=0., col=AMBAR, edge=None, w=3.4, on=None): s.groups.append(dict(who=who.split() if isinstance(who, str) else who, k=k, lift=lift, col=col, edge=k if edge is None else edge, wpx=w, on=min(1, k * 1.0) if on is None else on))
     def linea(s, key, pts, col=BLANCO, a=1., w=6, dash=.026, duty=.58, ini=0., fin=1., lift=0., ph=0., halo=1):
         """pts en lon/lat; ini..fin = tramo visible"""

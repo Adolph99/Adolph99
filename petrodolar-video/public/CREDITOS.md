@@ -5,4 +5,4 @@
 - Música: «Unsolved Investigation», isaiah658, y «Destiny Formation», Bobjt; las dos CC0, opengameart.org. Golpes graves: sintetizados en `tools/mezcla.py`.
 - Golpe suave: el mismo sonido CC0 de `linea-brasil-video`.
 - Tipografías: Barlow Condensed y Source Serif 4 (OFL).
-- Banderas: paquete `flag-icons` (MIT, licencia en `public/banderas/LICENSE-flag-icons.txt`), pasadas a PNG.
+- Banderas: paquete `flag-icons` (MIT, licencia en `public/banderas/LICENSE-flag-icons.txt`), pasadas a PNG. La de la URSS, el billete, las monedas y el resto de gráficos de `src/tablas.py` son dibujo propio.

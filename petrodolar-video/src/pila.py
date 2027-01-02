@@ -61,22 +61,24 @@ def _barriles():
                 _tri(T, (p(a, .97), p(b, .97), p(b, 1.01)), np.array((S(a), S(b), S(b))), NE, (.4, .4, 1), [f] * 3); _tri(T, (p(a, .97), p(b, 1.01), p(a, 1.01)), np.array((S(a), S(b), S(a))), NE, (.4, 1, 1), [f] * 3); _tri(T, (p(a, 1.01), p(b, 1.01), p(0, 1.01, 0)), (0, 0, 1), NE, (1, 1, 1), [f] * 3)
         V_.append(np.array(T, "f4"))
     return V_
+def _mueve(a, x, y): a = a.copy(); a[:, 0] += x; a[:, 1] += y; return a
+def _centra(a): return _mueve(a, *(-(a[:, :2].max(0) + a[:, :2].min(0)) / 2))
 def _sombra():
     T = []; n = 48; an = np.linspace(0, 2 * np.pi, n + 1); f = lambda t, r, a: [r * math.cos(t) * .90 + .11, r * math.sin(t) * .84 - .10, .003, 0, 0, 1, 0, .006, .012, a, 0, 0, 0]
     for a, b in zip(an, an[1:]):
         for r0, r1, a0, a1 in ((0, .5, .88, .80), (.5, .72, .80, .42), (.72, 1.08, .42, 0)): T += [f(a, r0, a0), f(b, r1, a1), f(a, r1, a1), f(a, r0, a0), f(b, r0, a0), f(b, r1, a1)]
     return np.array(T, "f4")
-def pinta(s, v, L, t=0., bloom=False):
+def pinta(s, v, L, t=0., bloom=False, sombra=True):
     """L = [(lon, lat, tamaño en anchos de cuadro, fracción que queda 0…1, tipo 0 oro | 1 barriles, opacidad, giro, altura)]; bloom = solo el exceso de luz, a la textura del resplandor"""
     c = s.c
     if not hasattr(s, "pil"):
-        s.ppi = c.program(vertex_shader=V, fragment_shader=F); f = lambda a: c.vertex_array(s.ppi, [(c.buffer(a.tobytes()), "3f 3f 4f 3f", "q", "n", "c", "e")]); P = [_lingotes(), _barriles()]; s.pil = [(f(np.concatenate(q)), len(q), len(q[0])) for q in P]; s.pso = f(_sombra())
+        s.ppi = c.program(vertex_shader=V, fragment_shader=F); f = lambda a: c.vertex_array(s.ppi, [(c.buffer(a.tobytes()), "3f 3f 4f 3f", "q", "n", "c", "e")]); G_, B_ = _lingotes(), _barriles(); uno = lambda q: _centra(q[0]); tres = lambda q: [np.concatenate([_mueve(_centra(q[0]), x, y) for x, y in ((-.27, .16), (.27, .16), (0, -.14))])]; P = [G_, B_, [uno(G_)], [uno(B_)], tres(B_)]; s.pil = [(f(np.concatenate(q)), len(q), len(q[0])) for q in P]; s.pso = f(_sombra())
     s.set(s.ppi, vp=tuple(v.vp.T.astype("f4").ravel()), t=t, pitch=math.sin(v.p) * 1.2, bloom=int(bloom))
     for lo, la, tam, fr, tipo, a, r, z in L:
         o = np.array([(float(geo.mx(lo)) - v.x) / v.w, -(float(geo.my(la)) - v.y) / v.w, .0012 + z]); M = np.array([[math.cos(r), -math.sin(r), 0], [math.sin(r), math.cos(r), 0], [0, 0, 1.]])
         if a <= .004 or tam <= 1e-4 or max(abs(o[0]), abs(o[1])) > 1.6: continue
         va, n, k = s.pil[tipo]; x = max(0., min(1., fr)) * n; m = int(x + 1e-6); u = x - m; q = min(1., fr * 6)
-        if not bloom: c.enable(moderngl.BLEND); c.disable(moderngl.DEPTH_TEST); s.set(s.ppi, M=M, o=tuple(o), esc=tam, a=a * q, tipo=2); s.pso.render(); c.enable(moderngl.DEPTH_TEST); s.fm.depth_mask = True
-        s.set(s.ppi, M=M, o=tuple(o), esc=tam, a=a, tipo=tipo); m and va.render(vertices=m * k)
+        if not bloom: c.enable(moderngl.BLEND); c.disable(moderngl.DEPTH_TEST); s.set(s.ppi, M=M, o=tuple(o), esc=tam, a=a * q, tipo=2); sombra and s.pso.render(); c.enable(moderngl.DEPTH_TEST); s.fm.depth_mask = True
+        s.set(s.ppi, M=M, o=tuple(o), esc=tam, a=a, tipo=int(tipo in (1, 3, 4))); m and va.render(vertices=m * k)
         if u > .01 and m < n: s.set(s.ppi, o=tuple(o + np.array([0, 0, (1 - u) ** 2 * .9 * tam])), a=a * min(1., u * 2)); va.render(vertices=k, first=m * k)     # el que llega o se va, en el aire
         if not bloom: s.fm.depth_mask = False
