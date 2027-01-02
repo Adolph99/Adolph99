@@ -18,8 +18,9 @@ k = SR // 4; e = np.sqrt((mus[:N // k * k] ** 2).reshape(-1, k * 2).mean(1)) + 1
 k = SR // 20; e = np.abs(voz)[:N // k * k].reshape(-1, k * 2).max(1); q = np.where(e > .02, db(-3), db(2.)); s = [q[0]]     # se agacha con la voz
 for x in q[1:]: s.append(s[-1] + (x - s[-1]) * (.35 if x < s[-1] else .06))
 mus *= np.interp(np.arange(N) / k, np.arange(len(s)), s)[:, None]
-fx = np.zeros((N, 2)); G = L("sfx/golpe.ogg"); G = G / np.abs(G).max()
-for t, d in (*((c, -23) for c in GOLPES), *((c[0], -22) for c in CAIDAS)): pon(fx, G * db(d), t)     # golpes suaves solo en los giros del relato y al caer un país
+fx = np.zeros((N, 2))
+RT = L("sfx/retumbe.ogg"); RT = RT / np.abs(RT).max()
+for t in GOLPES: pon(fx, RT * db(-11.5), t)     # golpes suaves solo en los giros del relato y al caer un país
 Y = voz + mus + fx
 for n, x in (("voz", voz), ("música", mus), ("golpes", fx)): print(n, round(20 * np.log10(rms(x) + 1e-9), 1))
 # volumen fijo y limitador: un nivelador automático subiría la música en las pausas

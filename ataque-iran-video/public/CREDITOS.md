@@ -4,6 +4,6 @@
 - Fronteras y costas: © colaboradores de OpenStreetMap (ODbL), versión de 100 m de geo-maps. Provincias de Irán: Natural Earth 1:10m (dominio público). Contorno de la isla Farsi: trazado a partir de Sentinel-2.
 - Banderas: flag-icons (MIT), ver `banderas/LICENSE-flag-icons.txt`.
 - Música: «Sirens in Darkness», de The Cynic Project (cynicmusic), CC0, https://opengameart.org/content/sirens-in-darkness
-- Golpe suave: el mismo sonido CC0 de `linea-brasil-video`.
+- Retumbe de las explosiones: sintetizado por código (`public/sfx/retumbe.ogg`).
 - Tipografía: Barlow Condensed (OFL). Voz: la que mandó el usuario (`public/voz.wav`).
 - Aviones, barcos, bomba, explosiones y gráficos: hechos por código en `src/nave.py` y `src/fx.py`. El informe tachado es un esquema, no un documento real.

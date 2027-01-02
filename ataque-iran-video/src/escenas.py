@@ -126,7 +126,7 @@ def pinta(f, t):
     def rumbo(Q, u, d=.012): return yaw_(_n(Q, max(0, u - d)), _n(Q, min(1, u + d)))
     def estallido(Q, t0, px, a=1., onda=True, sem=3, dur=5.2, lift=0.):
         """fogonazo, onda y nube de humo de una explosión; px = alto de la nube"""
-        d = t - t0
+        d = t - t0; a *= 1 - L(.08, .5, wd)
         if not 0 <= d < dur or a < .01: return
         onda and d < 1.3 and f.spr(e.img("onda", fx.onda), *Q, px / 1080 * 3.0 * (1 - math.exp(-d * 2.6)) + .01, a * .55 * (1 - d / 1.3) ** 1.5, 0, (1., .96, .90))
         q = round(d * 30) / 30; f.spr(e.img(("hongo", sem, round(q * 30)), lambda: fx.hongo(q, semilla=sem)), *Q, px, a, 1, pivot=(.5, .08), lift=lift); k = math.exp(-d * 5.5); luz(*Q, a * min(1, k * 1.4), px * (1.5 + 2.2 * d), (1., .90, .66)); d < .12 and luz(*Q, a, px * 3.2, (1., .98, .92))
@@ -151,13 +151,13 @@ def pinta(f, t):
     def lanza(ta, ti, p0, p1, px, alto=.30):
         """el avión de carga cruza de p0 a p1 (desplazamientos en anchos de cuadro), suelta la bomba y esta cae en la isla en ti"""
         u = (t - ta) / (ti - ta + 1.6); c = np.array([float(geo.mx(FA[0])), float(geo.my(FA[1]))]); W0 = .022 / 360 if ti < g.noche else .034 / 360; P = lambda q: c + np.array([q[0], -q[1]]) * W0; L_ = lambda q: tuple(float(x) for x in geo.inv(*P(q))); p0, p1 = np.array(p0, float), np.array(p1, float); y = math.atan2(-(p1 - p0)[0], (p1 - p0)[1])
-        if -.05 < u < 1.3: nave_("c130", *L_(li(p0, p1, u)), px, v_(t, ta - .6, ti + 1.5, .3, .5), y, alto, heel=.05 * math.sin(t * 1.3))
+        if -.05 < u < 1.3: nave_("c130", *L_(li(p0, p1, u)), px, v_(t, ta - .6, ti + 1.5, .3, .5) * (1 - L(.05, .16, wd)), y, alto, heel=.05 * math.sin(t * 1.3))
         ts = ti - 1.55; k = (t - ts) / 1.55
         if 0 < k < 1: q0 = li(p0, p1, (ts - ta) / (ti - ta + 1.6)); nave_("bomba", *L_(q0 * (1 - k) ** 1.15), px * .36, min(1, k * 9), y, (alto - .03) * (1 - k ** 1.9), pit=-1.25 * min(1, k * 1.5))
 
     # ---------- 1 · la isla y la bomba ----------
     if t < g.ahi:
-        isla(); lanza(-1.9, I1, (-.95, -.30), (1.05, .42), 400); estallido((FA[0] + .0002, FA[1] + .0004), I1, 820); aro(*FA, I1, 900, (1., .93, .80), .9); pill("GBU-43 MOAB", FA[0], FA[1], 74, g.casi - .1, g.lejos + .2, OR, dy=2.2)
+        isla(); lanza(-1.9, I1, (-.95, -.30), (1.05, .42), 400); estallido((FA[0] + .0002, FA[1] + .0004), I1, 820); pill("GBU-43 MOAB", FA[0], FA[1], 74, g.casi - .1, g.lejos + .2, OR, dy=2.2)
     if g.lejos - .2 < t < g.noche + 1.2:
         z = 1 - L(g.noche - .1, g.noche + .7, t); u = L(g.lejos + .5, g.otro + .1, t); pon("IRN", .50 * L(g.hombre - .9, g.hombre, t) * z, ROJ, edge=.8 * L(g.lejos + .3, g.ahi, t) * z, ecol=(1., .80, .70)); punto_(FA, v_(t, g.lejos + .4, g.iran0 + .2, .3, .5), OR); raya("dire", DIRE, v_(t, g.lejos + .3, g.iran0 + .1, .3, .5), 0, max(.002, u), 6, BL, dash=.022); pill("ISLA FARSI", *FA, 62, g.lejos + .9, g.otro + .1, BL, dy=1.1)
         mira_(MAS, g.otro, g.noche + .6, 250); pill("MASHHAD", *MAS, 76, g.otro + .3, g.noche + .4, BL, dy=-2.25)
