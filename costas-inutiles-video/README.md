@@ -12,6 +12,7 @@ Si se corta, al repetir la orden sigue por donde iba.
 
 - **Cambiar la voz** (la de ahora es la que mandó el usuario, entera y sin cortar): poner `public/voz.wav`, y luego `tools/reconocer.py public/voz.wav rec.json`, `tools/sincronizar.py rec.json`, `python3 -c "import sys,json;sys.path.insert(0,'src');import tiempos;json.dump(tiempos.DUR,open('publicar/dur.json','w'))"`, y borrar `public/mezcla.wav` y `out/tramos_*`. Las escenas se recolocan solas.
 - `src/escenas.py`: cámara, colores y rótulos. `src/capas.py`: Aral de 1960, hielo, costas, México a escala, puente y playa. Motor: el de `caspio-video`, con el Aral actual (MODIS, 5-9-2026) en lugar del de 2004.
+- **Hielo del Báltico** (`placas()` en `src/capas.py`): textura de placas partidas, canales y borde roto que se cuaja placa a placa (`seca`); el paso del rompehielos (`canal`) se dibuja en el sombreador como hielo roto.
 - **Relieve** (`relv` en `src/engine.py`): además del sombreado de las losetas, luz rasante por píxel a tres escalas, valles más oscuros, filtro anisótropo en los planos inclinados y grano de terreno cuando un píxel mide pocos metros.
 - **Un solo mar, quieto** (el usuario pidió quitar olas, brillos y reflejos): el color sale de una única textura mundial (`tono()` en `src/engine.py`), atada al mapa, y el halo de la orilla ocupa siempre la misma parte de la pantalla. No depende del nivel de detalle, así que no cambia al acercarse.
 - **Barcos** (`src/nave.py`): 3D, apoyados en el mapa; giran y se inclinan con él.

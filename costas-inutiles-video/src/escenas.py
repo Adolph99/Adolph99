@@ -159,7 +159,7 @@ def pinta(f, t):
         for n, q in enumerate(PUERTOS): a = L(g.cong - .5 + .06 * n, g.cong - .1 + .06 * n, t) * z; f_ = L(g.todos - .2 + .05 * n, g.todos + .25 + .05 * n, t); punto_(q, a * .95, mez(OR, (1., .30, .22), f_), 20)
         for n, Q in enumerate(RUTAS):      # los barcos salen, y se quedan donde empieza el hielo
             a = v_(t, g.mas + .15, g.sin + .7, .4, .5); u = .03 + .22 * L(g.mas + .2 + .12 * n, g.viaja + .9, t); q = _n(Q, u); barco("carga", float(q[0]), float(q[1]), 150, a, rumbo(Q, u)); raya(f"ruta{n}", Q, a * .8, u + .02, 1., 3.6, BL, dash=.016, halo=False)
-        a = L(g.sin + .1, g.sin + .5, t) * z; Q = RUTAS[0]; u = .88 - .70 * L(g.sin + .25, g.enc + 1.0, t); [f.linea("canal", Q, c_, a * k_, w=w_, dash=None, ini=u, fin=.97, halo=0, lift=.0015) for w_, c_, k_ in ((30, (.60, .76, .86), .55), (21, (.045, .17, .27), 1.))]; q = _n(Q, u); p_ = rumbo(Q, u) + math.pi; barco("rompe", float(q[0]), float(q[1]), 180, a, p_)      # el rompehielos abre el canal
+        a = L(g.sin + .1, g.sin + .5, t) * z; Q = RUTAS[0]; u = .88 - .70 * L(g.sin + .25, g.enc + 1.0, t); f.canal = ([(float(geo.mx(q_[0])), float(geo.my(q_[1]))) for q_ in (_n(Q, u + .006 + (.97 - u) * n / 23) for n in range(24))], a); q = _n(Q, u); p_ = rumbo(Q, u) + math.pi; barco("rompe", float(q[0]), float(q[1]), 180, a, p_)      # el rompehielos abre el canal
     # ---------- 4 · Namibia ----------
     if g.nam - .1 < t < g.rep + .8:
         z = 1 - L(g.rep - .3, g.rep + .4, t); k = L(g.nam, g.nam + .8, t) * z; cer = 1 - L(g.prob + .2, g.des + .2, t); f.dim = li(1.02, .94, cer); pon(["NAM"], .55 * k * cer, 0, ORO, edge=k * li(.25, .9, cer), w=3.); pill("NAMIBIA", 17.4, -21.9, 92, g.nam + .35, g.prob + .3, BL)

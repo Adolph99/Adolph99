@@ -36,6 +36,32 @@ def hielo():
     o = o + .055 * np.sin(lo * 4.1 + 1.3 * np.sin(la * 6.3)) + .035 * np.sin(lo * 11.7 + la * 9.1)      # borde irregular, no una línea recta
     n, L, s, _ = cv2.connectedComponentsWithStats((mar > .5).astype(np.uint8)); k = np.isin(L, [i for i in range(1, n) if s[i, 4] > 9000])
     r = np.stack([cv2.GaussianBlur(np.clip(o, .001, 3).astype(np.float32), (0, 0), 5), cv2.GaussianBlur((mar * k).astype(np.float32), (0, 0), .9)], -1).astype(np.float32); np.save(p, r); return r
+def placas():
+    """aspecto del hielo visto desde el satélite, RGBA: color de cada placa y, en alfa, cuándo se cuaja. Hielo fijo liso junto a la costa, grandes placas partidas por canales mar adentro y trozos sueltos en el borde"""
+    p = f"{geo.CACHE}/placas2.npy"
+    if os.path.exists(p): return np.load(p)
+    R = hielo(); W = 3000; H = int(W * R.shape[0] / R.shape[1]); o = cv2.resize(R[..., 0], (W, H), interpolation=cv2.INTER_LINEAR); m = cv2.resize(R[..., 1], (W, H), interpolation=cv2.INTER_LINEAR)
+    rng = np.random.default_rng(7); G = lambda a, r: cv2.GaussianBlur(a.astype(np.float32), (0, 0), r); S = lambda a, b, x: (lambda u: u * u * (3 - 2 * u))(np.clip((x - a) / (b - a), 0, 1))
+    def ruido(c):      # ruido suave de paso c píxeles, media 0 y desviación 1
+        a = G(cv2.resize(rng.standard_normal((int(H / c) + 3, int(W / c) + 3)).astype(np.float32), (W, H), interpolation=cv2.INTER_CUBIC), c * .18); return (a - a.mean()) / a.std()
+    Y, X = np.mgrid[0:H, 0:W].astype(np.float32); d = cv2.distanceTransform((m > .5).astype(np.uint8), cv2.DIST_L2, 5)
+    def celdas(paso, quiebra):
+        """rotura en polígonos irregulares: (ancho hasta la grieta, número de placa, centros)"""
+        n = int(W * H / paso ** 2); q = np.c_[rng.uniform(0, W, n), rng.uniform(0, H, n)]; dx, dy = quiebra * ruido(paso * .30) + quiebra * .45 * ruido(paso * .10), quiebra * ruido(paso * .30) + quiebra * .45 * ruido(paso * .10)
+        from scipy.spatial import cKDTree; D, I = cKDTree(q).query(np.c_[(X + dx).ravel(), (Y + dy).ravel()], k=2, workers=2); a, b = q[I[:, 0]], q[I[:, 1]]; e = (D[:, 1] ** 2 - D[:, 0] ** 2) / (2 * np.hypot(*(a - b).T) + 1e-6)      # distancia real a la grieta entre dos placas
+        return e.reshape(H, W).astype(np.float32), I[:, 0].reshape(H, W), q
+    N = [celdas(150, 9.), celdas(56, 4.), celdas(21, 1.8)]; suelto = S(.66, 1.06, o + .05 * ruido(90)); fijo = 1 - S(10, 34, d + 7 * ruido(40))      # suelto: cerca del borde del hielo; fijo: pegado a la costa
+    zona = ruido(210); campo = ruido(85)
+    abre = lambda e, w: S(w - 1.1, w + 1.1, e)      # 1 en la placa, 0 en la grieta
+    g1 = abre(N[0][0], np.clip(1.3 + 1.0 * zona + 4.5 * suelto, 0, 9)); g2 = abre(N[1][0], np.clip(-.6 + .9 * campo + 3.6 * suelto, -2, 7)); g3 = abre(N[2][0], np.clip(-3.3 + .9 * campo + 4.8 * suelto, -2, 4.5))
+    pl = g1 * np.where(N[1][0] > -9, g2, 1) * g3; pl = np.maximum(pl, fijo); c = [rng.uniform(0, 1, len(q[2]))[q[1]] for q in N]
+    tono = .50 * c[0] + .32 * c[1] + .18 * c[2]; nieve = np.clip(.52 + .75 * (tono - .5) + .10 * zona + .05 * ruido(14) - .18 * suelto, 0, 1); nieve = nieve * (1 - fijo) + fijo * np.clip(.80 + .05 * ruido(30), 0, 1)
+    joven = np.array([104, 143, 168], np.float32); vieja = np.array([236, 242, 245], np.float32); f = joven + (vieja - joven) * (.30 + .70 * nieve ** .8)[..., None]
+    alto = G(pl * (.6 + .4 * nieve), 1.0) + .05 * ruido(5) + .10 * np.exp(-(N[1][0] / 2.2) ** 2) * (1 - suelto) * (c[1] > .45); gx, gy = cv2.Sobel(alto, cv2.CV_32F, 1, 0, ksize=3), cv2.Sobel(alto, cv2.CV_32F, 0, 1, ksize=3); f *= np.clip(1 + .16 * (gx + gy), .78, 1.10)[..., None]      # canto de las placas y crestas de presión, con la luz del noroeste
+    agua = np.array([24, 62, 92], np.float32); gris = np.array([62, 104, 132], np.float32); re = np.clip(.45 - .5 * suelto + .25 * campo, 0, .8)[..., None]; f = (agua * (1 - re) + gris * re) * (1 - pl[..., None]) + f * pl[..., None]
+    k = o.copy()      # cada placa se cuaja de una vez, no a medio cortar
+    for (e, i, q), w in zip(N[1:], (.55, .45)): yy, xx = np.clip(q[:, 1].astype(int), 0, H - 1), np.clip(q[:, 0].astype(int), 0, W - 1); k += w * ((o[yy, xx] + rng.normal(0, .035, len(q)))[i] - o)
+    r = np.dstack([np.clip(f, 0, 255), np.clip(k / 1.6, 0, 1) * 255]).astype(np.uint8); np.save(p, r); return r
 def _costa(C, c, n, vec):
     """línea de costa del trozo principal de un país: su contorno menos las fronteras con los vecinos"""
     g = max(getattr(C[c][n], "geoms", [C[c][n]]), key=lambda q: q.area); b = shapely.make_valid(g).bounds; v = shapely.union_all([shapely.make_valid(shapely.clip_by_rect(shapely.make_valid(C[x][n]), b[0] - 1e-3, b[1] - 1e-3, b[2] + 1e-3, b[3] + 1e-3)) for x in vec]).buffer((4e-6, 1.1e-5, 6e-5)[n])
