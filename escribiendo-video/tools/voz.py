@@ -32,7 +32,7 @@ for i, f in enumerate(F):
     q, tx, a, b, w, pausa = f
     if i: g = F[i - 1]; t += (a - g[3]) if pausa == "=" else float(pausa)
     f.append(t); t += b - a
-fin = F[-1][6] + F[-1][3] - F[-1][2]; DUR = round((fin + 4.3) * 30) / 30; N = int(DUR * SR); y = np.zeros(N)
+fin = F[-1][6] + F[-1][3] - F[-1][2]; DUR = round((fin + 7.4) * 30) / 30; N = int(DUR * SR); y = np.zeros(N)
 for i, (q, tx, a, b, w, pausa, t0) in enumerate(F):
     pega0 = pausa == "=" ; pega1 = i + 1 < len(F) and F[i + 1][5] == "="; i0, i1 = int((a - (0 if pega0 else .05)) * SR), int((F[i + 1][2] if pega1 else b + .09) * SR); i0 = max(0, i0); x = A[q][i0:i1].copy(); k0, k1 = int(.02 * SR), int(.07 * SR)
     if not pega0: x[:k0] *= np.linspace(0, 1, k0)

@@ -1,6 +1,6 @@
 # «Escribiendo…»
 
-Vídeo vertical (1080 × 1920, 30 fps, 105 s) en 3D estilo anime, hecho con el motor de «La última palabra»: three.js + three-vrm en Chromium, sin IA generativa de vídeo.
+Vídeo vertical (1080 × 1920, 30 fps, 108 s) en 3D estilo anime, hecho con el motor de «La última palabra»: three.js + three-vrm en Chromium, sin IA generativa de vídeo.
 
 Ella guardó 112 capturas de su chat. En ninguna él le decía nada; en todas, debajo de su nombre, ponía «escribiendo…».
 

@@ -20,11 +20,19 @@ def dentro(*ids, ent=.25, sal=.25):
     return e[:, None]
 def bucle(f, lo, hi):
     x = load(f); k = int(.5 * SR); y = x[:-k].copy(); r = np.linspace(0, 1, k)[:, None]; y[:k] = y[:k] * np.sqrt(r) + x[-k:] * np.sqrt(1 - r); y = filtro(np.tile(y, (N // len(y) + 1, 1))[:N], lo, hi); return y / np.sqrt((y ** 2).mean())
-# --- música: volumen fijo, 17 dB por debajo de la voz. La pieza calla sola en 43,4 y 76 s: esos huecos se alargan para caer
-# entre «Lo tenía todo» y «Ella sonrió», y tras «no lo borrara»; su frase final remata la última línea.
-VOZ = -18.4; m = load("solo_piano_4_cc0.ogg"); m = m / np.sqrt((m[: int(97 * SR)] ** 2).mean()) * db(VOZ - 17); mus = np.zeros((N, 2)); k = int(.2 * SR)
-for a, b, t in ((0, 43.45, 0), (43.55, 76.05, en(19) - .20), (76.1, 98.5, en(33, 2) - .08)):
-    x = m[int(a * SR):int(b * SR)].copy(); e = int(.05 * SR); x[:e] *= np.linspace(0, 1, e)[:, None]; x[-k:] *= np.linspace(1, 0, k)[:, None]; suma(mus, x, t)
+# --- música: «Ending Scene» (orquestal). Compases de 2,4 s. Entra en «su hermana…»; su silencio natural (20 s) cae en «Lo miraba un rato»;
+# calla tras «Lo tenía todo», deja solos «Buen viaje» y «Ella sonrió», y vuelve en «como sonríe la gente». Desde ahí corre seguida hasta la
+# dominante (96,4 s); en cuanto acaba «recuerdo» entra su estallido (tres últimos compases, desde 129,97 s) y termina en su propio acorde final.
+# Mientras se habla va 17-18 dB por debajo de la voz; solo sube en los silencios elegidos (SUBE) y en el final.
+VOZ = -18.4; m = load("ending_scene_orchestral_cc0.ogg"); mus = np.zeros((N, 2)); E1, E2 = en(0, 3) - .37, en(40, -1) + .15 - 98.77; FINAL = 98.77 + E2
+for a, b, t, k in ((.30, 41.10, E1, .5), (45.93, 98.80, E2, .08), (129.93, 141.4, FINAL - 129.97, .5)):
+    x = m[int(a * SR):int(b * SR)].copy(); e, k = int(.03 * SR), int(k * SR); x[:e] *= np.linspace(0, 1, e)[:, None]; x[-k:] *= np.linspace(1, 0, k)[:, None]; suma(mus, x, t + a)
+paso = int(.1 * SR); M = N // paso; e = (mus[:M * paso] ** 2).reshape(M, -1).mean(1); c = int(FINAL * 10); v5 = lambda q: np.convolve(np.pad(q, 25, "edge"), np.ones(51) / 51, "valid")
+niv = np.maximum(10 * np.log10(np.r_[v5(e[:c]), v5(e[c:])] + 1e-12), -27); meta = np.full(M, VOZ - 17.3); tt = (np.arange(M) + .5) * .1
+SUBE = [(en(21, -1), en(22), 5), (en(22, -1), en(23), 6), (en(29, -1), en(30), 5), (en(32, -1), en(33), 4), (en(36, -1), en(37), 7), (en(39, -1), en(40), 5)]
+for a, b, g in SUBE: meta += g * np.clip(np.minimum((tt - a) / .5, (b - .1 - tt) / .5), 0, 1)
+niv[c:] = 10 * np.log10(e[c + 2:c + 48].mean()); meta[c:] = VOZ - 1.5; gan = meta - niv; mus *= db(np.interp(T, np.r_[tt[:c], FINAL - .03, FINAL, tt[c:] + .02], np.r_[gan[:c], gan[c - 1], gan[c], gan[c:]]))[:, None]
+mus *= np.clip((DUR - .1 - T) / 1.2, 0, 1)[:, None]
 # --- ambientes
 ll = bucle("sfx/lluvia.ogg", 250, 7000); gr = bucle("sfx/grillos.ogg", 1500, 9000); vi = bucle("sfx/viento.ogg", 80, 1800); pa = bucle("sfx/pajaros.ogg", 900, 9000)
 amb = ll * dentro("puerta", "carpeta", "rejilla", "nada") * db(-37); amb += vi * dentro("azotea", "carta", "final1", "final2", "manda", "final3", ent=.5) * db(-44) + gr * dentro("carta", ent=.4) * db(-50) + pa * dentro("azotea", "final1", "final2", "manda", "final3", ent=.8, sal=.4) * db(-48)
