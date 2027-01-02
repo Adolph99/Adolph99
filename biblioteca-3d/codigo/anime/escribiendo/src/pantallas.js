@@ -1,0 +1,55 @@
+// Las pantallas de los dos teléfonos: galería, capturas y chat. Se pintan en un lienzo que va pegado al teléfono 3D.
+const TAU = Math.PI * 2, INK = '#16131c', cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), hash = (i, s = 0) => {const v = Math.sin(i * 127.1 + s * 311.7 + 7.3) * 43758.5453; return v - Math.floor(v);};
+const lg = (c, x0, y0, x1, y1, st) => {const g = c.createLinearGradient(x0, y0, x1, y1); st.forEach(([k, s]) => g.addColorStop(k, s)); return g;};
+const rr = (c, x, y, w, h, r) => {c.beginPath(); c.roundRect(x, y, w, h, r);}, circ = (c, x, y, r, f) => {c.beginPath(); c.arc(x, y, r, 0, TAU); c.fillStyle = f; c.fill();}, ell = (c, x, y, a, b, f) => {c.beginPath(); c.ellipse(x, y, a, b, 0, 0, TAU); c.fillStyle = f; c.fill();};
+const line = (c, p, w, col) => {c.beginPath(); p.forEach((q, i) => i ? c.lineTo(...q) : c.moveTo(...q)); c.lineCap = c.lineJoin = 'round'; c.lineWidth = w; c.strokeStyle = col; c.stroke();}, poly = (c, p, f) => {c.beginPath(); p.forEach((q, i) => i ? c.lineTo(...q) : c.moveTo(...q)); c.closePath(); c.fillStyle = f; c.fill();};
+const txt = (c, s, x, y, size, col, o = {}) => {c.save(); c.font = `${o.w || 600} ${size}px "Inter Display", Inter, Arial`; c.textAlign = o.al || 'center'; c.textBaseline = 'middle'; c.fillStyle = col; c.fillText(s, x, y); c.restore();};
+const A = 600, L = 1266; // tamaño de la pantalla
+const TEMA = {
+  leo: {fondo: ['#141b33', '#1c2748'], barra: '#1f2b50', tinta: '#eef3ff', gris: '#93a3cc', yo: '#3f74d8', yot: '#ffffff', el: '#2c3862', elt: '#eef3ff', caja: '#2a3660', tecla: '#33406c', tec: '#1a2442', envia: '#5b92f5', funda: '#3a4a78'},
+  alma: {fondo: ['#fff6e2', '#ffe9c4'], barra: '#fffdf6', tinta: '#33261f', gris: '#a88f74', yo: '#ffcf4a', yot: '#3a2a12', el: '#ffffff', elt: '#33261f', caja: '#ffffff', tecla: '#ffffff', tec: '#ecd9b6', envia: '#f2a516', funda: '#ffc928'},
+};
+const estado = (c, T, hora, bat = .7) => {txt(c, hora, 78, 34, 27, T.tinta, {w: 700}); rr(c, A - 104, 22, 46, 23, 7); c.lineWidth = 3; c.strokeStyle = T.tinta; c.stroke(); c.fillStyle = T.tinta; c.fillRect(A - 99, 27, 36 * bat, 13); c.fillRect(A - 56, 29, 4, 9);};
+const avatar = (c, x, y, r, de) => {circ(c, x, y, r, de === 'leo' ? '#4677bd' : '#f6b62c'); circ(c, x, y + r * .12, r * .52, '#fdfdff'); c.save(); c.beginPath(); c.arc(x, y, r, 0, TAU); c.clip(); c.fillStyle = de === 'leo' ? '#2b2230' : '#8f3d2a'; c.beginPath(); c.arc(x - r * .05, y - r * .1, r * .6, Math.PI * .92, TAU * 1.01); c.quadraticCurveTo(x, y - r * .3, x - r * .6, y + r * .1); c.fill(); if (de === 'alma') {c.fillRect(x - r * .64, y - r * .1, r * .26, r * .62);} c.restore();};
+/** Burbuja de mensaje. k = aparición 0…1. Devuelve su alto. */
+const burbuja = (c, T, y, s, yo, hora, k = 1) => {if (k <= 0) return; c.save(); c.font = '600 41px "Inter Display"'; const w = Math.max(150, c.measureText(s).width + 58), h = 96, x = yo ? A - 26 - w : 26; c.translate(yo ? x + w : x, y + h); c.scale(k, k); c.translate(-(yo ? x + w : x), -(y + h)); c.globalAlpha = cl(k * 1.4); c.beginPath(); c.roundRect(x, y, w, h, yo ? [30, 30, 8, 30] : [30, 30, 30, 8]); c.fillStyle = yo ? T.yo : T.el; c.fill(); txt(c, s, x + 29, y + 39, 41, yo ? T.yot : T.elt, {al: 'left', w: 600}); txt(c, hora, x + w - 24, y + 76, 19, yo ? T.yot : T.gris, {al: 'right', w: 500}); c.restore();};
+const fecha = (c, T, y, s) => {c.save(); c.font = '600 23px "Inter Display"'; const w = c.measureText(s).width + 44; rr(c, A / 2 - w / 2, y - 21, w, 42, 21); c.globalAlpha = .55; c.fillStyle = T.barra; c.fill(); c.restore(); txt(c, s, A / 2, y + 1, 23, T.gris, {w: 600});};
+const FILAS = ['qwertyuiop', 'asdfghjklñ', 'zxcvbnm'];
+const TY = 898; // donde empieza el teclado
+const tecla = l => {if (l === ' ') return [A / 2, TY + 293]; for (let f = 0; f < 3; f++) {const i = FILAS[f].indexOf(l); if (i >= 0) return [(f === 2 ? 90 : 0) + 33 + i * 59.3, TY + 48 + f * 82];} return [A - 48, TY + 212];};
+const teclado = (c, T, pulsa) => {c.fillStyle = T.tec; c.fillRect(0, TY, A, L - TY); FILAS.forEach((q, f) => [...q].forEach(l => {const [x, y] = tecla(l), on = pulsa && pulsa[0] === l ? pulsa[1] : 0; rr(c, x - 25 - 3 * on, y - 33 - 3 * on, 50 + 6 * on, 66 + 6 * on, 11); c.fillStyle = on > .05 ? T.envia : T.tecla; c.fill(); txt(c, l, x, y, 31, on > .05 ? '#fff' : T.tinta, {w: 500});})); const on = pulsa && pulsa[0] === '<' ? pulsa[1] : 0; rr(c, A - 84, TY + 179, 74, 66, 11); c.fillStyle = on > .05 ? T.envia : T.tecla; c.fill(); const bx = A - 47, by = TY + 212; poly(c, [[bx - 20, by], [bx - 8, by - 13], [bx + 18, by - 13], [bx + 18, by + 13], [bx - 8, by + 13]], on > .05 ? '#fff' : T.tinta); txt(c, '×', bx + 5, by, 28, T.tecla, {w: 800}); rr(c, 10, TY + 179, 68, 66, 11); c.fillStyle = T.tecla; c.fill(); txt(c, '⇧', 44, TY + 212, 30, T.tinta); rr(c, 128, TY + 260, 344, 66, 11); c.fillStyle = T.tecla; c.fill();};
+/**
+ * Chat. o: {de: dueño del teléfono, con: nombre de arriba, sub: texto bajo el nombre, subk: resaltado 0…1, hora, mensajes: [[y, texto, yo, hora, k]], fechas: [[y, texto]],
+ * entrada: texto de la caja, cursor: 0/1, pulsa: [tecla, fuerza], envia: fuerza del botón, teclado: 0/1, brilla: resplandor de la caja}
+ */
+const chat = (c, o) => {
+  const T = TEMA[o.de], tec = o.teclado !== 0, yb = tec ? TY : L - 30; c.fillStyle = lg(c, 0, 0, 0, L, [[0, T.fondo[0]], [1, T.fondo[1]]]); c.fillRect(0, 0, A, L);
+  for (let i = 0; i < 26; i++) {c.save(); c.globalAlpha = .06; c.translate(hash(i, 2) * A, 170 + hash(i, 3) * 900); c.rotate(hash(i) * 6); rr(c, -16, -11, 32, 22, 9); c.fillStyle = T.tinta; c.fill(); c.restore();}
+  for (const [y, s] of o.fechas || []) fecha(c, T, y, s); for (const [y, s, yo, h, k] of o.mensajes || []) burbuja(c, T, y, s, yo, h, k ?? 1);
+  c.fillStyle = T.barra; c.fillRect(0, 0, A, 154); c.fillStyle = 'rgba(0,0,0,.14)'; c.fillRect(0, 154, A, 3); estado(c, T, o.hora || '23:00', o.bat); line(c, [[44, 88], [28, 104], [44, 120]], 6, T.tinta); avatar(c, 102, 104, 37, o.con === 'Leo' ? 'leo' : 'alma'); txt(c, o.con, 158, o.sub ? 90 : 105, 39, T.tinta, {al: 'left', w: 750}); if (o.sub) txt(c, o.sub, 158, 127, 27, o.subcol || (o.de === 'alma' ? '#c9760a' : '#8fb6ff'), {al: 'left', w: 650});
+  const hb = o.alto || 76, y0 = yb - hb - 22; if (o.brilla) {c.save(); c.shadowColor = T.envia; c.shadowBlur = 60 * o.brilla; rr(c, 20, y0, A - 126, hb, 36); c.fillStyle = T.envia; c.fill(); c.restore();}
+  rr(c, 20, y0, A - 126, hb, 36); c.fillStyle = T.caja; c.fill(); c.lineWidth = 3; c.strokeStyle = o.brilla ? T.envia : 'rgba(128,128,150,.35)'; c.stroke(); const Ls = (o.entrada || '').split('\n'); if (o.entrada) Ls.forEach((l, i) => txt(c, l, 50, y0 + hb / 2 + (i - (Ls.length - 1) / 2) * 50 + 1, 41, T.tinta, {al: 'left', w: 600})); else txt(c, 'Mensaje', 50, y0 + hb / 2 + 1, 36, T.gris, {al: 'left', w: 500});
+  if (o.cursor) {c.font = '600 41px "Inter Display"'; const x = 54 + (o.entrada ? c.measureText(Ls[Ls.length - 1]).width : 0), y = y0 + hb / 2 + (Ls.length - 1) / 2 * 50; c.fillStyle = T.envia; c.fillRect(x, y - 24, 4, 48);}
+  const e = o.envia || 0, ex = A - 54, ey = yb - 60; circ(c, ex, ey, 38 + 7 * e, T.envia); poly(c, [[ex - 15, ey - 17], [ex + 20, ey], [ex - 15, ey + 17], [ex - 8, ey]], '#fff'); if (tec) teclado(c, T, o.pulsa);
+};
+const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+/** Captura número i: siempre el mismo chat, otra noche. Solo hay mensajes de ella; debajo de su nombre, «escribiendo…». */
+const captura = (c, i, o = {}) => {const d = 1 + Math.floor(hash(i, 5) * 28), m = MESES[Math.floor(i / 9.4) % 12], v = Math.floor(hash(i, 6) * 3); chat(c, {de: 'alma', con: 'Leo', sub: 'escribiendo…', hora: ['23:00', '23:00', '23:01', '23:02'][Math.floor(hash(i, 7) * 4)], bat: .2 + .75 * hash(i, 8), teclado: 0, fechas: [[230 + 60 * v, `${d} ${m}`]], mensajes: v === 0 ? [[300, 'Tú también', 1, '23:04']] : v === 1 ? [[350, 'Tú también', 1, '23:03']] : [[410, 'Tú también', 1, '23:05']], ...o});};
+/** Álbumes de la galería. k = pulsación sobre la carpeta «Leo». */
+const galeria = (c, k) => {
+  const T = TEMA.alma; c.fillStyle = '#fffaf0'; c.fillRect(0, 0, A, L); estado(c, T, '19:42', .35); txt(c, 'Álbumes', 34, 112, 54, T.tinta, {al: 'left', w: 800});
+  const AL = [['Cámara', '846', 0], ['Familia', '213', 1], ['Leo', '112', 2], ['Plantas', '58', 3]];
+  AL.forEach(([s, q, id], i) => {const x = 32 + (i % 2) * 276, y = 168 + Math.floor(i / 2) * 372, z = id === 2 ? 1 - .06 * k : 1; c.save(); c.translate(x + 130, y + 130); c.scale(z, z); c.translate(-130, -130); if (id === 2) {c.save(); c.shadowColor = '#f2a516'; c.shadowBlur = 46; rr(c, -9, -9, 278, 278, 38); c.fillStyle = '#ffc928'; c.fill(); c.restore();} c.save(); rr(c, 0, 0, 260, 260, 32); c.clip();
+    if (id === 0) {c.fillStyle = lg(c, 0, 0, 0, 260, [[0, '#8fd0ea'], [.6, '#ffe2b0']]); c.fillRect(0, 0, 260, 260); circ(c, 186, 92, 30, '#fff3c0'); c.fillStyle = '#5f9e8c'; c.beginPath(); c.moveTo(0, 190); c.quadraticCurveTo(80, 120, 150, 190); c.quadraticCurveTo(210, 150, 260, 180); c.lineTo(260, 260); c.lineTo(0, 260); c.fill();}
+    if (id === 1) {c.fillStyle = '#f3b9a0'; c.fillRect(0, 0, 260, 260); for (const [X, r, p, b] of [[88, 46, '#8f3d2a', '#f6b62c'], [176, 46, '#8f3d2a', '#7c6bb0']]) {rr(c, X - 52, 176, 104, 130, 40); c.fillStyle = b; c.fill(); circ(c, X, 126, r, p); circ(c, X + 4, 136, r * .72, '#fdfdff');}}
+    if (id === 2) {c.fillStyle = '#4677bd'; c.fillRect(0, 0, 260, 260); c.save(); c.translate(64, 0); c.scale(.22, .22); captura(c, 3); c.restore();}
+    if (id === 3) {c.fillStyle = '#cfe6c4'; c.fillRect(0, 0, 260, 260); for (const a of [-.7, -.25, .2, .65]) {c.save(); c.translate(130, 190); c.rotate(a); ell(c, 0, -62, 22, 62, '#4f9a6a'); c.restore();} poly(c, [[92, 184], [168, 184], [156, 250], [104, 250]], '#d9784a');}
+    c.restore(); rr(c, 0, 0, 260, 260, 32); c.lineWidth = 4; c.strokeStyle = 'rgba(60,40,20,.25)'; c.stroke(); txt(c, s, 6, 292, id === 2 ? 40 : 33, T.tinta, {al: 'left', w: id === 2 ? 850 : 650}); txt(c, q, 6, 328, 25, T.gris, {al: 'left', w: 500}); c.restore();});
+};
+/** La carpeta por dentro: 112 miniaturas. y = desplazamiento en píxeles. */
+const rejilla = (c, y) => {
+  const T = TEMA.alma; c.fillStyle = '#fffaf0'; c.fillRect(0, 0, A, L); const w = 186, h = 300, g = 12, z = w / A;
+  for (let i = 0; i < 112; i++) {const X = 9 + (i % 3) * (w + g), Y = 190 + Math.floor(i / 3) * (h + g) - y; if (Y > L || Y < -h) continue; c.save(); rr(c, X, Y, w, h, 14); c.clip(); c.translate(X, Y); c.scale(z, z); captura(c, i, {alto: 76}); c.restore(); rr(c, X, Y, w, h, 14); c.lineWidth = 2.5; c.strokeStyle = 'rgba(80,50,20,.3)'; c.stroke();}
+  c.fillStyle = '#fffdf6'; c.fillRect(0, 0, A, 170); c.fillStyle = 'rgba(0,0,0,.12)'; c.fillRect(0, 170, A, 3); estado(c, T, '19:42', .35); line(c, [[44, 96], [28, 112], [44, 128]], 6, T.tinta); txt(c, 'Leo', 74, 97, 44, T.tinta, {al: 'left', w: 800}); txt(c, '112 capturas de pantalla', 74, 138, 26, T.gris, {al: 'left', w: 600});
+};
+export {A, L, TY, TEMA, chat, captura, galeria, rejilla, tecla, estado, avatar, txt, rr, circ, lg, cl, hash};

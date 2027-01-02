@@ -1,0 +1,30 @@
+{
+ "fuente": "Banco Mundial, EN.POP.DNST, 2024 (consultado el 27-12-2026; Mónaco con 2,084 km²). Vaticano y promedio mundial: ONU, World Population Prospects 2024, año 2024",
+ "criterio": "Estados miembros y observadores de la ONU; sin territorios dependientes (Macao, Hong Kong, Gibraltar…) ni Taiwán (653, ONU 2025)",
+ "mundo": 63,
+ "poblacion_mundial": 8161972572,
+ "orden": [
+  "MUS",
+  "BRB",
+  "PSE",
+  "VAT",
+  "BGD",
+  "MDV",
+  "MLT",
+  "BHR",
+  "SGP",
+  "MCO"
+ ],
+ "densidad": {
+  "MUS": 623,
+  "BRB": 655,
+  "PSE": 878,
+  "VAT": 1126,
+  "BGD": 1333,
+  "MDV": 1771,
+  "MLT": 1805,
+  "BHR": 1986,
+  "SGP": 8329,
+  "MCO": 18537
+ }
+}

@@ -1,0 +1,1 @@
+{"name":"biblioteca-3d","version":"1.0.0","private":true,"type":"module","scripts":{"exporta":"node herramientas/exporta_escenas.mjs","miniaturas":"node herramientas/miniaturas.mjs","catalogo":"python3 herramientas/catalogo.py"},"dependencies":{"@pixiv/three-vrm":"3.7.0","react":"^18.3.1","three":"^0.170.0"},"devDependencies":{"esbuild":"0.28.2"}}

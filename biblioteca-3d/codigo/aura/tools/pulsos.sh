@@ -1,0 +1,3 @@
+#!/bin/bash
+# hoja de contacto por pulsos, en paralelo: tools/pulsos.sh salida.jpg ancho columnas pulsos…
+o=$1; w=$2; c=$3; shift 3; node "$(dirname "$0")/hoja.js" "$o" video "$w" "$c" $(python3 -c "import sys;print(*[round(float(x)*60/91.9+1e-4,4) for x in sys.argv[1:]])" "$@")

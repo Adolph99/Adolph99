@@ -1,0 +1,51 @@
+// Lista de todo lo que se exporta desde three.js. Para añadir algo: una línea en MODELOS o ESCENARIOS.
+import * as THREE from 'three'; import {GLTFExporter} from 'three/examples/jsm/exporters/GLTFExporter.js'; import {mergeGeometries, mergeVertices} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import {nave} from '../codigo/threejs/portacontenedores/src/nave.ts'; import {puente, satelite} from '../codigo/threejs/portacontenedores/src/scenes/_curvo.ts';
+import {barco} from '../codigo/threejs/canal-panama/src/barco.ts'; import {Esclusas, arboles} from '../codigo/threejs/canal-panama/src/esclusas.ts'; import {texReady} from '../codigo/threejs/canal-panama/src/tex.ts';
+import * as EE from '../codigo/anime/escribiendo/src/escenarios.js'; import {telefono} from '../codigo/anime/escribiendo/src/telefono.js'; import {bufanda} from '../codigo/anime/escribiendo/src/actor.js';
+import * as LC from '../codigo/anime/libreta-abuelo/src/casa.js'; import * as LP from '../codigo/anime/libreta-abuelo/src/piso.js'; import {gorra} from '../codigo/anime/libreta-abuelo/src/reparto.js';
+import * as FE from '../codigo/anime/fuiste-todo/src/escenarios.js'; import * as FO from '../codigo/anime/fuiste-todo/src/objetos.js';
+import * as UM from '../codigo/anime/ultima-palabra/src/mundo.js'; import * as UN from '../codigo/anime/ultima-palabra/src/mundo2.js';
+const dentro = f => {const g = new THREE.Group(), r = f(g); return r?.isObject3D && r !== g && !r.parent ? r : g;};
+const foto = (c1, c2) => FO.papel((g, w) => {const k = g.createLinearGradient(0, 0, 0, w); k.addColorStop(0, c1); k.addColorStop(1, c2); g.fillStyle = k; g.fillRect(0, 0, w, w);}, '');
+export const MODELOS = {
+  'barcos/portacontenedores': () => dentro(nave), 'barcos/portacontenedores_panama': () => barco({nombre: 'GEOMAD'}).g, 'edificios/puente_colgante': () => dentro(puente), 'objetos/satelite': () => dentro(satelite),
+  'objetos/arbol_tropical': () => arboles([[0, 0, 0]], 1),
+  'objetos/telefono': () => {const t = telefono('#3a4a7a'); t.userData.pinta('bloqueo', {hora: '6:12', k: 0}); return t;}, 'objetos/telefono_apagado': () => {const t = telefono('#3a4a7a'); t.userData.pinta('apagado'); return t;}, 'objetos/bufanda': bufanda, 'objetos/gorra': gorra, 'objetos/libreta_abierta': () => {const l = LC.libreta(); return l.isObject3D ? l : l.G ?? l.g;}, 'objetos/libreta_cerrada': LC.cerrada, 'objetos/lapiz': LC.lapiz, 'objetos/camara_de_fotos': FO.camaraFoto, 'objetos/estuche_con_anillo': () => {const e = FO.estuche(); e.userData.abre?.(1); return e;}, 'objetos/maleta': FO.maleta, 'objetos/paraguas': FO.paraguas, 'objetos/taza': () => FO.taza('#c9523f'),
+  'objetos/album_de_fotos': () => {const a = FO.album(), f = (...L) => g => L.forEach(([x, y, c1, c2]) => {const p = foto(c1, c2), w = 380; g.drawImage(p, x - w / 2, y - w * .6, w, w * 1.2);}); a.userData.monta({izq: f([265, 330, '#40539c', '#ffb877'], [735, 350, '#7fb8d8', '#e8dcc0'], [500, 900, '#8fc07a', '#f4d98a']), der: f([265, 340, '#3a3568', '#d9708e'], [735, 330, '#c9788a', '#ffe0a0']), sig: f([500, 640, '#5f9fe0', '#ffd0df']), vacia: f([265, 340, '#3a3568', '#d9708e'], [735, 330, '#c9788a', '#ffe0a0'])}); a.userData.gira?.(0); return a;}};
+export const ESCENARIOS = {portal_lluvia: EE.portal, azotea_ocaso: () => EE.azotea('ocaso'), azotea_noche: () => EE.azotea('noche'), cuartos: EE.cuartos, estacion_de_tren: EE.estacion, casa_del_abuelo: LC.casa, piso_ciudad: LP.piso, muelle: FE.muelle, girasoles: FE.girasoles, noria: FE.noria, calle: FE.calle, colina_primavera: () => FE.colina('primavera'), colina_otono: () => FE.colina('otono'), colina_invierno: () => FE.colina('invierno'), colina_ocaso: () => FE.colina('ocaso'), casa_de_la_pareja: FE.casa, terminal_de_autobus: UM.terminal, cuarto_noche: UN.cuarto,
+  esclusas_de_panama: () => {const e = new Esclusas(); e.sube(0, 1); return {s: e.scene};}};
+const PESO = 3e6; let quitado;
+function opaco(c) {      // huecos sin pintar del lienzo: saldrían negros en el JPEG, se rellenan con el color medio
+  const p = document.createElement('canvas'); p.width = p.height = 1; const q = p.getContext('2d'); q.drawImage(c, 0, 0, 1, 1); const [r, g, b, a] = q.getImageData(0, 0, 1, 1).data; if (a === 255 && !hueco(c)) return c;
+  const d = document.createElement('canvas'); d.width = c.width; d.height = c.height; const x = d.getContext('2d'); x.fillStyle = `rgb(${r},${g},${b})`; x.fillRect(0, 0, d.width, d.height); x.drawImage(c, 0, 0); return d;
+}
+function hueco(c) {const d = c.getContext('2d')?.getImageData(0, 0, c.width, c.height).data; if (!d) return false; for (let i = 3; i < d.length; i += 4) if (d[i] < 250) return true; return false;}
+function estandar(m, geo) {      // lo que un archivo GLB no sabe guardar pasa a lo más parecido que sí
+  const tr = m.transparent || m.alphaTest > 0, o = {name: m.name, side: m.side, transparent: m.transparent, opacity: m.opacity, alphaTest: m.alphaTest, map: m.map ?? null, vertexColors: m.vertexColors && !!geo.getAttribute('color')}; let n;
+  if (m.isShaderMaterial) {if (!geo.getAttribute('color')) return null; const q = geo.getAttribute('mat'); let r = .6, k = 0, e = 0; if (q) {r = k = 0; for (let i = 0; i < q.count; i++) {r += q.getX(i); k += q.getY(i);} r /= q.count; k /= q.count;} n = new THREE.MeshStandardMaterial({vertexColors: true, roughness: r, metalness: k, side: THREE.DoubleSide});}
+  else if (m.isMeshBasicMaterial) {const c = m.color, x = Math.max(c.r, c.g, c.b); if (m.blending === THREE.AdditiveBlending) return null; n = new THREE.MeshStandardMaterial({...o, color: o.map ? '#000000' : c.clone().multiplyScalar(1 / Math.max(1, x)), roughness: 1, emissive: c.clone().multiplyScalar(1 / Math.max(x, .001)), emissiveIntensity: Math.min(x, 4), emissiveMap: o.map}); if (o.map && m.transparent) n.color.set('#ffffff');}
+  else if (m.isMeshStandardMaterial) {n = m.clone(); n.onBeforeCompile = () => {};} else if (m.isMeshToonMaterial || m.isMeshLambertMaterial || m.isMeshPhongMaterial) n = new THREE.MeshStandardMaterial({...o, color: m.color, roughness: .85, emissive: m.emissive, emissiveMap: m.emissiveMap}); else return null;
+  for (const k of ['map', 'emissiveMap', 'normalMap', 'roughnessMap', 'bumpMap']) if (n[k]) {if (k === 'bumpMap') {n[k] = null; continue;} const t = n[k] = n[k].clone(); t.userData = {mimeType: k === 'normalMap' || tr ? 'image/png' : 'image/jpeg'}; if (t.userData.mimeType === 'image/jpeg' && t.image instanceof HTMLCanvasElement) t.image = opaco(t.image);} return n;
+}
+/** Copia limpia: matrices aplicadas a las copias en serie (InstancedMesh), sin luces, lluvia ni cielos, que dependen de sombreadores. */
+function limpia(raiz) {
+  raiz.updateMatrixWorld(true); const G = new THREE.Group(); quitado = {}; const fuera = (o, q) => (quitado[q] = (quitado[q] ?? 0) + 1);
+  raiz.traverse(o => {
+    if (o.isLight) return fuera(o, 'luces'); if (o.isSprite) return fuera(o, 'halos'); if (o.isPoints) return fuera(o, 'puntos'); if (!o.isMesh) return; for (let p = o; p; p = p.parent) if (!p.visible && p !== raiz) return fuera(o, 'ocultos');
+    if (o.geometry.isInstancedBufferGeometry) return fuera(o, 'lluvia/partículas'); let g = o.geometry; const ms = [].concat(o.material), M = ms.map(m => estandar(m, g)); if (M.every(m => !m)) return fuera(o, 'sombreadores');
+    if (o.isInstancedMesh) {
+      const pos = g.getAttribute('position').count, n = Math.min(o.count, Math.max(1, Math.floor(PESO / 30 / pos))), L = [], A = new THREE.Matrix4(), c = new THREE.Color(); if (n < o.count) fuera(o, `copias recortadas de ${o.count} a ${n}`);
+      for (let k = 0; k < n; k++) {const i = Math.floor(k * o.count / n); o.getMatrixAt(i, A); if (Math.abs(A.determinant()) < 1e-12) continue; const q = g.clone().applyMatrix4(A); for (const a of Object.keys(q.attributes)) if (!['position', 'normal', 'uv', 'color'].includes(a)) q.deleteAttribute(a); q.morphAttributes = {}; if (o.instanceColor) {o.getColorAt(i, c); const v = q.getAttribute('color'), d = new Float32Array(pos * 3); for (let j = 0; j < pos; j++) {d[j * 3] = c.r * (v ? v.getX(j) : 1); d[j * 3 + 1] = c.g * (v ? v.getY(j) : 1); d[j * 3 + 2] = c.b * (v ? v.getZ(j) : 1);} q.setAttribute('color', new THREE.BufferAttribute(d, 3));} L.push(q);}
+      if (!L.length) return; const gr = ms.length > 1; if (gr) {const F = L.map(q => q.toNonIndexed()); const por = ms.map((_, mi) => mergeGeometries(F.flatMap((q) => g.groups.filter(z => z.materialIndex === mi).map(z => {const s = new THREE.BufferGeometry(); for (const a in q.attributes) {const t = q.attributes[a]; s.setAttribute(a, new THREE.BufferAttribute(t.array.slice(z.start * t.itemSize, (z.start + z.count) * t.itemSize), t.itemSize));} return s;})))); por.forEach((q, k) => {if (!q || !M[k]) return; if (o.instanceColor) M[k].vertexColors = true; const x = new THREE.Mesh(q, M[k]); x.applyMatrix4(o.matrixWorld); G.add(x);}); return;}
+      g = mergeGeometries(L); if (o.instanceColor) M[0].vertexColors = true;
+    } else {g = g.clone(); for (const a of Object.keys(g.attributes)) if (!['position', 'normal', 'uv', 'color'].includes(a)) g.deleteAttribute(a);}
+    if (!g.getAttribute('normal')) g.computeVertexNormals(); if (!g.index && M.length === 1) g = mergeVertices(g, 1e-5); if (g.index && g.index.count === 0) return; const x = new THREE.Mesh(g, M.length > 1 ? M.map(m => m ?? new THREE.MeshStandardMaterial()) : M[0]); x.name = o.name || o.parent?.name || ''; x.applyMatrix4(o.matrixWorld); G.add(x);
+  }); return G;
+}
+window.lista = () => ({MODELOS: Object.keys(MODELOS), ESCENARIOS: Object.keys(ESCENARIOS)});
+window.exporta = async (q, n) => {
+  await texReady; await document.fonts.ready; const o = (q === 'MODELOS' ? MODELOS : ESCENARIOS)[n](), r = o.s ?? o, G = limpia(r); G.name = n.split('/').pop();
+  const b = new THREE.Box3().setFromObject(G), t = b.getSize(new THREE.Vector3()); let tri = 0; G.traverse(x => {if (x.isMesh) tri += (x.geometry.index?.count ?? x.geometry.attributes.position.count) / 3;});
+  const a = await new GLTFExporter().parseAsync(G, {binary: true, onlyVisible: true, maxTextureSize: 1024}); const u = new Uint8Array(a); let s = ''; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode.apply(null, u.subarray(i, i + 32768)); return {b64: btoa(s), tri: Math.round(tri), mallas: G.children.length, tam: t.toArray().map(x => +x.toFixed(3)), quitado};
+};
