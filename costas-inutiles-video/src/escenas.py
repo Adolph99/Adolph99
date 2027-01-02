@@ -181,7 +181,7 @@ def pinta(f, t):
         u = L(g.vein - .35, g.vein + .45, t); litoral("BIH", L(g.menos + .2, g.vein, t) * z, (1., .80, .34), u, 10., .85 * (1 - L(g.justo - .2, g.justo + .4, t))); duo([("20 KM", OR)], 17.645, 42.953, 104, v_(t, g.vein + .1, g.justo - .25, .25, .3))
         b = L(g.rod - .2, g.cro + .1, t) * z; pon(["HRV"], .62 * b * (1 - .62 * pu), 0, ROJ, edge=.8 * b, ecol=SAL, w=3.4); pill("CROACIA", 17.578, 42.958, 66, g.rod + .2, g.justo + .1, BL, d=.3); pill("CROACIA", 17.588, 42.889, 66, g.rod + .35, g.justo + .1, BL, d=.3)
         a = L(g.justo + .55, g.puente - .1, t) * z; u = L(g.puente - .55, g.puente + .28, t); ps = L(.4, .2, wd); uu = .05 + .62 * L(g.todo - .1, g.deb + 1.1, t) ** .95; bq = _n(SALE, uu)
-        raya("sale", SALE, a * L(g.todo - .3, g.todo + .3, t) * .9, min(uu + .02, .97), 1., 4.5, CEL, dash=.018, halo=False); barco("carga", float(bq[0]), float(bq[1]), 215, a * L(g.todo - .3, g.todo + .1, t), rumbo(SALE, uu, .03), estela=.9, bajo=True)
+        raya("sale", SALE, a * L(g.todo - .3, g.todo + .3, t) * .9, min(uu + .02, .97), 1., 4.5, CEL, dash=.018, halo=False); barco("carga", float(bq[0]), float(bq[1]), 215, a * L(g.todo - .3, g.todo + .1, t), rumbo(SALE, uu, .03), bajo=True)
         raya("pu_s", PU + [.0010, -.0010], a * .55, 0, max(.002, u), 8, (.01, .03, .05), halo=False)
         raya("puente", PU, a, 0, max(.002, u), 7, (1., .97, .92), halo=False); raya("puente", PU, a, 0, max(.002, u), 1.8, (.55, .55, .58), halo=False)      # el barco pasa por debajo: el puente se dibuja después
         pill("ABIERTO EN 2022", float(PC[0]), float(PC[1]), 62, g.puente + .5, g.bol - .15, BL, dy=-3.3)
