@@ -300,7 +300,10 @@ class Engine:
     # ---------- toma ----------
     def load(s, cam, t0, t1):
         for l in s.lev: l["c"].release(); l["h"].release()
-        s.lev = []; pl = plan(cam, t0, t1)
+        s.lev = []; g = {}
+        for q in plan(cam, t0, t1):      # por encima del nivel 14 no hay más detalle y el plan repite ese nivel con recortes cada vez más pequeños: vale solo el mayor
+            if q[0] not in g or (q[3] - q[1]) * (q[4] - q[2]) > (g[q[0]][3] - g[q[0]][1]) * (g[q[0]][4] - g[q[0]][2]): g[q[0]] = q
+        pl = sorted(g.values())
         for z, x0, y0, x1, y1 in pl:
             c, h = geo.level(z, x0, y0, x1, y1); N = 256 << z; a = s.c.texture((c.shape[1], c.shape[0]), 4, c.tobytes()); a.build_mipmaps(); a.filter = (moderngl.LINEAR_MIPMAP_LINEAR, moderngl.LINEAR); b = s.c.texture((h.shape[1], h.shape[0]), 1, h.tobytes(), dtype="f2", alignment=1); b.build_mipmaps(); b.filter = (moderngl.LINEAR_MIPMAP_LINEAR, moderngl.LINEAR)
             a.anisotropy = 8.
